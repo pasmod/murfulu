@@ -1,0 +1,63 @@
+"""The causes of the differences from the linguist's examples.
+
+``murfulu.behnevis.gold_causes`` sorts each differing word into a cause and
+a kind (a: ours or karbon's; b: the rule unclear; c: the example against its
+own rule) from :class:`Facts` the measure collects. Tested on hand-made
+facts, so no model is needed.
+"""
+
+from __future__ import annotations
+
+from murfulu.behnevis.gold_causes import Facts, classify, half, load, parts
+
+
+def _cause(gold: str, verdict: str, system: str, **facts: object) -> str:
+    return classify(Facts(gold=gold, verdict=verdict, system=system, **facts))  # type: ignore[arg-type]
+
+
+def test_the_halves_split_whole_rules_and_poems():
+    assert half("r18-010", "18") == "dev"
+    assert half("r20-060", "20") == "held"
+    assert half("r24-khayyam", "24") == "held"
+    assert half("r24-hafez", "24") == "dev"
+
+
+def test_an_example_against_its_own_rule():
+    assert _cause("basi", "rule", "basí") == "c_stressed_list"
+    assert _cause("Be", "joining", "Beman") == "c_pronoun_apart"
+
+
+def test_a_rule_that_does_not_cover_the_case():
+    assert _cause("ruz", "capital", "Ruz", before="se") == "b_counted_noun"
+    assert _cause("kār", "capital", "Kār", next_spelling="میکنم") == "b_light_verb_noun"
+    assert _cause("Čo", "capital", "čo", verse=True, first=True) == "b_verse_capital"
+    assert _cause("Kiluí", "reading", "Kiluyí") == "b_glide"
+
+
+def test_ours_or_karbons():
+    # The spelling is not in the bank: karbon's.
+    assert _cause("yuro", "reading", "yvaru", readings=((),)) == "a_bank_missing"
+    # The bank has the word, in the other case only: karbon's.
+    assert _cause("Dust", "capital", "dust", readings=(("dust",),)) == "a_bank_reading"
+    # The bank has the linguist's reading; the model chose another: ours.
+    assert _cause("Golé", "reading", "Gel", readings=(("Gol", "Gel"),)) == "a_choice"
+    # A verb form the stems build: ours.
+    assert (
+        _cause(
+            "dāram", "reading", "Dārem", readings=(("Dārem",),), verb_forms=("dāram",)
+        )
+        == "a_class"
+    )
+    # A known word with an ending (to + am): ours, not a gap in the bank.
+    assert (
+        _cause("toam", "reading", "tavām", readings=((),), parts=("toam",)) == "a_class"
+    )
+    assert _cause("Sagé", "ezafe", "Sag") == "a_ezafe"
+
+
+def test_parts_split_an_ending_off_a_known_word():
+    held = {"تو": ("to",), "ما": ("mā",)}
+    assert "toam" in parts("توام", held)
+    assert "māst" in parts("ماست", held)
+    assert parts("کتاب", held) == ()
+    assert "a_choice" in load().causes

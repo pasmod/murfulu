@@ -68,3 +68,31 @@ readings:
   # the enclitic ست) are not listed: docs/rule_changes/behnevis-gold.de.md
   # gives what they cost.
   است: {latin: ast}
+  # Added 2026-12-04 from the linguist's book, version 1, as it writes them.
+  # The pronouns of rule 11's lists that were missing here (the bank reads
+  # شما as *šamā* before *šomā*, and خود as the noun *Xod*); the book writes
+  # *šomā* (bešomā, azšomā) and *xod* (bexod, azxod).
+  شما: {latin: šomā}
+  خود: {latin: xod}
+  خویش: {latin: xiš}
+  خویشتن: {latin: xištan}
+  # The numerals, as rule 18's examples write them (yek, do, se, panj, dah,
+  # bist, sad, hezār). The bank holds یک as *yak* before *yek*, پنج as *Penj*
+  # and *Panj*, ده as *de* (the village) beside *dah*; a numeral is no noun,
+  # so it is never capitalised. ده is also the imperative *deh* ("give") in
+  # verse, and stays a second reading.
+  یک: {latin: yek}
+  دو: {latin: do}
+  سه: {latin: se}
+  چهار: {latin: čahār}
+  پنج: {latin: panj}
+  شش: {latin: šeš}
+  هفت: {latin: haft}
+  هشت: {latin: hašt}
+  ده: {latin: dah, also: [deh]}
+  بیست: {latin: bist}
+  صد: {latin: sad}
+  هزار: {latin: hezār}
+  # Rule 23's own list writes the conjunction *vagarne*; the bank holds
+  # *vagarna* (docs/UPSTREAM.md). The book's form, until karbon settles it.
+  وگرنه: {latin: vagarne}

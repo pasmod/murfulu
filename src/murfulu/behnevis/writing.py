@@ -92,8 +92,13 @@ class Rules:
     prepositions: dict[str, str]
     prepositions_ambiguous: frozenset[str]
     stressed_i: dict[str, str]
-    conjunctions: frozenset[str]
+    #: Rule 23's list: compared form → as the list writes it.
+    conjunctions: dict[str, str]
     notes: dict[str, dict[str, str]]
+    relative: frozenset[str] = frozenset()
+    ezafe_before: frozenset[str] = frozenset()
+    indefinite_before: frozenset[str] = frozenset()
+    numerals: frozenset[str] = frozenset()
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> Rules:
@@ -112,8 +117,12 @@ class Rules:
                 plain(p)[:-1] for p in raw["prepositions_ambiguous"]
             ),
             stressed_i={plain(w): w for w in raw["stressed_i"]},
-            conjunctions=frozenset(plain(c) for c in raw["conjunctions"]),
+            conjunctions={plain(c): c for c in raw["conjunctions"]},
             notes=dict(raw["notes"]),
+            relative=frozenset(raw["indefinite_cues"]["relative"]),
+            indefinite_before=frozenset(raw["indefinite_cues"]["before"]),
+            numerals=frozenset(raw["indefinite_cues"]["numerals"]),
+            ezafe_before=frozenset(plain(p) for p in raw.get("ezafe_before", ())),
         )
 
 
@@ -151,6 +160,7 @@ def write(
     verse: bool = False,
     start: bool = True,
     known: Callable[[str], bool] = lambda spelling: False,
+    verb: Callable[[str], bool] = lambda spelling: False,
     rules: Rules | None = None,
 ) -> list[Piece]:
     """A line of readings as Behnevis writes it.
@@ -159,7 +169,8 @@ def write(
     it, the spelling key or None, the transcriber's reading or None).
     ``verse`` follows rule 24 for capitals, prose rule 3b; ``start`` says the
     line begins a text (verse) or a paragraph (prose). ``known`` says whether
-    the bank holds a spelling (for rule 18).
+    the bank holds a spelling, ``verb`` whether the stems build a finite verb
+    form of it (both for rule 18).
     """
     rules = rules or load()
     pieces = [
@@ -178,7 +189,7 @@ def write(
             _note(piece, "", "no_reading", False)
     for i, piece in enumerate(pieces):
         if piece.latin:
-            _word_rules(pieces, i, rules, known)
+            _word_rules(pieces, i, rules, known, verb)
     _conjunctions(pieces, rules)
     for i in range(len(pieces)):
         _joins(pieces, i, rules)
@@ -187,7 +198,11 @@ def write(
 
 
 def _word_rules(
-    pieces: list[Piece], i: int, rules: Rules, known: Callable[[str], bool]
+    pieces: list[Piece],
+    i: int,
+    rules: Rules,
+    known: Callable[[str], bool],
+    verb: Callable[[str], bool] = lambda spelling: False,
 ) -> None:
     """Rules 3, 12, 13, 17 and 18: what one word's own form shows."""
     piece = pieces[i]
@@ -207,19 +222,61 @@ def _word_rules(
         else:
             piece.written = rules.stressed_i[base]
             _note(piece, "18", "stressed", True)
-    elif latin[:1].isupper() and latin.endswith("i") and _noun_and_i(piece, known):
-        # A noun and an -i: the indefinite or unity -í, or a word of its own.
-        _note(piece, "18", "indefinite", False)
+    elif latin.endswith("i") and (piece.spelling or "").endswith("ی"):
+        _indefinite(pieces, i, rules, known, verb)
     fa = piece.fa.rstrip(_ZWNJ)
     if fa.endswith(_EZAFE_MARKS) and not piece.written.endswith("é"):  # rule 17
         vowel = piece.written[-1:] in ("ā", "u", "o")
         piece.written += "yé" if vowel else "é"
         _note(piece, "17", "ezafe", True)
+    elif (
+        latin[:1].isupper()
+        and followed
+        and not piece.written.endswith("é")
+        and plain(pieces[i + 1].latin or "") in rules.ezafe_before
+        and not _object(pieces, i + 1, rules)
+    ):
+        # Rule 17 unwritten: a noun straight before a personal pronoun.
+        vowel = piece.written[-1:] in ("ā", "u", "o")
+        piece.written += "yé" if vowel else "é"
+        _note(piece, "17", "ezafe_pronoun", True)
     spelling = piece.spelling or ""
     if any(letter in spelling[1:] for letter in _GLOTTAL) and "ˈ" not in latin:
         _note(piece, "3", "glottal", False)  # rule 3: karbon's to write
     if spelling == "ای" and base == "ey" and followed:
         _note(piece, "12", "vocative", False)
+
+
+def _indefinite(
+    pieces: list[Piece],
+    i: int,
+    rules: Rules,
+    known: Callable[[str], bool],
+    verb: Callable[[str], bool],
+) -> None:
+    """Rule 18 for a word ending in -i: the indefinite or unity -í, or not.
+
+    A noun (a capitalised reading) whose word the bank holds without the ی
+    may carry the -í: its place decides where it shows one
+    (:func:`_indefinite_place`), and the note stays open elsewhere. A word the
+    bank does not hold has no class from it (کتابی, آقایی): there its place
+    decides alone, unless the stems make it a verb (دانستی که, "you knew
+    that"). A word the bank holds whole and not without the ی (Zendegi) is a
+    word of its own.
+    """
+    piece = pieces[i]
+    latin = piece.latin or ""
+    spelling = piece.spelling or ""
+    suffix = _noun_and_i(piece, known)
+    if latin[:1].isupper():
+        fits = suffix or not known(spelling)
+    else:
+        fits = not known(spelling) and not verb(spelling)
+    if fits and _indefinite_place(pieces, i, rules):
+        piece.written = piece.written[:-1] + "í"
+        _note(piece, "18", "indefinite_place", True)
+    elif suffix and latin[:1].isupper():
+        _note(piece, "18", "indefinite", False)
 
 
 def _noun_and_i(piece: Piece, known: Callable[[str], bool]) -> bool:
@@ -231,6 +288,48 @@ def _noun_and_i(piece: Piece, known: Callable[[str], bool]) -> bool:
     if spelling.endswith(("ای", "یی")):
         bases.append(spelling[:-2])
     return any(base and known(base) for base in bases)
+
+
+_DIGITS = set("0123456789۰۱۲۳۴۵۶۷۸۹")
+
+
+def _object(pieces: list[Piece], i: int, rules: Rules) -> bool:
+    """Whether «را» follows word ``i``: then it may be the clause's object.
+
+    «بو سهل زوزنی او را … سپرد»: the pronoun is the object, the noun before
+    it the subject, and no ezafe joins them.
+    """
+    return (
+        i + 1 < len(pieces)
+        and not pieces[i].after
+        and pieces[i + 1].spelling == rules.ra
+    )
+
+
+def _indefinite_place(pieces: list[Piece], i: int, rules: Rules) -> bool:
+    """Whether the word's place shows its final -i is rule 18's -í.
+
+    The relative «که» next (after «را»), «یک» before it, or a numeral right
+    after it (``indefinite_cues`` in the rules file).
+    """
+    before = pieces[i - 1] if i else None
+    if (
+        before is not None
+        and before.spelling in rules.indefinite_before
+        and not before.after
+    ):
+        return True
+    j = i + 1
+    if j < len(pieces) and pieces[j].spelling == rules.ra:
+        j += 1
+    if j < len(pieces) and pieces[j].spelling in rules.relative:
+        return True
+    following = pieces[i + 1] if i + 1 < len(pieces) else None
+    if following is None or pieces[i].after:
+        return False
+    return following.spelling in rules.numerals or bool(
+        following.fa and set(following.fa) <= _DIGITS
+    )
 
 
 def _conjunctions(pieces: list[Piece], rules: Rules) -> None:
@@ -245,7 +344,11 @@ def _conjunctions(pieces: list[Piece], rules: Rules) -> None:
                 continue
             joined = "".join(plain(pieces[j].written) for j in run)
             if joined in rules.conjunctions:
-                pieces[i].written = "".join(pieces[j].written for j in run)
+                # As the list writes it: barāyeinke, not barāyé + inke.
+                listed = rules.conjunctions[joined]
+                if pieces[i].written[:1].isupper():
+                    listed = listed[:1].upper() + listed[1:]
+                pieces[i].written = listed
                 pieces[i].after = pieces[run[-1]].after
                 for j in run[1:]:
                     _into(pieces[j], pieces[i])
@@ -365,6 +468,7 @@ def annotate_line(
     verse: bool,
     start: bool,
     known: Callable[[str], bool],
+    verb: Callable[[str], bool] = lambda spelling: False,
 ) -> None:
     """Write a reading screen's line (:func:`.serve.annotate`) by the rules.
 
@@ -388,6 +492,7 @@ def annotate_line(
         verse=verse,
         start=start,
         known=known,
+        verb=verb,
     )
     line["written"] = text(pieces)
     for word, piece in zip(every, pieces, strict=True):

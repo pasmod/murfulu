@@ -1,0 +1,125 @@
+# Why the automatic Behnevis differs from the linguist's examples: the causes
+# src/murfulu/behnevis/gold_causes.py sorts every difference into, and the
+# split of the examples into two halves.
+#
+# Three kinds (the project lead's brief of 2026-12-04):
+#   a  our fault, or karbon's: the reading model, the word class, joining,
+#      normalising, or a clear rule this system does not apply. `owner` says
+#      whose: `murfulu` (fixed here) or `karbon` (a note in docs/UPSTREAM.md).
+#   b  the rule is unclear, contradicts another rule, or does not cover the
+#      case: a question for the linguist.
+#   c  the linguist's own example contradicts the linguist's own rule: also a
+#      question, with the rule's reading proposed.
+# Each b or c cause names the question in the app (rules/questions_fa.yaml)
+# that settles it.
+#
+# The sort is automatic and general: each cause is a test on the word, its
+# neighbours and the bank, never a list of the examples' words. It was read
+# through by hand on the development half only.
+version: 1
+
+# Fixes are designed by looking at the development half only; the held-out
+# half is measured, never inspected word by word. Fixed on 2026-12-04, after
+# one full listing of the differences had been printed, so the split is not
+# blind to that first look; every fix since was designed on the development
+# half. Whole rules and whole poems go to one side, so no sentence is split.
+halves:
+  held_out:
+    rules: ["20", "21", "23"]
+    ids: [r24-khayyam, r24-saadi]
+
+# Light verbs: a noun straight before one of their forms is the noun of a
+# compound verb (Kār kardan, Dust dāštan). Spellings of the stems, as the
+# bank keys them.
+light_verbs: [کرد, کن, داشت, دار, شد, شو, زد, زن, داد, ده, گرفت, گیر, خورد, خور,
+  آمد, آ, آورد, آور, ساخت, ساز, نمود, نما, یافت, یاب]
+
+# Endings a known word may carry in one written word (توام = تو + ام, ماست =
+# ما + ست), with their readings: the copula and personal endings (rule 8),
+# the possessive endings (rule 20), the plural (rule 14), the -i (rule 18).
+# Such a word is not missing from the bank; reading it is this system's work.
+endings:
+  ام: [am]
+  م: [am, m]
+  ای: [i, ai]
+  یی: [i]
+  ی: [i]
+  ست: [st, ast]
+  یم: [im]
+  ید: [id]
+  ند: [and]
+  ت: [at, t]
+  ات: [at]
+  ش: [aš, eš, š]
+  اش: [aš]
+  مان: [emān, mān]
+  تان: [etān, tān]
+  شان: [ešān, šān]
+  ها: [hā]
+  های: [hāy, hāye]
+  هایی: [hāyi]
+
+# The numerals as Behnevis writes them (rule 18's examples, the function-word
+# list), compared without accent.
+numerals: [yek, do, se, čahār, panj, šeš, haft, hašt, noh, dah, bist, si,
+  čehel, panjāh, sad, devist, sisad, pānsad, hezār, milyun, milyārd, nim]
+
+causes:
+  # The kinds b and c, tested first: they are narrower.
+  c_stressed_list:
+    kind: c
+    question: behnevis-stressed-i-list
+    de: "Das Beispiel schreibt -i, wo die Wortliste von Regel 18 -í schreibt (basi, xeili)"
+  c_pronoun_apart:
+    kind: c
+    question: behnevis-pronoun-joining
+    de: "Das Beispiel schreibt «be», «az» oder «barāyé» getrennt vor einem Pronomen, das Regel 11 anhängt"
+  b_counted_noun:
+    kind: b
+    question: behnevis-counted-noun
+    de: "Nomen nach einem Zahlwort klein (se ruz, hezār tumān), obwohl Regel 3b Nomen großschreibt"
+  b_light_verb_noun:
+    kind: b
+    question: behnevis-compound-verb-noun
+    de: "Nomen eines zusammengesetzten Verbs: die Beispiele schreiben es mal klein (kār mikonam), mal groß (Hesāb konim)"
+  b_verse_capital:
+    kind: b
+    question: behnevis-verse-capitals
+    de: "Großschreibung im Vers hängt an Satzzeichen, die der klassische Text nicht hat"
+  b_glide:
+    kind: b
+    question: behnevis-glide
+    de: "Zwischen zwei Vokalen mal y, mal nicht (Āqāyí, aber Kiluí; Hamsāyeyé, aber Bāqčeé)"
+  # The kind a.
+  a_bank_missing:
+    kind: a
+    owner: karbon
+    de: "Die Schreibung fehlt im Wortbestand von karbon (Lehnwort, Name): die Lesung ist geraten, die Großschreibung fehlt"
+  a_bank_reading:
+    kind: a
+    owner: karbon
+    de: "Der Wortbestand hat die Schreibung, aber nicht die Lesung des Linguisten (dust nur klein, jānnā statt jānā)"
+  a_choice:
+    kind: a
+    owner: murfulu
+    de: "Das Lesemodell wählt unter den Lesungen des Wortbestands die seltenere (Gel statt Gol)"
+  a_indefinite:
+    kind: a
+    owner: murfulu
+    de: "-í (Regel 18), wo nur die Bedeutung es zeigt, nicht die Stellung (Ketābí xaridam): offen gelassen"
+  a_ezafe:
+    kind: a
+    owner: murfulu
+    de: "Ezafe, die der persische Text nicht schreibt, nicht gesetzt (braucht eine Satzanalyse)"
+  a_joining:
+    kind: a
+    owner: murfulu
+    de: "Anders zusammen- oder getrennt geschrieben"
+  a_class:
+    kind: a
+    owner: murfulu
+    de: "Wortart oder Wortform falsch erkannt (Verb, Präposition, Kopula, Endung), obwohl der Wortbestand das Grundwort hat"
+  a_other:
+    kind: a
+    owner: murfulu
+    de: "Sonstiges"

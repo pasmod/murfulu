@@ -32,6 +32,7 @@ from murfulu.search.texts import tokens
 
 if TYPE_CHECKING:
     from murfulu.behnevis.decided import Decided
+    from murfulu.behnevis.verbs import Verbs
 
 #: Where a word's reading came from.
 FUNCTION, BANK, CHOICE, LETTERS, NONE = "function", "bank", "choice", "letters", "none"
@@ -48,6 +49,27 @@ ZWNJ = "‌"
 _HEH_HAMZA = "\u06c0"
 #: The hamza written above a letter as a sign of its own (U+0654).
 _HAMZA_ABOVE = "\u0654"
+
+#: Endings Persian writes after a half-space, and their Behnevis: the -i of
+#: rule 18 (هفته‌ای *Haftei*, which :mod:`.writing` may make *-í*), the
+#: plural (rule 14), the personal endings and the copula (rule 8), the
+#: possessive endings (rule 20). The half-space says where the word ends;
+#: the key drops it, so هفته‌ای would read as هفت + های.
+JOINED_ENDINGS = {
+    "ای": "i",
+    "ها": "hā",
+    "های": "hāy",
+    "هایی": "hāyi",
+    "ام": "am",
+    "ات": "at",
+    "اش": "aš",
+    "ایم": "im",
+    "اید": "id",
+    "اند": "and",
+    "تر": "tar",
+    "ترین": "tarin",
+}
+_VOWEL_ENDS = ("ā", "a", "i", "u", "o", "Ā")
 
 
 def key(spelling: str) -> str:
@@ -145,6 +167,9 @@ class Transcriber:
     #: alternatives (:mod:`.inflect`). Without it only the bank and the
     #: letter model's next-best guesses are offered.
     inflector: Inflector | None = None
+    #: Builds the verb readings of a spelling from the bank's stems, for
+    #: telling a verb from the noun written the same way (:mod:`.verbs`).
+    verbs: Verbs | None = None
     #: How many alternatives a word offers at most.
     offered: int = 5
     #: How sure the verse rule for و is: *o* inside a verse half, *va* at its
@@ -237,6 +262,17 @@ class Transcriber:
         first: bool = False,
     ) -> Word:
         """The model's own reading, before any decision (:meth:`word`)."""
+        joined = self._joined(
+            written,
+            spelling,
+            before,
+            after,
+            use_signs=use_signs,
+            verse=verse,
+            first=first,
+        )
+        if joined is not None:
+            return joined
         function = self.functions.get(spelling, ())
         if spelling == "و" and verse is not None and {"va", "o"} <= set(function):
             # In verse و is mostly the short *o* bound to the word before it
@@ -323,6 +359,10 @@ class Transcriber:
                 candidates, coverage = confirmed + undecided, 1.0
             elif undecided:
                 candidates = undecided
+            elif fitting := [b for b, _ in built if harakat.fits(written, b)]:
+                # The signs fit none of the bank's readings but one the stems
+                # build: کُنَد is *konad*, the verb, not the bank's *kond*.
+                candidates, coverage = fitting, 1.0
             else:
                 # The text's signs fit none of the bank's readings: a person decides.
                 coverage = 0.0
@@ -343,6 +383,58 @@ class Transcriber:
         # beside the bank's *Rud*): alternatives to pick, not to propose.
         order += [(b, None) for b, _ in built]
         return Word(written, spelling, latin, confidence, source, self._unique(order))
+
+    def _joined(
+        self,
+        written: str,
+        spelling: str,
+        before: str | None,
+        after: str | None,
+        *,
+        use_signs: bool,
+        verse: bool | None,
+        first: bool,
+    ) -> Word | None:
+        """A word and an ending the text writes after a half-space, read apart.
+
+        هفته‌ای is هفته *Hafte* and ای *-i*: *Haftei*. The word is read as any
+        word is, and keeps its confidence; the ending is certain. None where
+        the last part after a half-space is no ending of :data:`JOINED_ENDINGS`.
+        """
+        head, joiner, tail = written.strip(ZWNJ).rpartition(ZWNJ)
+        ending = JOINED_ENDINGS.get(normalise(tail)) if joiner else None
+        if ending is None or not head:
+            return None
+        base = self._read(
+            head,
+            key(head),
+            before,
+            after,
+            use_signs=use_signs,
+            verse=verse,
+            first=first,
+        )
+        if base.latin is None:
+            return None
+
+        def attach(latin: str) -> str:
+            # Rule 2: the glide y where two vowels meet — but not after a
+            # final -e, which the book writes straight on (gofteam, Hafteí).
+            if latin.endswith(_VOWEL_ENDS) and ending[0] in "aāiu":
+                return latin + "y" + ending
+            return latin + ending
+
+        offered = [(attach(c), p) for c, p in base.candidates] or [
+            (attach(base.latin), base.confidence)
+        ]
+        return Word(
+            written,
+            spelling,
+            attach(base.latin),
+            base.confidence,
+            base.source,
+            self._unique(offered),
+        )
 
     def _built(
         self, forms: set[str], written: str, use_signs: bool

@@ -99,6 +99,31 @@ stressed_i: [andakí, bahmāní, barxí, basí, besyārí, čandāní, čandí,
   kamí, kasí, pāreyí, qadrí, ruzí, šabí, šomārí, xeylí, yekí, inyekí,
   ānyekí, āndigarí, zamāní, hičí]
 
+# Rule 18 again: where a noun ending in ی (its word known to the bank without
+# the ی) shows by its place that the ی is the indefinite, unity or relative
+# -i, it is written -í without a person deciding. The places, read off the
+# rule's own wording (the unity -i of «Sālí yek bār», the indefinite after
+# «yek», the -i before a relative «ke»), are general, not the examples' words:
+# - the next word (after «را», punctuation allowed) is the relative «که»;
+# - the word before is «یک»;
+# - a numeral follows with no punctuation between («Māhí hezār», per month).
+# Anywhere else the note stays open, as before. Unconfirmed: measured on the
+# development half of the book's examples only (docs/rule_changes/).
+indefinite_cues:
+  relative: [که]
+  before: [یک]
+  numerals: [یک, دو, سه, چهار, پنج, شش, هفت, هشت, نه, ده, یازده, دوازده,
+    سیزده, چهارده, پانزده, شانزده, هفده, هجده, نوزده, بیست, سی, چهل, پنجاه,
+    شصت, هفتاد, هشتاد, نود, صد, دویست, سیصد, پانصد, هزار, میلیون, میلیارد,
+    نیم]
+
+# Rule 17 where the text writes no kasra: a noun followed straight by a
+# personal pronoun (no punctuation between) is that pronoun's possession, so
+# it carries the ezafe (Barādaré man, Dusté šomā). Readings compared without
+# accent and case. Unconfirmed; measured on the book's examples
+# (tools/measure_behnevis_gold.py), the false positives counted there.
+ezafe_before: [man, to, u, mā, šomā, išān, vey]
+
 # Rule 23: fixed compound conjunctions are written as one (azānjāke), when
 # the words work together as one conjunction; apart when each keeps its own
 # role («Az ānjā, ke to zendegi mikoni»). Joined only where no punctuation

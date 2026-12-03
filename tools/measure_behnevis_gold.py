@@ -12,8 +12,10 @@ verse is left out and the run says so. ``MURFULU_BEHNEVIS_PATH`` and
 ``MURFULU_LEXICON_PATH`` name the model and the lexicon, as for the api.
 
 ``report`` sets runs side by side in German, for the project lead: the share
-of words written as the linguist writes them, what the others got wrong,
-and how the frequent verb forms are read.
+of words written as the linguist writes them, on the development and the
+held-out half (``murfulu.behnevis.gold_causes``), each difference's cause and
+kind (ours or karbon's, an unclear rule, an example against its own rule),
+what the others got wrong, and how the frequent verb forms are read.
 
 **An older state of the system.** The run reads the system only through
 ``serve.annotate`` and a line's ``written`` (or, before the writing rules,
@@ -32,7 +34,7 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
-from murfulu.behnevis import gold, gold_read, serve
+from murfulu.behnevis import gold, gold_causes, gold_read, serve
 from murfulu.behnevis.transcribe import key
 
 #: Verb forms whose reading the report follows (the copula, and the most
@@ -46,6 +48,16 @@ VERBS: tuple[str, ...] = (
 def run(documents: dict[str, dict[str, Any]], path: Path) -> dict[str, Any]:
     """Every entry of the set, measured: the lines and the counts."""
     version, entries = gold.load(path)
+    transcriber = serve.loaded()
+    held: dict[str, tuple[str, ...]] = {}
+    if transcriber is not None:
+        held = {
+            **transcriber.bank,
+            **{
+                k: (*v, *transcriber.bank.get(k, ()))
+                for k, v in transcriber.functions.items()
+            },
+        }
     lines: list[dict[str, Any]] = []
     left_out: list[str] = []
     for entry in entries:
@@ -70,6 +82,10 @@ def run(documents: dict[str, dict[str, Any]], path: Path) -> dict[str, Any]:
                     "tokens": compared.system,
                     "ezafe_missing": gold.ezafe_missing(compared),
                     "verbs": _verbs(line, linguist, bare),
+                    "half": gold_causes.half(entry.id, entry.rule),
+                    "causes": _causes(
+                        line, linguist, compared, bare, entry.verse, held
+                    ),
                 }
             )
     return {
@@ -78,6 +94,62 @@ def run(documents: dict[str, dict[str, Any]], path: Path) -> dict[str, Any]:
         "lines": lines,
         "counts": _counts(lines),
     }
+
+
+def _causes(
+    line: dict[str, Any],
+    linguist: str,
+    compared: gold.Comparison,
+    bare: gold.Comparison,
+    verse: bool,
+    held: dict[str, tuple[str, ...]],
+) -> list[list[Any]]:
+    """[place in the linguist's line, cause] for each counted difference."""
+    transcriber = serve.loaded()
+    raw = linguist.split()
+    places = [k for k, token in enumerate(raw) if gold.word(token)]
+    written: dict[int, list[str]] = {}
+    for (token, _), linked in zip(compared.system, compared.links, strict=True):
+        for i in linked:
+            written.setdefault(i, []).append(gold.word(token))
+    words = line.get("words") or []
+    persian: dict[int, list[int]] = {}
+    for j, linked in enumerate(bare.links):
+        for i in linked:
+            persian.setdefault(i, []).append(j)
+    out: list[list[Any]] = []
+    for i, (word, verdict, counted) in enumerate(compared.gold):
+        if not verdict or not counted:
+            continue
+        mine = [j for j in persian.get(i, []) if words[j].get("s")]
+        spellings = tuple(key(words[j]["s"]) for j in mine)
+        after = max(mine) + 1 if mine else None
+        k = places[i]
+        facts = gold_causes.Facts(
+            gold=word,
+            verdict=verdict,
+            system=" ".join(written.get(i, [])),
+            before=raw[k - 1] if k else None,
+            after=raw[k + 1] if k + 1 < len(raw) else None,
+            verse=verse,
+            first=k == 0,
+            spellings=spellings,
+            readings=tuple(held.get(s, ()) for s in spellings),
+            verb_forms=tuple(
+                latin
+                for s in spellings
+                if transcriber is not None and transcriber.verbs is not None
+                for latin, _ in transcriber.verbs.forms(s)
+            ),
+            parts=tuple(r for s in spellings for r in gold_causes.parts(s, held)),
+            next_spelling=(
+                key(words[after]["s"])
+                if after is not None and after < len(words) and words[after].get("s")
+                else None
+            ),
+        )
+        out.append([i, gold_causes.classify(facts)])
+    return out
 
 
 def _verbs(
@@ -111,9 +183,26 @@ def _counts(lines: Sequence[dict[str, Any]]) -> dict[str, Any]:
         )
 
     rules = sorted({line["rule"] for line in lines}, key=int)
+    causes = gold_causes.load()
+    by_cause: dict[str, Counter[str]] = {"dev": Counter(), "held": Counter()}
+    for line in lines:
+        for _, cause in line.get("causes", []):
+            by_cause[line.get("half", "dev")][cause] += 1
     return {
         "ezafe_missing": sum(line["ezafe_missing"] for line in lines),
         "all": of(lines),
+        "halves": {
+            name: of([line for line in lines if line.get("half", "dev") == name])
+            for name in ("dev", "held")
+        },
+        "causes": {name: dict(found) for name, found in by_cause.items()},
+        "kinds": {
+            name: {
+                kind: sum(n for c, n in found.items() if causes.kind(c) == kind)
+                for kind in gold_causes.KINDS
+            }
+            for name, found in by_cause.items()
+        },
         "prose": of([line for line in lines if not line["verse"]]),
         "verse": of([line for line in lines if line["verse"]]),
         "by_rule": {
@@ -143,6 +232,26 @@ def report(runs: Sequence[tuple[str, dict[str, Any]]]) -> str:
             f"{_pct(c['verse']['share'])} | {c['all']['lines_same']} von "
             f"{c['all']['lines']} |"
         )
+    out += [
+        "",
+        "## Entwicklungs- und zurückgehaltene Hälfte",
+        "",
+        "Verbessert wird nur mit Blick auf die Entwicklungshälfte; die "
+        "zurückgehaltene wird nur gemessen (rules/behnevis_gold_causes.yaml).",
+        "",
+        "| Stand | Entwicklung | zurückgehalten |",
+        "|---|---:|---:|",
+    ]
+    for name, data in runs:
+        halves = data["counts"].get("halves")
+        if halves:
+            out.append(
+                f"| {name} | {_pct(halves['dev']['share'])} "
+                f"({halves['dev']['same']} von {halves['dev']['words']}) | "
+                f"{_pct(halves['held']['share'])} ({halves['held']['same']} von "
+                f"{halves['held']['words']}) |"
+            )
+    out += _causes_report(last)
     out += ["", f"## Abweichungen im Stand {label}", ""]
     out += ["| Art | Wörter | davon Prosa | davon Verse |", "|---|---:|---:|---:|"]
     c = last["counts"]
@@ -201,6 +310,37 @@ def report(runs: Sequence[tuple[str, dict[str, Any]]]) -> str:
     if last["left_out"]:
         out += ["", "Nicht gemessen (Text fehlte): " + ", ".join(last["left_out"])]
     return "\n".join(out) + "\n"
+
+
+def _causes_report(data: dict[str, Any]) -> list[str]:
+    """The differences by kind and cause, per half, in German."""
+    found = data["counts"].get("causes")
+    if not found:
+        return []
+    causes = gold_causes.load()
+    out = [
+        "",
+        "## Ursachen der Abweichungen",
+        "",
+        "| Art | Ursache | Entwicklung | zurückgehalten |",
+        "|---|---|---:|---:|",
+    ]
+    for kind in gold_causes.KINDS:
+        for cause, about in causes.causes.items():
+            if about["kind"] != kind:
+                continue
+            dev, held = found["dev"].get(cause, 0), found["held"].get(cause, 0)
+            if dev or held:
+                owner = f" ({about['owner']})" if about.get("owner") else ""
+                out.append(f"| {kind}{owner} | {about['de']} | {dev} | {held} |")
+    out += [""]
+    out += [
+        f"- {kind}, {gold_causes.KIND_DE[kind]}: "
+        f"{data['counts']['kinds']['dev'][kind]} in der Entwicklungshälfte, "
+        f"{data['counts']['kinds']['held'][kind]} in der zurückgehaltenen"
+        for kind in gold_causes.KINDS
+    ]
+    return out
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -8,6 +8,7 @@ model is needed; ``murfulu.behnevis.sample`` on one line too.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import Any
 
 from murfulu.behnevis.sample import lay_out_line
@@ -92,7 +93,8 @@ def test_the_ezafe_where_the_text_marks_it():
     assert text(_line("کتابِ=Ketāb", "من=man")) == "Ketābé man"
     assert text(_line("خانهٔ=Xāne", "ما=mā")) == "Xāneé mā"
     assert text(_line("سبوِ=Sabu", "می=mey")) == "Sabuyé mey"
-    assert text(_line("کتاب=Ketāb", "من=man")) == "Ketāb man"
+    # Unmarked, the ezafe is written only before a personal pronoun (below).
+    assert text(_line("کتاب=Ketāb", "خوب=xub")) == "Ketāb xub"
 
 
 def test_prepositions_take_e_where_the_reading_is_one():
@@ -158,3 +160,83 @@ def test_a_sample_line_marks_the_unsure_and_hands_on_a_joined_doubt():
     assert (first.fa, first.confidence) == ("کتاب", 0.4)  # را's doubt, on its host
     assert second.confidence == 0.5 and [n.rule for n in second.notes] == ["3"]
     assert line.words == 4 and line.mid == 1
+
+
+def _known(*spellings: str) -> Callable[[str], bool]:
+    return lambda spelling: spelling in spellings
+
+
+def test_rule_18_the_place_shows_the_indefinite_i():
+    """A relative «که» next, «یک» before, a numeral after: -í, decided."""
+    known = _known("کتاب", "ماه", "مرد", "زندگی")
+    relative = write(
+        [("کتابی", "", "کتابی", "Ketābi"), ("که", "", "که", "ke")],
+        start=False,
+        known=known,
+    )
+    assert text(relative) == "Ketābí ke"
+    assert ("18", "indefinite_place", True) in _notes(relative)
+    # «را» and a comma may stand between.
+    with_ra = write(
+        [
+            ("کتابی", "", "کتابی", "Ketābi"),
+            ("را", "،", "را", "rā"),
+            ("که", "", "که", "ke"),
+        ],
+        start=False,
+        known=known,
+    )
+    assert text(with_ra) == "Ketābírā, ke"
+    after_yek = write(
+        [("یک", "", "یک", "yek"), ("مردی", "", "مردی", "Mardi")],
+        start=False,
+        known=known,
+    )
+    assert text(after_yek) == "yek Mardí"
+    numeral = write(
+        [("ماهی", "", "ماهی", "Māhi"), ("هزار", "", "هزار", "hezār")],
+        start=False,
+        known=known,
+    )
+    assert text(numeral) == "Māhí hezār"
+    # No place: the note stays open, as before.
+    alone = write([("مردی", "", "مردی", "Mardi")], start=False, known=known)
+    assert text(alone) == "Mardi" and ("18", "indefinite", False) in _notes(alone)
+    # A word the bank holds whole, and not without its ی, is a word of its own.
+    own = write(
+        [("زندگی", "", "زندگی", "Zendegi"), ("که", "", "که", "ke")],
+        start=False,
+        known=known,
+    )
+    assert text(own) == "Zendegi ke"
+
+
+def test_rule_18_an_unknown_word_at_the_place_but_not_a_verb():
+    unknown = write(
+        [("آقایی", "", "آقایی", "āqāyi"), ("که", "", "که", "ke")], start=False
+    )
+    assert text(unknown) == "āqāyí ke"
+    verb = write(
+        [("دانستی", "", "دانستی", "dānesti"), ("که", "", "که", "ke")],
+        start=False,
+        verb=lambda spelling: spelling == "دانستی",
+    )
+    assert text(verb) == "dānesti ke"
+
+
+def test_a_fixed_conjunction_is_written_as_its_list_writes_it():
+    # برای before a word is barāyé (rule 13); joined into «barāyeinke», the
+    # list's form, not barāyé + inke.
+    assert text(_line("برای=barāye", "اینکه=inke")) == "barāyeinke"
+
+
+def test_rule_17_a_noun_before_a_personal_pronoun_takes_the_ezafe():
+    pieces = _line("برادر=Barādar", "من=man")
+    assert text(pieces) == "Barādaré man"
+    assert ("17", "ezafe_pronoun", True) in _notes(pieces)
+    assert text(_line("سرا=Sarā", "من=man")) == "Sarāyé man"
+    # Punctuation between, or a verb or adjective reading: nothing.
+    assert text(_line(("برادر=Barādar", "،"), "من=man")) == "Barādar, man"
+    assert text(_line("رفت=raft", "او=u")) == "raft u"
+    # «را» after the pronoun: it may be the object, the noun its subject.
+    assert text(_line("زوزنی=Zuzani", "او=u", "را=rā")) == "Zuzani urā"

@@ -479,3 +479,11 @@ def test_one_pick_does_not_lift_the_va_rule_to_sure():
     )
     word = model.line("رفت و رفت", verse=True)[1]
     assert word.latin == "o" and word.confidence < 0.9
+
+
+def test_an_ending_after_a_half_space_is_read_apart(transcriber: Transcriber):
+    """کار‌ای is کار *Kār* and the ending ای *-i*; the key alone loses the cut."""
+    [word] = transcriber.line("کار‌ای")
+    assert word.latin == "Kāri"
+    [plural] = transcriber.line("دست‌ها")
+    assert plural.latin == "Dasthā"

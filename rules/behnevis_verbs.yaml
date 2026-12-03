@@ -1,0 +1,58 @@
+# Verb forms in running text, for telling a verb from the noun the bank
+# holds under the same spelling (src/murfulu/behnevis/verbs.py).
+#
+# The word bank lists headwords, and verbs only by their infinitive and two
+# stems, so a spelling like بود has one reading there, the noun *Bud*
+# ("existence"), and none for the verb *bud* ("was"). Behnevis writes a noun
+# with a capital and a verb small (rule 3b of the linguist's book, version 1),
+# so the class shows in the written line. The verb readings are built from
+# the bank's stems with the endings and prefixes below.
+#
+# **Source: chapter 3 of the linguist's Behnevis book («نسخه ۱», 2026-12-03),
+# the conjugation of «گشودن» in all tenses, and writing rules 4, 5, 7 and 8.**
+# Used as data for verb forms, **unconfirmed**: the book shows one verb, so
+# the endings are read off its table and applied to every stem.
+version: 1
+book_version: 12
+
+# Personal endings (the book's legend to the conjugation table: «پیشین‌کاربن‌شناسه
+# -am, -i, ∅ / -im, -id, -and» and «کنون‌کاربن‌شناسه -am, -i, -ad / -im, -id, -and»).
+past_endings: {"": "", م: am, ی: i, یم: im, ید: id, ند: and}
+present_endings: {م: am, ی: i, د: ad, یم: im, ید: id, ند: and}
+
+# Prefixes (rule 8: na-, ne-, be-, mi-, hami-). نـ before می is *ne* (nemi).
+prefixes: {می: mi, نمی: nemi, همی: hami, ن: na, ب: be}
+
+# Before a stem that starts with آ (āvar, āmad, ā), Persian writes the prefix
+# with a ی: بیاور, نیامد. Rule 5 writes be- there as *bey-* (beyāvaram); the
+# examples of rules 18 and 23 write *biy-* (biyāvar, biyāmuzam) — asked in
+# the app. Both are built; the one the bank's own reading has is kept,
+# otherwise rule 5's.
+before_a: {بی: [bey, biy], نی: [nay]}
+
+# The copula and the forms of «بودن» the book conjugates with (its table:
+# gošude bāšam, gošude budam; rule 8: hast, nist, -ast). The bank files هست
+# as a present stem and نیست as a past stem; both are bare in the third
+# person (*hast*, *nist*, not *hastad*).
+bare_third: [هست, نیست]
+
+# Rule 7 and the book's table: the auxiliaries a participle (*rafte*,
+# *nevešte*) stands before. Spellings of their stems, as the bank keys them.
+auxiliaries: [بود, باش, بو, شد, شو, خواه, است, هست, نیست, گشت, گرد]
+
+# A word followed by one of these starts a new clause, so a verb before it can
+# end its own: the subordinating conjunctions of rule 23's list, and the
+# coordinating ones that join clauses only. و and یا are left out: they join
+# nouns as often (Raft o Āmad, Gol o Bār).
+clause_words: [که, تا, اگر, گر, چون, چو, اما, ولی, لیکن, ولیکن, بلکه, زیرا,
+  پس, هرچند, اگرچه, چونکه, زیراکه, وگرنه, ورنه]
+
+# A verb never stands straight after a preposition: a word after one of these
+# is its noun, whatever else its letters could be (rule 9).
+prepositions: [به, از, در, با, بر, بی, برای, بهر, جز, اندر, ز, سوی, زیر, روی, پیش,
+  نزد, میان, بدون, درون, بیرون]
+
+# A bare present stem is an imperative at most (dān, bāš, xāh), and far more
+# often a noun (Kār, Bār): it is taken as a verb only in verse, at a clause's
+# end, and not after one of these, which a noun follows.
+determiners: [هر, این, آن, یک, دو, سه, چند, همه, همان, همین, چه, کدام, فلان]
