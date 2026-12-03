@@ -14,8 +14,24 @@ rule documents are transcribed into `rules/source_rows.json`,
 | File | What it is |
 |---|---|
 | `Dasturhāye Vāžesāzi az Kārbonhā.docx` | **The core asset until 2026-11-19, and still the glide table's source.** The full grammar: new terminology, verb categories, and ~200 word-formation rules in tables (from stems; from nouns/adjectives/adverbs; glide rules; conjugation table) |
-| `Dasturhāyeé Vāžesāzi.docx` (the linguist's, 2026-11-19; not yet filed in the archive) | **The corrected word-formation rules**, which replace the August grammar's two rule tables: three tables only (prefixes, suffixes, formations without an affix), numbered 1–229 by the linguist, verb-stem and nominal rules mixed. No glides, no stem rules, no theory. sha256 `f74bd9ade88f…`. Transcribed into `rules/affix_source_rows.json`; its draft of 2026-11-18 (`Dasturhāyé Vāžesāzi.docx`) is superseded and was not imported |
+| `Forschung/Wortbildungsregeln/دستورهای_واژه‌سازی_نسخه_۳_…_۲۰۲۶۱۱۱۹.docx` (the linguist's, sent as `Dasturhāyeé Vāžesāzi.docx`; filed 2026-12-03) | **The corrected word-formation rules**, which replace the August grammar's two rule tables: three tables only (prefixes, suffixes, formations without an affix), numbered 1–229 by the linguist, verb-stem and nominal rules mixed. No glides, no stem rules, no theory. sha256 `f74bd9ade88f…`. Transcribed into `rules/affix_source_rows.json`; its draft of 2026-11-18 (`Dasturhāyé Vāžesāzi.docx`) is superseded and was not imported |
 | `Forschung/قواعد_مصدر_و_لاتین‌نویسی_..._۲۰۲۶۰۵۱۴.docx` | **The stem-rules file.** Stem rules 1–9 with exception lists, plus the Latin alphabet table (the later, canonical convention). This is what karbon implements, and the source for rule family `S` |
+
+## Versioned rule documents (since 2026-12-03)
+
+Each version of the linguist's rule documents is filed as a copy of its own,
+with its version number and date in the file name, and never overwritten,
+moved or deleted (DECISIONS 2026-12-03). One folder per document family, each
+with a `Versionsregister.md` (in German): version, date of the document, day
+received, sha256, what it replaces, which rule-pack release uses it. The
+repository's side of the same register is `rules/document_versions.yaml`.
+
+| Folder | What it holds (2026-12-03) |
+|---|---|
+| `Forschung/Wortbildungsregeln/` | The word-formation rules, numbered by the project in the order received: نسخه ۱ (2026-08-07, the August grammar, a copy of the archive's `Dasturhāye Vāžesāzi az Kārbonhā.docx`), نسخه ۲ (2026-11-18, the unnumbered draft), نسخه ۳ (2026-11-19, the first numbered version, in use). Also the change list from 2 to 3 (`Änderungsliste_نسخه_۲_به_۳.docx`, in Persian, with a German summary), the first test of the comparison |
+| `Forschung/Behnevis-Regeln/` | The Behnevis transcription rules, under the linguist's own numbers: ویرایش ۸ (2026-10-07, a copy of the file below). Version 8 lists edits to single rules, not the rules in full; versions 1–7 are not in the archive |
+
+The originals stay where they were; the folders hold copies.
 
 ## Concept and rationale
 
@@ -42,7 +58,7 @@ roadmap filed at the same time are private and not indexed.
 | `Daten/karbon_1.3.2_Wortbank_20261111.zip` | karbon 1.3.2's word bank as the karbon maintainer exported it: one TSV and one JSON per word-bank group, and `all.tsv`. murfulu reads the same data from karbon's release wheel (`tools/fetch_lexicon.py`, `data/README.md`) |
 | `Forschung/بانک_واژگان_گروه‌ها_…_۲۰۲۶۱۱۰۹.docx` (the linguist's) | **The word bank's twelve groups and their names**, the source of `rules/bank_groups.yaml` and of پیشین‌کاربن / کنون‌کاربن |
 | `Forschung/گردآوری_گروه‌های_واژه_…_۲۰۲۶۱۰۲۱.docx` (the linguist's) | The first gathering of the new word groups, where جانام and پیش‌واژه appear as his own terms (L17, L17b) |
-| `Forschung/واج‌نویسی_ویرایش_۸_…_۲۰۲۶۱۰۰۷.docx` (the linguist's) | The Behnevis transcription rules, version 8 |
+| `Forschung/واج‌نویسی_ویرایش_۸_…_۲۰۲۶۱۰۰۷.docx` (the linguist's) | The Behnevis transcription rules, version 8: edits to single rules of an earlier version. Copied into `Forschung/Behnevis-Regeln/` on 2026-12-03 |
 | `Forschung/پاسخ_به_پیشنهادهای_واج‌نویسی_…_۲۰۲۶۱۰۱۱.docx` (the linguist's) | His answers to the proposals on the transcription rules |
 | `Forschung/پاسخ_پرسش‌های_دستور_ده_…_۲۰۲۶۱۰۱۹.docx` (the linguist's) | His answers to the questions on rule set 10 |
 | `Forschung/واج‌نویسی_اسم_و_صفت_مرکب_…_۲۰۲۶۱۰۲۲.docx` (the linguist's) | How compound nouns and compound adjectives are transcribed |

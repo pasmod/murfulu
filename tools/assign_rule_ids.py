@@ -154,7 +154,8 @@ def _assign_stem_rules(dump: dict[str, Any]) -> list[dict[str, Any]]:
 #: Which register family a V or N id belongs to.
 FAMILY_TABLE = {"V": "verb_stems", "N": "nominals"}
 
-#: Written into a new id's ``source`` so it can never be read as an August row.
+#: The first numbered rules document, in a new id's ``source`` so it is never read as
+#: an August row. Rows a later version brought name theirs (``document``).
 AFFIX_DOCUMENT = "2026-11-19"
 
 _ID = re.compile(r"^([VN])-(\d{3})$")
@@ -184,11 +185,14 @@ def affix_row_positions(
                     f"{table} row {entry['row']}: {len(matches)} rows match; "
                     "give its position"
                 )
-            resolved.append(
-                {**entry, "table": table, "position": matches[0]["docx_row_position"]}
-            )
-        mapped = sorted(e["position"] for e in resolved if e["table"] == table)
-        content = sorted(r["docx_row_position"] for r in records)
+            place = {"table": table, "position": matches[0]["docx_row_position"]}
+            # The version the row's text is from: one a later version changed says so.
+            text = matches[0].get("document", AFFIX_DOCUMENT)
+            resolved.append({**entry, **place, "text_document": text})
+        mapped = sorted(
+            (e["row"], e["position"]) for e in resolved if e["table"] == table
+        )
+        content = sorted((r["row"], r["docx_row_position"]) for r in records)
         if mapped != content:
             raise ValueError(f"{table}: not every row is mapped exactly once")
     return resolved
@@ -241,37 +245,45 @@ def apply_affix_rows(
         if row["id"] not in known:
             raise ValueError(f"{row['id']} is not an issued id; mark it new")
         known[row["id"]]["current_source"] = {
-            "document": AFFIX_DOCUMENT,
+            "document": row["text_document"],
             "table": row["table"],
             "row": row["row"],
             "docx_row_position": row["position"],
         }
 
-    # New ids are appended to their family, in the order the document gives
-    # them, with no gap and nothing inserted.
+    # New ids are appended to their family with no gap and nothing inserted, in
+    # the order the versions arrived and, within one, the order the map gives.
+    fresh = [r for r in mapped if r.get("new")]
+    fresh.sort(key=lambda r: str(r.get("document", AFFIX_DOCUMENT)))
     for prefix, table in FAMILY_TABLE.items():
         highest = max(int(e["id"].split("-")[1]) for e in families[table])
-        for row in (r for r in mapped if r.get("new") and r["id"][0] == prefix):
+        for row in (r for r in fresh if r["id"][0] == prefix):
             highest += 1
             if row["id"] != f"{prefix}-{highest:03d}":
                 raise ValueError(
                     f"{row['id']} is out of order: the next {prefix} id is "
                     f"{prefix}-{highest:03d}"
                 )
-            families[table].append(
-                {
-                    "id": row["id"],
-                    "source": {
-                        "document": AFFIX_DOCUMENT,
-                        "table": row["table"],
-                        "row": row["row"],
-                    },
-                    "docx_row_position": row["position"],
-                }
-            )
+            where = {"table": row["table"], "row": row["row"]}
+            issued_in = row.get("document", AFFIX_DOCUMENT)
+            entry: dict[str, Any] = {
+                "id": row["id"],
+                "source": {"document": issued_in, **where},
+                "docx_row_position": row["position"],
+            }
+            if row["text_document"] != issued_in:
+                at = {**where, "docx_row_position": row["position"]}
+                entry["current_source"] = {"document": row["text_document"], **at}
+            families[table].append(entry)
 
     for rule_id in retired:
         known[rule_id]["retired_on"] = AFFIX_DOCUMENT
+
+    # A rule a later version drops keeps its id and its last row, and is
+    # retired on the version that dropped it.
+    by_id = {e["id"]: e for t in FAMILY_TABLE.values() for e in families[t]}
+    for row in (r for r in mapped if r.get("dropped")):
+        by_id[row["id"]]["retired_on"] = row["dropped"]
 
 
 def build_register(

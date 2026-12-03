@@ -5,6 +5,32 @@ Things we need answered before or during planning. Move each one to
 
 ---
 
+## Opened 2026-12-03 (versioned rule documents)
+
+### S55. The next versions: 2026-12-02, and how the Behnevis rules map onto murfulu
+
+Built 2026-12-03 (DECISIONS 2026-12-03): the archive folders, the register and
+the rule-by-rule comparison, tested on 2026-11-18 → 2026-11-19. Open:
+
+1. **The word-formation rules of 2026-12-02** are still to be filed and
+   compared with 2026-11-19. If they renumber, the import stops until a person
+   decides; nothing goes live before the linguist has confirmed the change
+   list and the project lead has said so.
+2. **Which part of murfulu the Behnevis rules feed, if any.** The word bank's
+   Latin forms come from karbon, which implements the transcription; but the
+   automatic Behnevis for running text (`src/murfulu/behnevis/`, the reading
+   screen) writes by the same rules itself: function-word readings, capitals,
+   vowel marks. The archive's version 8 is a list of edits, not the rules in
+   full. To decide once the newer versions are here: which rules of a version
+   touch what murfulu writes itself, and which only what karbon holds (those
+   belong in UPSTREAM).
+3. **The first change list to send.** The 2 → 3 list is a test of the format
+   (version 3 has been in use since 2026-11-19). Whether the project lead
+   sends it to the linguist anyway, for the two questions in it (L54), or
+   waits for the 3 → 4 list.
+
+---
+
 ## Opened 2026-11-22 (which readings are the bank's, and the linguist's confirmation)
 
 ### S54. The star, the list for karbon and the confirmation: four calls

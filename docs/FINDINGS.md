@@ -5,6 +5,47 @@ Each entry: what we looked at, what we found, what it means for Murfulu.
 
 ---
 
+## 2026-12-03 — the draft of 2026-11-18 against the rules of 2026-11-19: the first test of reading a version rule by rule
+
+The new comparison (`tools/diff_rule_document.py`, DECISIONS 2026-12-03) read
+both .docx files from the archive. The draft numbers no rule, so the tool
+matched its rules to the next day's by what they say. The change list is
+`docs/rule_changes/changes-v2-v3.fa.md` (Persian) and `.de.md` (German).
+
+**What it found.** Version 3 has 229 rules: 202 word for word as in the draft,
+23 changed, 4 new, 3 dropped.
+
+- **The changes are mostly labels.** Thirteen suffixes lost their bracketed
+  «(Vābast)» (69 *-či*, 74 *-gāne* … 178 *-e*; 106 *-āne* lost «Šāyest» with
+  it), and 151 and 179 had theirs shortened (L43). Four rows (128–131) say Barjākārbahr for Kāridekārbahr
+  (L44). 120 *-āk* became Kārpaziri (Kārpazirnām) for Kārāki; 124 *-ande*
+  gained «(Kārandegi)»; 65 *-i* changed affix label, base and result
+  (Šāyestbarnām → Āyākārbahr); 190 *-pād (Negahbān)*, empty in the draft,
+  was filled in.
+- **New**: 121 *-āk (Kārandegi)*, 125 *-gār (Kārandegi)*, 132 *-āk
+  (Kārpaziri)* and 206 *-āne (Šāyestan)*. **Dropped**: the draft's *-ā* making
+  Šāyestbarnām, and two rows of the no-affix table that held «Čonvāže-» and
+  nothing else.
+- **Two things a fixed number cannot live with**, both already in the
+  document of 2026-11-19 and now asked (L54): the number 46 is written twice
+  (prefix rows 46 and 48, *vā- (pasravi)* and *vā- (Āškāregi, bāz)*), and
+  rule 132 is rule 120 cell for cell. 132 is one of the four new rules: the
+  draft had only 120, still as Kārāki.
+
+**The reader is checked against the transcription.** Reading the 2026-11-19
+file afresh and comparing it with `rules/affix_source_rows.json`, made on
+2026-11-19 by another tool, gives 229 unchanged rules. The draft is not
+importable, which is right: without numbers the import has nothing fixed to
+hold on to, and the tool refuses.
+
+**The Behnevis rules are not yet comparable this way.** Version 8 in the
+archive (2026-10-07) is a list of edits to single rules of an earlier version,
+not the rules in full, so there is nothing to compare it against rule by
+rule. Which part of murfulu the Behnevis rules feed, if any, is open until the
+newer versions arrive (OPEN_QUESTIONS).
+
+---
+
 ## 2026-11-22 (third) — *vey* and *vay* are two words in the bank, and the dictionary's own marks do not settle the diphthongs
 
 The project lead read وَی over *vey* on the reading screen and took the

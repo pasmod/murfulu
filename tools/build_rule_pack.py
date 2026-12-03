@@ -32,6 +32,7 @@ from typing import Any
 
 import yaml
 
+from murfulu.rules.document.merge import dropped_reason
 from murfulu.rules.source_text import TYPE_FA, clean, parse_input, word_classes
 
 KIND_FA = {"suffix": "پسوند", "prefix": "پیشوند", "infix": "میانوند"}
@@ -354,6 +355,7 @@ def _affix_rows(
                 "table": table,
                 "record": found[0],
                 "change": entry.get("change"),
+                "dropped": entry.get("dropped"),
             }
     retired = {r["id"]: r for r in row_map.get("retired") or []}
     return by_id, retired, repeats
@@ -366,12 +368,12 @@ def _build_current(
     affixes: dict[str, dict[str, Any]],
     known_tags: set[str],
 ) -> dict[str, Any]:
-    """One rule from its row in the 2026-11-19 document."""
+    """One rule from its row in the rules document of 2026-11-19 or a later version."""
     record = current["record"]
     issued = {
         "id": entry["id"],
         "source": {
-            "document": AFFIX_DOCUMENT,
+            "document": record.get("document", AFFIX_DOCUMENT),
             "table": current["table"],
             "row": record["row"],
         },
@@ -380,7 +382,7 @@ def _build_current(
     also = repeats.get(f"{current['table']}:{record['row']}")
     if also:
         rule["source"]["also_rows"] = also
-    if entry["source"].get("document") != AFFIX_DOCUMENT:
+    if not entry["source"].get("document"):
         # Where the id was issued: its August row. Kept so the reference a
         # stored derivation or an old message makes still leads somewhere.
         rule["former_source"] = {
@@ -394,6 +396,8 @@ def _build_current(
         }
     if current.get("change"):
         rule["change_2026_11_19"] = current["change"]
+    if current.get("dropped"):
+        rule = _retire(rule, dropped_reason(record["row"], current["dropped"]))
     return rule
 
 

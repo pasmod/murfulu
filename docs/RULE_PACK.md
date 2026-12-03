@@ -132,6 +132,44 @@ Three exception rows could not be read cleanly and are flagged
 instead of giving stems), افراشتن (three forms given where two are expected)
 and نهفتن (the document writes ؟ for the second stem).
 
+### Document versions (since 2026-12-03)
+
+A new version of the rules document is read as a list of changes against the
+one before, keyed by the linguist's rule number, which is fixed from the
+document of 2026-11-19 on (DECISIONS 2026-12-03). Once a week, for what
+arrived:
+
+1. **File it.** A copy in the archive (`Forschung/Wortbildungsregeln/`, number
+   and date in the name, the folder's `Versionsregister.md` updated), and an
+   entry in `rules/document_versions.yaml`: number, date, sha256, the name it
+   was sent as. The tool finds a version by its sha256.
+2. **Compare.** `python tools/diff_rule_document.py NEW.docx` writes the change
+   list into `build/rule-changes/`: `…fa.docx` (and `.fa.md`) for the
+   linguist, `…de.md` for the project lead, `…json`. It flags what blocks an
+   import (a renumbered rule, a reused number, a new rule without a number)
+   and what to raise with the linguist (a number written twice, a rule
+   repeated cell for cell).
+3. **Import.** The same with `--import`; where flagged, `--keep-numbers` or
+   `--accept OLD=NEW`, and `--family NUMBER=V|N` for a new rule whose base
+   does not say. It changes `affix_source_rows.json` and `affix_rows.yaml`.
+4. **Build.** `tools/assign_rule_ids.py`, `tools/build_rule_pack.py`, raise
+   `PACK_VERSION`, add the release to `document_versions.yaml`.
+5. **Confirm.** The change list goes to the linguist. Nothing is deployed
+   before the linguist has confirmed it and the project lead has said so.
+
+What an import records, and where:
+
+| File | Field | Says |
+|---|---|---|
+| `affix_source_rows.json`, a row | `document` | the version whose text the row holds (none: 2026-11-19) |
+| | `dropped_in` | the version that dropped the rule; the row stays |
+| | `written_as` | the number the document wrote where the fixed one was held |
+| | `renumbered_from` | the old number, where a renumbering was accepted |
+| `affix_source_rows.json` | `versions` | every version imported: number, date, file, sha256 |
+| `affix_rows.yaml`, an entry | `document`, `dropped` | the version a new id was issued for; the date of the version that dropped it |
+| `rule_ids.json` | `source`, `current_source`, `retired_on` | the version that issued an id, the one whose text it has now, the one that dropped it |
+| the pack | `source.document` | the version the rule's text is from; a dropped rule is retired with the reason |
+
 ### Traceability
 
 Every rule keeps both:
@@ -167,6 +205,9 @@ address the linguist can send in a message.
 rules/
   source_rows.json        verbatim transcription of the grammar's tables
   stem_source_rows.json   verbatim transcription of the stem rules
+  affix_source_rows.json  verbatim transcription of the rules of 2026-11-19, and imports since
+  affix_rows.yaml         which of its rows is which id
+  document_versions.yaml  every version of the linguist's documents, and each release's
   rule_ids.json           the permanent id register
   lexicon_categories.yaml lexicon category → word class
   semantic_tags.yaml      the closed tag set with gloss templates

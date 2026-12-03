@@ -2,6 +2,51 @@
 
 Settled choices, with the reason. Append; do not rewrite history.
 
+## 2026-12-03 — the linguist's rule documents are versioned, and a new version is read rule by rule
+
+The linguist sends the whole rules document again with every change, and each
+version so far was transcribed from scratch. The project lead approved on
+2026-12-03 a way to read a new version as a list of changes instead:
+
+- **A rule's number is fixed.** It is never reused and never renumbered; a
+  new rule takes the next free number (after 229, 230); a dropped rule stays
+  on record as dropped. The document of 2026-11-19 is the first that numbers
+  its rules, so the numbers count from it.
+- **Every version is filed, never overwritten.** In the archive's
+  `Forschung/`, one folder per document family (`Wortbildungsregeln/`,
+  `Behnevis-Regeln/`) holds each version as a copy with its number and date in
+  the file name, and a register beside them (`Versionsregister.md`): version,
+  dates, sha256, what it replaces, which rule-pack release uses it. Where the
+  linguist numbers a version («ویرایش ۸») that number holds; otherwise the
+  project numbers in the order received. The repository's side is
+  `rules/document_versions.yaml`, which also names the document versions each
+  rule-pack release is built from (`tests/test_document_versions.py`). A
+  version is found by its sha256, never by its file name.
+- **Only what changed is imported.** `tools/diff_rule_document.py` matches a
+  new .docx against the stored transcription by rule number and reports new,
+  changed, dropped and renumbered rules: in Persian for the linguist, one line
+  per rule (old → new), and in German for the project lead. With `--import`
+  it takes only the new and changed rows; every other row stays byte for
+  byte, and a dropped row stays, marked `dropped_in`.
+- **A renumbering is never accepted silently.** The same rule under another
+  number, a number given to another rule and a new rule without a number each
+  stop the import until a person decides: `--keep-numbers` holds the fixed
+  numbers and records the document's own as `written_as`; `--accept OLD=NEW`
+  takes one renumbering. Rules that only look alike are offered as hints and
+  never acted on.
+- **A new rule's id family follows its base**: V when every base it names is
+  a verb class, N when it names a nominal class, and a person decides
+  (`--family`) when it names none. This agrees with 54 of the 55 ids issued on
+  2026-11-19; the 55th, row 99, names no base.
+- **Once a week, then the linguist confirms.** New versions are gathered and
+  imported in one batch about once a week, and the linguist confirms the
+  change list after each import. Nothing goes live before the linguist has
+  confirmed it and the project lead has said so.
+
+The first test was the draft of 2026-11-18 against 2026-11-19 (FINDINGS
+2026-12-03); the change list is `docs/rule_changes/`. The draft carries no
+numbers, so the tool matched it by content and refuses to import from it.
+
 ## 2026-11-23 (second) — no funding details in the public docs
 
 The project lead asked that the public repository carry no funding details:

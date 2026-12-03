@@ -35,6 +35,7 @@ questions, row by row:
 | L46 | **new** | the new result classes Čonyāftekārbahr and Āyākārbahr: which rules take them |
 | L47 | **new** | rows 209–211 need a Šomār, and the bank has no numeral group; they build nothing yet |
 | L48 | **new, not blocking** (2026-11-21) | which short-vowel marks the app puts on Persian words — made from the reading, for display only; our rule is every unwritten short vowel and the tashdid, never a sokun |
+| L54 | **new** (2026-12-03) | now that a rule's number is fixed: the number 46 is written twice (prefix rows 46 and 48), and rule 132 is rule 120 cell for cell |
 
 The rest of the table below stands as it was.
 
@@ -3136,3 +3137,39 @@ karbon, as one issue, with a line it was read in.
 **What changes with each answer**: (1) the wording only; (2) the sign on
 every screen that shows a reading in a text; (3) which of the eleven are
 confirmed on the list and go into the first issue for karbon.
+
+## L54. One number, one rule: the second 46, and rule 132
+
+Asked 2026-12-03, **not blocking**. Since 2026-12-03 a rule's number is
+fixed: never given to another rule, never changed, a new rule takes the next
+free number (DECISIONS 2026-12-03). Each new version of the rules is compared
+with the one before by number, and you get a list of what changed, one line
+per rule, to confirm.
+
+**What was measured.** In the rules of 2026-11-19 (3 tables, 229 rows):
+
+- **The number 46 stands on two rows** of the prefix table: row 46 *vā-
+  (pasravi)* and row 48 *vā- (Āškāregi, bāz)*, with row 47 between them.
+  Both are rules of their own (V-070 and V-072 here).
+- **Rule 132 is rule 120, cell for cell**: *-āk (Kārpaziri)*, the same base,
+  result and examples. The draft of 2026-11-18 had only 120 (still called
+  Kārāki), so 132 came in with the renaming.
+
+**What we did meanwhile.** Both 46s are built, told apart by their place in
+the table; 132 builds nothing of its own and points to 120. The first change
+list, 2026-11-18 → 2026-11-19, names both (`docs/rule_changes/`).
+
+### The questions
+
+1. «شمارهٔ ۴۶ دو بار آمده است. دستور دوم (vā- (Āškāregi, bāz)) چه شماره‌ای
+   بگیرد؟» Our proposal: the next free number (230, unless a newer version
+   has taken it), so that no other number moves.
+2. «دستور ۱۳۲ خانه به خانه همان دستور ۱۲۰ است. آیا دستور دیگری در نظر بوده
+   است، یا ۱۳۲ برداشته شود؟» Our proposal: if it was meant to be another
+   rule, it keeps 132 with its new content; if not, it is marked dropped and
+   132 is not used again.
+
+**What changes with each answer**: (1) only the number the second 46 is
+filed under, in the next version; (2) whether one more rule is built, or one
+number is retired.
+

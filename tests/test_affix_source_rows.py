@@ -61,11 +61,17 @@ def test_each_table_holds_its_own_number_range(table: str, span: tuple[int, int]
 
 
 def test_no_cell_was_interpreted():
-    """The dump is a transcription: no rule ids, no parsed fields."""
+    """The dump is a transcription: no rule ids, no parsed fields.
+
+    An import of a later version (``tools/diff_rule_document.py``) may add the
+    version a row was taken from and what happened to its number, nothing else.
+    """
     columns = {"examples", "produces", "attaches_to", "affix", "row"}
+    required = columns | {"docx_row_position", "blank"}
+    imported = {"document", "dropped_in", "written_as", "renumbered_from"}
     for records in DUMP["tables"].values():
         for record in records:
-            assert set(record) == columns | {"docx_row_position", "blank"}
+            assert required <= set(record) <= required | imported
 
 
 def test_an_empty_cell_stays_empty():
