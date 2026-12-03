@@ -2,6 +2,45 @@
 
 Settled choices, with the reason. Append; do not rewrite history.
 
+## 2026-12-03 (sixth) — the bank's families order the readings, the unmarked ezafe is written in prose only, and the reading screen shows the written line
+
+HQ relayed the project lead's word (2026-12-03): fix the Behnevis errors that
+are ours before anything goes to the linguist; general mechanisms only; a step
+that helps the development half and hurts the held-out half is reverted.
+
+- **The bank's word families are a second witness for a reading**
+  (`murfulu/behnevis/families.py`, `ChoiceModel.probabilities(family=…)`).
+  Reason: the editions mark vowels where a reading is unusual, so the marked
+  corpus alone prefers *Gel* to *Gol*. The family is worth as many answers as
+  it has words, at most as many as the marked corpus gives, at least the
+  model's prior strength. Capped at its size because an uncapped family made
+  silence count as a tie (a reading marked 30 of 30 times fell to the middle
+  level). It **orders** the readings and never raises the number shown: the
+  confidence is the lower of the weighed and the answers-only estimate, since
+  the family counts are not calibrated against anything. Switch:
+  `Transcriber.use_families`.
+- **Verbs by place take three more cases** (FINDINGS 2026-12-03, sixth): a
+  letter guess takes the stems' verb form, a pronoun with a copula ending at
+  a clause end, the vocative «ای» as a clause boundary. Reason: each is a
+  general test on the place, measured on both halves with no word worse.
+- **Rule 13 in prose writes the preposition** where the transcriber read the
+  noun spelled the same way, unless a determiner stands before it or a finite
+  verb after it; verse keeps the open note. Unconfirmed, a proposal for the
+  linguist (FOR_THE_LINGUIST, the proposals of 2026-12-03, sixth).
+- **The unmarked ezafe is written in prose only, noun or adjective plus
+  adjective** (`murfulu/behnevis/ezafe.py`, `unmarked_ezafe: prose`). Reason:
+  the measure of false ezafes. Prose: 6 of 6 right on the examples, none on
+  the corpus. Verse: 2 of 3 wrong on the corpus. A noun after a noun was
+  dropped from the analysis after 5 wrong of 9. A wrong é in a correct line is
+  worse than a missing one (DECISIONS 2026-12-03, third), so recall is given up.
+- **The reading screen shows the line as the rules write it**, under each
+  line, left to right, each Latin form isolated, and marks a word with an open
+  rule as it marks an unsure reading; the word's panel lists its rules. The
+  API gives `written_parts` per line and a Persian label per note. Reason: the
+  linguist will test the system on this screen, and the rules' output was
+  invisible there. The line follows the program's readings, not a reading a
+  person saved.
+
 ## 2026-12-03 (fifth) — the differences from the examples sorted by cause, the examples split in two halves, and the Behnevis questions asked one problem at a time
 
 HQ relayed the project lead's word (2026-12-03): send the linguist nothing

@@ -3285,6 +3285,29 @@ written otherwise, the measure changes with it.
 native speaker; the project lead proofreads it in `rules/questions_fa.yaml`
 before it is loaded into the app.
 
+**Two more proposals, built 2026-12-03 (sixth), not yet questions in the
+app.** Both are switched on, marked unconfirmed, and visible on the reading
+screen, where the line now stands as the rules write it, with a dashed box on
+each word whose rule the system leaves open:
+
+- **Rule 13 in prose.** A word of rule 13's list that the system read as a
+  noun (*Ruy*, *Pāyin*) is written as the preposition with é when another
+  word follows (*ruyé Miz*), except after a determiner or before a finite verb
+  (*az in Ruy*, *pāyin raft*). In verse the system leaves it open. Words
+  changed on the examples: 4 (development half), none wrong.
+- **The ezafe the text does not mark** (rule 17), in prose only: a noun or
+  adjective followed directly by an adjective takes é, unless a numeral
+  stands before it or a verb or «را» comes straight after the adjective;
+  after the plural «های» any noun may follow. On the examples it wrote 6, all
+  right; on the four corpus texts none in prose. In verse it wrote 2 wrong of
+  3 (*Čehreyé porčin*, *Jobbiné por*), so verse is left alone. The question
+  for the linguist: is the noun + adjective test the right boundary, and should
+  verse ever get an ezafe the text does not write?
+
+The two tests and their counts are in FINDINGS 2026-12-03 (sixth). To be
+turned into questions in the app (with the proposal tool's counts) before the
+linguist's session.
+
 ## L57. The system beside the linguist's own examples
 
 **Replaced on 2026-12-03 (late) by L58, L59, L60 and L65** (above); kept as

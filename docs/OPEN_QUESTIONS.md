@@ -9,25 +9,29 @@ Things we need answered before or during planning. Move each one to
 
 ### S56. What to build next for Behnevis: karbon's bank, a reading prior, or a parser
 
-After the fixes of 2026-12-03 (FINDINGS 2026-12-03, fifth) the system writes
-71.2 % of the examples' words as the linguist does (held-out half 69.5 %).
-What is left needs a component, not a fix; the project lead chooses the
-order:
+After the fixes of 2026-12-03 (FINDINGS 2026-12-03, fifth and sixth) the
+system writes 78.0 % of the development half's words as the linguist does and
+71.0 % of the held-out half's (the number to quote). What is left needs a
+component, not a fix; the project lead chooses the order:
 
-1. **karbon's bank** (UPSTREAM B15, B16): up to 87 words (11 %) through the
-   path that exists. Needs karbon, on the project lead's word; nothing here.
-2. **A reading prior not biased towards the marked exceptions**: up to 26
-   words (3.3 %), and the same error everywhere in the corpus (*Gel* for
-   *Gol*). Needs a source of fully vowelled text or a decision to trust the
-   bank's first reading when the model is unsure, and a measure on the
-   reading screen's verdicts.
-3. **A shallow sentence parser** for the unmarked ezafe, -í by meaning and
-   compound verbs: 25–50 words (3–6 %), with a risk of false ezafes; it would
-   be switched on only after a false-positive measure on the corpus.
+1. **karbon's bank** (UPSTREAM B15, B16): 87 words (32 + 39 missing
+   spellings, 7 + 9 missing readings) through the path that exists. An issue
+   for karbon is drafted (missing loanwords and ع/ء without ˈ), not posted;
+   it goes with the next batch on the project lead's word.
+2. **A reading prior from fully vowelled text.** The bank's word families
+   (built 2026-12-03, sixth) took the rarer-reading errors from 13 to 2 in
+   the development half but only from 13 to 10 in the held-out half. The
+   rest needs a vowelled source or the reading screen's verdicts as a measure.
+3. **A shallow sentence parser** for verse and what the smallest ezafe
+   analysis leaves (FINDINGS 2026-12-03, sixth): the unmarked ezafe 10 + 6,
+   -í by meaning 3 + 3, word class 10 + 22. The smallest analysis is switched
+   on for prose only because it wrote 2 wrong of 3 in verse; a parser would
+   be switched on only after the same false-positive measure
+   (`tools/measure_behnevis_ezafe.py`).
 
-Our proposal: 1 first (largest, and only a request), then 2; 3 only after
-the linguist has answered L60 and L62, since both change what the parser
-would have to find.
+Our proposal: 1 first (largest, and only a request), then the linguist's
+look at the written line on the reading screen, which now shows the rules'
+output; 3 only after the linguist has answered L60 and L62.
 
 ---
 

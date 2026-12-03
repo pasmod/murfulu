@@ -767,6 +767,14 @@ here. The three fixed conjunctions («با این وجود», «با وجود ا
 که») are rule 23's list and are ours to read; they are in this count only
 because the bank lacks their parts.
 
+**Re-measured 2026-12-03 (sixth)**, after the fixes on murfulu's side
+(FINDINGS 2026-12-03, sixth): still 71 (32 and 39), now 71 of the 201 words
+that differ, 35 %. **The bank holds the words built on a base word but not
+the base word**: 13 words start with ساعت (ساعت‌ساز *sāatsāz*, ساعتی), 16
+entries with کتاب, 30 with صبح, 13 with عالم, 13 with حساب, 10 with نعمت, 2
+with عمر, and none of the seven base words is in the bank. An issue with this
+list and A19's ع/ء count is drafted for the next batch, not posted.
+
 ### B16. Readings the bank lacks for a spelling it holds
 
 Same measure, cause `a_bank_reading`: 16 words (7 and 9), where the bank has
@@ -774,7 +782,8 @@ the spelling but not the linguist's reading or not its case:
 
 - another vowel: روزگار *Ruzgār* only, the poem has *Ruzegāré*; جانا *jānnā*
   only, the linguist writes *Jānā*; سیل *sil*, not *Seyl*; عیسی read *aisi*,
-  not *Isā*; رز *raz*, not *Roz*; ساعت without *Sāˈat*;
+  not *Isā*; رز *raz*, not *Roz*; (ساعت, listed here until 2026-12-03, is
+  not in the bank at all: B15);
 - the case: بیمار, باران, شب, نهار and همسایه only small (*bimār*, *bārān*,
   *šab*, *nahār*, *hamsāye*), though the linguist writes them as nouns; کسی
   only as the noun *Kasi*, though rule 18's list writes *kasí*;
@@ -1222,6 +1231,13 @@ texts of 2026-12-03** (four corpus texts, 370 words,
 their first letter and a bank reading without `ˈ` (*neamat* for نعمت,
 *maašuqe* for معشوقه, *sāat* for ساعت, *anvāe* for انواع). murfulu marks each
 with an open note for rule 3 and writes the bank's reading as it is.
+**Looked at again 2026-12-03 (sixth):** only one of the 12 is a bank reading
+(نعمتی *neamati*); the other 11 are the letter model's guesses for spellings
+the bank lacks (نعمت three times, ساعت, معشوقه, انواع, کنعان, دائماً, طاعتش and
+two words of an Arabic phrase, which L66 proposes to keep in Arabic script).
+The letter model writes ع as a vowel because the bank does: of its 1,791
+readings with ع, ء, ئ, ؤ or أ after the first letter, 6 write `ˈ`. Fixing the
+bank fixes both.
 
 ### A20. 142 spellings whose one bank reading an automatic reading contradicts, 73 of them backed by the editions' marks
 

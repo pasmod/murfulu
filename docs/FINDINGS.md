@@ -5,6 +5,105 @@ Each entry: what we looked at, what we found, what it means for Murfulu.
 
 ---
 
+## 2026-12-03 (sixth) — the bank's word families weigh the readings, the unmarked ezafe in prose, and the written line on the reading screen: 78.0 % and 71.0 %
+
+**The task** (HQ, relaying the project lead, 2026-12-03): fix the Behnevis
+errors that are ours, with general mechanisms and never word lists from the
+examples, so that the linguist later tests a system whose mistakes are mostly
+the rules'. After each step the three numbers below; a step that helps the
+development half and hurts the held-out half is reverted.
+
+| state | development (386) | held out (400) | corpus unsure (of 370) |
+|---|---:|---:|---:|
+| start (FINDINGS 2026-12-03, fifth) | 282, 73.1 % | 278, 69.5 % | 122, 33.0 % |
+| 1. readings: family prior, verbs, rule 13 in prose | 296, 76.7 % | 284, 71.0 % | 124, 33.5 % |
+| 2. unmarked ezafe in prose | 301, 78.0 % | 284, 71.0 % | 124, 33.5 % |
+| 3. written line on the screen, family weight capped | 301, 78.0 % | 284, 71.0 % | 124, 33.5 % |
+
+No word got worse in either half at any step. The middle level on the corpus
+fell from 54 to 52, the open writing decisions stayed at 28.
+
+**1. The readings.**
+
+- **The bank's word families as a second witness** (`murfulu/behnevis/families.py`).
+  The editions mark vowels mostly where a reading is unusual, so the marked
+  corpus over-counts *Gel* against *Gol*. The bank's words that begin or end
+  with a spelling, counted per reading (گلاب، گلدان، گلستان for *Gol*), are a
+  witness without that bias. The two are combined: the family is worth as many
+  answers as it has words, capped at the number of marked answers. It orders
+  the readings but **never makes the screen surer**: the number shown is at
+  most what the marked answers alone give. Development +6, held out +3.
+  On the held-out poets' marked places (where the editions' bias is the label)
+  the share of right readings falls from 81.4 % to 79.8 %, while the readings
+  shown at 0.7 or more are right 91.7 % of the time instead of 89.8 %, on 53 %
+  of the places instead of 75 %. Five corpus lines changed, all for the
+  better (*Gabr*, *derāz*, *konad*, *Xun*, *tang*).
+- **A first version gave an empty family the weight of all the answers**, so
+  a spelling marked 30 times out of 30 dropped from sure to middle. The full
+  test suite caught it (`tests/test_texts.py`); the cap at the family's size
+  fixed it and moved no word of the examples or the corpus.
+- **Verbs by place, three more cases** (`verbs.py`, `rules/behnevis_verbs.yaml`):
+  a reading guessed letter by letter takes the stems' verb form where the
+  place asks for a verb (*bedār*); a pronoun with a copula ending at a
+  clause end is read as one (*māst*, *toam*, *manam*), while before a noun it
+  stays the bank's noun (*Māst*); the vocative «ای» ends the clause before it
+  (*bāš ey Del*).
+- **Rule 13 in prose** (`writing.py`): a word of rule 13's list that the
+  transcriber read as a noun (*Ruy*, *Pāyin*) is written as the preposition
+  with é in prose when another word follows, except after a determiner or
+  before a finite verb, where it stays a noun (*az in Ruy*, *pāyin raft*).
+  Verse keeps the open note. Unconfirmed: a proposal for the linguist.
+
+**What remains of the reading causes**: 2 words in the development half and
+10 in the held-out half are still the rarer reading. The model cannot fix those
+without a vowelled source. Of the word-class errors, 10 and 22 remain, most
+in verse, where only a parser of the clause would tell them apart.
+
+**2. The unmarked ezafe** (`murfulu/behnevis/ezafe.py`, switch
+`unmarked_ezafe` in `rules/behnevis_writing.yaml`). The smallest analysis that
+stays precise: a noun or adjective (by the bank's classes of the chosen
+reading) followed, with no punctuation, by an adjective, takes é, unless a
+numeral stands before it, a finite verb or «را» comes straight after the
+adjective, or the head is a numeral, a verb or a superlative. After the plural
+«های» any noun or adjective may follow. The same classes give a noun before a
+personal pronoun its é when the bank holds it only as an adjective
+(*delnegarāné to*). **Measured for false ezafes** (`tools/measure_behnevis_ezafe.py`):
+on the examples, 4 of 4 unmarked ezafes and 2 of 2 before a pronoun right,
+none written in the held-out half; on the four corpus texts, 0 written in
+prose. In verse it wrote 3, of which 1 was right (*Delé nāzok*) and 2 wrong
+(*Čehreyé porčin*, *Jobbiné por*), so **verse is off**. A first version that
+also took a noun after a noun wrote 5 wrong of 9 on the examples (numerals,
+a subject before its object) and was cut back before measuring. Missing
+ezafes on the examples: development 13 → 11, held out 10.
+
+**3. The written line on the reading screen.** Under each line the program
+has read, the line now stands as the writing rules write it (words joined,
+capitals, é), left to right, each Latin form in its own isolated span. A word
+with a rule left open has the dashed box of an unsure reading, the rule in
+its title; the word's panel lists the rules applied and open, in Persian. The
+line follows the program's readings, not a reading a person saved for the
+word: the rules run on the server, so a saved reading changes the word above
+but not this line until it is read again. Checked locally at desktop and
+phone width.
+
+**The bank lacks base words it builds on.** It holds 13 words starting with
+ساعت (ساعت‌ساز *sāatsāz*, ساعتی) but not ساعت; the same for کتاب (16 entries),
+صبح (30), عالم (13), حساب (13), نعمت (10) and عمر (2). So of the 12 corpus
+places with ع or ء and a reading without ˈ (rule 3), 11 are the letter model's
+guesses for spellings the bank lacks, and only one (نعمتی *neamati*) is a bank
+reading. The guesser writes ع as a vowel because 1,785 of the bank's 1,791
+readings with ع or ء after the first letter do (UPSTREAM B15, A19; an issue
+for karbon is drafted, not posted).
+
+**The 201 words that still differ**, by cause (development / held out):
+karbon's spelling missing 32 / 39, karbon's reading missing 7 / 9, the rarer
+reading 2 / 10, word class or form 10 / 22, the unmarked ezafe 10 / 6, -í by
+meaning 3 / 3, joining 1 / 15, the rule unclear 15 / 9, the example against its
+own rule 5 / 3. Of what is ours, the held-out half's 15 joining errors are rule
+23's fixed conjunctions, which no fix was designed on.
+
+---
+
 ## 2026-12-03 (fifth) — each difference from the linguist's examples sorted by cause; verbs by place; 71 % of the words as the linguist writes them
 
 **The task** (HQ, relaying the project lead, 2026-12-03): fix what is ours
