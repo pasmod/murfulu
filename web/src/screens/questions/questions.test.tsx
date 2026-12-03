@@ -95,7 +95,7 @@ describe("the questions screen", () => {
           question({
             question_fa: [
               "دستور ۱۱ می‌گوید «به» به جانام می‌پیوندد.",
-              "| نمونه | جا | دستور ۱۱ | کتاب |\n|---|---|---|---|\n| به من بگو | دستور ۱۸ | Beman begu | Be man begu |",
+              "| نمونه | جا | دستور ۱۱ | نمونهٔ شما در بهنویسی فارسی |\n|---|---|---|---|\n| به من بگو | دستور ۱۸ | Beman begu | Be man begu |",
               "پیشنهاد ما: نشانگر همیشه بپیوندد (Beman، bešomā).",
             ].join("\n\n"),
           }),
@@ -104,11 +104,11 @@ describe("the questions screen", () => {
     );
     renderApp("/questions");
     const table = await screen.findByRole("table");
-    expect(screen.getByRole("columnheader", { name: "کتاب" })).toBeInTheDocument();
+    expect(screen.getByRole("columnheader", { name: "نمونهٔ شما در بهنویسی فارسی" })).toBeInTheDocument();
     const cell = screen.getByText("Be man begu");
     expect(cell).toHaveAttribute("dir", "ltr");
     expect(table).toContainElement(cell);
-    expect(cell.closest("td")).toHaveAttribute("data-label", "کتاب");
+    expect(cell.closest("td")).toHaveAttribute("data-label", "نمونهٔ شما در بهنویسی فارسی");
     // In running text too, each form is an island of its own.
     expect(screen.getByText("Beman")).toHaveAttribute("dir", "ltr");
     expect(screen.getByText("پیشنهاد ما:").tagName).toBe("STRONG");

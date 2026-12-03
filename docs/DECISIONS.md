@@ -65,6 +65,12 @@ each with examples and a proposal that generalises.
   (`web/src/text/latinRuns.ts`); the proposal paragraph stands on a tinted
   ground. At phone width the feedback button sits at the end of the page
   instead of floating over the text; on wider screens it stays in the corner.
+- **The questions name the linguist's document as the linguist does**
+  (the project lead): not «کتاب» but «بهنویسی فارسی». The examples' column
+  is «نمونهٔ شما در بهنویسی فارسی», the questions and proposals say
+  «نمونه‌های شما در بهنویسی فارسی», and the choices, which the linguist
+  picks in their own voice, say «نمونه‌های بهنویسی فارسی». The English
+  docs keep "the book" as their short name for it.
 
 ## 2026-12-03 (fourth) — «است» is read as a function word, «ۀ» is keyed as ه, and the system is measured against the linguist's examples
 
