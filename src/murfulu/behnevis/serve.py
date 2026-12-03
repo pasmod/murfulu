@@ -332,9 +332,11 @@ def annotate(
                 if marked != word["fa"]:
                     word["auto"]["fa_marked"] = marked
             if words:
-                # Verse: a capital only where the text starts (rule 24); prose:
-                # where each paragraph does (rule 3b).
-                starts = number == 0 and (not verse or unit.get("index") == 0)
+                # Prose: a capital where each paragraph starts (rule 3b). Verse:
+                # where each couplet starts, since classical texts have no full
+                # stops for rule 24 to go by — the proposal of question L61,
+                # unconfirmed (2026-12-03); before, only where the text started.
+                starts = number == 0
                 writing.annotate_line(
                     line,
                     {id(w): r.latin for w, r in zip(words, reads, strict=True)},

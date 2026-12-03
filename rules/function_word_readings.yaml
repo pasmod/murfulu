@@ -68,7 +68,7 @@ readings:
   # the enclitic ست) are not listed: docs/rule_changes/behnevis-gold.de.md
   # gives what they cost.
   است: {latin: ast}
-  # Added 2026-12-04 from the linguist's book, version 1, as it writes them.
+  # Added 2026-12-03 from the linguist's book, version 1, as it writes them.
   # The pronouns of rule 11's lists that were missing here (the bank reads
   # شما as *šamā* before *šomā*, and خود as the noun *Xod*); the book writes
   # *šomā* (bešomā, azšomā) and *xod* (bexod, azxod).

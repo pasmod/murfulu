@@ -2,7 +2,7 @@
 # src/murfulu/behnevis/gold_causes.py sorts every difference into, and the
 # split of the examples into two halves.
 #
-# Three kinds (the project lead's brief of 2026-12-04):
+# Three kinds (the project lead's brief of 2026-12-03):
 #   a  our fault, or karbon's: the reading model, the word class, joining,
 #      normalising, or a clear rule this system does not apply. `owner` says
 #      whose: `murfulu` (fixed here) or `karbon` (a note in docs/UPSTREAM.md).
@@ -19,7 +19,7 @@
 version: 1
 
 # Fixes are designed by looking at the development half only; the held-out
-# half is measured, never inspected word by word. Fixed on 2026-12-04, after
+# half is measured, never inspected word by word. Fixed on 2026-12-03, after
 # one full listing of the differences had been printed, so the split is not
 # blind to that first look; every fix since was designed on the development
 # half. Whole rules and whole poems go to one side, so no sentence is split.
@@ -68,27 +68,31 @@ causes:
   # The kinds b and c, tested first: they are narrower.
   c_stressed_list:
     kind: c
-    question: behnevis-stressed-i-list
+    question: L63
     de: "Das Beispiel schreibt -i, wo die Wortliste von Regel 18 -í schreibt (basi, xeili)"
   c_pronoun_apart:
     kind: c
-    question: behnevis-pronoun-joining
+    question: L58
     de: "Das Beispiel schreibt «be», «az» oder «barāyé» getrennt vor einem Pronomen, das Regel 11 anhängt"
+  c_conjunction_apart:
+    kind: c
+    question: L65
+    de: "Das Beispiel schreibt eine Konjunktion aus der Liste von Regel 23 getrennt (az in Ruy für azinruy)"
   b_counted_noun:
     kind: b
-    question: behnevis-counted-noun
+    question: L59
     de: "Nomen nach einem Zahlwort klein (se ruz, hezār tumān), obwohl Regel 3b Nomen großschreibt"
   b_light_verb_noun:
     kind: b
-    question: behnevis-compound-verb-noun
+    question: L60
     de: "Nomen eines zusammengesetzten Verbs: die Beispiele schreiben es mal klein (kār mikonam), mal groß (Hesāb konim)"
   b_verse_capital:
     kind: b
-    question: behnevis-verse-capitals
+    question: L61
     de: "Großschreibung im Vers hängt an Satzzeichen, die der klassische Text nicht hat"
   b_glide:
     kind: b
-    question: behnevis-glide
+    question: L62
     de: "Zwischen zwei Vokalen mal y, mal nicht (Āqāyí, aber Kiluí; Hamsāyeyé, aber Bāqčeé)"
   # The kind a.
   a_bank_missing:

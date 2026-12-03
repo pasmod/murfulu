@@ -134,12 +134,14 @@ def classify(facts: Facts, causes: Causes | None = None) -> str:
         return "c_stressed_list"
     if verdict == "joining" and _pronoun_joined(plain_system, plain_gold, rules):
         return "c_pronoun_apart"
+    if verdict == "joining" and plain_system in rules.conjunctions:
+        return "c_conjunction_apart"  # the list joins it; the example does not
     small = gold[:1].islower() and system[:1].isupper()
     if verdict == "capital" and small:
         before = writing.plain(_bare(facts.before or ""))
         if before in causes.numerals:
             return "b_counted_noun"
-        if _light_verb(facts.next_spelling, causes):
+        if light_verb(facts.next_spelling, causes):
             return "b_light_verb_noun"
     if verdict == "capital" and (
         (facts.verse and (facts.first or _sentence_ends(facts.before)))
@@ -242,7 +244,7 @@ def _pronoun_joined(system: str, gold: str, rules: writing.Rules) -> bool:
     return False
 
 
-def _light_verb(spelling: str | None, causes: Causes) -> bool:
+def light_verb(spelling: str | None, causes: Causes) -> bool:
     """Whether a Persian word is a form of a light verb (کردن، داشتن …)."""
     if not spelling:
         return False

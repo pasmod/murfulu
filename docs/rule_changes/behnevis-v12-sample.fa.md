@@ -4,9 +4,9 @@
 
 واژه‌هایی که سامانه درباره‌شان مطمئن نیست، پررنگ و شماره‌دار آمده‌اند و زیر سطر گفته شده چرا: یا خوانشِ خودِ واژه نامطمئن است، یعنی سامانه کمتر از ۷۰ درصد به آن اطمینان دارد (با درصد و خوانش‌های دیگری که در نظر داشت)، یا دستوری از نسخهٔ ۱ هست که سامانه به‌تنهایی نمی‌تواند درباره‌اش تصمیم بگیرد (با شمارهٔ دستور). واژه‌های بی‌نشان را سامانه دست‌کم ۷۰ درصد درست می‌داند؛ این هم به معنای درستیِ آن‌ها نیست.
 
-سامانه این دستورها را به کار می‌برد: ۳ (دومین) و ۲۴ (نویسهٔ بزرگ آغاز واژه‌چین؛ در شعر تنها آغاز شعر و پس از نقطه)، ۴ (پیشوندِ کارواژه)، ۸، ۱۴ و ۲۰ (پسوندهای جدا نوشته‌شده)، ۱۰ («را»)، ۱۱ (نشانگر و جانام)، ۱۳ (پیش‌واژه با é)، ۱۷ (کسرهٔ اضافه)، ۱۸ (فهرستِ ناروشن‌واژه‌ها) و ۲۳ (پیوندگرهای ترکیبی).
+سامانه این دستورها را به کار می‌برد: ۳ (دومین) و ۲۴ (نویسهٔ بزرگ آغاز واژه‌چین؛ در شعر آغاز هر بیت و پس از نقطه، پیشنهاد پرسش L61)، ۴ (پیشوندِ کارواژه)، ۸، ۱۴ و ۲۰ (پسوندهای جدا نوشته‌شده)، ۱۰ («را»)، ۱۱ (نشانگر و جانام)، ۱۳ (پیش‌واژه با é)، ۱۷ (کسرهٔ اضافه)، ۱۸ (فهرستِ ناروشن‌واژه‌ها) و ۲۳ (پیوندگرهای ترکیبی).
 
-آنچه سامانه هنوز نمی‌کند: کسرهٔ اضافه را تنها جایی می‌نویسد که در متن فارسی نوشته شده است، پس بیشترِ اضافه‌ها در این نمونه‌ها نیامده‌اند. درنگ‌نشان‌ها (دستور ۱۹) همان‌اند که در متن گنجور آمده‌اند و سامانه چیزی نمی‌افزاید. خوانشِ خودِ هر واژه، از جمله «ˈ» برای ع و ء (دستور ۳)، از بانک واژه‌ها می‌آید و این فایل آن را تغییر نمی‌دهد.
+آنچه سامانه هنوز نمی‌کند: کسرهٔ اضافه را تنها جایی می‌نویسد که در متن فارسی نوشته شده است یا پیش از جانامِ کسی می‌آید، پس بیشترِ اضافه‌ها در این نمونه‌ها نیامده‌اند. درنگ‌نشان‌ها (دستور ۱۹) همان‌اند که در متن گنجور آمده‌اند و سامانه چیزی نمی‌افزاید. خوانشِ خودِ هر واژه، از جمله «ˈ» برای ع و ء (دستور ۳)، از بانک واژه‌ها می‌آید و این فایل آن را تغییر نمی‌دهد.
 
 متن‌ها از پیکرهٔ گنجور برگزیده شده‌اند. پیکره متن نثر امروزی ندارد؛ شعر ایرج میرزا به جای زبانِ نزدیک به امروز آمده است.
 
@@ -16,7 +16,7 @@
 
 کتاب فارسیِ جمله‌های نثر را، جز «هیچ بودی، هیچ خواهی شد…»، نیاورده است. ما آن‌ها را به فارسیِ معمولی و بی‌اعراب نوشته‌ایم، بی کسرهٔ اضافه، و درنگ‌نشان‌ها را از سطرِ شما برداشته‌ایم؛ اگر فارسیِ جمله‌ای را جز این می‌نویسید، بفرمایید. فارسیِ شعرها از گنجور است و درنگ‌نشان‌هایش با پیشنهادِ شما یکی نیست.
 
-از ۷۸۶ واژهٔ شما، سامانه ۴۸۱ واژه را (۶۱ درصد) درست همان‌گونه نوشته است. فرق‌ها: خوانش ۱۱۶، کسرهٔ اضافه ۲۳، نویسهٔ بزرگ ۱۲۲، پیوسته یا جدا ۲۱، دستوری دیگر ۲۳. هر واژه تنها یک بار شمرده شده است، و خوانشِ نادرست پیش از همه. درنگ‌نشان‌ها شمرده نشده‌اند، و نشانه‌های ع و ء (ˈ، ʿ و ') یکی گرفته شده‌اند.
+از ۷۸۶ واژهٔ شما، سامانه ۵۶۰ واژه را (۷۱ درصد) درست همان‌گونه نوشته است. فرق‌ها: خوانش ۹۴، کسرهٔ اضافه ۲۰، نویسهٔ بزرگ ۷۸، پیوسته یا جدا ۲۴، دستوری دیگر ۱۰. هر واژه تنها یک بار شمرده شده است، و خوانشِ نادرست پیش از همه. درنگ‌نشان‌ها شمرده نشده‌اند، و نشانه‌های ع و ء (ˈ، ʿ و ') یکی گرفته شده‌اند.
 
 بیشترِ فرق‌ها در خوانشِ خودِ واژه‌اند، نه در دستورهای نوشتن: سامانه برخی کارواژه‌ها را چون نام می‌خواند، مانند «بود» که آن را «Bud» می‌نویسد، و کسرهٔ اضافه را تنها جایی می‌نویسد که در متن فارسی نشان داده شده است. این‌ها هنوز درست نشده‌اند.
 
@@ -24,10 +24,11 @@
 
 گفتهٔ او را شنیدم
 
-Gofteé urā šenidam
+**Gofteyé** urā šenidam
 
-*Gofteé urā šenidam*
+***Gofteé** urā šenidam*
 
+۱. شما «Gofteé»، سامانه «Gofteyé»: دستوری دیگر
 
 گل زیبا
 
@@ -83,10 +84,11 @@ Man **delnegarān** **tavām.**
 
 خانهٔ ما
 
-Xāneé mā
+**Xāneyé** mā
 
-*Xāneé mā*
+***Xāneé** mā*
 
+۱. شما «Xāneé»، سامانه «Xāneyé»: دستوری دیگر
 
 ### دستور ۱۸
 
@@ -101,53 +103,47 @@ Ruzí do **Bār** **Varzeš** mikonam.
 
 ماهی هزار یورو درآمد دارم.
 
-**Māhi** hezār **yvaru** **Darāmad** **Dārem.**
+Māhí hezār **yvaru** **Darāmad** dāram.
 
-***Māhí** hezār **yuro** **darāmad** **dāram.***
+*Māhí hezār **yuro** **darāmad** dāram.*
 
-۱. شما «Māhí»، سامانه «Māhi»: دستوری دیگر
-۲. شما «yuro»، سامانه «yvaru»: خوانش
-۳. شما «darāmad»، سامانه «Darāmad»: نویسهٔ بزرگ
-۴. شما «dāram»، سامانه «Dārem»: خوانش
+۱. شما «yuro»، سامانه «yvaru»: خوانش
+۲. شما «darāmad»، سامانه «Darāmad»: نویسهٔ بزرگ
 
 سالی یک بار به ایران می‌روم.
 
-**Sāli** **yak** **Bār** be Irān miravam.
+Sālí yek **Bār** be Irān miravam.
 
-***Sālí** **yek** **bār** be Irān miravam.*
+*Sālí yek **bār** be Irān miravam.*
 
-۱. شما «Sālí»، سامانه «Sāli»: دستوری دیگر
-۲. شما «yek»، سامانه «yak»: خوانش
-۳. شما «bār»، سامانه «Bār»: نویسهٔ بزرگ
+۱. شما «bār»، سامانه «Bār»: نویسهٔ بزرگ
 
 هفته‌ای سه روز کار می‌کنم.
 
-**Hafthāy** se **Ruz** **Kār** mikonam.
+Hafteí se **Ruz** **Kār** mikonam.
 
-***Hafteí** se **ruz** **kār** mikonam.*
+*Hafteí se **ruz** **kār** mikonam.*
 
-۱. شما «Hafteí»، سامانه «Hafthāy»: خوانش
-۲. شما «ruz»، سامانه «Ruz»: نویسهٔ بزرگ
-۳. شما «kār»، سامانه «Kār»: نویسهٔ بزرگ
+۱. شما «ruz»، سامانه «Ruz»: نویسهٔ بزرگ
+۲. شما «kār»، سامانه «Kār»: نویسهٔ بزرگ
 
 کیلویی صد هزار تومان.
 
-**Kiluyi** sad hezār **Tumān.**
+**Kiluyí** sad hezār **Tumān.**
 
 ***Kiluí** sad hezār **tumān.***
 
-۱. شما «Kiluí»، سامانه «Kiluyi»: خوانش
+۱. شما «Kiluí»، سامانه «Kiluyí»: خوانش
 ۲. شما «tumān»، سامانه «Tumān»: نویسهٔ بزرگ
 
 متری ده یورو.
 
-**Matari** **de** **yvaru.**
+**Matarí** dah **yvaru.**
 
-***Metrí** **dah** **yuro.***
+***Metrí** dah **yuro.***
 
-۱. شما «Metrí»، سامانه «Matari»: خوانش
-۲. شما «dah»، سامانه «de»: خوانش
-۳. شما «yuro»، سامانه «yvaru»: خوانش
+۱. شما «Metrí»، سامانه «Matarí»: خوانش
+۲. شما «yuro»، سامانه «yvaru»: خوانش
 
 ساعتی بیست یورو.
 
@@ -160,13 +156,11 @@ Ruzí do **Bār** **Varzeš** mikonam.
 
 دانه‌ای پنج هزار تومان.
 
-**Dānhāy** **Panj** hezār **Tumān.**
+Dāneí panj hezār **Tumān.**
 
-***Dāneí** **panj** hezār **tumān.***
+*Dāneí panj hezār **tumān.***
 
-۱. شما «Dāneí»، سامانه «Dānhāy»: خوانش
-۲. شما «panj»، سامانه «Panj»: نویسهٔ بزرگ
-۳. شما «tumān»، سامانه «Tumān»: نویسهٔ بزرگ
+۱. شما «tumān»، سامانه «Tumān»: نویسهٔ بزرگ
 
 کتابی خریدم.
 
@@ -178,52 +172,47 @@ Ruzí do **Bār** **Varzeš** mikonam.
 
 مردی آمد.
 
-**Mardi** **Āmad.**
+**Mardi** āmad.
 
-***Mardí** **āmad.***
+***Mardí** āmad.*
 
 ۱. شما «Mardí»، سامانه «Mardi»: دستوری دیگر
-۲. شما «āmad»، سامانه «Āmad»: نویسهٔ بزرگ
 
 آدمی هم نیست، که روی او حساب کنیم.
 
-**Ādami** ham **Nist,** ke **Ruy** u **hesāb** konim.
+**Ādami** ham nist, ke **Ruyé** u **hesāb** konim.
 
-***Ādamí** ham **nist,** ke **ruyé** u **Hesāb** konim.*
+***Ādamí** ham nist, ke **ruyé** u **Hesāb** konim.*
 
 ۱. شما «Ādamí»، سامانه «Ādami»: دستوری دیگر
-۲. شما «nist»، سامانه «Nist»: نویسهٔ بزرگ
-۳. شما «ruyé»، سامانه «Ruy»: کسرهٔ اضافه
-۴. شما «Hesāb»، سامانه «hesāb»: نویسهٔ بزرگ
+۲. شما «ruyé»، سامانه «Ruyé»: نویسهٔ بزرگ
+۳. شما «Hesāb»، سامانه «hesāb»: نویسهٔ بزرگ
 
 روزی را، که باهم به کوه رفتیم، به یاد بیاور.
 
-Ruzírā, ke **Bāhom** be **Kovve** raftim, be Yād **Biyāvar.**
+Ruzírā, ke **Bāhom** be **Kovve** raftim, be Yād biyāvar.
 
-*Ruzírā, ke **bāham** be **Kuh** raftim, be Yād **biyāvar.***
+*Ruzírā, ke **bāham** be **Kuh** raftim, be Yād biyāvar.*
 
 ۱. شما «bāham»، سامانه «Bāhom»: خوانش
 ۲. شما «Kuh»، سامانه «Kovve»: خوانش
-۳. شما «biyāvar»، سامانه «Biyāvar»: نویسهٔ بزرگ
 
 کتابی که خریدم، گران بود.
 
-**Ketābi** ke xaridam, gerān **Bud.**
+Ketābí ke xaridam, gerān bud.
 
-***Ketābí** ke xaridam, gerān **bud.***
+*Ketābí ke xaridam, gerān bud.*
 
-۱. شما «Ketābí»، سامانه «Ketābi»: دستوری دیگر
-۲. شما «bud»، سامانه «Bud»: نویسهٔ بزرگ
 
 اولین چراغ قرمزی که دیدید، بپیچید به راست.
 
-**Avlin** **Čerāq** **qoromzi** ke didid, bepičid be rāst.
+**Avlin** **Čerāq** **qoromzí** ke didid, bepičid be rāst.
 
 ***Avvalin** **Čerāqé** **qermezí** ke didid, bepičid be rāst.*
 
 ۱. شما «Avvalin»، سامانه «Avlin»: خوانش
 ۲. شما «Čerāqé»، سامانه «Čerāq»: کسرهٔ اضافه
-۳. شما «qermezí»، سامانه «qoromzi»: خوانش
+۳. شما «qermezí»، سامانه «qoromzí»: خوانش
 
 او کتابی سخن می‌گوید.
 
@@ -251,21 +240,18 @@ Man **dānešjuyirā** behtarin Piše dar Zendegi midānam.
 
 آن تنهایی، که من او را در خیابان دیدم، کلاه داشت.
 
-Ān **Tanhāyi,** ke man urā dar Xiyābān didam, Kolāh **Dāšt.**
+Ān Tanhāyí, ke man urā dar Xiyābān didam, Kolāh dāšt.
 
-*Ān **Tanhāyí,** ke man urā dar Xiyābān didam, Kolāh **dāšt.***
+*Ān Tanhāyí, ke man urā dar Xiyābān didam, Kolāh dāšt.*
 
-۱. شما «Tanhāyí»، سامانه «Tanhāyi»: دستوری دیگر
-۲. شما «dāšt»، سامانه «Dāšt»: نویسهٔ بزرگ
 
 من تنهایی را دوست دارم.
 
-Man Tanhāyirā **dust** **Dārem.**
+Man Tanhāyirā **dust** dāram.
 
-*Man Tanhāyirā **Dust** **dāram.***
+*Man Tanhāyirā **Dust** dāram.*
 
 ۱. شما «Dust»، سامانه «dust»: نویسهٔ بزرگ
-۲. شما «dāram»، سامانه «Dārem»: خوانش
 
 به من بگو، تنهایی چگونه است.
 
@@ -277,86 +263,73 @@ Man Tanhāyirā **dust** **Dārem.**
 
 هیچ بودی، هیچ خواهی شد، هم اکنون هیچ باش؛
 
-**Hič** **Budi,** hič xāhi **Šod,** ham aknun hič **Bāš;**
+**Hič** budi, hič xāhi šod, ham aknun hič **Bāš;**
 
-***hič** **budi,** hič xāhi **šod,** ham aknun hič **bāš:***
+***hič** budi, hič xāhi šod, ham aknun hič **bāš:***
 
 ۱. شما «hič»، سامانه «Hič»: نویسهٔ بزرگ
-۲. شما «budi»، سامانه «Budi»: نویسهٔ بزرگ
-۳. شما «šod»، سامانه «Šod»: نویسهٔ بزرگ
-۴. شما «bāš»، سامانه «Bāš»: نویسهٔ بزرگ
+۲. شما «bāš»، سامانه «Bāš»: نویسهٔ بزرگ
 
 ### دستور ۱۹
 
 مردی، که آمد، برادر من است.
 
-**Mardi,** ke **Āmad,** **Barādar** man ast.
+Mardí, ke āmad, Barādaré man ast.
 
-***Mardí,** ke **āmad,** **Barādaré** man ast.*
+*Mardí, ke āmad, Barādaré man ast.*
 
-۱. شما «Mardí»، سامانه «Mardi»: دستوری دیگر
-۲. شما «āmad»، سامانه «Āmad»: نویسهٔ بزرگ
-۳. شما «Barādaré»، سامانه «Barādar»: کسرهٔ اضافه
 
 همان کتابی، که خواندم، گم شد.
 
-Hamān **ketābi,** ke xāndam, gom **Šod.**
+Hamān **ketābí,** ke xāndam, gom šod.
 
-*Hamān **Ketābí,** ke xāndam, gom **šod.***
+*Hamān **Ketābí,** ke xāndam, gom šod.*
 
-۱. شما «Ketābí»، سامانه «ketābi»: نویسهٔ بزرگ
-۲. شما «šod»، سامانه «Šod»: نویسهٔ بزرگ
+۱. شما «Ketābí»، سامانه «ketābí»: نویسهٔ بزرگ
 
 این کتاب‌هایی، که می‌بینی، از آن من هستند.
 
-In **ketābehāyi,** ke mibini, **azān** man hastand.
+In **ketābhāyí,** ke mibini, **azān** man hastand.
 
 *In **Ketābhāyí,** ke mibini, **az** **āné** man hastand.*
 
-۱. شما «Ketābhāyí»، سامانه «ketābehāyi»: خوانش
+۱. شما «Ketābhāyí»، سامانه «ketābhāyí»: نویسهٔ بزرگ
 ۲. شما «az āné»، سامانه «azān»: پیوسته یا جدا
 
 من یک ماشینی را دیدم، که سه چرخ داشت.
 
-Man **yak** **māšinirā** didam, ke se Čarx **Dāšt.**
+Man yek **māšinírā** didam, ke se Čarx dāšt.
 
-*Man **yek** **Māšinírā** didam, ke se Čarx **dāšt.***
+*Man yek **Māšinírā** didam, ke se Čarx dāšt.*
 
-۱. شما «yek»، سامانه «yak»: خوانش
-۲. شما «Māšinírā»، سامانه «māšinirā»: نویسهٔ بزرگ
-۳. شما «dāšt»، سامانه «Dāšt»: نویسهٔ بزرگ
+۱. شما «Māšinírā»، سامانه «māšinírā»: نویسهٔ بزرگ
 
 یک چاهی هست، که حالا خراب است.
 
-**Yak** **Čāhi** **Hast,** ke hālā xarāb ast.
+Yek Čāhí hast, ke hālā xarāb ast.
 
-***Yek** **Čāhí** **hast,** ke hālā xarāb ast.*
+*Yek Čāhí hast, ke hālā xarāb ast.*
 
-۱. شما «Yek»، سامانه «Yak»: خوانش
-۲. شما «Čāhí»، سامانه «Čāhi»: دستوری دیگر
-۳. شما «hast»، سامانه «Hast»: نویسهٔ بزرگ
 
 آقایی، که دیروز در بانک نوبتش را به شما داد، همسایهٔ ماست.
 
-**Āqāyi,** ke diruz dar Bānk **nowbatešrā** **be** **šamā** dād, **hamsāyeé** **Māst.**
+Āqāyí, ke diruz dar Bānk **nowbatešrā** bešomā dād, **hamsāyeyé** **Māst.**
 
-***Āqāyí,** ke diruz dar Bānk **Nowbatašrā** **bešomā** dād, **Hamsāyeyé** **māst.***
+*Āqāyí, ke diruz dar Bānk **Nowbatašrā** bešomā dād, **Hamsāyeyé** **māst.***
 
-۱. شما «Āqāyí»، سامانه «Āqāyi»: دستوری دیگر
-۲. شما «Nowbatašrā»، سامانه «nowbatešrā»: خوانش
-۳. شما «bešomā»، سامانه «be šamā»: خوانش
-۴. شما «Hamsāyeyé»، سامانه «hamsāyeé»: نویسهٔ بزرگ
-۵. شما «māst»، سامانه «Māst»: نویسهٔ بزرگ
+۱. شما «Nowbatašrā»، سامانه «nowbatešrā»: خوانش
+۲. شما «Hamsāyeyé»، سامانه «hamsāyeyé»: نویسهٔ بزرگ
+۳. شما «māst»، سامانه «Māst»: نویسهٔ بزرگ
 
 اولین چراغ قرمزی، که دیدید، بپیچید به راست.
 
-**Avlin** **Čerāq** **qoromzi,** ke didid, bepičid be rāst.
+**Avlin** **Čerāq** **qoromzí,** ke didid, bepičid be rāst.
 
 ***Avvalin** **Čerāqé** **qermezí,** ke didid, bepičid be rāst.*
 
 ۱. شما «Avvalin»، سامانه «Avlin»: خوانش
 ۲. شما «Čerāqé»، سامانه «Čerāq»: کسرهٔ اضافه
-۳. شما «qermezí»، سامانه «qoromzi»: خوانش
+۳. شما «qermezí»، سامانه «qoromzí»: خوانش
 
 گل رزی، که خوشبو باشد، اینجا یافت نمی‌شود.
 
@@ -369,13 +342,13 @@ Man **yak** **māšinirā** didam, ke se Čarx **Dāšt.**
 
 گل رزی، که در باغچهٔ ما روییده است، خوشبوست.
 
-**Gel** **razi,** ke dar **bāqčeé** mā ruyide ast, xošbust.
+**Gel** **razi,** ke dar **bāqčeyé** mā ruyide ast, xošbust.
 
 ***Golé** **Rozí,** ke dar **Bāqčeé** mā ruyide ast, xošbust.*
 
 ۱. شما «Golé»، سامانه «Gel»: خوانش
 ۲. شما «Rozí»، سامانه «razi»: خوانش
-۳. شما «Bāqčeé»، سامانه «bāqčeé»: نویسهٔ بزرگ
+۳. شما «Bāqčeé»، سامانه «bāqčeyé»: نویسهٔ بزرگ
 
 گل رز، که خوشبوست، اینجا یافت نمی‌شود.
 
@@ -388,118 +361,100 @@ Man **yak** **māšinirā** didam, ke se Čarx **Dāšt.**
 
 من کتابی را خواندم، که به من داده بودی.
 
-Man **ketābirā** xāndam, ke beman dāde **Budi.**
+Man **ketābirā** xāndam, ke beman dāde budi.
 
-*Man **Ketābírā** xāndam, ke beman dāde **budi.***
+*Man **Ketābírā** xāndam, ke beman dāde budi.*
 
 ۱. شما «Ketābírā»، سامانه «ketābirā»: نویسهٔ بزرگ
-۲. شما «budi»، سامانه «Budi»: نویسهٔ بزرگ
 
 سهراب، که شاعر واژه‌ها بود، نقاشی هم می‌کشید.
 
-**Sehrāb,** ke **šāer** Vāžehā **Bud,** Naqqāši ham mikešid.
+**Sehrāb,** ke **šāer** Vāžehā bud, Naqqāši ham mikešid.
 
-***Sohrāb,** ke **Šāeré** Vāžehā **bud,** Naqqāši ham mikešid.*
+***Sohrāb,** ke **Šāeré** Vāžehā bud, Naqqāši ham mikešid.*
 
 ۱. شما «Sohrāb»، سامانه «Sehrāb»: خوانش
 ۲. شما «Šāeré»، سامانه «šāer»: کسرهٔ اضافه
-۳. شما «bud»، سامانه «Bud»: نویسهٔ بزرگ
 
 آن سهرابی، که من می‌شناسم، از سیاست دور بود.
 
-Ān **sehrābi,** ke man mišenāsam, az Siyāsat dur **Bud.**
+Ān **sehrābí,** ke man mišenāsam, az Siyāsat dur bud.
 
-*Ān **Sohrābí,** ke man mišenāsam, az Siyāsat dur **bud.***
+*Ān **Sohrābí,** ke man mišenāsam, az Siyāsat dur bud.*
 
-۱. شما «Sohrābí»، سامانه «sehrābi»: خوانش
-۲. شما «bud»، سامانه «Bud»: نویسهٔ بزرگ
+۱. شما «Sohrābí»، سامانه «sehrābí»: خوانش
 
 آن کتابی را، که می‌خواستی، برایت خریدم.
 
-Ān **ketābirā,** ke mixāsti, barāyat xaridam.
+Ān **ketābírā,** ke mixāsti, barāyat xaridam.
 
 *Ān **Ketābírā,** ke mixāsti, barāyat xaridam.*
 
-۱. شما «Ketābírā»، سامانه «ketābirā»: نویسهٔ بزرگ
+۱. شما «Ketābírā»، سامانه «ketābírā»: نویسهٔ بزرگ
 
 من یک کتابی را، که یونانی بود، روی میز دیدم.
 
-Man **yak** **ketābirā,** ke yunāni **Bud,** **Ruy** Miz didam.
+Man yek **ketābírā,** ke yunāni bud, **Ruy** Miz didam.
 
-*Man **yek** **Ketābírā,** ke yunāni **bud,** **ruyé** Miz didam.*
+*Man yek **Ketābírā,** ke yunāni bud, **ruyé** Miz didam.*
 
-۱. شما «yek»، سامانه «yak»: خوانش
-۲. شما «Ketābírā»، سامانه «ketābirā»: نویسهٔ بزرگ
-۳. شما «bud»، سامانه «Bud»: نویسهٔ بزرگ
-۴. شما «ruyé»، سامانه «Ruy»: کسرهٔ اضافه
+۱. شما «Ketābírā»، سامانه «ketābírā»: نویسهٔ بزرگ
+۲. شما «ruyé»، سامانه «Ruy»: کسرهٔ اضافه
 
 او دزدی کرد، برای اینکه گرسنه بود.
 
-U Dozdi **Kard,** **barāyéinke** gorosne **Bud.**
+U Dozdi kard, barāyeinke gorosne bud.
 
-*U Dozdi **kard,** **barāyeinke** gorosne **bud.***
+*U Dozdi kard, barāyeinke gorosne bud.*
 
-۱. شما «kard»، سامانه «Kard»: نویسهٔ بزرگ
-۲. شما «barāyeinke»، سامانه «barāyéinke»: دستوری دیگر
-۳. شما «bud»، سامانه «Bud»: نویسهٔ بزرگ
 
 روزی، که او را دیدم، او خیلی پریشان بود، زیرا دلنگران مادرش بود.
 
-Ruzí, ke urā didam, u **xeylí** parišān **Bud,** zirā **delnegarān** Mādaraš **Bud.**
+Ruzí, ke urā didam, u **xeylí** parišān bud, zirā **delnegarān** Mādaraš bud.
 
-*Ruzí, ke urā didam, u **xeili** parišān **bud,** zirā **delnegarāné** Mādaraš **bud.***
+*Ruzí, ke urā didam, u **xeili** parišān bud, zirā **delnegarāné** Mādaraš bud.*
 
 ۱. شما «xeili»، سامانه «xeylí»: خوانش
-۲. شما «bud»، سامانه «Bud»: نویسهٔ بزرگ
-۳. شما «delnegarāné»، سامانه «delnegarān»: کسرهٔ اضافه
-۴. شما «bud»، سامانه «Bud»: نویسهٔ بزرگ
+۲. شما «delnegarāné»، سامانه «delnegarān»: کسرهٔ اضافه
 
 مردی، که می‌اندیشد، خام‌اندیش است.
 
-**Mardi,** ke miandišad, xāmandiš ast.
+Mardí, ke miandišad, xāmandiš ast.
 
-***Mardí,** ke miandišad, xāmandiš ast.*
+*Mardí, ke miandišad, xāmandiš ast.*
 
-۱. شما «Mardí»، سامانه «Mardi»: دستوری دیگر
 
 آن، که این را به شما گفت، دوست شما بود.
 
-Ān, ke inrā **be** **šamā** goft, **dust** **šamā** **Bud.**
+Ān, ke inrā bešomā goft, **dust** šomā bud.
 
-*Ān, ke inrā **bešomā** goft, **Dusté** **šomā** **bud.***
+*Ān, ke inrā bešomā goft, **Dusté** šomā bud.*
 
-۱. شما «bešomā»، سامانه «be šamā»: خوانش
-۲. شما «Dusté»، سامانه «dust»: کسرهٔ اضافه
-۳. شما «šomā»، سامانه «šamā»: خوانش
-۴. شما «bud»، سامانه «Bud»: نویسهٔ بزرگ
+۱. شما «Dusté»، سامانه «dust»: کسرهٔ اضافه
 
 هرجا، که باشم، ایران سرای من است.
 
-Harjā, ke bāšam, Irān **Sarāy** man ast.
+Harjā, ke bāšam, Irān Sarāyé man ast.
 
-*Harjā, ke bāšam, Irān **Sarāyé** man ast.*
+*Harjā, ke bāšam, Irān Sarāyé man ast.*
 
-۱. شما «Sarāyé»، سامانه «Sarāy»: کسرهٔ اضافه
 
 من کتابی را، که به من داده بودی، خواندم.
 
-Man **ketābirā,** ke beman dāde **Budi,** xāndam.
+Man **ketābírā,** ke beman dāde budi, xāndam.
 
-*Man **Ketābírā,** ke beman dāde **budi,** xāndam.*
+*Man **Ketābírā,** ke beman dāde budi, xāndam.*
 
-۱. شما «Ketābírā»، سامانه «ketābirā»: نویسهٔ بزرگ
-۲. شما «budi»، سامانه «Budi»: نویسهٔ بزرگ
+۱. شما «Ketābírā»، سامانه «ketābírā»: نویسهٔ بزرگ
 
 من یک کتابی، که یونانی بود، روی میز دیدم.
 
-Man **yak** **ketābi,** ke yunāni **Bud,** **Ruy** Miz didam.
+Man yek **ketābí,** ke yunāni bud, **Ruy** Miz didam.
 
-*Man **yek** **Ketābí,** ke yunāni **bud,** **ruyé** Miz didam.*
+*Man yek **Ketābí,** ke yunāni bud, **ruyé** Miz didam.*
 
-۱. شما «yek»، سامانه «yak»: خوانش
-۲. شما «Ketābí»، سامانه «ketābi»: نویسهٔ بزرگ
-۳. شما «bud»، سامانه «Bud»: نویسهٔ بزرگ
-۴. شما «ruyé»، سامانه «Ruy»: کسرهٔ اضافه
+۱. شما «Ketābí»، سامانه «ketābí»: نویسهٔ بزرگ
+۲. شما «ruyé»، سامانه «Ruy»: کسرهٔ اضافه
 
 گل رزی، که خوشبوست، اینجا یافت نمی‌شود.
 
@@ -540,11 +495,12 @@ Dustatrā didam
 
 از این روی
 
-**AzinRuy**
+**Azin** **ravi**
 
 ***az** **in** **Ruy***
 
-۱. شما «az in Ruy»، سامانه «AzinRuy»: پیوسته یا جدا
+۱. شما «az in»، سامانه «Azin»: پیوسته یا جدا
+۲. شما «Ruy»، سامانه «ravi»: خوانش
 
 از این جهت
 
@@ -559,36 +515,32 @@ Dustatrā didam
 
 او از بالای کوه پایین آمد.
 
-U az **Bālāy** **Kovve** **Pāyin** **Āmad.**
+U az **Bālāy** **Kovve** **Pāyin** āmad.
 
-*U az **bālāyé** **Kuh** **pāyin** **āmad.***
+*U az **bālāyé** **Kuh** **pāyin** āmad.*
 
 ۱. شما «bālāyé»، سامانه «Bālāy»: کسرهٔ اضافه
 ۲. شما «Kuh»، سامانه «Kovve»: خوانش
 ۳. شما «pāyin»، سامانه «Pāyin»: نویسهٔ بزرگ
-۴. شما «āmad»، سامانه «Āmad»: نویسهٔ بزرگ
 
 ### دستور ۲۳
 
 از آنجا که او بیمار بود، به نشست نیامد.
 
-Azānjāke u **bimār** **Bud,** be Nešast **Nayāmad.**
+Azānjāke u **bimār** bud, be Nešast nayāmad.
 
-*Azānjāke u **Bimār** **bud,** be Nešast **nayāmad.***
+*Azānjāke u **Bimār** bud, be Nešast nayāmad.*
 
 ۱. شما «Bimār»، سامانه «bimār»: نویسهٔ بزرگ
-۲. شما «bud»، سامانه «Bud»: نویسهٔ بزرگ
-۳. شما «nayāmad»، سامانه «Nayāmad»: نویسهٔ بزرگ
 
 از آنجا، که تو زندگی می‌کنی، نان بخر و بیاور.
 
-Az ānjā, ke to **Zendegi** mikoni, Nān **bexr** va **Biyāvar.**
+Az ānjā, ke to **Zendegi** mikoni, Nān **bexr** va biyāvar.
 
-*Az ānjā, ke to **zendegi** mikoni, Nān **bexar** va **biyāvar.***
+*Az ānjā, ke to **zendegi** mikoni, Nān **bexar** va biyāvar.*
 
 ۱. شما «zendegi»، سامانه «Zendegi»: نویسهٔ بزرگ
 ۲. شما «bexar»، سامانه «bexr»: خوانش
-۳. شما «biyāvar»، سامانه «Biyāvar»: نویسهٔ بزرگ
 
 من همان که او را دیدم، شناختمش.
 
@@ -600,63 +552,54 @@ Man hamānke urā didam, **šenāxtmaš.**
 
 او همان، که دیروز دیدی، بود.
 
-U hamān, ke diruz didi, **Bud.**
+U hamān, ke diruz didi, bud.
 
-*U hamān, ke diruz didi, **bud.***
+*U hamān, ke diruz didi, bud.*
 
-۱. شما «bud»، سامانه «Bud»: نویسهٔ بزرگ
 
 تا جایی که می‌دانم، او در دماوند زندگی می‌کند.
 
-**Tājāyíke** midānam, u dar **damāvand** **Zendegi** **mikand.**
+Tājāyike midānam, u dar **damāvand** **Zendegi** **mikand.**
 
-***Tājāyike** midānam, u dar **Damāvand** **zendegi** **mikonad.***
+*Tājāyike midānam, u dar **Damāvand** **zendegi** **mikonad.***
 
-۱. شما «Tājāyike»، سامانه «Tājāyíke»: دستوری دیگر
-۲. شما «Damāvand»، سامانه «damāvand»: نویسهٔ بزرگ
-۳. شما «zendegi»، سامانه «Zendegi»: نویسهٔ بزرگ
-۴. شما «mikonad»، سامانه «mikand»: خوانش
+۱. شما «Damāvand»، سامانه «damāvand»: نویسهٔ بزرگ
+۲. شما «zendegi»، سامانه «Zendegi»: نویسهٔ بزرگ
+۳. شما «mikonad»، سامانه «mikand»: خوانش
 
 او تا جایی، که تو ایستاده بودی، پیش رفت.
 
-U tā **jāyí,** ke to istāde **Budi,** **Piš** **Raft.**
+U tā **jāyí,** ke to istāde budi, **Piš** **Raft.**
 
-*U tā **Jāyí,** ke to istāde **budi,** **piš** **raft.***
+*U tā **Jāyí,** ke to istāde budi, **piš** **raft.***
 
 ۱. شما «Jāyí»، سامانه «jāyí»: نویسهٔ بزرگ
-۲. شما «budi»، سامانه «Budi»: نویسهٔ بزرگ
-۳. شما «piš»، سامانه «Piš»: نویسهٔ بزرگ
-۴. شما «raft»، سامانه «Raft»: نویسهٔ بزرگ
+۲. شما «piš»، سامانه «Piš»: نویسهٔ بزرگ
+۳. شما «raft»، سامانه «Raft»: نویسهٔ بزرگ
 
 با آنکه خسته بود، به کارش ادامه داد.
 
-Bāānke **Xaste** **Bud,** be Kāraš **adāme** dād.
+Bāānke xaste bud, be Kāraš **adāme** dād.
 
-*Bāānke **xaste** **bud,** be Kāraš **edāme** dād.*
+*Bāānke xaste bud, be Kāraš **edāme** dād.*
 
-۱. شما «xaste»، سامانه «Xaste»: نویسهٔ بزرگ
-۲. شما «bud»، سامانه «Bud»: نویسهٔ بزرگ
-۳. شما «edāme»، سامانه «adāme»: خوانش
+۱. شما «edāme»، سامانه «adāme»: خوانش
 
 با آن، که دیروز به خانهٔ ما آمد، سخن گفتم.
 
-Bā ān, ke diruz be **Xāneé** mā **Āmad,** **Saxon** goftam.
+Bā ān, ke diruz be Xāneyé mā āmad, **Saxon** goftam.
 
-*Bā ān, ke diruz be **Xāneyé** mā **āmad,** **Soxan** goftam.*
+*Bā ān, ke diruz be Xāneyé mā āmad, **Soxan** goftam.*
 
-۱. شما «Xāneyé»، سامانه «Xāneé»: دستوری دیگر
-۲. شما «āmad»، سامانه «Āmad»: نویسهٔ بزرگ
-۳. شما «Soxan»، سامانه «Saxon»: خوانش
+۱. شما «Soxan»، سامانه «Saxon»: خوانش
 
 به هر سوی، که تو خود می‌دانی، می‌توانی بروی.
 
-Be har Suy, ke to **Xod** **Maydāni,** mitavāni **Baruy.**
+Be har Suy, ke to xod **Maydāni,** mitavāni beravi.
 
-*Be har Suy, ke to **xod** **midāni,** mitavāni **beravi.***
+*Be har Suy, ke to xod **midāni,** mitavāni beravi.*
 
-۱. شما «xod»، سامانه «Xod»: نویسهٔ بزرگ
-۲. شما «midāni»، سامانه «Maydāni»: خوانش
-۳. شما «beravi»، سامانه «Baruy»: خوانش
+۱. شما «midāni»، سامانه «Maydāni»: خوانش
 
 به هر گونه، که تو می‌پسندی، من این کار را انجام می‌دهم.
 
@@ -670,13 +613,14 @@ Be har **gune,** ke to mipasandi, man in Kārrā **Anjām** **mideham.**
 
 من این کار را به آن گونه‌ای، که تو می‌پسندی، انجام می‌دهم.
 
-Man in Kārrā be ān **Gunhāy,** ke to mipasandi, **Anjām** **mideham.**
+Man in Kārrā **beān** **guneí,** ke to mipasandi, **Anjām** **mideham.**
 
-*Man in Kārrā be ān **Guneyí,** ke to mipasandi, **anjām** **midaham.***
+*Man in Kārrā **be** **ān** **Guneyí,** ke to mipasandi, **anjām** **midaham.***
 
-۱. شما «Guneyí»، سامانه «Gunhāy»: خوانش
-۲. شما «anjām»، سامانه «Anjām»: نویسهٔ بزرگ
-۳. شما «midaham»، سامانه «mideham»: خوانش
+۱. شما «be ān»، سامانه «beān»: پیوسته یا جدا
+۲. شما «Guneyí»، سامانه «guneí»: خوانش
+۳. شما «anjām»، سامانه «Anjām»: نویسهٔ بزرگ
+۴. شما «midaham»، سامانه «mideham»: خوانش
 
 آن‌گونه که تو می‌پسندی، من این کار را انجام می‌دهم.
 
@@ -689,23 +633,21 @@ Man in Kārrā be ān **Gunhāy,** ke to mipasandi, **Anjām** **mideham.**
 
 اینکه هستان چه گون‌هایی دارد، در متافیزیک ارسطو آمده است.
 
-Inke Hastān če **Gunhāyi** **Dārd,** dar **motāfizik** **arstu** **Āmade** ast.
+Inke Hastān če **Gunhāyi** **Dārd,** dar **motāfizik** **arstu** āmade ast.
 
-*Inke Hastān če **Gunhāyí** **dārad,** dar **Metāfisiké** **Arastu** **āmade** ast.*
+*Inke Hastān če **Gunhāyí** **dārad,** dar **Metāfisiké** **Arastu** āmade ast.*
 
 ۱. شما «Gunhāyí»، سامانه «Gunhāyi»: دستوری دیگر
 ۲. شما «dārad»، سامانه «Dārd»: خوانش
 ۳. شما «Metāfisiké»، سامانه «motāfizik»: خوانش
 ۴. شما «Arastu»، سامانه «arstu»: خوانش
-۵. شما «āmade»، سامانه «Āmade»: نویسهٔ بزرگ
 
 به هر گونی، که تو می‌پسندی، من این خانه را می‌چینم.
 
-Be har **Guni,** ke to mipasandi, man in Xānerā mičinam.
+Be har Guní, ke to mipasandi, man in Xānerā mičinam.
 
-*Be har **Guní,** ke to mipasandi, man in Xānerā mičinam.*
+*Be har Guní, ke to mipasandi, man in Xānerā mičinam.*
 
-۱. شما «Guní»، سامانه «Guni»: دستوری دیگر
 
 آن‌گونه که تو این خانه را چیدی، من نمی‌پسندم.
 
@@ -738,10 +680,12 @@ Diruz bā ke va **Kay** rafti?
 
 امروز به چه کاری؟
 
-Emruz be če Kāri?
+Emruz **beče** **kāri?**
 
-*Emruz be če Kāri?*
+*Emruz **be** **če** **Kāri?***
 
+۱. شما «be če»، سامانه «beče»: پیوسته یا جدا
+۲. شما «Kāri»، سامانه «kāri»: نویسهٔ بزرگ
 
 فردا کجایی؟
 
@@ -774,68 +718,60 @@ Nik **Bangar,** ke če Gun **va** Sān **va** **namāyi** **Dārd** in **damāva
 
 او کتابی را، که برده بود، امروز پس آورد.
 
-U **ketābirā,** ke **Barde** **Bud,** emruz pas **Āvard.**
+U **ketābírā,** ke borde bud, emruz pas āvard.
 
-*U **Ketābírā,** ke **borde** **bud,** emruz pas **āvard.***
+*U **Ketābírā,** ke borde bud, emruz pas āvard.*
 
-۱. شما «Ketābírā»، سامانه «ketābirā»: نویسهٔ بزرگ
-۲. شما «borde»، سامانه «Barde»: خوانش
-۳. شما «bud»، سامانه «Bud»: نویسهٔ بزرگ
-۴. شما «āvard»، سامانه «Āvard»: نویسهٔ بزرگ
+۱. شما «Ketābírā»، سامانه «ketābírā»: نویسهٔ بزرگ
 
 ای که از مهر بی‌بهره‌ای!
 
-Ey ke az Mehr **bibehrehāy!**
+Ey ke az Mehr **bibehrei!**
 
 *Ey ke az Mehr **bibahrei!***
 
-۱. شما «bibahrei»، سامانه «bibehrehāy»: خوانش
+۱. شما «bibahrei»، سامانه «bibehrei»: خوانش
 
 او بیمار بود، از این روی در خانه ماند.
 
-U bimār **Bud,** **azinRuy** dar Xāne **mānad.**
+U bimār bud, **azinruy** dar Xāne **mānad.**
 
-*U bimār **bud,** **az** **in** **Ruy** dar Xāne **mānd.***
+*U bimār bud, **az** **in** **Ruy** dar Xāne **mānd.***
 
-۱. شما «bud»، سامانه «Bud»: نویسهٔ بزرگ
-۲. شما «az in Ruy»، سامانه «azinRuy»: پیوسته یا جدا
-۳. شما «mānd»، سامانه «mānad»: خوانش
+۱. شما «az in Ruy»، سامانه «azinruy»: پیوسته یا جدا
+۲. شما «mānd»، سامانه «mānad»: خوانش
 
 از این روی که بیمار بود، او در خانه ماند.
 
-**AzinRuyke** bimār **Bud,** u dar Xāne **mānad.**
+Azinruyke bimār bud, u dar Xāne **mānad.**
 
-***Azinruyke** bimār **bud,** u dar Xāne **mānd.***
+*Azinruyke bimār bud, u dar Xāne **mānd.***
 
-۱. شما «Azinruyke»، سامانه «AzinRuyke»: دستوری دیگر
-۲. شما «bud»، سامانه «Bud»: نویسهٔ بزرگ
-۳. شما «mānd»، سامانه «mānad»: خوانش
+۱. شما «mānd»، سامانه «mānad»: خوانش
 
 سرم درد می‌کند، با این وجود با شما می‌آیم.
 
-**Sarm** **Dord** **mikand,** bā **in** **vajud** **bā** **šamā** **miāim.**
+**Sarm** **Dord** **mikand,** **bā** **in** **vajud** bā šomā **miāim.**
 
-***Saram** **dard** **mikonad,** **bāinvojud** bā **šomā** **miāyam.***
+***Saram** **dard** **mikonad,** **bāinvojud** bā šomā **miāyam.***
 
 ۱. شما «Saram»، سامانه «Sarm»: خوانش
 ۲. شما «dard»، سامانه «Dord»: خوانش
 ۳. شما «mikonad»، سامانه «mikand»: خوانش
-۴. شما «bāinvojud»، سامانه «—»: خوانش
-۵. شما «šomā»، سامانه «šamā»: خوانش
-۶. شما «miāyam»، سامانه «miāim»: خوانش
+۴. شما «bāinvojud»، سامانه «bā in vajud»: خوانش
+۵. شما «miāyam»، سامانه «miāim»: خوانش
 
 با وجود اینکه سرم درد می‌کند، با شما می‌آیم.
 
-**Bā** **vajud** **inke** **Sarm** **Dord** **mikand,** bā **šamā** **miāim.**
+**Bā** **vajud** **inke** **Sarm** **Dord** **mikand,** bā šomā **miāim.**
 
-***Bāvojudeinke** **Saram** **dard** **mikonad,** bā **šomā** **miāyam.***
+***Bāvojudeinke** **Saram** **dard** **mikonad,** bā šomā **miāyam.***
 
 ۱. شما «Bāvojudeinke»، سامانه «Bā vajud inke»: خوانش
 ۲. شما «Saram»، سامانه «Sarm»: خوانش
 ۳. شما «dard»، سامانه «Dord»: خوانش
 ۴. شما «mikonad»، سامانه «mikand»: خوانش
-۵. شما «šomā»، سامانه «šamā»: خوانش
-۶. شما «miāyam»، سامانه «miāim»: خوانش
+۵. شما «miāyam»، سامانه «miāim»: خوانش
 
 گذشته از اینکه هیچ پولی نداشتم، بیمار هم بودم.
 
@@ -856,14 +792,13 @@ Hič **Puli** nadāštam va **gozašte** **azin,** bimār ham budam.
 
 آنجا که سخن گوش شنوایی ندارد، باید خاموش بود.
 
-Ānjāke **Saxon** **Guš** **Šenavāyi** nadārad, bāyad xāmuš **Bud.**
+Ānjāke **Saxon** **Guš** **Šenavāyi** nadārad, bāyad xāmuš bud.
 
-*Ānjāke **Soxan** **Gušé** **šenavāyi** nadārad, bāyad xāmuš **bud.***
+*Ānjāke **Soxan** **Gušé** **šenavāyi** nadārad, bāyad xāmuš bud.*
 
 ۱. شما «Soxan»، سامانه «Saxon»: خوانش
 ۲. شما «Gušé»، سامانه «Guš»: کسرهٔ اضافه
 ۳. شما «šenavāyi»، سامانه «Šenavāyi»: نویسهٔ بزرگ
-۴. شما «bud»، سامانه «Bud»: نویسهٔ بزرگ
 
 اگر باران ببارد، در خانه می‌مانم.
 
@@ -875,12 +810,11 @@ Agar **bārān** bebārad, dar Xāne mimānam.
 
 هنگامی که به خانه رسیدم، او خوابیده بود.
 
-**Hangāmi** **ke** be Xāne residam, u xābide **Bud.**
+**Hangāmí** **ke** be Xāne residam, u xābide bud.
 
-***Hengāmike** be Xāne residam, u xābide **bud.***
+***Hengāmike** be Xāne residam, u xābide bud.*
 
-۱. شما «Hengāmike»، سامانه «Hangāmi ke»: خوانش
-۲. شما «bud»، سامانه «Bud»: نویسهٔ بزرگ
+۱. شما «Hengāmike»، سامانه «Hangāmí ke»: خوانش
 
 چون که بیمار بودم، به دانشگاه نرفتم.
 
@@ -891,29 +825,26 @@ Agar **bārān** bebārad, dar Xāne mimānam.
 
 برای اینکه فارسی را بهتر بیاموزم، هر روز کتاب می‌خوانم.
 
-**Barāyéinke** Fārsirā behtar **biyāmuzm,** har Ruz **ketāb** mixānam.
+Barāyeinke Fārsirā behtar **biyāmuzm,** har Ruz **ketāb** mixānam.
 
-***Barāyeinke** Fārsirā behtar **biyāmuzam,** har Ruz **Ketāb** mixānam.*
+*Barāyeinke Fārsirā behtar **biyāmuzam,** har Ruz **Ketāb** mixānam.*
 
-۱. شما «Barāyeinke»، سامانه «Barāyéinke»: دستوری دیگر
-۲. شما «biyāmuzam»، سامانه «biyāmuzm»: خوانش
-۳. شما «Ketāb»، سامانه «ketāb»: نویسهٔ بزرگ
+۱. شما «biyāmuzam»، سامانه «biyāmuzm»: خوانش
+۲. شما «Ketāb»، سامانه «ketāb»: نویسهٔ بزرگ
 
 آنچنان برف بارید، که راه‌ها بسته شدند.
 
-Ānčonān **Barf** bārid, ke Rāhhā **Boste** šodand.
+Ānčonān **Barf** bārid, ke Rāhhā baste šodand.
 
-*Ānčonān **Bārf** bārid, ke Rāhhā **baste** šodand.*
+*Ānčonān **Bārf** bārid, ke Rāhhā baste šodand.*
 
-۱. شما «baste»، سامانه «Boste»: خوانش
 
 آنچنان که برف بارید، راه‌ها بسته شدند.
 
-Ānčonānke **Barf** bārid, Rāhhā **Boste** šodand.
+Ānčonānke **Barf** bārid, Rāhhā baste šodand.
 
-*Ānčonānke **Bārf** bārid, Rāhhā **baste** šodand.*
+*Ānčonānke **Bārf** bārid, Rāhhā baste šodand.*
 
-۱. شما «baste»، سامانه «Boste»: خوانش
 
 این کتاب بهتر است، از آنچه من می‌اندیشیدم.
 
@@ -933,11 +864,11 @@ Midānam, ke u fardā **miāid.**
 
 آن کتابی را، که دیروز خریدم، امروز خواندم.
 
-Ān **ketābirā,** ke diruz xaridam, emruz xāndam.
+Ān **ketābírā,** ke diruz xaridam, emruz xāndam.
 
 *Ān **Ketābírā,** ke diruz xaridam, emruz xāndam.*
 
-۱. شما «Ketābírā»، سامانه «ketābirā»: نویسهٔ بزرگ
+۱. شما «Ketābírā»، سامانه «ketābírā»: نویسهٔ بزرگ
 
 من با کسی سخن گفتم، که او را می‌شناخت.
 
@@ -950,11 +881,10 @@ Man bā **Kasi** **Saxon** goftam, ke urā mišenāxt.
 
 کتاب نوشته شده است.
 
-Ketāb nevešte **Šadde** ast.
+Ketāb nevešte šode ast.
 
-*Ketāb nevešte **šode** ast.*
+*Ketāb nevešte šode ast.*
 
-۱. شما «šode»، سامانه «Šadde»: خوانش
 
 کتاب نوشته‌شده.
 
@@ -986,15 +916,14 @@ Nahālé Došmani barkan ke **ranj** bišomār ārad
 
 چو مهمانِ خراباتی به عزت باش با رندان
 
-**čo** **mehmāné** Xarābāti be **ezzat** **Bāš** bā **randān**
+Čo **mehmāné** Xarābāti be **ezzat** **Bāš** bā **randān**
 
-***Čo** **Mehmāné** Xarābāti, be **Ezzat** **bāš** bā **Rendān,***
+*Čo **Mehmāné** Xarābāti, be **Ezzat** **bāš** bā **Rendān,***
 
-۱. شما «Čo»، سامانه «čo»: نویسهٔ بزرگ
-۲. شما «Mehmāné»، سامانه «mehmāné»: نویسهٔ بزرگ
-۳. شما «Ezzat»، سامانه «ezzat»: نویسهٔ بزرگ
-۴. شما «bāš»، سامانه «Bāš»: نویسهٔ بزرگ
-۵. شما «Rendān»، سامانه «randān»: خوانش
+۱. شما «Mehmāné»، سامانه «mehmāné»: نویسهٔ بزرگ
+۲. شما «Ezzat»، سامانه «ezzat»: نویسهٔ بزرگ
+۳. شما «bāš»، سامانه «Bāš»: نویسهٔ بزرگ
+۴. شما «Rendān»، سامانه «randān»: خوانش
 
 که دردِ سر کشی جانا، گرت مستی خمار آرد
 
@@ -1010,37 +939,34 @@ ke **Dordé** Sar **Koši** **jānnā,** **Geret** Masti **xomār** ārad
 
 شبِ صحبت غنیمت دان که بعد از روزگارِ ما
 
-**šabé** **sohbat** qanimat **Dān** ke **bed** az **Ruzgāré** mā
+Šabé **sohbat** qanimat dān ke **bed** az **Ruzgāré** mā
 
-***Šabé** **Sohbat** qanimat **dān,** ke **baʿd** az **Ruzegāré** mā*
+*Šabé **Sohbat** qanimat dān, ke **baʿd** az **Ruzegāré** mā*
 
-۱. شما «Šabé»، سامانه «šabé»: نویسهٔ بزرگ
-۲. شما «Sohbat»، سامانه «sohbat»: نویسهٔ بزرگ
-۳. شما «dān»، سامانه «Dān»: نویسهٔ بزرگ
-۴. شما «baˈd»، سامانه «bed»: خوانش
-۵. شما «Ruzegāré»، سامانه «Ruzgāré»: خوانش
+۱. شما «Sohbat»، سامانه «sohbat»: نویسهٔ بزرگ
+۲. شما «baˈd»، سامانه «bed»: خوانش
+۳. شما «Ruzegāré»، سامانه «Ruzgāré»: خوانش
 
 بسی گردش کُنَد گردون، بسی لیل و نهار آرد
 
-**basí** Gardeš **kond** Gardun, **basí** **lil** o **nahār** ārad
+**basí** Gardeš konad Gardun, **basí** **lil** o **nahār** ārad
 
-***basi** Gardeš **konad** Gardun, **basi** **Leyl** o **Nahār** ārad.*
+***basi** Gardeš konad Gardun, **basi** **Leyl** o **Nahār** ārad.*
 
 ۱. شما «basi»، سامانه «basí»: دستوری دیگر
-۲. شما «konad»، سامانه «kond»: خوانش
-۳. شما «basi»، سامانه «basí»: دستوری دیگر
-۴. شما «Leyl»، سامانه «lil»: خوانش
-۵. شما «Nahār»، سامانه «nahār»: نویسهٔ بزرگ
+۲. شما «basi»، سامانه «basí»: دستوری دیگر
+۳. شما «Leyl»، سامانه «lil»: خوانش
+۴. شما «Nahār»، سامانه «nahār»: نویسهٔ بزرگ
 
 بهارِ عمر خواه ای دل، وگرنه این چمن هر سال
 
-Bahāré **omr** **Xāh** ey Del, **vagarna** in Čaman har Sāl
+Bahāré **omr** **Xāh** ey Del, **vagarne** in Čaman har Sāl
 
 *Bahāré **Omr** **xāh,** ey Del! **Vagarne** in Čaman har Sāl*
 
 ۱. شما «Omr»، سامانه «omr»: نویسهٔ بزرگ
 ۲. شما «xāh»، سامانه «Xāh»: نویسهٔ بزرگ
-۳. شما «Vagarne»، سامانه «vagarna»: خوانش
+۳. شما «Vagarne»، سامانه «vagarne»: نویسهٔ بزرگ
 
 چو نسرین صد گل آرد بار و چون بلبل هِزار آرد
 
@@ -1055,11 +981,11 @@ Bahāré **omr** **Xāh** ey Del, **vagarna** in Čaman har Sāl
 
 این قافلهٔ عمر عجب می‌گذرد
 
-In **qāfeleé** **omr** ajab migozarad
+In **qāfeleyé** **omr** ajab migozarad
 
 *In **Qāfeleyé** **Omr** ajab migozarad!*
 
-۱. شما «Qāfeleyé»، سامانه «qāfeleé»: نویسهٔ بزرگ
+۱. شما «Qāfeleyé»، سامانه «qāfeleyé»: نویسهٔ بزرگ
 ۲. شما «Omr»، سامانه «omr»: نویسهٔ بزرگ
 
 دریاب دمی که با طرب می‌گذرد
@@ -1073,15 +999,13 @@ Daryāb **dami** ke bā **tarab** migozarad
 
 ساقی غم فردای حریفان چه خوری
 
-**sāqi** **qam** **fardāy** **harifān** če **Xori**
+Sāqi **qam** **fardāy** **harifān** če xori
 
-***Sāqi,** **Qamé** **Fardāyé** **Harifān** če **xori?***
+*Sāqi, **Qamé** **Fardāyé** **Harifān** če xori?*
 
-۱. شما «Sāqi»، سامانه «sāqi»: نویسهٔ بزرگ
-۲. شما «Qamé»، سامانه «qam»: کسرهٔ اضافه
-۳. شما «Fardāyé»، سامانه «fardāy»: کسرهٔ اضافه
-۴. شما «Harifān»، سامانه «harifān»: نویسهٔ بزرگ
-۵. شما «xori»، سامانه «Xori»: نویسهٔ بزرگ
+۱. شما «Qamé»، سامانه «qam»: کسرهٔ اضافه
+۲. شما «Fardāyé»، سامانه «fardāy»: کسرهٔ اضافه
+۳. شما «Harifān»، سامانه «harifān»: نویسهٔ بزرگ
 
 پیش آر پیاله را که شب می‌گذرد
 
@@ -1117,17 +1041,16 @@ Be **jehān** xorram **az** **ānam** ke **jehān** xorram **az** **ust**
 
 به غنیمت شمر ای دوست دم عیسی صبح
 
-**be** **qanimat** **Šamar** ey **dust** **Dom** **aisi** **sobh**
+Be **qanimat** **Šamar** ey **dust** **Dom** **aisi** **sobh**
 
-***Be** **Qanimat** **šomor,** ey **Dust,** **Damé** **Isāyé** **Sobh,***
+*Be **Qanimat** **šomor,** ey **Dust,** **Damé** **Isāyé** **Sobh,***
 
-۱. شما «Be»، سامانه «be»: نویسهٔ بزرگ
-۲. شما «Qanimat»، سامانه «qanimat»: نویسهٔ بزرگ
-۳. شما «šomor»، سامانه «Šamar»: خوانش
-۴. شما «Dust»، سامانه «dust»: نویسهٔ بزرگ
-۵. شما «Damé»، سامانه «Dom»: خوانش
-۶. شما «Isāyé»، سامانه «aisi»: خوانش
-۷. شما «Sobh»، سامانه «sobh»: نویسهٔ بزرگ
+۱. شما «Qanimat»، سامانه «qanimat»: نویسهٔ بزرگ
+۲. شما «šomor»، سامانه «Šamar»: خوانش
+۳. شما «Dust»، سامانه «dust»: نویسهٔ بزرگ
+۴. شما «Damé»، سامانه «Dom»: خوانش
+۵. شما «Isāyé»، سامانه «aisi»: خوانش
+۶. شما «Sobh»، سامانه «sobh»: نویسهٔ بزرگ
 
 تا دل مرده مگر زنده کنی کاین دم از اوست
 
@@ -1141,15 +1064,14 @@ tā **Del** morde magar zende koni kin **Dom** **az** **ust**
 
 به حلاوت بخورم زهر که شاهد ساقیست
 
-**be** **halāvat** **boxoram** Zahr ke **šāhed** **sāqist**
+Be **halāvat** **boxoram** Zahr ke **šāhed** **sāqist**
 
-***Be** **Halāvat** **bexoram** Zahr, ke **Šāhed** **Sāqist;***
+*Be **Halāvat** **bexoram** Zahr, ke **Šāhed** **Sāqist;***
 
-۱. شما «Be»، سامانه «be»: نویسهٔ بزرگ
-۲. شما «Halāvat»، سامانه «halāvat»: نویسهٔ بزرگ
-۳. شما «bexoram»، سامانه «boxoram»: خوانش
-۴. شما «Šāhed»، سامانه «šāhed»: نویسهٔ بزرگ
-۵. شما «Sāqist»، سامانه «sāqist»: نویسهٔ بزرگ
+۱. شما «Halāvat»، سامانه «halāvat»: نویسهٔ بزرگ
+۲. شما «bexoram»، سامانه «boxoram»: خوانش
+۳. شما «Šāhed»، سامانه «šāhed»: نویسهٔ بزرگ
+۴. شما «Sāqist»، سامانه «sāqist»: نویسهٔ بزرگ
 
 به ارادت ببرم درد که درمان هم از اوست
 
@@ -1162,33 +1084,31 @@ be **arādat** bebaram Dard ke Darmān ham **az** **ust**
 
 سعدیا گر بکند سیل فنا خانهٔ عمر
 
-**saadiyā** gar **bekonad** **sil** Fanā **Xāneé** **omr**
+**Saadiyā** gar **bekonad** **sil** Fanā Xāneyé **omr**
 
-***Sadiyā,** gar **bekanad** **Seylé** Fanā **Xāneyé** **Omr,***
+***Sadiyā,** gar **bekanad** **Seylé** Fanā Xāneyé **Omr,***
 
-۱. شما «Sadiyā»، سامانه «saadiyā»: خوانش
+۱. شما «Sadiyā»، سامانه «Saadiyā»: خوانش
 ۲. شما «bekanad»، سامانه «bekonad»: خوانش
 ۳. شما «Seylé»، سامانه «sil»: خوانش
-۴. شما «Xāneyé»، سامانه «Xāneé»: دستوری دیگر
-۵. شما «Omr»، سامانه «omr»: نویسهٔ بزرگ
+۴. شما «Omr»، سامانه «omr»: نویسهٔ بزرگ
 
 دل قوی دار که بنیاد بقا محکم از اوست
 
-Del **Qavi** **Dār** ke **Bonyād** **baqā** mohkam **az** **ust**
+Del **Qavi** dār ke **Bonyād** **baqā** mohkam **az** **ust**
 
-*Del **qavi** **dār,** ke **Bonyādé** **Baqā** mohkam **azust.***
+*Del **qavi** dār, ke **Bonyādé** **Baqā** mohkam **azust.***
 
 ۱. شما «qavi»، سامانه «Qavi»: نویسهٔ بزرگ
-۲. شما «dār»، سامانه «Dār»: نویسهٔ بزرگ
-۳. شما «Bonyādé»، سامانه «Bonyād»: کسرهٔ اضافه
-۴. شما «Baqā»، سامانه «baqā»: نویسهٔ بزرگ
-۵. شما «azust»، سامانه «az ust»: پیوسته یا جدا
+۲. شما «Bonyādé»، سامانه «Bonyād»: کسرهٔ اضافه
+۳. شما «Baqā»، سامانه «baqā»: نویسهٔ بزرگ
+۴. شما «azust»، سامانه «az ust»: پیوسته یا جدا
 
 ## سعدی، گلستان، دیباچه: نثر آمیخته با شعر (سدهٔ هفتم)
 
 منّت خدای را عزّ و جل که طاعتش موجب قربت است و به شکر اندرش مزید نعمت. هر نفسی که فرو می‌رود مُمِدّ حیات است و چون بر می‌آید مُفَرّح ذات. پس در هر نفسی دو نعمت موجود است و بر هر نعمتی شکری واجب.
 
-**Manat**^۱^ **xodāirā**^۲^ **az**^۳^ va Jal ke **tāatš**^۴^ **mowjeb**^۵^ **qorbat**^۶^ ast va be Šokor **andaraš**^۷^ mazid **neamat.**^۸^ Har **nafasi**^۹^ ke **forumiravad**^۱۰^ **mamad**^۱۱^ **Hiyāt**^۱۲^ ast va čun **barmiāid**^۱۳^ **moforah**^۱۴^ zāt. **Pas**^۱۵^ dar har **nafasi**^۱۶^ do **neamat**^۱۷^ **mavjud**^۱۸^ ast va bar har **neamati**^۱۹^ **Šakari**^۲۰^ vājeb.
+**Manat**^۱^ **xodāirā**^۲^ **az**^۳^ va Jal ke **tāatš**^۴^ **mowjeb**^۵^ **qorbat**^۶^ ast va be Šokor **andaraš**^۷^ mazid **neamat.**^۸^ Har **nafasí**^۹^ ke **forumiravad**^۱۰^ **mamad**^۱۱^ **Hiyāt**^۱۲^ ast va čun **barmiāid**^۱۳^ **moforah**^۱۴^ zāt. **Pas**^۱۵^ dar har **nafasí**^۱۶^ do **neamat**^۱۷^ **mavjud**^۱۸^ ast va bar har **neamati**^۱۹^ **Šakari**^۲۰^ vājeb.
 
 ۱. «منّت» ← «Manat»: خوانش نامطمئن (۱۸٪)، شاید «manat»، «mant»
 ۲. «خدای» ← «xodāirā»: خوانش نامطمئن (۵۰٪)، شاید «xodāy»
@@ -1198,14 +1118,14 @@ Del **Qavi** **Dār** ke **Bonyād** **baqā** mohkam **az** **ust**
 ۶. «قربت» ← «qorbat»: خوانش نامطمئن (۵۴٪)، شاید «qorabat»، «qorbet»
 ۷. «اندرش» ← «andaraš»: خوانش نامطمئن (۳۶٪)، شاید «andaroš»، «andarš»
 ۸. «نعمت» ← «neamat»: دستور ۳: «ع» یا «ء» در میان یا پایان واژه، اما خوانش «ˈ» ندارد (کاربن)
-۹. «نفسی» ← «nafasi»: خوانش نامطمئن (۷۰٪)، شاید «nafsi»
+۹. «نفسی» ← «nafasí»: خوانش نامطمئن (۷۰٪)، شاید «nafsi»
 ۱۰. «می‌رود» ← «forumiravad»: خوانش نامطمئن (۳۷٪)، شاید «mirovad»، «mirud»؛ دستور ۴: پیشواژهٔ کارواژه است یا پیش‌واژه؟
 ۱۱. «مُمِدّ» ← «mamad»: خوانش نامطمئن (۰٪)
 ۱۲. «حیات» ← «Hiyāt»: خوانش نامطمئن (۳۶٪)، شاید «hyāt»، «hiyāt»
 ۱۳. «می‌آید» ← «barmiāid»: خوانش نامطمئن (۴۷٪)، شاید «meiāid»، «myāid»؛ دستور ۴: پیشواژهٔ کارواژه است یا پیش‌واژه؟
 ۱۴. «مُفَرّح» ← «moforah»: خوانش نامطمئن (۰٪)، شاید «mofarah»، «mofarh»
 ۱۵. «پس» ← «Pas»: دستور ۱۳: نام است یا پیش‌واژه با é؟
-۱۶. «نفسی» ← «nafasi»: خوانش نامطمئن (۷۰٪)، شاید «nafsi»
+۱۶. «نفسی» ← «nafasí»: خوانش نامطمئن (۷۰٪)، شاید «nafsi»
 ۱۷. «نعمت» ← «neamat»: دستور ۳: «ع» یا «ء» در میان یا پایان واژه، اما خوانش «ˈ» ندارد (کاربن)
 ۱۸. «موجود» ← «mavjud»: خوانش نامطمئن (۲۵٪)، شاید «mawjud»، «movjud»
 ۱۹. «نعمتی» ← «neamati»: دستور ۳: «ع» یا «ء» در میان یا پایان واژه، اما خوانش «ˈ» ندارد (کاربن)
@@ -1213,7 +1133,7 @@ Del **Qavi** **Dār** ke **Bonyād** **baqā** mohkam **az** **ust**
 
 از دست و زبان که بر آید
 
-az Dast o **Zabān**^۱^ ke bar āid
+Az Dast o **Zabān**^۱^ ke bar āid
 
 ۱. «زبان» ← «Zabān»: خوانش نامطمئن (۴۵٪)، شاید «Zobān»، «zabān»
 
@@ -1226,7 +1146,7 @@ kaz **ohdehé**^۱^ **Šakreš**^۲^ be dar āid?
 
 باران رحمت بی‌حسابش همه را رسیده و خوان نعمت بی‌دریغش همه جا کشیده. پردهٔ ناموس بندگان به گناه فاحش نَدرد و وظیفهٔ روزی به خطای مُنکَر، نَبُرد.
 
-Bārān **rahmat**^۱^ **bihesābaš**^۲^ hamerā reside va **Xān**^۳^ **neamat**^۴^ **bidariqaš**^۵^ hame Jā kešide. Pardeé nāmus Bandegān be Gonāh **fāheš**^۶^ **nadarad**^۷^ va vazifeé ruzí be **xetāy**^۸^ **mankar,**^۹^ **Nabard.**^۱۰^
+Bārān **rahmat**^۱^ **bihesābaš**^۲^ hamerā reside va **Xān**^۳^ **neamat**^۴^ **bidariqaš**^۵^ hame Jā kešide. Pardeyé nāmus Bandegān be Gonāh **fāheš**^۶^ **nadarad**^۷^ va vazifeyé ruzí be **xetāy**^۸^ **mankar,**^۹^ **naborad.**^۱۰^
 
 ۱. «رحمت» ← «rahmat»: خوانش نامطمئن (۵۲٪)، شاید «rahamat»، «rahemat»
 ۲. «بی‌حسابش» ← «bihesābaš»: خوانش نامطمئن (۳۶٪)، شاید «bihesābš»، «bihesābeš»
@@ -1237,23 +1157,22 @@ Bārān **rahmat**^۱^ **bihesābaš**^۲^ hamerā reside va **Xān**^۳^ **neam
 ۷. «نَدرد» ← «nadarad»: خوانش نامطمئن (۴۷٪)، شاید «nadard»، «nadrd»
 ۸. «خطای» ← «xetāy»: خوانش نامطمئن (۳۶٪)، شاید «xatāy»، «xatāi»
 ۹. «مُنکَر» ← «mankar»: خوانش نامطمئن (۰٪)، شاید «monkar»
-۱۰. «نَبُرد» ← «Nabard»: خوانش نامطمئن (۰٪)، شاید «nabord»، «naborad»
+۱۰. «نَبُرد» ← «naborad»: خوانش نامطمئن (۵۰٪)، شاید «nabord»
 
 ای کریمی که از خزانهٔ غیب
 
-**ey**^۱^ Karimi ke az xazāneé **qeib**^۲^
+**Ey**^۱^ Karimi ke az xazāneyé **qeib**^۲^
 
-۱. «ای» ← «ey»: دستور ۱۲: «ای» ندایی: دستور ۱۲ «Eydust» پیوسته می‌نویسد، نمونه‌های دستور ۲۴ «ey Del» جدا
+۱. «ای» ← «Ey»: دستور ۱۲: «ای» ندایی: دستور ۱۲ «Eydust» پیوسته می‌نویسد، نمونه‌های دستور ۲۴ «ey Del» جدا
 ۲. «غیب» ← «qeib»: خوانش نامطمئن (۵۲٪)، شاید «qaib»، «qeyb»
 
 گبر و ترسا وظیفه‌خور داری
 
-**Gabar**^۱^ o **Tarsā**^۲^ **vazifexr**^۳^ **Dāri**^۴^
+**Gabar**^۱^ o **Tarsā**^۲^ **vazifexr**^۳^ dāri
 
 ۱. «گبر» ← «Gabar»: خوانش نامطمئن (۲۷٪)، شاید «Gabr»، «gabr»
 ۲. «ترسا» ← «Tarsā»: خوانش نامطمئن (۳۶٪)، شاید «tarsā»، «tarsaā»
 ۳. «وظیفه‌خور» ← «vazifexr»: خوانش نامطمئن (۷۰٪)، شاید «vazifexor»
-۴. «داری» ← «Dāri»: دستور ۱۸: ی نکره یا یگانگی (í)، یا ی برنام‌ساز (i)؟
 
 دوستان را کجا کنی محروم
 
@@ -1263,9 +1182,8 @@ Dustānrā kojā **koni**^۱^ mahrum
 
 تو که با دشمن این نظر داری؟
 
-to ke bā Došman in nazar **Dāri?**^۱^
+to ke bā Došman in nazar dāri?
 
-۱. «داری» ← «Dāri»: دستور ۱۸: ی نکره یا یگانگی (í)، یا ی برنام‌ساز (i)؟
 
 ## حافظ، غزل ۲۵۵: غزل کلاسیک (پنج بیت)
 
@@ -1279,17 +1197,16 @@ to ke bā Došman in nazar **Dāri?**^۱^
 
 کلبهٔ احزان شَوَد روزی گلستان، غم مخور
 
-Kolbeé **ahzān**^۱^ **Ševed**^۲^ ruzí Golestān, qam **maxor**^۳^
+Kolbeyé **ahzān**^۱^ šavad ruzí Golestān, qam **maxor**^۲^
 
 ۱. «احزان» ← «ahzān»: خوانش نامطمئن (۳۲٪)، شاید «ehzān»، «ahazān»
-۲. «شَوَد» ← «Ševed»: خوانش نامطمئن (۰٪)، شاید «šavad»، «šuyad»
-۳. «مخور» ← «maxor»: خوانش نامطمئن (۵۲٪)، شاید «moxor»، «maxr»
+۲. «مخور» ← «maxor»: خوانش نامطمئن (۵۲٪)، شاید «moxor»، «maxr»
 
 ای دل غمدیده، حالت بِه شود، دل بَد مکن
 
-**ey**^۱^ Del qamdide, hālat be **Ševed,**^۲^ Del bad **mokon**^۳^
+**Ey**^۱^ Del qamdide, hālat be **Ševed,**^۲^ Del bad **mokon**^۳^
 
-۱. «ای» ← «ey»: دستور ۱۲: «ای» ندایی: دستور ۱۲ «Eydust» پیوسته می‌نویسد، نمونه‌های دستور ۲۴ «ey Del» جدا
+۱. «ای» ← «Ey»: دستور ۱۲: «ای» ندایی: دستور ۱۲ «Eydust» پیوسته می‌نویسد، نمونه‌های دستور ۲۴ «ey Del» جدا
 ۲. «شود» ← «Ševed»: خوانش نامطمئن (۱۹٪)، شاید «šavad»، «šovad»
 ۳. «مکن» ← «mokon»: خوانش نامطمئن (۱۸٪)، شاید «makon»، «mekon»
 
@@ -1305,7 +1222,7 @@ Kolbeé **ahzān**^۱^ **Ševed**^۲^ ruzí Golestān, qam **maxor**^۳^
 
 گر بهارِ عمر باشد باز بر تختِ چمن
 
-gar **Bahāré**^۱^ omr bāšad **Bāz**^۲^ bar **Taxté**^۳^ Čaman
+Gar **Bahāré**^۱^ omr bāšad **Bāz**^۲^ bar **Taxté**^۳^ Čaman
 
 ۱. «بهارِ» ← «Bahāré»: خوانش نامطمئن (۴۵٪)، شاید «Behār»
 ۲. «باز» ← «Bāz»: خوانش نامطمئن (۳۰٪)، شاید «bāz»، «bāze»
@@ -1323,9 +1240,9 @@ gar **Bahāré**^۱^ omr bāšad **Bāz**^۲^ bar **Taxté**^۳^ Čaman
 
 دورِ گردون گر دو روزی بر مرادِ ما نرفت
 
-**duré**^۱^ Gardun gar do ruzí bar **Merādé**^۲^ mā **naraft**^۳^
+**Duré**^۱^ Gardun gar do ruzí bar **Merādé**^۲^ mā **naraft**^۳^
 
-۱. «دورِ» ← «duré»: خوانش نامطمئن (۴۰٪)
+۱. «دورِ» ← «Duré»: خوانش نامطمئن (۴۰٪)
 ۲. «مرادِ» ← «Merādé»: خوانش نامطمئن (۱۹٪)
 ۳. «نرفت» ← «naraft»: خوانش نامطمئن (۳۴٪)، شاید «naroft»، «neraft»
 
@@ -1340,26 +1257,24 @@ gar **Bahāré**^۱^ omr bāšad **Bāz**^۲^ bar **Taxté**^۳^ Čaman
 
 هان مَشو نومید چون واقِف نِه‌ای از سِرِّ غیب
 
-hān **mošu**^۱^ **navmid**^۲^ čun vāqef **nahāy**^۳^ az **Sar**^۴^ **qeib**^۵^
+Hān **mošu**^۱^ **navmid**^۲^ čun vāqef nei az **Sar**^۳^ **qeib**^۴^
 
 ۱. «مَشو» ← «mošu»: خوانش نامطمئن (۰٪)، شاید «mašu»، «mašw»
 ۲. «نومید» ← «navmid»: خوانش نامطمئن (۴۵٪)، شاید «nowmid»
-۳. «نِه‌ای» ← «nahāy»: خوانش نامطمئن (۰٪)، شاید «nehāy»، «nehāi»
-۴. «سِرِّ» ← «Sar»: خوانش نامطمئن (۰٪)، شاید «Sor»؛ دستور ۱۳: نام است یا پیش‌واژه با é؟
-۵. «غیب» ← «qeib»: خوانش نامطمئن (۵۲٪)، شاید «qaib»، «qeyb»
+۳. «سِرِّ» ← «Sar»: خوانش نامطمئن (۰٪)، شاید «Sor»؛ دستور ۱۳: نام است یا پیش‌واژه با é؟
+۴. «غیب» ← «qeib»: خوانش نامطمئن (۵۲٪)، شاید «qaib»، «qeyb»
 
 باشد اندر پرده بازی‌هایِ پنهان غم مخور
 
-bāšad andar Parde **Bāzihāyé**^۱^ penhān qam **maxor**^۲^
+bāšad andar Parde Bāzihāyé penhān qam **maxor**^۱^
 
-۱. «بازی‌هایِ» ← «Bāzihāyé»: خوانش نامطمئن (۵۸٪)، شاید «bāzihāy»، «bāzyehāy»
-۲. «مخور» ← «maxor»: خوانش نامطمئن (۵۲٪)، شاید «moxor»، «maxr»
+۱. «مخور» ← «maxor»: خوانش نامطمئن (۵۲٪)، شاید «moxor»، «maxr»
 
 ## بیهقی، تاریخ بیهقی، بر دار کردن حسنک: نثر تاریخی (سدهٔ پنجم)
 
 چون حسنک را از بست بهرات آوردند، بو سهل زوزنی او را به علی رایض‌ چاکر خویش سپرد، و رسید بدو از انواع استخفاف‌ آنچه رسید، که چون بازجستی‌ نبود کار و حال او را، انتقامها و تشفّیها رفت. و بدان سبب مردمان زبان بر بو سهل دراز کردند که زده و افتاده را توان زد، مرد آن مرد است که گفته‌اند: العفو عند القدرة بکار تواند آورد. قال اللّه عزّذکره- و قوله الحقّ‌ - الکاظمین الغیظ و العافین عن النّاس و اللّه یحبّ المحسنین‌ .
 
-Čun **hasankrā**^۱^ az **Bast**^۲^ **Bahrāt**^۳^ āvardand, Bu **sahl**^۴^ **Zuzeni**^۵^ urā be **oli**^۶^ rāiz **Čāker**^۷^ **Xiš**^۸^ **separd,**^۹^ va resid **bedow**^۱۰^ az **anvāe**^۱۱^ **ostxfāf**^۱۲^ ānče resid, ke čun **Bāzjosti**^۱۳^ **Nabud**^۱۴^ Kār va hāl urā, enteqāmehā va **tašfyehā**^۱۵^ **Raft.**^۱۶^ Va **bedān**^۱۷^ **sabab**^۱۸^ Mardomān **Zabān**^۱۹^ bar Bu **sahl**^۲۰^ **darāz**^۲۱^ kardand ke zade va oftāderā **Tavān**^۲۲^ zad, mord ān **mord**^۲۳^ ast ke gofteand: **aleafu**^۲۴^ **and**^۲۵^ **alqadre**^۲۶^ bekār tavānad **Āvard.**^۲۷^ Qāl **alle**^۲۸^ **azzkre-**^۲۹^ va **qoule**^۳۰^ **alhq**^۳۱^ - **alakāzamin**^۳۲^ **olloqiza**^۳۳^ va **aleaāfin**^۳۴^ **an**^۳۵^ **alanās**^۳۶^ va **alle**^۳۷^ **ihb**^۳۸^ **almhsanin**^۳۹^ .
+Čun **hasankrā**^۱^ az **Bast**^۲^ **Bahrāt**^۳^ āvardand, Bu **sahl**^۴^ **Zuzeni**^۵^ urā be **oli**^۶^ rāiz **Čāker**^۷^ xiš **separd,**^۸^ va resid **bedow**^۹^ az **anvāe**^۱۰^ **ostxfāf**^۱۱^ ānče resid, ke čun **Bāzjosti**^۱۲^ **Nabud**^۱۳^ Kār va hāl urā, enteqāmehā va **tašfyehā**^۱۴^ **raft.**^۱۵^ Va **bedān**^۱۶^ **sabab**^۱۷^ Mardomān **Zabān**^۱۸^ bar Bu **sahl**^۱۹^ **darāz**^۲۰^ kardand ke zade va oftāderā **Tavān**^۲۱^ zad, mord ān **mord**^۲۲^ ast ke gofteand: **aleafu**^۲۳^ **and**^۲۴^ **alqadre**^۲۵^ bekār tavānad **āvard.**^۲۶^ Qāl **alle**^۲۷^ **azzkre-**^۲۸^ va **qoule**^۲۹^ **alhq**^۳۰^ - **alakāzamin**^۳۱^ **olloqiza**^۳۲^ va **aleaāfin**^۳۳^ **an**^۳۴^ **alanās**^۳۵^ va **alle**^۳۶^ **ihb**^۳۷^ **almhsanin**^۳۸^ .
 
 ۱. «حسنک» ← «hasankrā»: خوانش نامطمئن (۲۲٪)، شاید «hosank»، «hasnk»
 ۲. «بست» ← «Bast»: خوانش نامطمئن (۳۴٪)، شاید «Bosat»، «Basoyat»
@@ -1368,38 +1283,37 @@ bāšad andar Parde **Bāzihāyé**^۱^ penhān qam **maxor**^۲^
 ۵. «زوزنی» ← «Zuzeni»: خوانش نامطمئن (۳۶٪)، شاید «zuzani»، «zvezani»؛ دستور ۱۸: ی نکره یا یگانگی (í)، یا ی برنام‌ساز (i)؟
 ۶. «علی» ← «oli»: خوانش نامطمئن (۰٪)
 ۷. «چاکر» ← «Čāker»: خوانش نامطمئن (۶۰٪)
-۸. «خویش» ← «Xiš»: خوانش نامطمئن (۱۳٪)، شاید «xiš»، «Xoyaš»
-۹. «سپرد» ← «separd»: خوانش نامطمئن (۴۸٪)، شاید «seporad»، «separad»
-۱۰. «بدو» ← «bedow»: خوانش نامطمئن (۵۱٪)، شاید «bedu»
-۱۱. «انواع» ← «anvāe»: خوانش نامطمئن (۲۵٪)، شاید «anv»، «anvā»؛ دستور ۳: «ع» یا «ء» در میان یا پایان واژه، اما خوانش «ˈ» ندارد (کاربن)
-۱۲. «استخفاف» ← «ostxfāf»: خوانش نامطمئن (۲۸٪)، شاید «ostoxfāf»، «ostxofāf»
-۱۳. «بازجستی» ← «Bāzjosti»: خوانش نامطمئن (۳۶٪)، شاید «bāzjasti»، «bāzjosti»؛ دستور ۱۸: ی نکره یا یگانگی (í)، یا ی برنام‌ساز (i)؟
-۱۴. «نبود» ← «Nabud»: خوانش نامطمئن (۱۶٪)، شاید «nabud»، «nabavad»
-۱۵. «تشفّیها» ← «tašfyehā»: خوانش نامطمئن (۲۷٪)، شاید «tešfyehā»، «tašfihā»
-۱۶. «رفت» ← «Raft»: خوانش نامطمئن (۱۲٪)، شاید «Rafat»
-۱۷. «بدان» ← «bedān»: خوانش نامطمئن (۵۸٪)، شاید «Bodān»، «badān»
-۱۸. «سبب» ← «sabab»: خوانش نامطمئن (۶۰٪)، شاید «sabb»
-۱۹. «زبان» ← «Zabān»: خوانش نامطمئن (۴۵٪)، شاید «Zobān»، «zabān»
-۲۰. «سهل» ← «sahl»: خوانش نامطمئن (۳۳٪)، شاید «sal»، «sehl»
-۲۱. «دراز» ← «darāz»: خوانش نامطمئن (۳۰٪)، شاید «derāz»
-۲۲. «توان» ← «Tavān»: خوانش نامطمئن (۳۶٪)، شاید «toyān»
-۲۳. «مرد» ← «mord»: خوانش نامطمئن (۶۲٪)، شاید «Mard»، «marad»
-۲۴. «العفو» ← «aleafu»: خوانش نامطمئن (۱۵٪)، شاید «alefu»، «aleafv»؛ دستور ۳: «ع» یا «ء» در میان یا پایان واژه، اما خوانش «ˈ» ندارد (کاربن)
-۲۵. «عند» ← «and»: خوانش نامطمئن (۵۸٪)، شاید «end»، «ond»
-۲۶. «القدرة» ← «alqadre»: خوانش نامطمئن (۱۲٪)، شاید «aleqadre»، «aloqadre»
-۲۷. «آورد» ← «Āvard»: خوانش نامطمئن (۲٪)، شاید «Āverd»، «āvard»
-۲۸. «اللّه» ← «alle»: خوانش نامطمئن (۲۸٪)، شاید «alleh»، «olle»
-۲۹. «عزّذکره» ← «azzkre»: خوانش نامطمئن (۱۷٪)، شاید «azzkkere»، «azazkre»
-۳۰. «قوله» ← «qoule»: خوانش نامطمئن (۱۴٪)، شاید «qaule»، «qavle»
-۳۱. «الحقّ» ← «alhq»: خوانش نامطمئن (۱۲٪)، شاید «alhaq»، «alehq»
-۳۲. «الکاظمین» ← «alakāzamin»: خوانش نامطمئن (۱۳٪)، شاید «alakāzmin»، «alkāzamin»
-۳۳. «الغیظ» ← «olloqiza»: خوانش نامطمئن (۸٪)، شاید «alloqiza»، «alqiza»
-۳۴. «العافین» ← «aleaāfin»: خوانش نامطمئن (۴۲٪)، شاید «oleaāfin»، «alaaāfin»؛ دستور ۳: «ع» یا «ء» در میان یا پایان واژه، اما خوانش «ˈ» ندارد (کاربن)
-۳۵. «عن» ← «an»: خوانش نامطمئن (۴۶٪)، شاید «en»، «on»
-۳۶. «النّاس» ← «alanās»: خوانش نامطمئن (۵۷٪)، شاید «alnās»، «olanās»
-۳۷. «اللّه» ← «alle»: خوانش نامطمئن (۲۸٪)، شاید «alleh»، «olle»
-۳۸. «یحبّ» ← «ihb»: خوانش نامطمئن (۳۵٪)، شاید «ihab»، «iheb»
-۳۹. «المحسنین» ← «almhsanin»: خوانش نامطمئن (۹٪)، شاید «alamhsanin»، «almhsnin»
+۸. «سپرد» ← «separd»: خوانش نامطمئن (۴۸٪)، شاید «seporad»، «separad»
+۹. «بدو» ← «bedow»: خوانش نامطمئن (۵۱٪)، شاید «bedu»
+۱۰. «انواع» ← «anvāe»: خوانش نامطمئن (۲۵٪)، شاید «anv»، «anvā»؛ دستور ۳: «ع» یا «ء» در میان یا پایان واژه، اما خوانش «ˈ» ندارد (کاربن)
+۱۱. «استخفاف» ← «ostxfāf»: خوانش نامطمئن (۲۸٪)، شاید «ostoxfāf»، «ostxofāf»
+۱۲. «بازجستی» ← «Bāzjosti»: خوانش نامطمئن (۳۶٪)، شاید «bāzjasti»، «bāzjosti»؛ دستور ۱۸: ی نکره یا یگانگی (í)، یا ی برنام‌ساز (i)؟
+۱۳. «نبود» ← «Nabud»: خوانش نامطمئن (۱۶٪)، شاید «nabud»، «nabavad»
+۱۴. «تشفّیها» ← «tašfyehā»: خوانش نامطمئن (۲۷٪)، شاید «tešfyehā»، «tašfihā»
+۱۵. «رفت» ← «raft»: خوانش نامطمئن (۱۲٪)، شاید «Raft»، «Rafat»
+۱۶. «بدان» ← «bedān»: خوانش نامطمئن (۵۸٪)، شاید «Bodān»، «badān»
+۱۷. «سبب» ← «sabab»: خوانش نامطمئن (۶۰٪)، شاید «sabb»
+۱۸. «زبان» ← «Zabān»: خوانش نامطمئن (۴۵٪)، شاید «Zobān»، «zabān»
+۱۹. «سهل» ← «sahl»: خوانش نامطمئن (۳۳٪)، شاید «sal»، «sehl»
+۲۰. «دراز» ← «darāz»: خوانش نامطمئن (۳۰٪)، شاید «derāz»
+۲۱. «توان» ← «Tavān»: خوانش نامطمئن (۳۶٪)، شاید «toyān»
+۲۲. «مرد» ← «mord»: خوانش نامطمئن (۶۲٪)، شاید «Mard»، «marad»
+۲۳. «العفو» ← «aleafu»: خوانش نامطمئن (۱۵٪)، شاید «alefu»، «aleafv»؛ دستور ۳: «ع» یا «ء» در میان یا پایان واژه، اما خوانش «ˈ» ندارد (کاربن)
+۲۴. «عند» ← «and»: خوانش نامطمئن (۵۸٪)، شاید «end»، «ond»
+۲۵. «القدرة» ← «alqadre»: خوانش نامطمئن (۱۲٪)، شاید «aleqadre»، «aloqadre»
+۲۶. «آورد» ← «āvard»: خوانش نامطمئن (۲٪)، شاید «Āvard»، «Āverd»
+۲۷. «اللّه» ← «alle»: خوانش نامطمئن (۲۸٪)، شاید «alleh»، «olle»
+۲۸. «عزّذکره» ← «azzkre»: خوانش نامطمئن (۱۷٪)، شاید «azzkkere»، «azazkre»
+۲۹. «قوله» ← «qoule»: خوانش نامطمئن (۱۴٪)، شاید «qaule»، «qavle»
+۳۰. «الحقّ» ← «alhq»: خوانش نامطمئن (۱۲٪)، شاید «alhaq»، «alehq»
+۳۱. «الکاظمین» ← «alakāzamin»: خوانش نامطمئن (۱۳٪)، شاید «alakāzmin»، «alkāzamin»
+۳۲. «الغیظ» ← «olloqiza»: خوانش نامطمئن (۸٪)، شاید «alloqiza»، «alqiza»
+۳۳. «العافین» ← «aleaāfin»: خوانش نامطمئن (۴۲٪)، شاید «oleaāfin»، «alaaāfin»؛ دستور ۳: «ع» یا «ء» در میان یا پایان واژه، اما خوانش «ˈ» ندارد (کاربن)
+۳۴. «عن» ← «an»: خوانش نامطمئن (۴۶٪)، شاید «en»، «on»
+۳۵. «النّاس» ← «alanās»: خوانش نامطمئن (۵۷٪)، شاید «alnās»، «olanās»
+۳۶. «اللّه» ← «alle»: خوانش نامطمئن (۲۸٪)، شاید «alleh»، «olle»
+۳۷. «یحبّ» ← «ihb»: خوانش نامطمئن (۳۵٪)، شاید «ihab»، «iheb»
+۳۸. «المحسنین» ← «almhsanin»: خوانش نامطمئن (۹٪)، شاید «alamhsanin»، «almhsnin»
 
 ## ایرج میرزا، قلب مادر: شعر سدهٔ بیستم، با زبانی نزدیک به گفتار امروز
 
@@ -1412,14 +1326,14 @@ Dād **maašuqe**^۱^ be **aāšeq**^۲^ Peyqām
 
 که کند مادر تو با من جنگ
 
-ke **konad**^۱^ **Mādar**^۲^ to bā man Jong
+ke **konad**^۱^ **Mādaré**^۲^ to bā man Jong
 
 ۱. «کند» ← «konad»: خوانش نامطمئن (۳۲٪)، شاید «kanad»، «kond»
-۲. «مادر» ← «Mādar»: خوانش نامطمئن (۴۵٪)، شاید «Māder»
+۲. «مادر» ← «Mādaré»: خوانش نامطمئن (۴۵٪)، شاید «Māder»
 
 هر کجا بیندم از دور کند
 
-har kojā bindom az **dur**^۱^ **kond**^۲^
+Har kojā bindom az **dur**^۱^ **kond**^۲^
 
 ۱. «دور» ← «dur»: خوانش نامطمئن (۴۰٪)
 ۲. «کند» ← «kond»: خوانش نامطمئن (۲۶٪)، شاید «konad»، «kanad»
@@ -1432,7 +1346,7 @@ har kojā bindom az **dur**^۱^ **kond**^۲^
 
 با نگاه غضب آلود زند
 
-bā Negāh qazab ālud **zanad**^۱^
+Bā Negāh qazab ālud **zanad**^۱^
 
 ۱. «زند» ← «zanad»: خوانش نامطمئن (۱۵٪)، شاید «Zand»، «Zend»
 
@@ -1443,7 +1357,7 @@ bar Del nāzok man Tir Xadang
 
 از در خانه مرا طرد کند
 
-az dar Xāne marā tard **kond**^۱^
+Az dar Xāne marā tard **kond**^۱^
 
 ۱. «کند» ← «kond»: خوانش نامطمئن (۳۲٪)، شاید «konad»، «kanad»
 
@@ -1462,27 +1376,27 @@ hamčo Sang az dahan Qalmāsang
 
 شهد در کام من و توست شَرَنگ
 
-**šahd**^۱^ dar Kām man o **tost**^۲^ Šarang
+**šahd**^۱^ dar Kāmé man o **tost**^۲^ Šarang
 
 ۱. «شهد» ← «šahd»: خوانش نامطمئن (۵۹٪)، شاید «šad»
 ۲. «توست» ← «tost»: خوانش نامطمئن (۱۸٪)، شاید «tust»، «Tusat»
 
 نشوم یک‌دل و یک‌رنگ تو را
 
-**našavam**^۱^ yekdel o yekrang torā
+**Našavam**^۱^ yekdel o yekrang torā
 
-۱. «نشوم» ← «našavam»: خوانش نامطمئن (۳۰٪)، شاید «našovam»، «našuyam»
+۱. «نشوم» ← «Našavam»: خوانش نامطمئن (۳۰٪)، شاید «našovam»، «našuyam»
 
 تا نسازی دل او از خون رنگ
 
-tā **nasāzi**^۱^ Del u az **Xon**^۲^ Rang
+tā **nasāzi**^۱^ Delé u az **Xon**^۲^ Rang
 
 ۱. «نسازی» ← «nasāzi»: خوانش نامطمئن (۶۴٪)، شاید «nesāzi»، «nassāzi»
 ۲. «خون» ← «Xon»: خوانش نامطمئن (۴۸٪)، شاید «Xun»
 
 گر تو خواهی به وصالم برسی
 
-gar to xāhi be **vasālam**^۱^ **Barsi**^۲^
+Gar to xāhi be **vasālam**^۱^ **Barsi**^۲^
 
 ۱. «وصالم» ← «vasālam»: خوانش نامطمئن (۳۴٪)، شاید «vasālem»، «vesālam»
 ۲. «برسی» ← «Barsi»: خوانش نامطمئن (۶۰٪)، شاید «beresi»، «Borsi»؛ دستور ۱۸: ی نکره یا یگانگی (í)، یا ی برنام‌ساز (i)؟
@@ -1496,15 +1410,14 @@ gar to xāhi be **vasālam**^۱^ **Barsi**^۲^
 
 رَوی و سینهٔ تنگش بدری
 
-**Ruy**^۱^ o Sineé **tangaš**^۲^ **Badri**^۳^
+Ravi o Sineyé **tangaš**^۱^ **Badri**^۲^
 
-۱. «رَوی» ← «Ruy»: خوانش نامطمئن (۰٪)، شاید «ravi»؛ دستور ۱۳: نام است یا پیش‌واژه با é؟
-۲. «تنگش» ← «tangaš»: خوانش نامطمئن (۱۲٪)، شاید «Tengaš»، «Tongaš»
-۳. «بدری» ← «Badri»: دستور ۱۸: ی نکره یا یگانگی (í)، یا ی برنام‌ساز (i)؟
+۱. «تنگش» ← «tangaš»: خوانش نامطمئن (۱۲٪)، شاید «Tengaš»، «Tongaš»
+۲. «بدری» ← «Badri»: دستور ۱۸: ی نکره یا یگانگی (í)، یا ی برنام‌ساز (i)؟
 
 دل برون آری از آن سینۀ تنگ
 
-Del **Borun**^۱^ āri az **ān**^۲^ Sineé **Tong**^۳^
+Del **Borun**^۱^ āri az **ān**^۲^ Sineyé **Tong**^۳^
 
 ۱. «برون» ← «Borun»: خوانش نامطمئن (۴۵٪)، شاید «borun»، «barun»
 ۲. «آن» ← «ān»: دستور ۱۱: جانام تنها یا همراه نام؟ با بزرگیِ نویسهٔ واژهٔ پسین سنجیده شد
@@ -1512,20 +1425,4 @@ Del **Borun**^۱^ āri az **ān**^۲^ Sineé **Tong**^۳^
 
 ## پرسش‌ها
 
-۱. شمارهٔ ۳ دو بار آمده است (ع و ء، و نویسهٔ بزرگ). در این فایل دومی «۳ (دومین)» نامیده شده است. کدام شمارهٔ تازه را می‌گیرد؟
-
-۲. دستور ۲۴ برای درنگ‌نشان (ویرگول) به «دستور ۱۷» برمی‌گردد؛ در نسخهٔ ۱ درنگ‌نشان دستور ۱۹ است. آیا ۱۹ منظور است؟
-
-۳. «ای» ندایی: دستور ۱۲ «Eydust» را پیوسته می‌نویسد، نمونه‌های دستور ۲۴ «ey Del» و «ey Dust» را جدا. کدام درست است؟
-
-۴. اضافه پس از «ه» پایانی: دستورهای ۸، ۱۷ و ۲۰ «Xāneé» می‌نویسند، دستورهای ۲۳ و ۲۴ «Xāneyé». سامانه اکنون «Xāneé» می‌نویسد. کدام درست است؟
-
-۵. جمله‌های عربی در متن فارسی (آیه، حدیث، مَثَل؛ نمونه در متن بیهقی): نسخهٔ ۱ دستوری برایشان ندارد و سامانه آن‌ها را چون واژهٔ فارسی می‌خواند. چگونه نوشته شوند؟
-
-۶. «به» با جانام: در دستور ۱۸ «Be man begu» جدا آمده است، در دستور ۱۹ «beman dāde budi» و «bešomā goft» پیوسته، و دستور ۱۱ «به» را به جانام می‌پیوندد. کدام درست است؟
-
-۷. «az in Ruy»: در فهرست دستور ۲۳ «azinruy» پیوسته آمده است، اما دستور ۲۱ و نمونهٔ «U bimār bud, az in Ruy dar Xāne mānd.» آن را جدا می‌نویسند. سامانه اکنون آن را پیوسته می‌نویسد. کی پیوسته است و کی جدا؟
-
-۸. «Bārf» دو بار در دستور ۲۳ آمده است («Ānčonān Bārf bārid»). آیا «Barf» منظور است؟ در این فایل این واژه شمرده نشده است.
-
-۹. نام‌هایی که در نمونه‌های شما کوچک آمده‌اند: «Ruzí do bār varzeš mikonam»، «Hafteí se ruz kār mikonam»، «darāmad dāram»، «sad hezār tumān»، «anjām midaham». آیا بخشِ نامیِ کارواژه‌های ترکیبی (varzeš kardan، kār kardan، anjām dādan) و یکاها (tumān، yuro) همیشه کوچک نوشته می‌شوند؟ دستور ۳ (دومین) نام‌ها را بزرگ می‌نویسد.
+پرسش‌هایی که این نمونه‌ها پیش می‌آورند، هر کدام با نمونه‌ها، شمارش‌ها و پیشنهاد ما، در بخش «پرسش‌ها»ی برنامه آمده‌اند (L58 تا L66): پیوستن «به»، «از» و «برای» به جانام، نام پس از عدد، بخش نامی کارواژهٔ ترکیبی، نویسهٔ بزرگ در شعر بی‌نقطه، واج‌میانجی y، فهرست دستور ۱۸، «ای» ندایی، پیوندگرهای دستور ۲۳ و جمله‌های عربی.

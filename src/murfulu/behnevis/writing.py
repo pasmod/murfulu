@@ -36,6 +36,11 @@ _FULL_STOP = (".", "!", "?", "؟")
 _EZAFE_MARKS = ("\u0650", "\u0654", "\u06c0")
 _GLOTTAL = ("ع", "ء", "ئ", "ؤ", "أ", "إ")
 _ZWNJ = "\u200c"
+#: Rule 17 after a vowel: the ezafe is spoken with the glide y (rule 2), and
+#: Persian writes it (خانهٔ, خانه‌ی, سبوی): *Xāneyé*, *Sabuyé*. Rule 17's own
+#: example writes *Xāneé*, rules 23 and 24 *Xāneyé*: the proposal of question
+#: L62, unconfirmed (2026-12-03); before, the y came after ā, o, u only.
+_GLIDE_BEFORE_EZAFE = ("ā", "a", "e", "i", "o", "u")
 
 
 def plain(latin: str) -> str:
@@ -226,7 +231,7 @@ def _word_rules(
         _indefinite(pieces, i, rules, known, verb)
     fa = piece.fa.rstrip(_ZWNJ)
     if fa.endswith(_EZAFE_MARKS) and not piece.written.endswith("é"):  # rule 17
-        vowel = piece.written[-1:] in ("ā", "u", "o")
+        vowel = piece.written[-1:] in _GLIDE_BEFORE_EZAFE
         piece.written += "yé" if vowel else "é"
         _note(piece, "17", "ezafe", True)
     elif (
@@ -237,7 +242,7 @@ def _word_rules(
         and not _object(pieces, i + 1, rules)
     ):
         # Rule 17 unwritten: a noun straight before a personal pronoun.
-        vowel = piece.written[-1:] in ("ā", "u", "o")
+        vowel = piece.written[-1:] in _GLIDE_BEFORE_EZAFE
         piece.written += "yé" if vowel else "é"
         _note(piece, "17", "ezafe_pronoun", True)
     spelling = piece.spelling or ""

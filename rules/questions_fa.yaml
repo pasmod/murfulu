@@ -53,6 +53,14 @@
 # and the question keeps waiting. A free-text box is always offered beside the
 # options on screen, so none of them needs to say "other".
 #
+# **Behnevis, 2026-12-03 (late): L58–L66.** The writing rules of the Behnevis book,
+# version 1, asked one problem at a time, after the system was measured against
+# the linguist's own examples and each difference sorted by its cause
+# (docs/FINDINGS.md 2026-12-03, fifth). They replace the questions of the sample file
+# of 2026-12-03 (FOR_THE_LINGUIST L56 and L57, never in the app); the trivial
+# ones of those became decisions (docs/DECISIONS.md 2026-12-03, fifth). Each states
+# its counts, measured by applying the option in code (tools/behnevis_proposals.py).
+#
 # **Handles.** A question split into parts keeps its number and adds a letter:
 # L17, L17b, L17c, L17d. L26 also carries L18 (`covers`), which is the same
 # question asked from the compounding side.
@@ -65,7 +73,7 @@
 
 version: 2
 written: 2026-11-12
-reworked: 2026-11-19
+reworked: 2026-12-03
 measured_against: lexicon-20261111 (karbon 1.3.2)
 
 questions:
@@ -607,6 +615,249 @@ questions:
       - id: keep
         text_fa: >-
           نام‌ها همین بمانند، و خط کوتاه زیر هر نام فرق آن‌ها را بگوید.
+      - id: unsure
+        text_fa: نمی‌دانم و باید بیشتر بررسی کنم.
+        settles: false
+
+  # --- Behnevis, the writing rules of version 1 (2026-12-03) -----------------
+  # One question per problem found by measuring the system against the
+  # linguist's own examples (tools/measure_behnevis_gold.py sorts each
+  # difference by cause, murfulu.behnevis.gold_causes) and by the questions of
+  # the sample file of 2026-12-03 (FOR_THE_LINGUIST L56, L57), which these
+  # replace. The counts in each question come from tools/behnevis_proposals.py,
+  # which applies each option in code to the book's examples and to the four
+  # sample texts; only L66's are counted by hand.
+
+  # L58 — «be», «az», «barāyé» vor einem Pronomen: zusammen oder getrennt?
+  - reference: L58
+    blocks_work: true
+    question_en: >-
+      Rule 11 joins «be», «az» and «barāyé» to a personal pronoun (beman);
+      rule 18's example writes «Be man begu» apart. Which holds?
+    question_fa: |
+      دستور ۱۱ می‌گوید پیش‌واژه‌های «به»، «از» و «برای» به جانام می‌پیوندند، با نمونه‌های «Golé zibārā beu dādam» و «In Soxanrā man azu šenidam»، و نمونه‌های دستور ۱۹ نیز همین را نشان می‌دهند: «ke beman dāde budi» و «inrā bešomā goft». اما نمونهٔ دستور ۱۸ این است: «Be man begu, Tanhāyi čegune ast.»، یعنی «به» جدا از «من».
+      در نمونه‌های جمله‌ای دستورهای ۱۷ تا ۲۴، چهار جا پیش‌واژه به جانام پیوسته است و یک جا جدا. اگر پیش‌واژه همیشه بپیوندد، تنها همین یک نمونه دگرگون می‌شود و «Beman begu» نوشته می‌شود؛ اگر همیشه جدا بماند، چهار نمونهٔ دیگر. در چهار متن نمونه‌ای که برنامه نوشته است، هیچ‌کدام از دو گزینه واژه‌ای را دگرگون نمی‌کند.
+
+      پرسش: آیا «به»، «از» و «برای» همیشه به جانام می‌پیوندند؟
+
+      پیشنهاد ما: گزینهٔ نخست، چون دستور ۱۱ همین را می‌گوید و چهار نمونه از این پنج نمونه نیز پیوسته‌اند.
+    choices:
+      - id: joined
+        suggested: true
+        text_fa: >-
+          پیش‌واژه همیشه به جانام می‌پیوندد، و نمونهٔ دستور ۱۸ «Beman begu» نوشته می‌شود.
+      - id: apart
+        text_fa: >-
+          پیش‌واژه پیش از جانام همیشه جدا نوشته می‌شود، و دستور ۱۱ و نمونه‌های دستور ۱۹ دگرگون می‌شوند.
+      - id: unsure
+        text_fa: نمی‌دانم و باید بیشتر بررسی کنم.
+        settles: false
+
+  # L59 — Nomen nach einem Zahlwort: groß oder klein?
+  - reference: L59
+    blocks_work: true
+    question_en: >-
+      Rule 3 (the second) capitalises every noun, but rule 18's examples write
+      a noun after a numeral small (se ruz, hezār tumān) and rule 19's capital
+      (se Čarx). Which holds?
+    question_fa: |
+      دستور ۳ (دومین) می‌گوید هر نام با نویسهٔ بزرگ آغاز می‌شود. در نمونه‌های دستور ۱۸ نامی که پس از عدد می‌آید کوچک نوشته شده است: «Ruzí do bār varzeš mikonam.»، «Hafteí se ruz kār mikonam.» و «Dāneí panj hezār tumān.». اما در نمونهٔ دستور ۱۹ «ke se Čarx dāšt» و در شعر حافظ «sad Gol ārad» نام پس از عدد بزرگ آمده است.
+      اگر نام پس از عدد همیشه بزرگ نوشته شود، پنج واژه در نمونه‌های کتاب دگرگون می‌شود. اگر همیشه کوچک نوشته شود، شش واژه، از جمله «yek Ketābí» و «Yek Čāhí» در دستور ۱۹، چون «یک» نیز عدد است. در چهار متن نمونه هیچ‌کدام از دو گزینه واژه‌ای را دگرگون نمی‌کند.
+
+      پرسش: آیا نامی که پس از عدد می‌آید، مانند «Ruz» در «se Ruz» و «Tumān» در «hezār Tumān»، با نویسهٔ بزرگ نوشته می‌شود؟
+
+      پیشنهاد ما: گزینهٔ نخست، چون دستور ۳ (دومین) همهٔ نام‌ها را بزرگ می‌نویسد، و قاعده‌ای که به جای خود واژه به جایگاهش نگاه کند «yek Ketābí» را هم کوچک می‌کند؛ تنها پنج نمونه باید درست شوند.
+    choices:
+      - id: capital
+        suggested: true
+        text_fa: >-
+          نام پس از عدد نیز با نویسهٔ بزرگ نوشته می‌شود (se Ruz، hezār Tumān)، و پنج نمونهٔ دستور ۱۸ درست می‌شوند.
+      - id: counting_words
+        text_fa: >-
+          واژه‌های شمارش و یکاها (bār، ruz، tumān، yuro) پس از عدد کوچک نوشته می‌شوند و نام‌های دیگر بزرگ؛ فهرست این واژه‌ها را در جعبهٔ متن می‌نویسم.
+      - id: small
+        text_fa: >-
+          هر نامی پس از عدد کوچک نوشته می‌شود، پس از «یک» نیز (yek ketābí).
+      - id: unsure
+        text_fa: نمی‌دانم و باید بیشتر بررسی کنم.
+        settles: false
+
+  # L60 — Nomen eines zusammengesetzten Verbs: groß oder klein?
+  - reference: L60
+    blocks_work: true
+    question_en: >-
+      The noun of a compound verb is small in some examples (varzeš mikonam,
+      kār mikonam) and capital in others (Hesāb konim, Dust dāram). Which holds?
+    question_fa: |
+      در کارواژه‌های ترکیبی، بخش نامی در نمونه‌های کتاب گاهی کوچک آمده است: «varzeš mikonam»، «kār mikonam» و «darāmad dāram» در دستور ۱۸؛ و گاهی بزرگ: «Hesāb konim» و «Dust dāram» در دستور ۱۸ و «Dozdi kard» در دستور ۱۹. دستور ۳ (دومین) دربارهٔ این بخش چیز جداگانه‌ای نمی‌گوید.
+      برنامه کارواژهٔ ترکیبی را از نامی که تنها مفعولِ کارواژه است بازنمی‌شناسد: «Kolāh dāšt» و «se Čarx dāšt» در ظاهر همانند «Dust dāram» اند. اگر نام پیش از کارواژه‌هایی چون کردن، داشتن، شدن، زدن و آوردن کوچک نوشته شود، یازده واژه در نمونه‌های کتاب دگرگون می‌شود، از جمله Kolāh و Čarx که کارواژهٔ ترکیبی نمی‌سازند، و سه واژه در چهار متن نمونه («باز آید»، «توان زد» و «بهرات آوردند»). اگر بزرگ نوشته شود، یازده واژه‌ای که در کتاب کوچک آمده‌اند دگرگون می‌شوند و متن‌های نمونه دگرگون نمی‌شوند.
+
+      پرسش: آیا بخش نامی کارواژهٔ ترکیبی، مانند «Kār» در «Kār kardan»، با نویسهٔ بزرگ نوشته می‌شود؟
+
+      پیشنهاد ما: گزینهٔ نخست، چون با آن برنامه به فهرستی از کارواژه‌های ترکیبی نیازی ندارد و مفعولی مانند Kolāh در «Kolāh dāšt» را به‌اشتباه کوچک نمی‌کند.
+    choices:
+      - id: capital
+        suggested: true
+        text_fa: >-
+          بخش نامی کارواژهٔ ترکیبی، مانند هر نام دیگر، با نویسهٔ بزرگ نوشته می‌شود (Varzeš mikonam، Kār mikonam).
+      - id: small_listed
+        text_fa: >-
+          بخش نامی کارواژهٔ ترکیبی کوچک نوشته می‌شود، و بانک واژه باید کارواژه‌های ترکیبی را فهرست کند تا برنامه آن‌ها را از نام و مفعول بازشناسد.
+      - id: unsure
+        text_fa: نمی‌دانم و باید بیشتر بررسی کنم.
+        settles: false
+
+  # L61 — Großbuchstaben im klassischen Vers ohne Satzzeichen
+  - reference: L61
+    blocks_work: true
+    question_en: >-
+      Rule 24 capitalises verse only at the start and after a full stop, but
+      classical texts have no full stops. Where do capitals go then?
+    question_fa: |
+      دستور ۲۴ در شعر نویسهٔ بزرگ را تنها در آغاز شعر و پس از نقطه می‌گذارد. در سه شعر کتاب همهٔ آغازهای بیت بزرگ‌اند، و هر کدام پس از نشانه‌ای آمده است که خود شما گذاشته‌اید، نقطه یا نشانهٔ پرسش یا شگفتی، مانند «Čo Mehmāné Xarābāti» پس از «… ke Ranjé bišomār ārad.». اما متن‌های کلاسیکِ پیکره، که از گنجور آمده‌اند، نقطه ندارند، و برنامه در آن‌ها جز آغاز شعر جایی برای نویسهٔ بزرگ نمی‌یابد.
+      پیشنهاد ما این است که در شعری که نقطه ندارد، هر بیت با نویسهٔ بزرگ آغاز شود. این قاعده هیچ واژه‌ای را در نمونه‌های کتاب دگرگون نمی‌کند، و در شعرهای متن‌های نمونه یازده آغاز بیت را بزرگ می‌کند، مانند «دورِ گردون…» (Duré) و «هان مَشو نومید…» (Hān) در غزل حافظ و «داد معشوقه به عاشق پیغام» (Dād) در شعر ایرج میرزا. اگر هر مصراع با نویسهٔ بزرگ آغاز شود، شش واژه در نمونه‌های کتاب دگرگون می‌شود، مانند «ke Dardé Sar» و «basi Gardeš» در شعر حافظ، و ده واژهٔ دیگر در متن‌های نمونه. برنامه پیشنهاد ما را تا پاسخ شما به کار می‌برد.
+
+      پرسش: در شعری که نقطه ندارد، نویسهٔ بزرگ کجا می‌آید؟
+
+      پیشنهاد ما: گزینهٔ نخست، چون در سه شعر کتاب هر بیت جملهٔ تازه‌ای را آغاز می‌کند و بزرگ آمده است، و این قاعده به نقطه‌ای که متن ندارد نیازی ندارد.
+    choices:
+      - id: couplet
+        suggested: true
+        text_fa: >-
+          در شعر بی‌نقطه هر بیت با نویسهٔ بزرگ آغاز می‌شود، و درون بیت تنها پس از نقطه‌ای که متن دارد.
+      - id: text_only
+        text_fa: >-
+          تنها آغاز شعر بزرگ است، تا کسی شعر را نقطه‌گذاری کند؛ برنامه خودش نقطه نمی‌افزاید.
+      - id: half_verse
+        text_fa: >-
+          هر مصراع با نویسهٔ بزرگ آغاز می‌شود.
+      - id: unsure
+        text_fa: نمی‌دانم و باید بیشتر بررسی کنم.
+        settles: false
+
+  # L62 — Gleitlaut y zwischen zwei Vokalen am Wortende
+  - reference: L62
+    blocks_work: true
+    question_en: >-
+      The examples write the ezafe after a final -e with y (Xāneyé, Hamsāyeyé)
+      and without (Xāneé, Bāqčeé), and «Kiluí» without y although Persian
+      writes کیلویی. Should Behnevis follow the Persian spelling?
+    question_fa: |
+      دستور ۲ می‌گوید میان دو واکه یا واج‌میانجی y می‌آید یا بست‌چاکنایی، که در بهنویس نوشته نمی‌شود، و جایی که خط فارسی «یی» دارد، بهنویس «yi» می‌نویسد. نمونه‌های کتاب در این باره یکسان نیستند. کسرهٔ اضافه پس از «ه» پایانی در دستورهای ۳، ۶، ۸، ۱۷، ۱۸ و ۱۹ بی y آمده است (Gofteé، Dideé، Xāneé، Goleé، Bāqčeé) و در دستورهای ۱۳، ۱۹، ۲۳ و ۲۴ با y (vāseyé، Hamsāyeyé، Xāneyé، Qāfeleyé). -í نیز چنین است: «Kiluí» و «čandtāí» در دستور ۱۸ بی y آمده‌اند، اگرچه فارسیِ آن‌ها «کیلویی» و «چندتایی» است، و «Āqāyí»، «Tanhāyí» و «čandtāyí» در دستور ۲۶ با y؛ پس از «ه»، «Hafteí» و «Dāneí» بی y و «pāreyí» و «Guneyí» با y.
+      پیشنهاد ما این است که بهنویس از خط فارسی پیروی کند: کسرهٔ اضافه پس از واکه همیشه با y، چون «خانهٔ» و «خانه‌ی» هر دو y را نشان می‌دهند (Xāneyé، Hamsāyeyé)؛ «یی» با y (Kiluyí، Āqāyí)؛ و «ای» پس از «ه» بی y، چون آنجا بست‌چاکنایی می‌آید (Hafteí، Dāneí). با این قاعده پنج واژه در جمله‌های نمونهٔ دستورهای ۱۷ تا ۲۴ دگرگون می‌شوند (Xāneé، Gofteé، Bāqčeé، Kiluí و Guneyí)، و با قاعدهٔ نمونهٔ دستور ۱۷، یعنی y تنها پس از ā، o و u، شش واژه (Hamsāyeyé، دو بار Xāneyé، Qāfeleyé، Guneyí و Kiluí). در چهار متن نمونه شش واژه میان این دو قاعده فرق دارند، مانند Pardeyé و Kolbeyé. برنامه پیشنهاد ما را تا پاسخ شما به کار می‌برد.
+
+      پرسش: میان واکهٔ پایانی واژه و کسرهٔ اضافه یا -í، کجا y نوشته می‌شود؟
+
+      پیشنهاد ما: گزینهٔ نخست، چون از خود خط فارسی پیروی می‌کند، همان است که دستور ۲ دربارهٔ «یی» می‌گوید، و برنامه آن را بی‌هیچ فهرستی به کار می‌برد.
+    choices:
+      - id: spelling
+        suggested: true
+        text_fa: >-
+          کسرهٔ اضافه پس از واکه همیشه با y نوشته می‌شود (Xāneyé)، «یی» با y (Kiluyí)، و «ای» پس از «ه» بی y (Hafteí).
+      - id: after_back_vowels
+        text_fa: >-
+          y تنها پس از ā، o و u می‌آید و پس از e هرگز (Xāneé، Hafteí)، همان‌گونه که نمونهٔ دستور ۱۷ می‌نویسد.
+      - id: unsure
+        text_fa: نمی‌دانم و باید بیشتر بررسی کنم.
+        settles: false
+
+  # L63 — Die Wortliste von Regel 18 (basí, xeylí) gegen die Beispiele basi, xeili
+  - reference: L63
+    blocks_work: true
+    question_en: >-
+      Rule 18's list writes basí and xeylí; rule 19's example writes «xeili
+      parišān» and Hafez's poem «basi Gardeš». Does the list hold everywhere?
+    question_fa: |
+      فهرست دستور ۱۸ واژه‌هایی مانند basí و xeylí را با -í می‌نویسد. اما در نمونهٔ دستور ۱۹ «u xeili parišān bud» آمده است و در شعر حافظ «basi Gardeš konad Gardun, basi Leyl o Nahār ārad.»، یعنی بی -í، و xeili نیز با «ei» به جای «ey».
+      در هر سه نمونه واژهٔ فهرست پیش از واژه‌ای آمده است که آن را می‌بخشد (basi Gardeš، xeili parišān). اگر قاعده این باشد که واژهٔ فهرست پیش از واژه‌ای دیگر -i بگیرد، برنامه آن را تنها از روی جایگاه می‌تواند به کار ببرد: در کتاب دو واژهٔ دیگر دگرگون می‌شود (Ruzí do bār، kasí Soxan) و در چهار متن نمونه سه واژه (ruzí be، ruzí Golestān، ruzí bar). اگر فهرست همه‌جا درست باشد، تنها همین سه نمونه دگرگون می‌شوند.
+
+      پرسش: آیا واژه‌های فهرست دستور ۱۸ همه‌جا، در شعر نیز و پیش از واژه‌ای دیگر، با -í نوشته می‌شوند؟
+
+      پیشنهاد ما: گزینهٔ نخست، چون فهرست خود دستور ۱۸ همین را می‌گوید و برنامه آن را بی‌تجزیهٔ جمله به کار می‌برد؛ سه نمونه باید درست شوند.
+    choices:
+      - id: everywhere
+        suggested: true
+        text_fa: >-
+          واژه‌های فهرست همه‌جا -í می‌گیرند (basí Gardeš، xeylí parišān)، و سه نمونه درست می‌شوند.
+      - id: before_word
+        text_fa: >-
+          واژهٔ فهرست پیش از واژه‌ای که آن را می‌بخشد -i می‌گیرد (basi Gardeš، xeyli parišān)، و جای دیگر -í (kasí، čizí).
+      - id: unsure
+        text_fa: نمی‌دانم و باید بیشتر بررسی کنم.
+        settles: false
+
+  # L64 — Vokativ «ey»: zusammen oder getrennt?
+  - reference: L64
+    blocks_work: true
+    question_en: >-
+      Rule 12 joins the vocative «ای» to the next word (Eydust); the poems of
+      rule 24 and rule 23's example write it apart (ey Del, ey Dust, Ey ke).
+      Which holds?
+    question_fa: |
+      دستور ۱۲ «ای» ندایی را به واژهٔ پس از آن می‌پیوندد: «Yārā, Eydust»، و بخش دگرش‌ها نیز «Eyyār!» را پیوسته می‌نویسد. اما در نمونه‌های جمله‌ای کتاب «ای» همیشه جدا آمده است: «Bahāré Omr xāh, ey Del!» در شعر حافظ، «Be Qanimat šomor, ey Dust,» در شعر سعدی و «Ey ke az Mehr bibahrei!» در دستور ۲۳. در چهار متن نمونه نیز سه «ای» ندایی هست: «ای کریمی که از خزانهٔ غیب» در دیباچهٔ گلستان، و «ای دل غمدیده» و «ای مرغِ خوشخوان» در غزل حافظ.
+      اگر «ای» جدا بماند، تنها نمونهٔ دستور ۱۲ دگرگون می‌شود. اگر بپیوندد، سه نمونهٔ کتاب و سه واژه در متن‌های نمونه، و «ای» پیش از گروهی از واژه‌ها («ای مرغِ خوشخوان») تنها به نخستین واژه می‌پیوندد.
+
+      پرسش: آیا «ای» ندایی به واژهٔ پس از خود می‌پیوندد یا جدا نوشته می‌شود؟
+
+      پیشنهاد ما: گزینهٔ نخست، چون همهٔ نمونه‌های جمله‌ای کتاب «ای» را جدا می‌نویسند و «ای» ندا را به همهٔ گروه پس از خود می‌دهد، نه تنها به نخستین واژه.
+    choices:
+      - id: apart
+        suggested: true
+        text_fa: >-
+          «ای» ندایی جدا نوشته می‌شود (ey Dust)، و نمونهٔ دستور ۱۲ دگرگون می‌شود.
+      - id: joined
+        text_fa: >-
+          «ای» ندایی به واژهٔ پس از خود می‌پیوندد (Eydust)، و نمونه‌های دستورهای ۲۳ و ۲۴ دگرگون می‌شوند.
+      - id: unsure
+        text_fa: نمی‌دانم و باید بیشتر بررسی کنم.
+        settles: false
+
+  # L65 — Feste Konjunktionen von Regel 23: immer zusammen?
+  - reference: L65
+    blocks_work: true
+    question_en: >-
+      Rule 23 lists «azinruy», yet the examples write «U bimār bud, az in Ruy
+      dar Xāne mānd.» apart, where it means "therefore". Is a phrase of the
+      list always joined?
+    question_fa: |
+      دستور ۲۳ پیوندگرهای ترکیبی را پیوسته می‌نویسد، جایی که واژه‌ها با هم یک پیوندگر می‌سازند، و جدا، جایی که هر واژه نقش خود را دارد. در نمونه‌های کتاب هجده پیوندگر از فهرست دستور ۲۳ پیوسته آمده‌اند، مانند barāyeinke، Azānjāke و Bāānke. اما «azinruy»، که در فهرست هست، دو بار جدا آمده است، یک بار در دستور ۲۱ و یک بار در این جملهٔ دستور ۲۳: «U bimār bud, az in Ruy dar Xāne mānd.»، که در آن «از این روی» به معنای «بنابراین» است. همان دستور «Azinruyke bimār bud» را پیوسته می‌نویسد.
+      برنامه نمی‌تواند از روی واژه‌ها بداند که هر واژه نقش خود را دارد یا نه. اکنون هر عبارتی از فهرست را که میانش درنگ‌نشانی نیست پیوسته می‌نویسد و برای بازبینی نشان می‌گذارد. اگر این قاعده درست باشد، تنها دو نمونهٔ «az in Ruy» دگرگون می‌شوند؛ در چهار متن نمونه هیچ پیوندگری از فهرست نیامده است.
+
+      پرسش: آیا عبارتی از فهرست دستور ۲۳ همیشه پیوسته نوشته می‌شود، جز جایی که درنگ‌نشانی میان واژه‌هایش باشد؟
+
+      پیشنهاد ما: گزینهٔ نخست، چون هجده نمونه از بیست نمونهٔ کتاب پیوسته‌اند، و جملهٔ «az in Ruy dar Xāne mānd» خود پیوندگر است.
+    choices:
+      - id: always_joined
+        suggested: true
+        text_fa: >-
+          عبارتی از فهرست همیشه پیوسته نوشته می‌شود، جز جایی که درنگ‌نشانی میان واژه‌هایش باشد، و دو نمونهٔ «az in Ruy» به «azinruy» درست می‌شوند.
+      - id: by_meaning
+        text_fa: >-
+          عبارت تنها جایی پیوسته است که پیوندگر باشد، و «az in Ruy» در این نمونه‌ها پیوندگر نیست؛ برنامه همچنان برای هر عبارت نشان بازبینی می‌گذارد.
+      - id: unsure
+        text_fa: نمی‌دانم و باید بیشتر بررسی کنم.
+        settles: false
+
+  # L66 — Arabische Zitate im persischen Text
+  - reference: L66
+    blocks_work: true
+    question_en: >-
+      The book has no rule for Arabic sentences inside Persian text (a verse
+      of the Quran, a hadith, a proverb). How are they written?
+    question_fa: |
+      کتاب برای جمله‌های عربی در متن فارسی، مانند آیه، حدیث و مثل، دستوری ندارد. در دو متن از چهار متن نمونه ۲۲ واژهٔ عربی هست: «عزّ و جل» در دیباچهٔ گلستان، و «العفو عند القدرة» و «الکاظمین الغیظ و العافین عن النّاس و اللّه یحبّ المحسنین» در تاریخ بیهقی. برنامه آن‌ها را اکنون مانند واژه‌های فارسی می‌خواند و خوانش‌هایش نادرست‌اند، مانند aleafu و alakāzamin. این شمارش را ما خود با خواندن متن‌ها انجام داده‌ایم؛ برنامه هنوز جملهٔ عربی را بازنمی‌شناسد.
+
+      پرسش: جمله‌های عربی در متن فارسی در بهنویس چگونه نوشته شوند؟
+
+      پیشنهاد ما: گزینهٔ نخست، چون نوشتنِ عربی با لاتین دستورهای جداگانه‌ای می‌خواهد، برای حرف تعریف، تنوین و اعراب، و تا آن زمان خواننده متن اصلی را درست‌تر می‌خواند.
+    choices:
+      - id: keep_arabic
+        suggested: true
+        text_fa: >-
+          جملهٔ عربی به خط عربی و میان «» می‌ماند و بهنویس نمی‌شود؛ جملهٔ فارسیِ پیرامون آن بهنویس می‌شود.
+      - id: own_rules
+        text_fa: >-
+          جملهٔ عربی با دستورهای جداگانه‌ای به لاتین نوشته می‌شود؛ آن دستورها را در جعبهٔ متن یا در نسخهٔ بعدی کتاب می‌نویسم.
       - id: unsure
         text_fa: نمی‌دانم و باید بیشتر بررسی کنم.
         settles: false

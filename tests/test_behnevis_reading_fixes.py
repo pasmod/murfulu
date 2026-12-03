@@ -42,6 +42,7 @@ def test_the_ezafe_hamza_on_he_is_keyed_as_the_plain_he():
     assert key("مسئله") == "مسئله"  # a hamza on another letter stays
     [word] = _model().line("سینۀ")
     assert word.latin == "Sine"
-    # The writing rules read the ezafe from the word as written (rule 17).
+    # The writing rules read the ezafe from the word as written (rule 17),
+    # with the glide after -e as the Persian spells it (L62's proposal).
     pieces = write([("سینۀ", "", key("سینۀ"), word.latin)], start=False)
-    assert text(pieces) == "Sineé"
+    assert text(pieces) == "Sineyé"

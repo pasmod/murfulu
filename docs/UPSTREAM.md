@@ -714,6 +714,73 @@ spellings (*bud*, *āmad*, *dāšt*, *dārad*, *dāram*, *nist*, *hast*, *šod*,
 *kard*, *raft*), or a flag that marks the bank's reading as the noun beside a
 more frequent verb form.
 
+**2026-12-03, later: a second stopgap, by place.** `murfulu/behnevis/verbs.py` now
+builds the verb forms from the bank's own stems and the endings of the book's
+conjugation chapter (`rules/behnevis_verbs.yaml`, unconfirmed), and takes the
+verb where the line shows one: at a clause's end, before an auxiliary, and in
+verse the bare present stem. Without است, 41 of the same 45 verb forms are now
+read as the linguist writes them (FINDINGS 2026-12-03, fifth). The request stands:
+a verb reading in the bank would let the reading model weigh it everywhere,
+not only where the place decides, and دارد (*Dārd*) and رفت (*Raft*) still go
+wrong in the middle of a clause.
+
+### B15. Spellings missing from the bank, measured against the linguist's examples
+
+Measured 2026-12-03 on `lexicon-20261111` (karbon 1.3.2), with the causes of
+`tools/measure_behnevis_gold.py` (`rules/behnevis_gold_causes.yaml`, cause
+`a_bank_missing`). **71 of the 226 words that still differ** (32 in the
+development half, 39 in the held-out half) differ because the spelling, or
+the word under its ending, is not in the bank at all (or, for one verb, its
+stem has another reading): the reading is guessed
+letter by letter and, being no known noun, loses its capital. Most are
+frequent Arabic and Turkic loanwords and names, which B2 already reported in
+general; this list is the measured part:
+
+| spelling | as the linguist writes it | times |
+|---|---|---:|
+| کتاب (with its endings) | *Ketāb*, *Ketābí*, *Ketābírā*, *Ketābhāyí* | 11 |
+| عمر | *Omr* | 3 |
+| یورو | *yuro* | 3 |
+| رز | *Rozí* | 3 |
+| میدهم | *midaham*: a verb form; دادن's present stem is *deh* in the bank, the linguist writes *dah* | 3 |
+| اول (اولین) | *Avvalin* | 2 |
+| قرمز (قرمزی) | *qermezí* | 2 |
+| عالم | *Ālam* | 2 |
+| دماوند | *Damāvand* | 2 |
+| سهراب | *Sohrāb*, *Sohrābí* | 2 |
+| one each | | 38 |
+
+One each: واژه‌سازی *Vāžesāzi*, متر *Metrí*, حساب *Hesāb*, ماشین *Māšinírā*,
+نوبت *Nowbatašrā*, خاطر *Xāter*, شناختمش *šenāxtamaš*, جا *Jāyí*, ادامه *edāme*,
+گونه *Gune*, متافیزیک *Metāfisiké*, ارسطو *Arastu*, نما *Namāyí*, بی‌بهره
+*bibahrei*, «با این وجود» *bāinvojud*, «با وجود اینکه» *Bāvojudeinke*, «هنگامی
+که» *Hengāmike*, نوشته‌شده *neveštešode*, عزت *Ezzat*, رندان *Rendān*, خمار
+*Xomār*, صحبت *Sohbat*, بعد *baˈd*, لیل *Leyl*, بلبل *Bolbol*, قافله *Qāfeleyé*,
+دم *Damí*, طرب *Tarab*, حریفان *Harifān*, عاشق *āšeqam*, غنیمت *Qanimat*, صبح
+*Sobh*, حلاوت *Halāvat*, شاهد *Šāhed*, ساقی *Sāqist*, ارادت *Erādat*, سعدی
+*Sadiyā*, بقا *Baqā*.
+
+**What it would gain.** These 71 words are 9 % of the 786; with the readings in
+the bank most would come right through the existing path (bank reading, case,
+writing rules), so this is the largest single gain left, larger than any fix
+here. The three fixed conjunctions («با این وجود», «با وجود اینکه», «هنگامی
+که») are rule 23's list and are ours to read; they are in this count only
+because the bank lacks their parts.
+
+### B16. Readings the bank lacks for a spelling it holds
+
+Same measure, cause `a_bank_reading`: 16 words (7 and 9), where the bank has
+the spelling but not the linguist's reading or not its case:
+
+- another vowel: روزگار *Ruzgār* only, the poem has *Ruzegāré*; جانا *jānnā*
+  only, the linguist writes *Jānā*; سیل *sil*, not *Seyl*; عیسی read *aisi*,
+  not *Isā*; رز *raz*, not *Roz*; ساعت without *Sāˈat*;
+- the case: بیمار, باران, شب, نهار and همسایه only small (*bimār*, *bārān*,
+  *šab*, *nahār*, *hamsāye*), though the linguist writes them as nouns; کسی
+  only as the noun *Kasi*, though rule 18's list writes *kasí*;
+- a verb filed as a noun: بنگر only *Bangar*, not *bengar*; جهت without the
+  preposition reading.
+
 ## C — built here, belongs in karbon eventually
 
 ### C1. The nine stem rules exist in both repositories

@@ -91,7 +91,8 @@ def test_capitals_in_prose_and_in_verse():
 
 def test_the_ezafe_where_the_text_marks_it():
     assert text(_line("کتابِ=Ketāb", "من=man")) == "Ketābé man"
-    assert text(_line("خانهٔ=Xāne", "ما=mā")) == "Xāneé mā"
+    # After -e too the ezafe takes the glide (the proposal of L62).
+    assert text(_line("خانهٔ=Xāne", "ما=mā")) == "Xāneyé mā"
     assert text(_line("سبوِ=Sabu", "می=mey")) == "Sabuyé mey"
     # Unmarked, the ezafe is written only before a personal pronoun (below).
     assert text(_line("کتاب=Ketāb", "خوب=xub")) == "Ketāb xub"

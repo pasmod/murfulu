@@ -2,6 +2,62 @@
 
 Settled choices, with the reason. Append; do not rewrite history.
 
+## 2026-12-03 (fifth) — the differences from the examples sorted by cause, the examples split in two halves, and the Behnevis questions asked one problem at a time
+
+HQ relayed the project lead's word (2026-12-03): send the linguist nothing
+for now; first fix what is ours, then put the rule's problems into the app,
+each with examples and a proposal that generalises.
+
+- **The examples are split into a development and a held-out half**
+  (`rules/behnevis_gold_causes.yaml`): rules 20, 21 and 23 and the poems of
+  Khayyam and Saadi are held out, whole rules and whole poems on one side.
+  Fixes are designed on the development half only; the held-out half is
+  measured and quoted. The split was fixed after one full listing had been
+  printed, which is said wherever the numbers are.
+- **Every difference gets one cause, by a general test** on the word, its
+  neighbours and the bank (`murfulu/behnevis/gold_causes.py`), in three kinds:
+  a (ours or karbon's, with the owner), b (the rule is unclear or does not
+  cover the case), c (the example contradicts its own rule). No list of the
+  examples' words, so the sort repeats on the next version of the book.
+- **Verbs are told from nouns by their place** (`murfulu/behnevis/verbs.py`),
+  with the book's conjugation chapter as data (`rules/behnevis_verbs.yaml`,
+  unconfirmed). In prose the letters of a reading change only at a sentence's
+  end or for a participle before an auxiliary, elsewhere only the case; in
+  verse never the letters. A settled verb's confidence is capped at 0.8, so
+  the reading screen shows it at the middle level, never as sure.
+- **-í is written where the place shows it** (before a relative «که», after
+  «یک», before a numeral), and **the ezafe before a personal pronoun** unless
+  «را» follows the pronoun. **The unmarked ezafe in general stays unwritten**:
+  a noun before a noun or an adjective looks the same as a noun at a clause's
+  end followed by the next clause, and without a sentence parser no test on
+  the words alone keeps false ezafes rare. The pronoun case is the one where
+  the place decides; the rest is counted (30 words of the examples), not
+  guessed.
+- **A fixed conjunction of rule 23 is written as its list writes it**
+  (*barāyeinke*), not assembled from its parts.
+- **Two proposals are built until the linguist answers** (the working rule):
+  L61, each couplet of an unpunctuated poem starts with a capital, and L62, the
+  glide y as the Persian spells it. Both are marked unconfirmed in the code.
+- **Settled here rather than asked** (from the sample file's questions of
+  2026-12-03, which block nothing): the second rule 3 stays «3b» in the code
+  and «۳ (دومین)» in the lists until the book renumbers it; rule 24's reference
+  to "rule 17" for the comma is read as rule 19, the comma rule of version 1;
+  «Bārf» (twice in rule 23) is read as a typo for *Barf* and not counted; the
+  sample file as a whole goes to the linguist with the lists when the project
+  lead says so, not as a question in the app.
+- **The rest became L58–L66 in the app**, one question per problem, each with
+  examples from the book and the corpus and the words each option would
+  change, counted in code (`tools/behnevis_proposals.py`). They replace L56
+  and L57, which were never in the store, so nothing is withdrawn. L55 stays:
+  it is about the word-formation rules of 2026-12-02 and blocks their import,
+  which stays undone.
+- **karbon's gaps stay karbon's**: the 87 words the bank lacks or reads
+  otherwise go to UPSTREAM B15 and B16 as measured notes; no reading list is
+  made here from the examples.
+- **The work stops at the next component**: a reading prior and a sentence
+  parser are described with their expected gains (FINDINGS 2026-12-03, fifth),
+  not built.
+
 ## 2026-12-03 (fourth) — «است» is read as a function word, «ۀ» is keyed as ه, and the system is measured against the linguist's examples
 
 HQ relayed the project lead's word (2026-12-03): fix «است» and measure

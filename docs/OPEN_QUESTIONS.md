@@ -5,6 +5,32 @@ Things we need answered before or during planning. Move each one to
 
 ---
 
+## Opened 2026-12-03 (Behnevis against the linguist's examples)
+
+### S56. What to build next for Behnevis: karbon's bank, a reading prior, or a parser
+
+After the fixes of 2026-12-03 (FINDINGS 2026-12-03, fifth) the system writes
+71.2 % of the examples' words as the linguist does (held-out half 69.5 %).
+What is left needs a component, not a fix; the project lead chooses the
+order:
+
+1. **karbon's bank** (UPSTREAM B15, B16): up to 87 words (11 %) through the
+   path that exists. Needs karbon, on the project lead's word; nothing here.
+2. **A reading prior not biased towards the marked exceptions**: up to 26
+   words (3.3 %), and the same error everywhere in the corpus (*Gel* for
+   *Gol*). Needs a source of fully vowelled text or a decision to trust the
+   bank's first reading when the model is unsure, and a measure on the
+   reading screen's verdicts.
+3. **A shallow sentence parser** for the unmarked ezafe, -í by meaning and
+   compound verbs: 25–50 words (3–6 %), with a risk of false ezafes; it would
+   be switched on only after a false-positive measure on the corpus.
+
+Our proposal: 1 first (largest, and only a request), then 2; 3 only after
+the linguist has answered L60 and L62, since both change what the parser
+would have to find.
+
+---
+
 ## Opened 2026-12-03 (versioned rule documents)
 
 ### S55. The next versions: 2026-12-02, and how the Behnevis rules map onto murfulu
@@ -29,8 +55,8 @@ version 1 (12), whose writing rules are applied locally. Open:
    are applied since 2026-12-03 (`murfulu/behnevis/writing.py`): every line
    carries how Behnevis writes it, and every word its rules, locally. Open:
    the screen does not show them yet (show the written line, and the open
-   notes in a word's panel), and deploying waits for the linguist's look at
-   the sample texts (L56) and the project lead's word.
+   notes in a word's panel), and deploying waits for the linguist's answers
+   to L58–L66 in the app and the project lead's word.
 3. **The classical verbal -í** (rule 18 of version 1, word-formation rule
    230; the book writes *barāmadí*). The sample applies the rule's list of
    vague words; a verbal *-í* is not recognised. Follows from 1.
@@ -45,13 +71,18 @@ version 1 (12), whose writing rules are applied locally. Open:
    (بود *Bud* 17 of 17, آمد *Āmad* 4 of 4, نیست, هست, شد, داشت …), because
    the bank holds only a noun for the spelling (UPSTREAM B14). The fix is
    the transcriber's (offer the verb reading the stems build, and weigh it
-   against the bank's noun), with the gold measure to show what it gains;
-   not built, by HQ's word. And the ezafe left out where the text does not
-   mark it: 33 of 786 words of the examples.
+   against the bank's noun), with the gold measure to show what it gains.
+   **Built later the same day** (DECISIONS 2026-12-03, fifth): verbs by
+   place, 41 of 45 verb forms now right. The ezafe the text does not mark is
+   still left out (30 words); what to build next is S56.
 6. **The gold measure for each new book version.** `rules/behnevis_gold.yaml`
    holds version 1's examples; a new version updates the lines that changed
    and runs `tools/measure_behnevis_gold.py` again. 100 of its 101 prose
-   lines have Persian written here, waiting for the linguist's look (L57).
+   lines have Persian written here, waiting for the linguist's look
+   (FOR_THE_LINGUIST, under L58–L66; it blocks nothing). The causes
+   (`rules/behnevis_gold_causes.yaml`) and the two halves are measured with
+   it; a new version is measured on the held-out half before anything is
+   designed on it.
 
 ---
 

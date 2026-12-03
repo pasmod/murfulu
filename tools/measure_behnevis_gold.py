@@ -86,6 +86,7 @@ def run(documents: dict[str, dict[str, Any]], path: Path) -> dict[str, Any]:
                     "causes": _causes(
                         line, linguist, compared, bare, entry.verse, held
                     ),
+                    "aligned": _aligned(line, compared, bare),
                 }
             )
     return {
@@ -94,6 +95,34 @@ def run(documents: dict[str, dict[str, Any]], path: Path) -> dict[str, Any]:
         "lines": lines,
         "counts": _counts(lines),
     }
+
+
+def _aligned(
+    line: dict[str, Any], compared: gold.Comparison, bare: gold.Comparison
+) -> list[list[Any]]:
+    """Each word of the linguist's line: its Persian words, and the next one.
+
+    The keys of the Persian words the system read for it, and the key of the
+    Persian word after them (for the compound verbs of the proposals).
+    """
+    words = line.get("words") or []
+    persian: dict[int, list[int]] = {}
+    for j, linked in enumerate(bare.links):
+        for i in linked:
+            persian.setdefault(i, []).append(j)
+    out: list[list[Any]] = []
+    for i in range(len(compared.gold)):
+        mine = [j for j in persian.get(i, []) if words[j].get("s")]
+        after = max(mine) + 1 if mine else None
+        out.append(
+            [
+                [key(words[j]["s"]) for j in mine],
+                key(words[after]["s"])
+                if after is not None and after < len(words) and words[after].get("s")
+                else None,
+            ]
+        )
+    return out
 
 
 def _causes(

@@ -61,3 +61,7 @@ def test_parts_split_an_ending_off_a_known_word():
     assert "māst" in parts("ماست", held)
     assert parts("کتاب", held) == ()
     assert "a_choice" in load().causes
+
+
+def test_a_conjunction_of_the_list_written_apart():
+    assert _cause("az", "joining", "azinruy") == "c_conjunction_apart"

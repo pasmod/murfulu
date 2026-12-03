@@ -37,8 +37,17 @@ questions, row by row:
 | L48 | **new, not blocking** (2026-11-21) | which short-vowel marks the app puts on Persian words — made from the reading, for display only; our rule is every unwritten short vowel and the tashdid, never a sokun |
 | L54 | **new** (2026-12-03) | now that a rule's number is fixed: the number 46 is written twice (prefix rows 46 and 48), and rule 132 is rule 120 cell for cell |
 | L55 | **new** (2026-12-03) | the rules of 2026-12-02 and the Behnevis book: five rules paired only by resemblance, rules folded into the new rule 230, the class name Čonidekārbahr, how the next version numbers its rules, and an empty «» in the book's ع/ء paragraph |
-| L56 | **new** (2026-12-03) | version 1 of the Behnevis book and the sample texts written by it: the number 3 written twice, rule 24's reference to rule 17, «ای» joined or apart, *Xāneé* or *Xāneyé*, Arabic quotations; and the sample file itself |
-| L57 | **new** (2026-12-03) | the system beside the linguist's own examples: «به» joined to a pronoun or not, «az in Ruy», «Bārf», small nouns in compound verbs and units, and the Persian written for the prose examples |
+| L56 | **replaced** (2026-12-03, late) | by L61–L62, L64 and L66 in the app; its questions 1, 2 and 6 became decisions (DECISIONS 2026-12-03, fifth) |
+| L57 | **replaced** (2026-12-03, late) | by L58, L59, L60 and L65 in the app; «Bārf» became a decision; the Persian of the prose examples stays a note below |
+| L58 | **new, in the app** (2026-12-03) | «be», «az», «barāyé» before a pronoun: joined (rule 11) or apart (rule 18's example) |
+| L59 | **new, in the app** | a noun after a numeral: capital or small |
+| L60 | **new, in the app** | the noun of a compound verb: capital or small |
+| L61 | **new, in the app; proposal built** | capitals in a classical poem without punctuation |
+| L62 | **new, in the app; proposal built** | the glide y between a final vowel and the ezafe or -í |
+| L63 | **new, in the app** | rule 18's list (basí, xeylí) against the examples' basi, xeili |
+| L64 | **new, in the app** | the vocative «ey»: joined or apart |
+| L65 | **new, in the app** | rule 23's fixed conjunctions: always joined? |
+| L66 | **new, in the app** | Arabic quotations inside Persian text |
 | L55, question 7 | **answered by version 1** (2026-12-03) | rule 3 of version 1 writes «ˈ» where version 11 had empty quotes |
 | L44 | **answered by version 4, unconfirmed** (2026-12-03) | version 4 writes Barjākārbahr everywhere; Kāridekārbahr no longer occurs. Settled once the 3 → 4 change list is confirmed |
 
@@ -3237,7 +3246,49 @@ counts as changed rather than new and dropped, and the class a rule builds;
 next comparison runs by number or by content again; (7) nothing in the code,
 only the book's wording.
 
+## L58–L66. The Behnevis rules, one problem at a time
+
+Asked 2026-12-03 (late), **in the app** (`rules/questions_fa.yaml`), not in a
+file. They replace the nine questions that closed the sample file of
+2026-12-03 (L56 and L57 below). Each is one problem found by measuring the
+system against the linguist's own examples and sorting every difference by
+its cause (FINDINGS 2026-12-03, fifth), with real examples from the book and
+the corpus, our proposal phrased as one general rule, and the number of words
+each option would change, counted in code (`tools/behnevis_proposals.py`) on
+the example sentences of rules 17–24 and the four corpus texts.
+
+| | the problem | our proposal | words changed, book / corpus | the other option |
+|---|---|---|---|---|
+| L58 | rule 11 joins «be», «az», «barāyé» to a pronoun; rule 18's example writes «Be man begu» | always joined | 1 / 0 | apart: 4 / 0 |
+| L59 | rule 18's examples write a noun after a numeral small (se ruz), rule 19's capital (se Čarx) | capital | 5 / 0 | small after every numeral: 6 / 0 (also «yek Ketābí») |
+| L60 | the noun of a compound verb is small (kār mikonam) and capital (Hesāb konim) | capital | 11 / 0 | small before a light verb: 11 / 3, and «Kolāh dāšt» too |
+| L61 | rule 24 puts verse capitals after full stops a classical text lacks | each couplet starts capital (built) | 0 / 0 | start only: 0 / 11; each half-verse: 6 / 10 |
+| L62 | the ezafe after -e with y and without; Kiluí without y for کیلویی | follow the Persian spelling (built) | 5 / 0 | y after ā, o, u only: 6 / 6 |
+| L63 | rule 18's list writes basí, xeylí; the examples basi, xeili | the list everywhere | 3 / 0 | -i before the word it qualifies: 2 / 3 |
+| L64 | rule 12 joins «ey» (Eydust); every example sentence writes it apart | apart | 0 / 0 (only rule 12's own «Eydust», in a word list outside the counted sentences) | joined: 3 / 3 |
+| L65 | rule 23's list joins azinruy; the examples write «az in Ruy» twice | always joined, unless punctuation splits it | 2 / 0 | apart where each word keeps its sense: 18 / 0 |
+| L66 | no rule for Arabic sentences in Persian text | keep them in Arabic script, in «» | 0 / 22 (counted by hand) | own transliteration rules |
+
+**What we did meanwhile.** L61 and L62 are built as proposed and marked
+unconfirmed; the others keep the system as it was (rule 11 joins, nouns are
+capital, the list is applied, «ey» apart, the list's conjunctions joined with
+an open note, Arabic read as Persian). Each answer is a line in
+`rules/behnevis_writing.yaml` or `rules/behnevis_verbs.yaml`, except L66,
+which needs a step that recognises Arabic before reading.
+
+**Also for the linguist's look, without a question in the app:** the Persian
+written for the prose examples (`rules/behnevis_gold.yaml`, marked
+`reconstructed`), as before under L57. If a sentence's Persian would be
+written otherwise, the measure changes with it.
+
+**The Persian of the questions** was written here and has not been read by a
+native speaker; the project lead proofreads it in `rules/questions_fa.yaml`
+before it is loaded into the app.
+
 ## L57. The system beside the linguist's own examples
+
+**Replaced on 2026-12-03 (late) by L58, L59, L60 and L65** (above); kept as
+it was asked.
 
 Asked 2026-12-03, with L56 in the same file: the new sample file
 `بهنویسی_نسخه_۱_روی_نمونه‌های_کتاب_و_نمونه‌متن‌ها_۲۰۲۶۱۲۰۳.docx` (in the
@@ -3264,6 +3315,9 @@ written for the prose examples** (`rules/behnevis_gold.yaml`, marked
 write a sentence's Persian otherwise, the measure changes with it.
 
 ## L56. Version 1 of the Behnevis book, and the sample texts written by it
+
+**Replaced on 2026-12-03 (late) by L61, L62, L64 and L66** (above); questions
+1, 2 and 6 became decisions (DECISIONS 2026-12-03, fifth). Kept as it was asked.
 
 Asked 2026-12-03, **blocks deploying the writing rules** (the reading screen
 stays as it is). The linguist sent «نسخه ۱» on 2026-12-03 at 17:19 to be

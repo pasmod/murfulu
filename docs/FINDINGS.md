@@ -5,6 +5,111 @@ Each entry: what we looked at, what we found, what it means for Murfulu.
 
 ---
 
+## 2026-12-03 (fifth) — each difference from the linguist's examples sorted by cause; verbs by place; 71 % of the words as the linguist writes them
+
+**The task** (HQ, relaying the project lead, 2026-12-03): fix what is ours
+first, with general mechanisms and never with word lists made from the
+examples; then put each problem that is the rule's, not ours, into the app as
+one question with its counts. No message to the linguist.
+
+**How it was measured.** The gold set of 2026-12-03 (`rules/behnevis_gold.yaml`,
+786 words) is split into two halves (`rules/behnevis_gold_causes.yaml`): the
+**development half** (386 words: rules 17, 18, 19, 22 and Hafez's poem), on
+which every fix was designed, and the **held-out half** (400 words: rules 20,
+21, 23 and the poems of Khayyam and Saadi), only measured. Whole rules and
+whole poems go to one side. The split was fixed after one full listing of the
+differences had been printed, so it is not blind to that first look.
+`murfulu/behnevis/gold_causes.py` gives every differing word one cause, by a
+general test on the word, its neighbours and the bank (`tools/measure_behnevis_gold.py`;
+report `docs/rule_changes/behnevis-gold.de.md`).
+
+| state | development | held out | all |
+|---|---:|---:|---:|
+| 2026-12-03, evening (fourth) | 232 of 386, 60.1 % | 249 of 400, 62.3 % | 481 of 786, 61.2 % |
+| 2026-12-03, late (fifth) | 282 of 386, 73.1 % | 278 of 400, 69.5 % | 560 of 786, 71.2 % |
+
+On the four corpus texts (370 words) the unsure readings fell from 127 to 122,
+the open writing decisions from 31 to 28; the middle level stayed at 54. No
+corpus word got worse in a way the counts show; two false positives found on
+the corpus while building (Zuzenié urā, رنگ as a verb at the line's end) were
+fixed before measuring.
+
+**The held-out half gained less** (+7.2 points against +13.0). Part of that is
+expected: rule 23's fixed conjunctions and the joined forms sit in the
+held-out half, and nothing was designed on them. Part is a sign that some
+fixes fit the development half better than the language; the held-out number
+is the one to quote.
+
+**What was built** (all general, all unconfirmed where a rule is read):
+
+- **Verbs by place** (`murfulu/behnevis/verbs.py`, `rules/behnevis_verbs.yaml`
+  from the book's conjugation chapter). The bank's stems build the verb forms;
+  a word ending a clause becomes the finite verb, a participle before an
+  auxiliary the participle, and in verse a bare present stem the imperative,
+  except at the line's end and after a determiner. In prose the letters change
+  only at a sentence end; elsewhere only the case. Without است, 41 of 45 verb
+  forms of the examples are now read as the linguist writes them (9 before).
+- **An ending after a half-space** (کاری، دست‌ها) is read as the word plus the
+  ending, with the glide.
+- **The indefinite -í where the place shows it** (rule 18): before a relative
+  «که» (with «را» or a comma between), after «یک», before a numeral; for a word
+  the bank holds whole only if the bank also holds it without its ی.
+- **The ezafe before a personal pronoun** (rule 17): *Barādaré man*, except
+  when «را» follows the pronoun (then it may be the object).
+- **Rule 23's list** writes a fixed conjunction as the list writes it
+  (*barāyeinke*, not *barāyé inke*).
+- **Two proposals built until the linguist answers**: L61 (in verse without
+  punctuation each couplet starts with a capital) and L62 (the glide y as the
+  Persian spells it: *Xāneyé*, *Kiluyí*, *Hafteí*). L62 costs two words of
+  rule 17's examples (*Gofteé*, *Xāneé*), which is the point of the question.
+
+**The causes of what remains** (226 words):
+
+| kind | development | held out |
+|---|---:|---:|
+| a, karbon's: the spelling is missing from the bank | 32 | 39 |
+| a, karbon's: the bank lacks the linguist's reading | 7 | 9 |
+| a, ours: the reading model chooses the rarer reading (Gel for Gol) | 13 | 13 |
+| a, ours: word class or form (verb, preposition, copula, ending) | 16 | 25 |
+| a, ours: the ezafe the text does not mark | 12 | 6 |
+| a, ours: -í that only the meaning shows | 3 | 3 |
+| a, ours: joining | 1 | 15 |
+| b, the rule is unclear or does not cover the case | 15 | 9 |
+| c, the example contradicts its own rule | 5 | 3 |
+
+**The bank lacks common loanwords.** کتاب, عمر, عالم, صبح, حساب, غنیمت, آقا,
+قرمز and گونه are not in `lexicon-20261111` at all (58,983 entries): the reading
+is guessed letter by letter and loses its capital. This is the largest single
+cause left, 71 words, 9 % of the set (UPSTREAM B15, B16).
+
+**Why the work stops here** — each next step is a component of its own, not a
+fix:
+
+1. **karbon's bank** (UPSTREAM B15, B16): up to 87 words (11 %), through the
+   path that already exists. Not ours to build.
+2. **A reading prior that is not biased towards the marked exceptions.** The
+   reading model learned from vowel-marked editions, which mark mostly the
+   unusual readings, so it prefers *Gel* to *Gol* and *Saxon* to *Soxan*.
+   A prior from text vowelled throughout, or the bank's first reading where the
+   model is unsure, measured on the reading screen's verdicts: up to 26 words
+   (3.3 %), and the same error on the corpus.
+3. **A shallow sentence parser** (part of speech and phrase heads, e.g. an
+   existing Persian tagger, measured for false positives on the corpus): the
+   unmarked ezafe (18), -í by meaning (6), and part of the word-class errors
+   (41) such as copula clitics and compound verbs. Expected gain 25–50 words
+   (3–6 %), with a real risk of new false ezafes; to be built only with a
+   false-positive measure on the corpus before it is switched on.
+4. **Verb readings before the metre is weighed** (*ārad*, *benešān*): small,
+   a handful of verse words; it belongs with 3.
+
+**The rule's problems went into the app**: L58–L66 (rules/questions_fa.yaml),
+one per problem, each with real examples from the book and the corpus and the
+number of words each option would change, counted in code by
+`tools/behnevis_proposals.py` (L66's 22 Arabic words counted by hand). They
+replace the nine questions of the sample file of 2026-12-03 (L56, L57).
+
+---
+
 ## 2026-12-03 (fourth) — the system against the linguist's own examples: 61 % of the words as the linguist writes them
 
 **What was measured.** The Behnevis book writes its examples in Behnevis.
