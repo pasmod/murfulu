@@ -89,6 +89,39 @@ export interface AutoReading {
    * marked.
    */
   bank?: string[];
+  /**
+   * How the book's writing rules write this word in the line: joined words,
+   * a capital, é (2026-12-03). Empty where the word is joined into a
+   * neighbour; absent from an older API.
+   */
+  written?: string;
+  /** The writing rules at this word: applied (`done`) or left to a person. */
+  rules?: WritingNote[];
+}
+
+/** One writing rule at one word (`rules/behnevis_writing.yaml`). */
+export interface WritingNote {
+  /** The rule's number in the linguist's document; empty for no reading at all. */
+  rule: string;
+  /** Which part of the rule: `ra`, `ezafe_unmarked`, `glottal`… */
+  what: string;
+  /** Applied by the program, or left open for a person to decide. */
+  done: boolean;
+  /** What it says, in Persian. */
+  fa?: string;
+}
+
+/** One piece of a line as Behnevis writes it, in order. */
+export interface WrittenPart {
+  /** The index of its word in the line's `words`. */
+  word: number;
+  text: string;
+  /** Punctuation after it, in Latin. */
+  after: string;
+  /** False for punctuation, a number, or a word without a reading. */
+  latin: boolean;
+  /** The Persian labels of the writing rules left open at it. */
+  open: string[];
 }
 
 export type LinePosition =
@@ -107,6 +140,10 @@ export interface TextLine {
   words?: TextWord[];
   /** A note's text, which was never counted and is not split into words. */
   text?: string;
+  /** The line as the writing rules write the program's readings (2026-12-03). */
+  written?: string;
+  /** The same, piece by piece, so each Latin form is set apart. */
+  written_parts?: WrittenPart[];
 }
 
 export interface TextUnit {

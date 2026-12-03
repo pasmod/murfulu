@@ -519,6 +519,37 @@ def text(pieces: Sequence[Piece]) -> str:
     return " ".join(out)
 
 
+def parts(pieces: Sequence[Piece], rules: Rules | None = None) -> list[dict[str, Any]]:
+    """The written line piece by piece, for the reading screen to draw.
+
+    One entry for each piece that stands in the line (a piece joined into a
+    neighbour has none): the index of its word in the line (``word``), how it
+    is written (``text``), the punctuation after it (``after``), whether it is
+    a Latin form (``latin``: false for punctuation, a number, or a word
+    without a reading) and the Persian labels of the notes left open on it
+    (``open``), so the screen can mark them as it marks an unsure reading.
+    """
+    labels = (rules or load()).notes
+    out: list[dict[str, Any]] = []
+    for i, piece in enumerate(pieces):
+        if piece.written:
+            out.append(
+                {
+                    "word": i,
+                    "text": piece.written,
+                    "after": piece.after,
+                    "latin": bool(piece.latin),
+                    "open": [
+                        labels.get(note.what, {}).get("fa", note.what)
+                        for note in piece.open
+                    ],
+                }
+            )
+        elif piece.after and out:
+            out[-1]["after"] += piece.after
+    return out
+
+
 def annotate_line(
     line: dict[str, Any],
     latin_of: dict[int, str | None],
@@ -532,8 +563,9 @@ def annotate_line(
     """Write a reading screen's line (:func:`.serve.annotate`) by the rules.
 
     ``latin_of`` maps each counted word's dict (by ``id``) to its reading.
-    Sets the line's ``written`` and, on each word with an ``auto``, its
-    ``written`` (empty where joined into a neighbour) and its ``rules``.
+    Sets the line's ``written`` and ``written_parts`` (:func:`parts`) and,
+    on each word with an ``auto``, its ``written`` (empty where joined into a
+    neighbour) and its ``rules``, each note with its Persian label (``fa``).
     """
     from murfulu.behnevis.transcribe import key  # transcribe imports nothing here
 
@@ -554,9 +586,14 @@ def annotate_line(
         verb=verb,
         classes=classes,
     )
+    labels = load().notes
     line["written"] = text(pieces)
+    line["written_parts"] = parts(pieces)
     for word, piece in zip(every, pieces, strict=True):
         if "auto" in word:
             word["auto"]["written"] = piece.written
             if piece.notes:
-                word["auto"]["rules"] = [note.as_dict() for note in piece.notes]
+                word["auto"]["rules"] = [
+                    {**note.as_dict(), "fa": labels.get(note.what, {}).get("fa", "")}
+                    for note in piece.notes
+                ]

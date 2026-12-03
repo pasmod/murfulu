@@ -25,6 +25,11 @@
  * the bank's readings teaches the model at its next build; a reading the bank
  * lacks goes on the list for karbon (`tools/export_reading_proposals.py`).
  * Once saved, the word in the text shows it with a check mark.
+ *
+ * **The writing rules at the word** (2026-12-03): how it stands in the line
+ * as the book's rules write it, the rules the program applied, and those it
+ * left for a person — the same dashed box as under the line, and in words,
+ * since a phone shows no title on a tap.
  */
 
 import { useEffect, useState } from "react";
@@ -35,6 +40,7 @@ import {
   type MarkedWhere,
   type Reading,
   type WordKnown,
+  type WritingNote,
   marked as fetchMarked,
   markWrong,
 } from "../../api/texts";
@@ -133,6 +139,10 @@ export function WordPanel({
               : "؛ برنامه آن را خودش ساخته است."}{" "}
           <Link to="/texts?view=karbon">خوانش‌هایی که کاربن ندارد ←</Link>
         </p>
+      ) : null}
+
+      {auto && (auto.rules?.length || auto.written === "") ? (
+        <WritingRules written={auto.written} rules={auto.rules ?? []} />
       ) : null}
 
       {readings.length === 0 ? (
@@ -297,5 +307,40 @@ function ReadingRow({
         </form>
       )}
     </li>
+  );
+}
+
+/** The writing rules at one word, applied and open, open ones first. */
+function WritingRules({ written, rules }: { written?: string; rules: WritingNote[] }) {
+  const ordered = [...rules.filter((one) => !one.done), ...rules.filter((one) => one.done)];
+  return (
+    <div className={styles.rules}>
+      <p className={styles.note}>
+        {written ? (
+          <>
+            در به‌نویسیِ سطر: <Latin>{written}</Latin>
+          </>
+        ) : (
+          "در به‌نویسیِ سطر به واژهٔ کناری‌اش پیوسته است."
+        )}
+      </p>
+      {ordered.length > 0 ? (
+        <ul className={styles.ruleList} aria-label="دستورهای نوشتن در این واژه">
+          {ordered.map((one, index) => (
+            <li key={index} className={styles.rule} data-open={one.done ? undefined : ""}>
+              <span className={styles.ruleState}>{one.done ? "انجام شد" : "باز"}</span>
+              <span>
+                {one.rule ? (
+                  <>
+                    دستور <Num value={Number(one.rule)} />:{" "}
+                  </>
+                ) : null}
+                {one.fa || one.what}
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
   );
 }

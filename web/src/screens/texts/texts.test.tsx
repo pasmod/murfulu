@@ -162,6 +162,8 @@ const AUTO: Text = {
                   ["Dal", 0.03],
                   ["Dil", 0.01],
                 ],
+                written: "Delé",
+                rules: [{ rule: "17", what: "ezafe", done: true, fa: "کسرهٔ اضافه در متن: é" }],
               },
             },
             {
@@ -177,7 +179,23 @@ const AUTO: Text = {
                   ["roftand", null],
                 ],
                 known: [],
+                written: "raftand",
+                rules: [
+                  { rule: "11", what: "ending_word", done: false, fa: "پسوند است یا واژه‌ای جدا؟" },
+                ],
               },
+            },
+          ],
+          // The line as the writing rules write it (2026-12-03).
+          written: "Delé raftand.",
+          written_parts: [
+            { word: 0, text: "Delé", after: "", latin: true, open: [] },
+            {
+              word: 1,
+              text: "raftand",
+              after: ".",
+              latin: true,
+              open: ["پسوند است یا واژه‌ای جدا؟"],
             },
           ],
         },
@@ -498,6 +516,28 @@ describe("the reading screen", () => {
     const unsure = within(text).getByRole("button", { name: /^رفتند: raftand، نامطمئن/ });
     expect(unsure).toHaveAttribute("data-level", "unsure");
     expect(within(text).getByText(/نامطمئن: کمتر از/)).toBeInTheDocument();
+  });
+
+  it("writes each line under it as the rules write it, and marks a rule left open", async () => {
+    renderApp("/texts?text=fixture%3Ab%3A1");
+    const text = await screen.findByRole("region", { name: "نویسنده · کتاب · باب نخست · حکایت یکم" });
+    const written = within(text).getByText(/به‌نویسیِ این سطر/).closest("p")!;
+    expect(written).toHaveAttribute("dir", "ltr");
+    // Each Latin form in its own left-to-right island, punctuation after it.
+    expect(within(written).getByText("Delé")).toHaveAttribute("dir", "ltr");
+    const seen = written.cloneNode(true) as HTMLElement;
+    seen.querySelectorAll(".visually-hidden").forEach((hidden) => hidden.remove());
+    expect(seen.textContent).toBe("Delé raftand.");
+    const open = within(written).getByText("raftand").closest("[data-open]");
+    expect(open).toHaveAttribute("title", "پسوند است یا واژه‌ای جدا؟");
+    expect(within(written).getByText("Delé").closest("[data-open]")).toBeNull();
+    // The word's panel lists the rules, the open one first and in words.
+    await userEvent.click(within(text).getByRole("button", { name: /^رفتند: raftand/ }));
+    const rules = await screen.findByRole("list", { name: "دستورهای نوشتن در این واژه" });
+    const item = within(rules).getByRole("listitem");
+    expect(item).toHaveAttribute("data-open");
+    expect(item).toHaveTextContent("باز");
+    expect(item).toHaveTextContent("پسوند است یا واژه‌ای جدا؟");
   });
 
   it("collects a typed reading as a proposal for karbon, and changes nothing", async () => {

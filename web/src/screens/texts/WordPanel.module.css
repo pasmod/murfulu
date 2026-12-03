@@ -418,3 +418,45 @@
 .inForceNote {
   color: var(--ink-soft);
 }
+
+/* ---- the writing rules at the word (2026-12-03) ------------------------- */
+.rules {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.ruleList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+
+.rule {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--ink-soft);
+}
+
+.ruleState {
+  flex: none;
+  padding: 0 var(--space-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-2xs);
+}
+
+/* A rule left for a person: the dashed box of an unsure reading. */
+.rule[data-open] {
+  color: var(--ink);
+}
+
+.rule[data-open] .ruleState {
+  color: var(--level-unsure);
+  border: 1px dashed var(--level-unsure);
+}

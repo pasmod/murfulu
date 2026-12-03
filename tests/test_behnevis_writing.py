@@ -157,7 +157,41 @@ def test_a_reading_screen_line_is_written():
     annotate_line(line, latin_of, verse=False, start=True, known=lambda s: False)
     assert line["written"] == "Ketābrā didam"
     assert words[1]["auto"]["written"] == ""
-    assert words[0]["auto"]["rules"] == [{"rule": "10", "what": "ra", "done": True}]
+    assert words[0]["auto"]["rules"] == [
+        {"rule": "10", "what": "ra", "done": True, "fa": "«را» به واژهٔ پیش از آن پیوست"}
+    ]
+    # Piece by piece for the screen: را is joined into کتاب and stands apart nowhere.
+    assert line["written_parts"] == [
+        {"word": 0, "text": "Ketābrā", "after": "", "latin": True, "open": []},
+        {"word": 2, "text": "didam", "after": "", "latin": True, "open": []},
+    ]
+
+
+def test_the_written_parts_carry_punctuation_and_the_open_notes():
+    words = [
+        {"fa": "«"},
+        _word("نعمت", "neamat"),
+        {"fa": "»", "after": "،"},
+        _word("سینۀ", None),
+    ]
+    line: dict[str, Any] = {"words": words}
+    latin_of = {id(w): w["auto"]["latin"] for w in words if "auto" in w}
+    annotate_line(line, latin_of, verse=False, start=True, known=lambda s: False)
+    first, word, closing, unread = line["written_parts"]
+    assert (first["text"], first["latin"]) == ("«", False)
+    assert word["text"] == "Neamat" and word["latin"]
+    # The glottal note is open, and its label goes with the word as written.
+    assert word["open"] == [
+        "«ع» یا «ء» در میان یا پایان واژه، اما خوانش «ˈ» ندارد (کاربن)"
+    ]
+    assert (closing["text"], closing["after"]) == ("»", ",")
+    assert unread == {
+        "word": 3,
+        "text": "سینۀ",
+        "after": "",
+        "latin": False,
+        "open": ["خوانشی یافت نشد"],
+    }
 
 
 def test_a_sample_line_marks_the_unsure_and_hands_on_a_joined_doubt():

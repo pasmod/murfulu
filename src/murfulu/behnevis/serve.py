@@ -276,7 +276,8 @@ def annotate(
     The book's writing rules then set how the line is written
     (:mod:`.writing`): each word's ``auto["written"]`` (empty where it is
     joined into a neighbour) and ``auto["rules"]``, and the line's
-    ``written``. The reading screen does not show these yet.
+    ``written`` and ``written_parts``. The reading screen shows the written
+    line under each line and the rules in the word's panel (2026-12-03).
     """
     allowed = patterns(metre) if metre else frozenset()
     weigher = Metre(functions=frozenset(transcriber.functions)) if allowed else None

@@ -200,6 +200,15 @@ export function Reader({ documentId, unit, word, start, onPage }: ReaderProps) {
             خواننده‌ای نوشته است. خوانشِ بی‌ستاره در بانک واژه هست.{" "}
             <Link to="/texts?view=karbon">خوانش‌هایی که کاربن ندارد ←</Link>
           </p>
+          <p>
+            زیر هر سطر، همان سطر به به‌نویسی آمده است، چنان‌که دستورهای نوشتنِ «بهنویسی فارسی»
+            خوانش‌های برنامه را می‌نویسند: واژه‌های پیوسته، نویسهٔ بزرگ، <Latin>é</Latin>.{" "}
+            <span className={styles.writtenPart} data-open="">
+              <Latin>Neamat</Latin>
+            </span>{" "}
+            کادر خط‌چین یعنی برنامه یکی از این دستورها را برای این واژه به خواننده وانهاده است؛
+            روی واژهٔ بالایش بزنید تا ببینید کدام.
+          </p>
         </div>
       ) : (
         <div className={styles.legend}>

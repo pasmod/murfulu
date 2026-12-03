@@ -7,11 +7,23 @@
  * 2026-11-13). A couplet's halves stand side by side where the window has
  * room and one under the other on a phone, the second set in. A note is the
  * source's own words: shown, never split into words, never counted.
+ *
+ * Under a line the program has read, the line stands once more as the
+ * book's writing rules write its readings — words joined, capitals, é — left
+ * to right, each Latin form set apart (2026-12-03). A word where a rule is
+ * left for a person to decide has the dashed box of an unsure reading there.
  */
 
+import { Fragment } from "react";
 import type React from "react";
 
-import type { AutoReading, TextUnit, TextWord, WordKnown } from "../../api/texts";
+import type {
+  AutoReading,
+  TextUnit,
+  TextWord,
+  WordKnown,
+  WrittenPart,
+} from "../../api/texts";
 import { Latin } from "../../text/Latin";
 import { Num } from "../../text/Num";
 import { KIND } from "./kinds";
@@ -78,27 +90,75 @@ export function UnitView({
         ) : null}
         <div className={verse ? styles.couplet : styles.flow}>
           {unit.lines.map((line, lineIndex) => (
-            <div key={lineIndex} className={styles.line} data-position={line.position ?? ""}>
-              {(line.words ?? []).map((word, wordIndex) => (
-                <WordButton
-                  key={wordIndex}
-                  word={word}
-                  known={word.s ? words[word.s] : undefined}
-                  open={chosen?.line === lineIndex && chosen.word === wordIndex}
-                  mine={saved?.get(`${unit.index}:${lineIndex}:${wordIndex}`)}
-                  sought={found !== null && word.s === found}
-                  panelId={panelId}
-                  onPress={(open) =>
-                    onChoose(open ? null : { line: lineIndex, word: wordIndex })
-                  }
-                />
-              ))}
+            <div key={lineIndex} className={styles.half}>
+              <div className={styles.line} data-position={line.position ?? ""}>
+                {(line.words ?? []).map((word, wordIndex) => (
+                  <WordButton
+                    key={wordIndex}
+                    word={word}
+                    known={word.s ? words[word.s] : undefined}
+                    open={chosen?.line === lineIndex && chosen.word === wordIndex}
+                    mine={saved?.get(`${unit.index}:${lineIndex}:${wordIndex}`)}
+                    sought={found !== null && word.s === found}
+                    panelId={panelId}
+                    onPress={(open) =>
+                      onChoose(open ? null : { line: lineIndex, word: wordIndex })
+                    }
+                  />
+                ))}
+              </div>
+              {line.written_parts && line.written_parts.length > 0 ? (
+                <WrittenLine parts={line.written_parts} />
+              ) : null}
             </div>
           ))}
         </div>
         {panel}
       </div>
     </li>
+  );
+}
+
+/** Marks that open a quotation or a bracket: no space after them. */
+const OPENING = new Set(["«", "(", "[", "“", "‹"]);
+/** Marks that close one: no space before them. */
+const CLOSING = new Set(["»", ")", "]", "”", "›"]);
+
+/**
+ * The line as the writing rules write the program's readings: a
+ * left-to-right line, each Latin form in its own isolated span, so a
+ * neighbour's direction cannot reorder it. A part where a rule is left open
+ * carries the dashed box of an unsure reading and says which rule in its
+ * title and to a screen reader; the word's panel lists the rules in full.
+ * It follows the program's readings, not a reading a reader saved.
+ */
+function WrittenLine({ parts }: { parts: WrittenPart[] }) {
+  return (
+    <p className={styles.written} dir="ltr">
+      <span className="visually-hidden">به‌نویسیِ این سطر: </span>
+      {parts.map((part, index) => {
+        const previous = index > 0 ? parts[index - 1] : undefined;
+        const space =
+          previous !== undefined && !OPENING.has(previous.text) && !CLOSING.has(part.text);
+        const open = part.open.length > 0;
+        return (
+          <Fragment key={index}>
+            {space ? " " : null}
+            <span
+              className={styles.writtenPart}
+              data-open={open || undefined}
+              title={open ? part.open.join("؛ ") : undefined}
+            >
+              {part.latin ? <Latin>{part.text}</Latin> : <bdi>{part.text}</bdi>}
+              {open ? (
+                <span className="visually-hidden"> (دستوری باز: {part.open.join("؛ ")})</span>
+              ) : null}
+            </span>
+            {part.after}
+          </Fragment>
+        );
+      })}
+    </p>
   );
 }
 
