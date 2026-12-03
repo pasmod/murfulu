@@ -3262,7 +3262,7 @@ the example sentences of rules 17–24 and the four corpus texts.
 | L58 | rule 11 joins «be», «az», «barāyé» to a pronoun; rule 18's example writes «Be man begu» | always joined | 1 / 0 | apart: 4 / 0 |
 | L59 | rule 18's examples write a noun after a numeral small (se ruz), rule 19's capital (se Čarx) | capital | 5 / 0 | small after every numeral: 6 / 0 (also «yek Ketābí») |
 | L60 | the noun of a compound verb is small (kār mikonam) and capital (Hesāb konim) | capital | 11 / 0 | small before a light verb: 11 / 3, and «Kolāh dāšt» too |
-| L61 | rule 24 puts verse capitals after full stops a classical text lacks | each couplet starts capital (built) | 0 / 0 | start only: 0 / 11; each half-verse: 6 / 10 |
+| L61 | rule 24 puts verse capitals after full stops a classical text lacks | each couplet starts capital (built) | 0 / 0 | start only: 0 / 10; each half-verse: 6 / 10 |
 | L62 | the ezafe after -e with y and without; Kiluí without y for کیلویی | follow the Persian spelling (built) | 5 / 0 | y after ā, o, u only: 6 / 6 |
 | L63 | rule 18's list writes basí, xeylí; the examples basi, xeili | the list everywhere | 3 / 0 | -i before the word it qualifies: 2 / 3 |
 | L64 | rule 12 joins «ey» (Eydust); every example sentence writes it apart | apart | 0 / 0 (only rule 12's own «Eydust», in a word list outside the counted sentences) | joined: 3 / 3 |

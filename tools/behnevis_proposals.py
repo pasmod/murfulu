@@ -128,6 +128,7 @@ def corpus_lines(documents: dict[str, dict[str, Any]]) -> list[Line]:
         raise SystemExit("no model: set MURFULU_BEHNEVIS_PATH and MURFULU_LEXICON_PATH")
     out: list[Line] = []
     for document_id, wanted, heading in sample.SAMPLE:
+        text_begins = len(out)  # each text's first line starts a poem
         units, _, _ = lay_out(documents[document_id], 0, max(wanted) + 1)
         units = [unit for unit in units if unit["index"] in wanted]
         serve.annotate(units, transcriber, serve.metre_of(document_id))
@@ -151,7 +152,9 @@ def corpus_lines(documents: dict[str, dict[str, Any]]) -> list[Line]:
                                 first=not tokens,
                                 couplet_start=verse and number == 0 and not tokens,
                                 latin=word["auto"]["latin"],
-                                text_start=not out and number == 0 and not tokens,
+                                text_start=len(out) == text_begins
+                                and number == 0
+                                and not tokens,
                             )
                         )
                     after = word.get("after", "")

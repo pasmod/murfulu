@@ -30,6 +30,20 @@
   transform: translateY(1px);
 }
 
+/* **At phone width the button sits at the end of the page, not over it.** A
+   fixed button in the corner covered the last words of every line it floated
+   over, and on a phone that is a line of the question being answered (raised
+   2026-12-03, looking at the questions screen at 390 px). There it takes its
+   place after the screen's content; the panel still opens fixed above it. */
+@media (max-width: 47.999rem) {
+  .launcher {
+    position: static;
+    display: block;
+    margin: var(--space-6) var(--space-4) var(--space-4);
+    box-shadow: none;
+  }
+}
+
 /* Not modal. A reader has to be able to look at the word while writing about
    it, which is the whole reason the context is captured from the screen. */
 .panel {

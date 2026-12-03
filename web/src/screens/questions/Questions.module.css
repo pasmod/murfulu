@@ -443,3 +443,81 @@
 .trouble {
   composes: trouble from "../../styles/page.module.css";
 }
+
+/* **The proposal stands apart from the question.** Every question ends with
+   «پیشنهاد ما: …», and it is the sentence the linguist answers against; set
+   on the accent's wash it is found again without reading the card twice. */
+.question .proposal {
+  padding: var(--space-3) var(--space-4);
+  background: var(--accent-wash);
+  border-radius: var(--radius-md);
+}
+
+/* **A question's examples, as a table** (Questions.tsx, `Examples`). The
+   Persian, what the rule gives, what the book shows: one row each, so they
+   can be compared down a column instead of hunted for in a paragraph. */
+.examplesWrap {
+  max-inline-size: 100%;
+}
+
+.examples {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+}
+
+.examples th,
+.examples td {
+  padding: var(--space-2) var(--space-3);
+  border-block-end: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+}
+
+.examples th {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--ink-soft);
+  border-block-end-color: var(--line-strong);
+}
+
+/* At phone width four columns are too narrow to read, so each row becomes a
+   short block: the Persian example as its first line, and the other cells
+   after it, each with its column's name, wrapping as they fit. Four lines a
+   row made a question of nine examples a long scroll (first try, 2026-12-03). */
+@media (max-width: 47.999rem) {
+  .examples thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .examples tr {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-4);
+    row-gap: var(--space-1);
+    padding-block: var(--space-2);
+    border-block-end: 1px solid var(--line);
+  }
+
+  .examples td {
+    padding: 0;
+    border: 0;
+  }
+
+  .examples td:first-child {
+    flex-basis: 100%;
+    font-weight: var(--weight-medium);
+  }
+
+  .examples td:not(:first-child)::before {
+    content: attr(data-label) ":";
+    margin-inline-end: var(--space-1);
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+  }
+}

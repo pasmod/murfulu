@@ -28,6 +28,7 @@ import { useId, useState } from "react";
 
 import { ApiError } from "../../api/client";
 import { rule, type Choice } from "../../api/questions";
+import { Mixed } from "../../text/Mixed";
 import styles from "./Questions.module.css";
 
 export function Answer({
@@ -100,7 +101,8 @@ export function Answer({
                 onChange={() => setChosen(one.id)}
               />
               <span className={styles.choiceText}>
-                {one.text_fa}
+                {/* Behnevis in an option is set apart, as in the question. */}
+                <Mixed>{one.text_fa}</Mixed>
                 {one.suggested ? (
                   <span className={styles.suggested}>پیشنهاد ما</span>
                 ) : null}

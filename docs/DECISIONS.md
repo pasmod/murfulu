@@ -57,6 +57,14 @@ each with examples and a proposal that generalises.
 - **The work stops at the next component**: a reading prior and a sentence
   parser are described with their expected gains (FINDINGS 2026-12-03, fifth),
   not built.
+- **The questions are readable on a phone** (HQ, after looking at the
+  screenshots): a question's examples are written as a Markdown table in its
+  text and shown as a table, at phone width a two-line block per example; every
+  Latin run in a question or an option is set left-to-right, with the Latin
+  comma and full stop of a quoted Behnevis sentence inside it
+  (`web/src/text/latinRuns.ts`); the proposal paragraph stands on a tinted
+  ground. At phone width the feedback button sits at the end of the page
+  instead of floating over the text; on wider screens it stays in the corner.
 
 ## 2026-12-03 (fourth) — «است» is read as a function word, «ۀ» is keyed as ه, and the system is measured against the linguist's examples
 

@@ -3,9 +3,22 @@
  * `Mixed.tsx` for why they have to be set apart.
  */
 
-const LETTER = "A-Za-z\\u00C0-\\u024F\\u1E00-\\u1EFF";
+// With the modifier letters Behnevis writes for ع and ء (ˈ, ʿ).
+const LETTER = "A-Za-z\\u00C0-\\u024F\\u1E00-\\u1EFF\\u02B0-\\u02FF";
 const WORD = `[-‒]?[${LETTER}][${LETTER}0-9'’]*(?:[-‒][${LETTER}0-9]+)*[-‒]?`;
-const RUN = new RegExp(`${WORD}(?: +${WORD})*`, "g");
+/**
+ * Words joined by spaces, and by the Latin punctuation of a quoted Behnevis
+ * sentence — «Be man begu, Tanhāyi čegune ast.» — so its comma and full stop
+ * stay inside the island; cut there, they took the Persian order and the
+ * sentence read backwards (raised 2026-12-03 on the questions screen). A
+ * full stop after the last word belongs to the Latin only where a closing
+ * quote, a bracket or the end of the text follows; otherwise it is the
+ * Persian sentence's own. A Persian comma «،» always ends the run.
+ */
+const RUN = new RegExp(
+  `${WORD}(?:[ ,.;:!?]+${WORD})*(?:[.!?]+(?=[»)"”]|$))?`,
+  "g",
+);
 
 /** The sentence split into Persian text and Latin runs, in reading order. */
 export function splitLatin(text: string): { latin: boolean; text: string }[] {

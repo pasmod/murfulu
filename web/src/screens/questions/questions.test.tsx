@@ -86,6 +86,34 @@ describe("the questions screen", () => {
     expect(screen.getByText("بند سوم، پرسش.")).toBeInTheDocument();
   });
 
+  it("shows a question's examples as a table, each Latin form left-to-right", async () => {
+    // Set inside a paragraph, the examples were a run of Latin nobody could
+    // compare, and their commas and brackets landed on the wrong side.
+    serve(
+      answer({
+        questions: [
+          question({
+            question_fa: [
+              "دستور ۱۱ می‌گوید «به» به جانام می‌پیوندد.",
+              "| نمونه | جا | دستور ۱۱ | کتاب |\n|---|---|---|---|\n| به من بگو | دستور ۱۸ | Beman begu | Be man begu |",
+              "پیشنهاد ما: نشانگر همیشه بپیوندد (Beman، bešomā).",
+            ].join("\n\n"),
+          }),
+        ],
+      }),
+    );
+    renderApp("/questions");
+    const table = await screen.findByRole("table");
+    expect(screen.getByRole("columnheader", { name: "کتاب" })).toBeInTheDocument();
+    const cell = screen.getByText("Be man begu");
+    expect(cell).toHaveAttribute("dir", "ltr");
+    expect(table).toContainElement(cell);
+    expect(cell.closest("td")).toHaveAttribute("data-label", "کتاب");
+    // In running text too, each form is an island of its own.
+    expect(screen.getByText("Beman")).toHaveAttribute("dir", "ltr");
+    expect(screen.getByText("پیشنهاد ما:").tagName).toBe("STRONG");
+  });
+
   it("offers the evidence as a download, with what it is beside it", async () => {
     // A question that names the grammar document cannot be answered until the
     // document is in front of the reader.

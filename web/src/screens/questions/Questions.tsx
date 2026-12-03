@@ -40,6 +40,7 @@ import {
   type Question,
   type Questions as QuestionList,
 } from "../../api/questions";
+import { Mixed } from "../../text/Mixed";
 import { Num } from "../../text/Num";
 import { Waiting } from "../../text/Waiting";
 import { SCREENS } from "../../shell/screens";
@@ -116,11 +117,106 @@ function Asked({ text }: { text: string }) {
   const paragraphs = text.split(/\n\s*\n/).filter((one) => one.trim());
   return (
     <div className={styles.question}>
-      {paragraphs.map((one, at) => (
+      {paragraphs.map((one, at) =>
         // The text is a stored field, not a list that reorders — the index is
         // stable for as long as the string is.
-        <p key={at}>{one.trim()}</p>
-      ))}
+        isTable(one) ? (
+          <Examples key={at} text={one} />
+        ) : (
+          <Paragraph key={at} text={one.trim()} />
+        ),
+      )}
+    </div>
+  );
+}
+
+/** The two closing paragraphs every question has, by the words they open with. */
+const LABELS = ["پرسش:", "پیشنهاد ما:"];
+
+/** One paragraph, its Latin set apart, and «پرسش:» or «پیشنهاد ما:» marked.
+ *
+ * **Behnevis inside Persian read backwards.** The questions quote the
+ * linguist's examples in running text, and without isolation a list such as
+ * «(Gofteé، Xāneé)» or a quoted sentence took the paragraph's direction: its
+ * brackets and commas landed on the wrong side (raised 2026-12-03, looking at
+ * the Behnevis questions on a phone). {@link Mixed} sets each Latin run apart.
+ */
+function Paragraph({ text }: { text: string }) {
+  const label = LABELS.find((one) => text.startsWith(one));
+  if (!label) {
+    return (
+      <p>
+        <Mixed>{text}</Mixed>
+      </p>
+    );
+  }
+  return (
+    <p className={label === LABELS[1] ? styles.proposal : undefined}>
+      <strong>{label}</strong>
+      <Mixed>{text.slice(label.length)}</Mixed>
+    </p>
+  );
+}
+
+/** Whether a paragraph is a table: every line of it starts with «|». */
+function isTable(paragraph: string): boolean {
+  const lines = paragraph.trim().split("\n");
+  return lines.length > 1 && lines.every((line) => line.trim().startsWith("|"));
+}
+
+/** The cells of one table row, written as `| a | b | c |`. */
+function cells(line: string): string[] {
+  return line
+    .trim()
+    .replace(/^\|/, "")
+    .replace(/\|$/, "")
+    .split("|")
+    .map((one) => one.trim());
+}
+
+/** A question's examples, as the table they were written as.
+ *
+ * **The examples are the question, and they were buried in it.** A question
+ * about how Behnevis writes a word turns on four or five examples — the
+ * Persian, what the rule gives, what the book shows — and set inside a
+ * paragraph they were a run of Latin words nobody could compare. The project
+ * lead asked for "the rule problems with examples" (2026-12-03), so they are
+ * written as a Markdown table in the question's text and shown as one: the
+ * same text reads as a table in git and in an export. The first row is the
+ * header; a `|---|` row is skipped. At phone width each row becomes a small
+ * block with the header beside each cell (Questions.module.css).
+ */
+function Examples({ text }: { text: string }) {
+  const rows = text
+    .trim()
+    .split("\n")
+    .map(cells)
+    .filter((row) => !row.every((cell) => /^:?-{3,}:?$/.test(cell)));
+  const [head = [], ...body] = rows;
+  return (
+    <div className={styles.examplesWrap}>
+      <table className={styles.examples}>
+        <thead>
+          <tr>
+            {head.map((cell) => (
+              <th key={cell} scope="col">
+                <Mixed>{cell}</Mixed>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {body.map((row, at) => (
+            <tr key={at}>
+              {row.map((cell, column) => (
+                <td key={column} data-label={head[column] ?? ""}>
+                  <Mixed>{cell}</Mixed>
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }

@@ -45,6 +45,32 @@ describe("a rule's sentence", () => {
     ]);
   });
 
+  it("keeps a quoted Behnevis sentence whole, its comma and full stop inside", () => {
+    expect(splitLatin("نمونهٔ دستور ۱۸: «Be man begu, Tanhāyi čegune ast.»")).toEqual([
+      { latin: false, text: "نمونهٔ دستور ۱۸: «" },
+      { latin: true, text: "Be man begu, Tanhāyi čegune ast." },
+      { latin: false, text: "»" },
+    ]);
+  });
+
+  it("leaves a Persian comma between two forms, and the sentence's own full stop", () => {
+    expect(splitLatin("بی y آمده است (Gofteé، Xāneé). سپس")).toEqual([
+      { latin: false, text: "بی " },
+      { latin: true, text: "y" },
+      { latin: false, text: " آمده است (" },
+      { latin: true, text: "Gofteé" },
+      { latin: false, text: "، " },
+      { latin: true, text: "Xāneé" },
+      { latin: false, text: "). سپس" },
+    ]);
+  });
+
+  it("keeps the mark for ع inside the word", () => {
+    expect(splitLatin("خوانش neˈmat است").filter((part) => part.latin)).toEqual([
+      { latin: true, text: "neˈmat" },
+    ]);
+  });
+
   it("changes no character of the sentence", () => {
     const said = "هنگام برخورد ā و e واج‌میانجی می‌آید و āye ساخته می‌شود";
     expect(splitLatin(said).map((part) => part.text).join("")).toBe(said);
