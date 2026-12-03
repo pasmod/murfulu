@@ -60,6 +60,16 @@ def test_the_family_outweighs_the_marked_counts_only_in_proportion():
     assert tie["Kuh"] == tie["Kovve"]
 
 
+def test_a_small_or_empty_family_does_not_outweigh_many_answers():
+    model = ChoiceModel.train([Answered("دل", "Del")] * 30)
+    alone = model.probabilities("دل", ["Del", "Dal"])
+    # Silence is not a tie: thirty answers stay as sure as without the family.
+    assert model.probabilities("دل", ["Del", "Dal"], family={}) == alone
+    # Two words built on Dal weigh as two answers, not as thirty.
+    weighed = model.probabilities("دل", ["Del", "Dal"], family={"Dal": 2})
+    assert weighed["Del"] > 0.9
+
+
 def _transcriber(answers: list[Answered]) -> Transcriber:
     return Transcriber(
         bank=bank_from(PAIRS),

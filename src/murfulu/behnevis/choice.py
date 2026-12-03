@@ -118,10 +118,11 @@ class ChoiceModel:
         bank's words are built on it. Without it all candidates start alike
         and the prior is worth ``prior_strength`` answers. With it each starts
         at its share of the family (plus one), and the family is worth as many
-        answers as the marked corpus gives for the spelling, at least
-        ``prior_strength``: the editions' marks say which readings occur, but
-        they over-count the unusual one (DECISIONS 2026-12-03, sixth), so
-        neither witness outweighs the other.
+        answers as it has words, but no more than the marked corpus gives for
+        the spelling, and at least ``prior_strength``: the editions' marks say
+        which readings occur, but they over-count the unusual one (DECISIONS
+        2026-12-03, sixth), so a large family weighs as much as the answers,
+        never more, and a small or empty one hardly at all.
         """
         unique = list(dict.fromkeys(candidates))
         if not unique:
@@ -146,7 +147,10 @@ class ChoiceModel:
                 prior = {
                     c: (family.get(c, 0) + 1) / (size + len(unique)) for c in unique
                 }
-                strength = max(float(total), self.prior_strength)
+                # Worth as many answers as the family has words, at most as
+                # many as the marked corpus gives: an empty family is silence,
+                # not a tie, and three words do not outweigh thirty answers.
+                strength = max(float(min(total, size)), self.prior_strength)
             probs = {
                 c: (seen[c] + strength * prior[c]) / (total + strength) for c in unique
             }
