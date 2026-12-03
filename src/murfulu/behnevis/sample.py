@@ -21,7 +21,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from murfulu.behnevis import writing
+from murfulu.behnevis import gold, writing
 from murfulu.behnevis.serve import MID, SURE
 from murfulu.behnevis.transcribe import key
 from murfulu.rules.document.behnevis_report import rule_fa
@@ -81,6 +81,27 @@ class SampleText:
 
     heading: str
     lines: list[SampleLine]
+
+
+@dataclass
+class GoldShown:
+    """One of the linguist's own examples, the system's line beside it."""
+
+    fa: str
+    compared: gold.Comparison
+
+    def notes_fa(self) -> list[str]:
+        """Each difference as the linguist reads it, in Persian."""
+        return [
+            f"{fa_digits(n)}. شما {latin(theirs)}، سامانه {latin(ours)}: "
+            + gold.LABELS_FA[verdict]
+            for n, (theirs, ours, verdict) in enumerate(self.compared.differences(), 1)
+        ]
+
+
+#: The colours of a difference, and of the linguist's own line.
+_DIFFERENT = (0xB0, 0x30, 0x00)
+_THEIRS = (0x1B, 0x6E, 0x3A)
 
 
 def lay_out_line(
@@ -188,15 +209,35 @@ def summary(texts: Sequence[SampleText]) -> dict[str, Any]:
     }
 
 
+#: A section of the linguist's own examples: its heading, its paragraphs, and
+#: the examples in groups (a rule, a poem), each with its heading.
+Examples = tuple[str, Sequence[str], Sequence[tuple[str, Sequence[GoldShown]]]]
+
+
 def markdown(
     texts: Sequence[SampleText],
     intro: Sequence[str],
     rules: writing.Rules,
     closing: Sequence[str] = (),
+    examples: Sequence[Examples] = (),
 ) -> str:
-    """The sample as Markdown; ``closing`` starts with its heading."""
+    """The sample as Markdown; ``closing`` starts with its heading.
+
+    ``examples`` come first, before the texts: the linguist's own lines.
+    """
     out = ["# بهنویسیِ خودکار بر پایهٔ نسخهٔ ۱", ""]
     out += [*(p for para in intro for p in (para, ""))]
+    for heading, paragraphs, shown in examples:
+        out += [f"## {heading}", "", *(p for para in paragraphs for p in (para, ""))]
+        for group, lines in shown:
+            out += [f"### {group}", ""]
+            for one in lines:
+                ours = " ".join(f"**{t}**" if v else t for t, v in one.compared.system)
+                theirs = " ".join(
+                    f"**{t}**" if v else t for t, v in one.compared.linguist
+                )
+                out += [one.fa, "", ours, "", f"*{theirs}*", ""]
+                out += [*one.notes_fa(), ""]
     for text in texts:
         out += [f"## {text.heading}", ""]
         for line in text.lines:
@@ -221,6 +262,7 @@ def write_docx(
     rules: writing.Rules,
     path: Path,
     closing: Sequence[str] = (),
+    examples: Sequence[Examples] = (),
 ) -> None:
     """The sample as a Word file: Persian right to left, Behnevis left to right."""
     import docx
@@ -252,9 +294,38 @@ def write_docx(
         element.set(qn("w:val"), str(int(size * 2)))
         return element
 
+    def tight(paragraph: Any) -> Any:
+        paragraph.paragraph_format.space_after = Pt(2)
+        return paragraph
+
+    def ltr(tokens: Sequence[tuple[str, str | None]], colour: Any = None) -> None:
+        paragraph = tight(document.add_paragraph())
+        for i, (token, verdict) in enumerate(tokens):
+            run = paragraph.add_run(("" if i == 0 else " ") + token)
+            run.font.size = Pt(12)
+            run.bold = verdict is not None
+            if verdict is not None:
+                run.font.color.rgb = RGBColor(*_DIFFERENT)
+            elif colour:
+                run.font.color.rgb = RGBColor(*colour)
+
     rtl(document.add_heading(level=1), "بهنویسیِ خودکار بر پایهٔ نسخهٔ ۱")
     for paragraph in intro:
         rtl(document.add_paragraph(), paragraph)
+    for heading, paragraphs, shown in examples:
+        rtl(document.add_heading(level=2), heading)
+        for paragraph in paragraphs:
+            rtl(document.add_paragraph(), paragraph)
+        for group, lines in shown:
+            rtl(document.add_heading(level=3), group)
+            for one in lines:
+                fa = document.add_paragraph()
+                fa.paragraph_format.space_before = Pt(8)
+                rtl(tight(fa), one.fa, 13)
+                ltr(one.compared.system)
+                ltr(one.compared.linguist, _THEIRS)
+                for note in one.notes_fa():
+                    rtl(tight(document.add_paragraph()), note, 9)
     for text in texts:
         rtl(document.add_heading(level=2), text.heading)
         for line in text.lines:

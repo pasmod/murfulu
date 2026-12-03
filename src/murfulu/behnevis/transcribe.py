@@ -44,15 +44,27 @@ DECIDED = "decided"
 RULES = Path(__file__).resolve().parents[3] / "rules" / "function_word_readings.yaml"
 
 ZWNJ = "‌"
+#: «ۀ», one letter: ه with the ezafe's hamza (U+06C0).
+_HEH_HAMZA = "\u06c0"
+#: The hamza written above a letter as a sign of its own (U+0654).
+_HAMZA_ABOVE = "\u0654"
 
 
 def key(spelling: str) -> str:
     """A spelling as every table here is keyed: normalised, without joiners.
 
     The bank writes some compounds with a half-space and some without; so
-    does the corpus. Both are one key.
+    does the corpus. Both are one key. A final ه that carries the ezafe's
+    hamza, as one letter «ۀ» or as ه with a hamza sign «هٔ», is keyed as the
+    plain ه: «سینۀ» is سینه with its ezafe, and the bank has سینه (the ezafe
+    is written by :mod:`.writing`, which reads it from the word as written).
     """
-    return normalise(spelling).replace(ZWNJ, "")
+    return (
+        normalise(spelling)
+        .replace(ZWNJ, "")
+        .replace(_HEH_HAMZA, "ه")
+        .replace("ه" + _HAMZA_ABOVE, "ه")
+    )
 
 
 @dataclass(frozen=True)

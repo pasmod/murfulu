@@ -57,3 +57,14 @@ readings:
   مر: {latin: mar}
   هر: {latin: har}
   همه: {latin: hame}
+  # The copula. Not in rules/function_words.yaml, which leaves verb forms to
+  # the inflection analyser — but the analyser does not read است, and the
+  # bank holds three readings of the spelling (Ost, Est, ast) between which
+  # the marked corpus could not choose: Est and ast came out tied at 0.378 and
+  # the tie fell to *Est*, so every prose line read «… Est.» (measured
+  # 2026-12-03 on the sample texts). The linguist's book writes it *ast*,
+  # apart and in lower case («Ketāb ruyé Miz ast.»), so this reading is the
+  # book's, not only this project's proposal. Its other forms (نیست، هست،
+  # the enclitic ست) are not listed: docs/rule_changes/behnevis-gold.de.md
+  # gives what they cost.
+  است: {latin: ast}

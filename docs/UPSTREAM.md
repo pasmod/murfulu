@@ -684,6 +684,36 @@ parts — spellings the bank lacks altogether, and readings it lacks for a
 spelling it holds — each with what the bank has and one example line. Not
 opened; on the project lead's word, with the linguist.
 
+### B14. Frequent verb forms the bank holds only as a noun
+
+Measured 2026-12-03 against the linguist's own Behnevis (FINDINGS 2026-12-03,
+fourth; `docs/rule_changes/behnevis-gold.de.md`), on `lexicon-20261111`
+(karbon 1.3.2). These spellings are verb forms far more often than anything
+else in running text, and the bank holds no verb reading for them:
+
+| spelling | the bank has | in the examples | read as the linguist |
+|---|---|---:|---:|
+| بود | *Bud* | 17 | 0 |
+| آمد | *Āmad* | 4 | 0 |
+| داشت | *Dāšt* | 2 | 0 |
+| دارد | *Dārd* | 2 | 0 |
+| دارم | *Dārem* | 2 | 0 |
+| نیست | *Nist* | 1 | 0 |
+| هست | *Hast* | 1 | 0 |
+| شد | *Šod*, *Šadd* | 2 | 0 |
+| شده | *Šade*, *Šadde* | 1 | 0 |
+| کرد | *Kard*, *Kerd* | 1 | 0 |
+| رفت | *Raft* | 1 | 0 |
+
+Without است, 9 of 45 verb forms of the examples are read as the linguist
+writes them. A noun is capitalised in Behnevis, so each also puts a capital
+mid-sentence. **Built here as a stopgap**: است only, read *ast* from
+`rules/function_word_readings.yaml` (the bank has *Ost*, *Est*, *ast* and the
+corpus could not choose). The request for karbon: verb readings for these
+spellings (*bud*, *āmad*, *dāšt*, *dārad*, *dāram*, *nist*, *hast*, *šod*, *šode*,
+*kard*, *raft*), or a flag that marks the bank's reading as the noun beside a
+more frequent verb form.
+
 ## C — built here, belongs in karbon eventually
 
 ### C1. The nine stem rules exist in both repositories
@@ -708,6 +738,11 @@ are affected.
 
 Two normalisations that disagree will eventually cause a silent mismatch. One
 of them should win, and it should live in karbon.
+
+**2026-12-03:** the automatic Behnevis keys «ۀ» (U+06C0) and «هٔ» (ه + U+0654)
+as ه (`murfulu/behnevis/transcribe.key`), since the bank keys سینه, not سینۀ.
+Neither normalisation above does this; on four sample texts it gave one
+word its reading back.
 
 ### C3. Reading `phonemic_variants`
 

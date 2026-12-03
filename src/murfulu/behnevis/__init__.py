@@ -23,5 +23,6 @@ measured is said where it is used.
 The readings are then written as the linguist's Behnevis book writes a line
 (:mod:`.writing`): words Persian writes apart joined, capitals set, and an
 open note with the rule's number where the words alone cannot decide.
-:mod:`.sample` lays texts out that way for the linguist to check.
+:mod:`.sample` lays texts out that way for the linguist to check, and
+:mod:`.gold` measures the written lines against the linguist's own examples.
 """

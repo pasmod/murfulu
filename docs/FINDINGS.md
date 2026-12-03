@@ -5,6 +5,67 @@ Each entry: what we looked at, what we found, what it means for Murfulu.
 
 ---
 
+## 2026-12-03 (fourth) — the system against the linguist's own examples: 61 % of the words as the linguist writes them
+
+**What was measured.** The Behnevis book writes its examples in Behnevis.
+`rules/behnevis_gold.yaml` holds every prose example *sentence* of writing
+rules 17–23 (101; the word lists are left out) and the three poems after
+rule 24 (Hafez «درخت دوستی بنشان», couplets 1–3 and 5; the quatrain «این
+قافلهٔ عمر»; Saadi «به جهان خرم از آنم», couplets 1, 2, 4 and 8): 121 lines,
+786 words. The Behnevis is copied from the book letter for letter (checked by
+script against the text extracted from the docx). The book gives the Persian
+of one prose sentence only; the other 100 were written here in ordinary
+unvowelled Persian (DECISIONS 2026-12-03, fourth). The poems' Persian is the
+corpus's. `tools/measure_behnevis_gold.py` compares word by word
+(`murfulu/behnevis/gold.py`): punctuation is not compared, ˈ ʿ ' count as one
+sign, and each word that differs gets one verdict.
+
+| state | words as the linguist's | prose | verse |
+|---|---:|---:|---:|
+| a) before 12e7892: readings only | 400 of 786, 50.9 % | 51.0 % | 50.6 % |
+| b) 12e7892: version 1's writing rules | 472, 60.1 % | 61.6 % | 53.8 % |
+| c) and «است» as *ast*, «ۀ» keyed as ه | 481, 61.2 % | 63.1 % | 53.8 % |
+
+In state c the 305 words that differ are: reading 116, capital 122, ezafe 23
+(missing at 33 words counting those that also differ otherwise), joining 21,
+another writing rule 23 (mostly *-í*/*-i*, rule 18), Arabic 0. The report is
+`docs/rule_changes/behnevis-gold.de.md`.
+
+**What it shows.**
+
+- **Verbs read as nouns are the largest single fault, and «است» was only the
+  most frequent of them.** Without است, 9 of 45 verb forms in the examples are
+  read as the linguist writes them, in all three states: بود *Bud* 17 of 17
+  times, آمد *Āmad* 4 of 4, and نیست *Nist*, هست *Hast*, شد *Šod*, شده
+  *Šadde*, داشت *Dāšt*, دارد *Dārd*, دارم *Dārem*, کرد *Kard*, رفت *Raft*. The
+  bank holds only a noun (or another word) for these spellings, so the noun
+  is read, at the bank's confidence (هست, نیست, داشت 0.9: *sure*). Of the 122
+  capital differences, 71 are the system's capital where the linguist writes
+  small, mostly these verbs; about ten are the noun of a compound verb or a
+  unit (*varzeš kardan*, *anjām dādan*, *tumān*), small in the book although
+  rule 3 capitalises nouns (L57).
+- **The two fixes.** «است»: Est and ast tied at 0.378 and the tie went to
+  *Est* (`ranked` breaks ties alphabetically, capitals first). It is now in
+  `rules/function_word_readings.yaml` as *ast* (0.9): all 9 of the examples'
+  است are right, none were before. «ۀ» (U+06C0) and «هٔ» (ه + U+0654) are now
+  keyed as ه by `transcribe.key`: سینۀ reads *Sine* and the writing rules
+  write *Sineé*. The examples write هٔ, which the tokeniser already split
+  off, so the gain is in the corpus texts: on the four sample texts the
+  unsure readings fell from 131 to 127, the open rule decisions from 32 to
+  31, and the marked ezafe rose from 15 to 16 places.
+- **The book contradicts itself in a few places the measure finds**: «Be man
+  begu» (rule 18) against «beman dāde budi», «bešomā goft» (rule 19, and rule
+  11's joining); «azinruy» joined in rule 23's list against «az in Ruy» apart
+  in rule 21 and in rule 23's own example; «Bārf» twice for *barf* (not
+  counted). Questions 6–9 of the sample file (L57).
+- **What not guessing the ezafe costs here**: 33 of 786 words (4 %).
+
+**Limits.** The sentences are short and chosen by the linguist to show the
+rules; 100 of the 101 prose lines are this project's Persian, so the share
+also measures that choice (half-spaces in می‌کنم, «را» apart). The figure is
+for these examples, not for running text. One model (behnevis v22) in all
+three states.
+
 ## 2026-12-03 (third) — the linguist's version 1, applied to four sample texts
 
 **Version 1 of the Behnevis book** arrived on 2026-12-03 at 17:19, sent «to

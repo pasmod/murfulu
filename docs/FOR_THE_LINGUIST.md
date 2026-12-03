@@ -38,6 +38,7 @@ questions, row by row:
 | L54 | **new** (2026-12-03) | now that a rule's number is fixed: the number 46 is written twice (prefix rows 46 and 48), and rule 132 is rule 120 cell for cell |
 | L55 | **new** (2026-12-03) | the rules of 2026-12-02 and the Behnevis book: five rules paired only by resemblance, rules folded into the new rule 230, the class name Čonidekārbahr, how the next version numbers its rules, and an empty «» in the book's ع/ء paragraph |
 | L56 | **new** (2026-12-03) | version 1 of the Behnevis book and the sample texts written by it: the number 3 written twice, rule 24's reference to rule 17, «ای» joined or apart, *Xāneé* or *Xāneyé*, Arabic quotations; and the sample file itself |
+| L57 | **new** (2026-12-03) | the system beside the linguist's own examples: «به» joined to a pronoun or not, «az in Ruy», «Bārf», small nouns in compound verbs and units, and the Persian written for the prose examples |
 | L55, question 7 | **answered by version 1** (2026-12-03) | rule 3 of version 1 writes «ˈ» where version 11 had empty quotes |
 | L44 | **answered by version 4, unconfirmed** (2026-12-03) | version 4 writes Barjākārbahr everywhere; Kāridekārbahr no longer occurs. Settled once the 3 → 4 change list is confirmed |
 
@@ -3235,6 +3236,32 @@ counts as changed rather than new and dropped, and the class a rule builds;
 (5) whether the new rule builds from the present stem at all; (6) whether the
 next comparison runs by number or by content again; (7) nothing in the code,
 only the book's wording.
+
+## L57. The system beside the linguist's own examples
+
+Asked 2026-12-03, with L56 in the same file: the new sample file
+`بهنویسی_نسخه_۱_روی_نمونه‌های_کتاب_و_نمونه‌متن‌ها_۲۰۲۶۱۲۰۳.docx` (in the
+repository `docs/rule_changes/behnevis-v12-sample.fa.md`) opens with every
+prose example sentence of rules 17–23 and the poems after rule 24, the
+system's line beside the linguist's. 61.2 % of the words are written as the
+linguist writes them (FINDINGS 2026-12-03, fourth). Questions 6–9 of the
+file came from it:
+
+6. «"به" با جانام: در دستور ۱۸ "Be man begu" جدا آمده است، در دستور ۱۹
+   "beman dāde budi" و "bešomā goft" پیوسته. کدام درست است؟» Meanwhile the
+   system joins, as rule 11 says.
+7. «"azinruy" در فهرست دستور ۲۳ پیوسته، اما در دستور ۲۱ و نمونهٔ دستور ۲۳
+   "az in Ruy" جدا. کی پیوسته است و کی جدا؟» Meanwhile the system joins it,
+   with an open note.
+8. «"Bārf" دو بار در دستور ۲۳: آیا "Barf" منظور است؟» Not counted meanwhile.
+9. «بخشِ نامیِ کارواژه‌های ترکیبی (varzeš kardan، anjām dādan) و یکاها
+   (tumān، yuro) کوچک نوشته می‌شوند؟» About ten of the 122 capital
+   differences; the system capitalises them as nouns (rule 3, the second).
+
+Also for the linguist's look, without a question in the file: **the Persian
+written for the prose examples** (`rules/behnevis_gold.yaml`, marked
+`reconstructed`). The book gives only the Behnevis; if the linguist would
+write a sentence's Persian otherwise, the measure changes with it.
 
 ## L56. Version 1 of the Behnevis book, and the sample texts written by it
 

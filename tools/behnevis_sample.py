@@ -5,11 +5,14 @@ and asked to see it on sample texts first. This writes a few texts of
 different kinds from the corpus as the system writes them now
 (``murfulu.behnevis.sample``):
 
-    python tools/behnevis_sample.py DOCUMENTS.json [--out DIR]
+    python tools/behnevis_sample.py DOCUMENTS.json [DOCUMENTS.json …] [--out DIR]
 
-``DOCUMENTS.json`` is a list of the corpus documents named in ``SAMPLE``, as
-the search index stores them (``document_id``, ``units`` …); on the local
-stack, export them from the api container. ``MURFULU_BEHNEVIS_PATH`` and
+The file opens with the linguist's own examples (``rules/behnevis_gold.yaml``,
+``murfulu.behnevis.gold``): the system's line beside the linguist's, the
+differences marked. ``DOCUMENTS.json`` is a list of corpus documents, as the
+search index stores them (``document_id``, ``units`` …): those named in
+``SAMPLE``, and the poems the examples name; on the local stack, export them
+from the api container. ``MURFULU_BEHNEVIS_PATH`` and
 ``MURFULU_LEXICON_PATH`` name the model and the lexicon, as for the api; the
 metre labels beside the model are used where they exist.
 
@@ -26,8 +29,10 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from murfulu.behnevis import serve, writing
+from murfulu.behnevis import gold, gold_read, serve, writing
 from murfulu.behnevis.sample import (
+    Examples,
+    GoldShown,
     SampleText,
     lay_out_line,
     markdown,
@@ -92,7 +97,29 @@ QUESTIONS = [
     "جمله‌های عربی در متن فارسی (آیه، حدیث، مَثَل؛ نمونه در متن بیهقی): نسخهٔ ۱ "
     "دستوری برایشان ندارد و سامانه آن‌ها را چون واژهٔ فارسی می‌خواند. چگونه "
     "نوشته شوند؟",
+    "«به» با جانام: در دستور ۱۸ «Be man begu» جدا آمده است، در دستور ۱۹ "
+    "«beman dāde budi» و «bešomā goft» پیوسته، و دستور ۱۱ «به» را به جانام "
+    "می‌پیوندد. کدام درست است؟",
+    "«az in Ruy»: در فهرست دستور ۲۳ «azinruy» پیوسته آمده است، اما دستور ۲۱ و "
+    "نمونهٔ «U bimār bud, az in Ruy dar Xāne mānd.» آن را جدا می‌نویسند. سامانه "
+    "اکنون آن را پیوسته می‌نویسد. کی پیوسته است و کی جدا؟",
+    "«Bārf» دو بار در دستور ۲۳ آمده است («Ānčonān Bārf bārid»). آیا «Barf» "
+    "منظور است؟ در این فایل این واژه شمرده نشده است.",
+    "نام‌هایی که در نمونه‌های شما کوچک آمده‌اند: «Ruzí do bār varzeš mikonam»، "
+    "«Hafteí se ruz kār mikonam»، «darāmad dāram»، «sad hezār tumān»، «anjām "
+    "midaham». آیا بخشِ نامیِ کارواژه‌های ترکیبی (varzeš kardan، kār kardan، "
+    "anjām dādan) و یکاها (tumān، yuro) همیشه کوچک نوشته می‌شوند؟ دستور ۳ "
+    "(دومین) نام‌ها را بزرگ می‌نویسد.",
 ]
+
+GOLD_HEADING = "سامانه در کنار نمونه‌های خودِ شما"
+
+#: The poems' headings, by the set's id.
+POEMS = {
+    "r24-hafez": "دستور ۲۴: حافظ، «درخت دوستی بنشان»",
+    "r24-khayyam": "دستور ۲۴: رباعیِ «این قافلهٔ عمر عجب می‌گذرد»",
+    "r24-saadi": "دستور ۲۴: سعدی، «به جهان خرم از آنم»",
+}
 
 
 def _texts(documents: dict[str, dict[str, Any]]) -> list[SampleText]:
@@ -122,6 +149,61 @@ def _texts(documents: dict[str, dict[str, Any]]) -> list[SampleText]:
                 )
         texts.append(SampleText(heading, lines))
     return texts
+
+
+def _examples(
+    documents: dict[str, dict[str, Any]],
+) -> tuple[list[tuple[str, list[GoldShown]]], dict[str, Any]]:
+    """The linguist's own examples, as the system writes them, in groups."""
+    _, entries = gold.load()
+    groups: dict[str, list[GoldShown]] = {}
+    shown: list[GoldShown] = []
+    for entry in entries:
+        lines = gold_read.read_lines(entry, documents)
+        if lines is None:
+            continue
+        group = POEMS.get(entry.id) or f"دستور {fa_digits(entry.rule)}"
+        for line, linguist in zip(lines, entry.behnevis, strict=True):
+            fa = " ".join(w["fa"] + w.get("after", "") for w in line["words"])
+            compared = gold.compare(
+                linguist, gold_read.system_line(line), entry.unsure, entry.arabic
+            )
+            one = GoldShown(fa, compared)
+            groups.setdefault(group, []).append(one)
+            shown.append(one)
+    counts = gold.totals(one.compared for one in shown)
+    counts["ezafe_missing"] = sum(gold.ezafe_missing(one.compared) for one in shown)
+    return list(groups.items()), counts
+
+
+def _gold_intro(counts: dict[str, Any]) -> list[str]:
+    differ = "، ".join(
+        f"{gold.LABELS_FA[c]} {fa_digits(counts['differ'][c])}"
+        for c in gold.CATEGORIES
+        if counts["differ"][c]
+    )
+    share = fa_digits(f"{counts['share'] * 100:.0f}")
+    return [
+        "در این بخش، سامانه نمونه‌هایی را می‌نویسد که خودتان در نسخهٔ ۱ به "
+        "بهنویس نوشته‌اید: جمله‌های نثرِ دستورهای ۱۷ تا ۲۳ و سه شعرِ پس از "
+        "دستور ۲۴. زیر هر سطر فارسی، نخست نوشتهٔ سامانه آمده است و سپس، به رنگ "
+        "سبز، نوشتهٔ خودِ شما در کتاب. واژه‌هایی که در دو سطر یکسان نیستند، "
+        "پررنگ و نارنجی‌اند، و زیر آن‌ها آمده است که فرقشان از چه گونه است.",
+        "کتاب فارسیِ جمله‌های نثر را، جز «هیچ بودی، هیچ خواهی شد…»، نیاورده "
+        "است. ما آن‌ها را به فارسیِ معمولی و بی‌اعراب نوشته‌ایم، بی کسرهٔ "
+        "اضافه، و درنگ‌نشان‌ها را از سطرِ شما برداشته‌ایم؛ اگر فارسیِ جمله‌ای "
+        "را جز این می‌نویسید، بفرمایید. فارسیِ شعرها از گنجور است و "
+        "درنگ‌نشان‌هایش با پیشنهادِ شما یکی نیست.",
+        f"از {fa_digits(counts['words'])} واژهٔ شما، سامانه "
+        f"{fa_digits(counts['same'])} واژه را ({share} درصد) درست همان‌گونه "
+        f"نوشته است. فرق‌ها: {differ}. هر واژه تنها یک بار شمرده شده است، "
+        "و خوانشِ نادرست پیش از همه. درنگ‌نشان‌ها شمرده نشده‌اند، و نشانه‌های "
+        "ع و ء (ˈ، ʿ و ') یکی گرفته شده‌اند.",
+        "بیشترِ فرق‌ها در خوانشِ خودِ واژه‌اند، نه در دستورهای نوشتن: سامانه "
+        "برخی کارواژه‌ها را چون نام می‌خواند، مانند «بود» که آن را «Bud» "
+        "می‌نویسد، و کسرهٔ اضافه را تنها جایی می‌نویسد که در متن فارسی نشان "
+        "داده شده است. این‌ها هنوز درست نشده‌اند.",
+    ]
 
 
 def _summary_de(texts: list[SampleText], counts: dict[str, Any]) -> str:
@@ -157,6 +239,21 @@ def _summary_de(texts: list[SampleText], counts: dict[str, Any]) -> str:
                     said = rules.notes.get(note.what, {}).get("de", note.what)
                     reasons[f"Regel {note.rule or '–'}: {said}"] += 1
     out += [f"- {reason}: {n}" for reason, n in reasons.most_common()]
+    if "examples" in counts:
+        found = counts["examples"]
+        out += [
+            "",
+            "## Die Beispiele des Linguisten (erster Abschnitt der Datei)",
+            "",
+            f"{found['same']} von {found['words']} Wörtern "
+            f"({found['share'] * 100:.1f} %) schreibt das System genau wie der "
+            f"Linguist; {found['lines_same']} von {found['lines']} Zeilen ganz. "
+            "Abweichungen (jedes Wort einmal, eine falsche Lesung zuerst): "
+            + ", ".join(
+                f"{gold.LABELS_DE[c]} {found['differ'][c]}" for c in gold.CATEGORIES
+            )
+            + f". Die Ezafe des Linguisten fehlt an {found['ezafe_missing']} Wörtern.",
+        ]
     out += ["", "## Die unsichersten Lesungen", ""]
     marks = [m for t in texts for line in t.lines for m in line.marks if m.confidence]
     for mark in sorted(marks, key=lambda m: m.confidence or 0)[:15]:
@@ -173,18 +270,25 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("documents", type=Path)
+    parser.add_argument("documents", type=Path, nargs="+")
     parser.add_argument("--out", type=Path, default=Path("build/behnevis-sample"))
     args = parser.parse_args(argv)
-    raw = json.loads(args.documents.read_text(encoding="utf-8"))
-    texts = _texts({doc["document_id"]: doc for doc in raw})
+    documents = {
+        doc["document_id"]: doc
+        for path in args.documents
+        for doc in json.loads(path.read_text(encoding="utf-8"))
+    }
+    texts = _texts(documents)
+    groups, found = _examples(documents)
+    examples: list[Examples] = [(GOLD_HEADING, _gold_intro(found), groups)]
     rules = writing.load()
     counts = summary(texts)
+    counts["examples"] = found
     closing = ["پرسش‌ها", *(f"{fa_digits(n)}. {q}" for n, q in enumerate(QUESTIONS, 1))]
     args.out.mkdir(parents=True, exist_ok=True)
-    write_docx(texts, INTRO, rules, args.out / "sample.fa.docx", closing)
+    write_docx(texts, INTRO, rules, args.out / "sample.fa.docx", closing, examples)
     (args.out / "sample.fa.md").write_text(
-        markdown(texts, INTRO, rules, closing), encoding="utf-8"
+        markdown(texts, INTRO, rules, closing, examples), encoding="utf-8"
     )
     (args.out / "summary.de.md").write_text(_summary_de(texts, counts), "utf-8")
     data = {

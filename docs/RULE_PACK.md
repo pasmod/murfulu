@@ -184,7 +184,14 @@ they say, for a version that renumbers them, as version 1 did. The writing
 rules themselves are applied to running text from
 `rules/behnevis_writing.yaml` (`murfulu/behnevis/writing.py`);
 `python tools/behnevis_sample.py DOCUMENTS.json` writes sample texts by them
-for the linguist to check.
+for the linguist to check. Each new version of the book is also measured
+against the linguist's own examples: `rules/behnevis_gold.yaml` holds the
+book's example lines with their Persian, and
+`python tools/measure_behnevis_gold.py run DOCUMENTS.json --out RUN.json`
+gives the share of words the system writes as the linguist does, each
+difference sorted (reading, ezafe, capital, joining, another rule, Arabic);
+`report RUN.json …` sets several runs side by side. Update the set's lines
+when a version changes its examples.
 
 ### Traceability
 

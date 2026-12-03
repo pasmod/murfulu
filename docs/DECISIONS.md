@@ -2,6 +2,43 @@
 
 Settled choices, with the reason. Append; do not rewrite history.
 
+## 2026-12-03 (fourth) — «است» is read as a function word, «ۀ» is keyed as ه, and the system is measured against the linguist's examples
+
+HQ relayed the project lead's word (2026-12-03): fix «است» and measure
+version 1 against the linguist's own examples before the sample goes out.
+
+- **«است» goes into `rules/function_word_readings.yaml` as *ast*,** not into
+  `rules/function_words.yaml`. The first list is the transcriber's only; the
+  second also decides how the corpus counts a spelling, and leaves verb forms
+  to the inflection analyser on purpose — which does not read است. The tie
+  rule (`ranked`: alphabetical, capitals first) stays: changing it would move
+  every tied word, not this one. The reading is the book's own (*Ketāb ruyé
+  Miz ast.*), so it is not only this project's proposal. Only است: the other
+  verbs read as nouns are measured, not changed (FINDINGS 2026-12-03, fourth).
+- **`transcribe.key` keys «ۀ» and «هٔ» as ه.** At the key, not in
+  `corpus/wordtypes.normalise`, which would change the corpus counts and the
+  index. The writing rules still see the ezafe, from the word as written.
+- **A gold set and a measure, kept for every new version of the book.**
+  `rules/behnevis_gold.yaml` (examples and their Persian),
+  `murfulu/behnevis/gold.py` (the comparison, tested without a model),
+  `murfulu/behnevis/gold_read.py` (the system's side, through
+  `serve.annotate` only, so an older state can be measured with these two
+  files copied into it) and `tools/measure_behnevis_gold.py` (`run`,
+  `report`). Choices in it: only sentences, not word lists; the Persian of a
+  prose sentence the book does not give is written here in ordinary
+  unvowelled Persian — half-spaces, «را» apart, no kasra for the ezafe, the
+  hamza over a final ه before an ezafe as the corpus writes it, the
+  linguist's commas — and marked `reconstructed`; a word the book seems to
+  have wrong is listed as `unsure` and not counted; each differing word gets
+  one verdict, in the order reading, ezafe, capital, rule (joining where the
+  word boundaries differ), and the ezafe is counted a second time across all
+  verdicts, since not guessing it is a decision whose cost should be seen.
+- **The unmarked ezafe stays unguessed** (DECISIONS 2026-12-03, third).
+- **The sample file is made anew, not overwritten**: in Drive
+  `بهنویسی_نسخه_۱_روی_نمونه‌های_کتاب_و_نمونه‌متن‌ها_۲۰۲۶۱۲۰۳.docx` beside the
+  afternoon's, opening with the linguist's examples (the system's line, the
+  linguist's in green, differences bold) and nine questions at the end.
+
 ## 2026-12-03 (third) — the linguist's version 1 numbers the Behnevis book, and its writing rules are applied to running text
 
 The linguist sent «نسخه ۱» of the Behnevis book on 2026-12-03 at 17:19 to be

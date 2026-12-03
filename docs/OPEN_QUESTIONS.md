@@ -39,10 +39,19 @@ version 1 (12), whose writing rules are applied locally. Open:
    `Forschung/Behnevis-Regeln/`) are the ones to send; the project lead
    decides when and how.
 5. **What the sample shows wrong in the readings** (FINDINGS 2026-12-03,
-   third): «است» read *Est* (a tie in the model, 0.378 each), verbs read as
-   nouns and so capitalised, the ezafe left out where the text does not mark
-   it, «ۀ» not normalised by `transcribe.key`. Each a fix in the transcriber,
-   not in the writing rules; none built yet.
+   third and fourth). Fixed 2026-12-03: «است» (read *ast* from the
+   function-word list) and «ۀ» (keyed as ه). Open: **other verbs read as
+   nouns** — against the linguist's examples 9 of 45 verb forms are right
+   (بود *Bud* 17 of 17, آمد *Āmad* 4 of 4, نیست, هست, شد, داشت …), because
+   the bank holds only a noun for the spelling (UPSTREAM B14). The fix is
+   the transcriber's (offer the verb reading the stems build, and weigh it
+   against the bank's noun), with the gold measure to show what it gains;
+   not built, by HQ's word. And the ezafe left out where the text does not
+   mark it: 33 of 786 words of the examples.
+6. **The gold measure for each new book version.** `rules/behnevis_gold.yaml`
+   holds version 1's examples; a new version updates the lines that changed
+   and runs `tools/measure_behnevis_gold.py` again. 100 of its 101 prose
+   lines have Persian written here, waiting for the linguist's look (L57).
 
 ---
 
