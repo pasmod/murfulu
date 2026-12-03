@@ -13,10 +13,13 @@ const WORD = `[-‒]?[${LETTER}][${LETTER}0-9'’]*(?:[-‒][${LETTER}0-9]+)*[-�
  * sentence read backwards (raised 2026-12-03 on the questions screen). A
  * full stop after the last word belongs to the Latin only where a closing
  * quote, a bracket or the end of the text follows; otherwise it is the
- * Persian sentence's own. A Persian comma «،» always ends the run.
+ * Persian sentence's own. A Persian comma «،» always ends the run. An
+ * ellipsis after the last word, as in a cut-off reading «alakāzamin
+ * olloqiza …», follows the same rule; left outside, it stood before the
+ * words at phone width (question L66, 2026-12-03).
  */
 const RUN = new RegExp(
-  `${WORD}(?:[ ,.;:!?]+${WORD})*(?:[.!?]+(?=[»)"”]|$))?`,
+  `${WORD}(?:[ ,.;:!?]+${WORD})*(?:(?: ?…|[.!?]+)(?=[»)"”]|$))?`,
   "g",
 );
 

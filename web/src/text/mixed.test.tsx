@@ -65,6 +65,15 @@ describe("a rule's sentence", () => {
     ]);
   });
 
+  it("keeps an ellipsis after the last word inside the run, and one mid-sentence outside", () => {
+    expect(splitLatin("alakāzamin olloqiza …")).toEqual([
+      { latin: true, text: "alakāzamin olloqiza …" },
+    ]);
+    expect(splitLatin("خوانش Jal … و جز آن").filter((part) => part.latin)).toEqual([
+      { latin: true, text: "Jal" },
+    ]);
+  });
+
   it("keeps the mark for ع inside the word", () => {
     expect(splitLatin("خوانش neˈmat است").filter((part) => part.latin)).toEqual([
       { latin: true, text: "neˈmat" },
