@@ -95,6 +95,15 @@ reading. The guesser writes ع as a vowel because 1,785 of the bank's 1,791
 readings with ع or ء after the first letter do (UPSTREAM B15, A19; an issue
 for karbon is drafted, not posted).
 
+**The questions L58–L66 after the fixes.** Re-counted on the final state
+(`tools/behnevis_questions.py`): no count or example of L58–L65 moved, and
+every question's difference is still in the examples, so no question was
+dropped or added. L66's table quoted a middle part of the program's output
+for the Beyhaqi verse; it now starts where the Persian example starts. On the
+phone that row showed the end before the start, because an ellipsis between
+two Latin words ended the left-to-right run; it now joins them
+(`web/src/text/latinRuns.ts`).
+
 **The 201 words that still differ**, by cause (development / held out):
 karbon's spelling missing 32 / 39, karbon's reading missing 7 / 9, the rarer
 reading 2 / 10, word class or form 10 / 22, the unmarked ezafe 10 / 6, -í by

@@ -193,6 +193,20 @@ difference sorted (reading, ezafe, capital, joining, another rule, Arabic);
 `report RUN.json …` sets several runs side by side. Update the set's lines
 when a version changes its examples.
 
+**After every round of fixes, the Behnevis questions** (L58–L65 in
+`rules/questions_fa.yaml`) are brought up to date with one command:
+`python tools/behnevis_questions.py DOCUMENTS.json`. It runs the gold check
+and `tools/behnevis_proposals.py` on the system as it stands and sets the
+counts and examples against the record, `rules/behnevis_question_counts.yaml`.
+It names every count or example that moved, every question whose difference
+in the gold check is gone (if the difference was ours and is now fixed, drop
+the question or the example), and every count of the book's examples that the
+question's Persian no longer states, and exits 1 if it finds any. `--write`
+records the new counts; the Persian is then reworded by hand until the check
+passes, and the questions go to the store with `tools/load_questions.py`.
+L66 (Arabic sentences) is counted by hand and checked against the sample
+texts' written lines.
+
 ### Traceability
 
 Every rule keeps both:

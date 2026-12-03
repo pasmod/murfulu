@@ -3300,13 +3300,18 @@ each word whose rule the system leaves open:
   stands before it or a verb or «را» comes straight after the adjective;
   after the plural «های» any noun may follow. On the examples it wrote 6, all
   right; on the four corpus texts none in prose. In verse it wrote 2 wrong of
-  3 (*Čehreyé porčin*, *Jobbiné por*), so verse is left alone. The question
-  for the linguist: is the noun + adjective test the right boundary, and should
-  verse ever get an ezafe the text does not write?
+  3 (*Čehreyé porčin*, *Jobbiné por*), so verse is left alone. Whether the
+  noun + adjective test draws the line well shows on the reading screen.
 
-The two tests and their counts are in FINDINGS 2026-12-03 (sixth). To be
-turned into questions in the app (with the proposal tool's counts) before the
-linguist's session.
+The two tests and their counts are in FINDINGS 2026-12-03 (sixth). They are
+our reading of rules 13 and 17, not a gap in the rules, so they get no
+question in the app: the linguist sees them on the reading screen.
+
+**Re-counted after those fixes (2026-12-03, night)** with
+`tools/behnevis_questions.py`: every count and example behind L58–L65 is
+unchanged, and each question's difference is still in the examples, so none
+was dropped and none added. L66's table now shows the program's output from
+the same word the Persian example starts at («Qāl alle azzkre … almhsanin»).
 
 ## L57. The system beside the linguist's own examples
 

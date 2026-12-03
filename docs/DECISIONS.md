@@ -40,6 +40,13 @@ that helps the development half and hurts the held-out half is reverted.
   linguist will test the system on this screen, and the rules' output was
   invisible there. The line follows the program's readings, not a reading a
   person saved.
+- **The counts behind the Behnevis questions are re-measured after every
+  round of fixes with one command** (`tools/behnevis_questions.py`, recorded in
+  `rules/behnevis_question_counts.yaml`, workflow in `docs/RULE_PACK.md`). It
+  fails when a count moved, a question's difference is gone, or the Persian no
+  longer states a count of the book's examples. Reason: HQ relayed the project
+  lead's point that fixes change the questions. The Persian stays written by a
+  person; the tool says what to reword, it does not reword.
 
 ## 2026-12-03 (fifth) — the differences from the examples sorted by cause, the examples split in two halves, and the Behnevis questions asked one problem at a time
 

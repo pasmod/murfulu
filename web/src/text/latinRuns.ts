@@ -16,10 +16,12 @@ const WORD = `[-‒]?[${LETTER}][${LETTER}0-9'’]*(?:[-‒][${LETTER}0-9]+)*[-�
  * Persian sentence's own. A Persian comma «،» always ends the run. An
  * ellipsis after the last word, as in a cut-off reading «alakāzamin
  * olloqiza …», follows the same rule; left outside, it stood before the
- * words at phone width (question L66, 2026-12-03).
+ * words at phone width (question L66, 2026-12-03). An ellipsis between two
+ * Latin words, a reading cut in its middle («Qāl alle azzkre … almhsanin»),
+ * joins them like a space: cut there, the end stood before the start.
  */
 const RUN = new RegExp(
-  `${WORD}(?:[ ,.;:!?]+${WORD})*(?:(?: ?…|[.!?]+)(?=[»)"”]|$))?`,
+  `${WORD}(?:[ ,.;:!?…]+${WORD})*(?:(?: ?…|[.!?]+)(?=[»)"”]|$))?`,
   "g",
 );
 

@@ -74,6 +74,13 @@ describe("a rule's sentence", () => {
     ]);
   });
 
+  it("keeps a reading cut in its middle in one run", () => {
+    expect(splitLatin("برنامه اکنون می‌نویسد: Qāl alle azzkre … almhsanin")).toEqual([
+      { latin: false, text: "برنامه اکنون می‌نویسد: " },
+      { latin: true, text: "Qāl alle azzkre … almhsanin" },
+    ]);
+  });
+
   it("keeps the mark for ع inside the word", () => {
     expect(splitLatin("خوانش neˈmat است").filter((part) => part.latin)).toEqual([
       { latin: true, text: "neˈmat" },
