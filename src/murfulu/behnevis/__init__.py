@@ -19,4 +19,9 @@ Four sources, in order (:mod:`.transcribe`):
 None of the probabilities is a judgement: each is a count, measured on data
 the model did not learn from (``tools/evaluate_behnevis.py``). What is not
 measured is said where it is used.
+
+The readings are then written as the linguist's Behnevis book writes a line
+(:mod:`.writing`): words Persian writes apart joined, capitals set, and an
+open note with the rule's number where the words alone cannot decide.
+:mod:`.sample` lays texts out that way for the linguist to check.
 """

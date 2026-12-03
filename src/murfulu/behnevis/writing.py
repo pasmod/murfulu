@@ -1,0 +1,397 @@
+"""Behnevis as written: the book's writing rules on a line's readings.
+
+The transcriber (:mod:`.transcribe`) reads one Latin word per Persian word.
+The linguist's book «Behnevisié Fārsi» (version 1 of 2026-12-03) also says
+how the words are written: «را» joins the word before it (rule 10), «به»
+joins a pronoun but not a noun (rule 11), a verb's prefix joins the verb
+(rule 4), a sentence starts with a capital (rule 3b; in classical verse only
+after a full stop, rule 24), and more. This module applies those rules to a
+line of readings, from the lists in ``rules/behnevis_writing.yaml``.
+
+Only what the words and their order show is applied. Where a rule needs to
+know more — whether «این» stands for a noun or goes with one, whether a
+final ی is the indefinite *-í* — the word gets an **open** note with the
+rule's number, so a person decides; a rule applied gets a note too. The
+numbers are version 1's; the second rule numbered 3 is «3b».
+"""
+
+from __future__ import annotations
+
+import unicodedata
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass, field
+from functools import lru_cache
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+RULES = Path(__file__).resolve().parents[3] / "rules" / "behnevis_writing.yaml"
+
+#: Persian punctuation as Behnevis writes it.
+_PUNCTUATION = str.maketrans({"،": ",", "؛": ";", "؟": "?", "٪": "%"})
+#: Punctuation that ends a sentence.
+_FULL_STOP = (".", "!", "?", "؟")
+#: The kasra written for the ezafe, and the hamza over a final ه (خانهٔ).
+_EZAFE_MARKS = ("\u0650", "\u0654", "\u06c0")
+_GLOTTAL = ("ع", "ء", "ئ", "ؤ", "أ", "إ")
+_ZWNJ = "\u200c"
+
+
+def plain(latin: str) -> str:
+    """A reading compared as the lists are: lower case, no stress accent."""
+    text = unicodedata.normalize("NFD", latin.lower()).replace("́", "")
+    return unicodedata.normalize("NFC", text).replace("é", "e")
+
+
+@dataclass(frozen=True)
+class Note:
+    """A writing rule at one word: applied (``done``) or left to a person."""
+
+    rule: str
+    what: str
+    done: bool
+
+    def as_dict(self) -> dict[str, Any]:
+        """The shape the API gives."""
+        return {"rule": self.rule, "what": self.what, "done": self.done}
+
+
+@dataclass
+class Piece:
+    """One part of a line as written: a word, or what stands between words."""
+
+    fa: str
+    #: The transcriber's reading; None for punctuation, a number, a Latin name.
+    latin: str | None
+    #: How it stands in the written line; empty when joined into a neighbour.
+    written: str
+    #: Punctuation written straight after it, in Latin.
+    after: str = ""
+    #: The spelling the bank is keyed by; None for what is not a counted word.
+    spelling: str | None = None
+    notes: list[Note] = field(default_factory=list)
+
+    @property
+    def open(self) -> list[Note]:
+        """The notes a person still has to decide."""
+        return [note for note in self.notes if not note.done]
+
+
+@dataclass(frozen=True)
+class Rules:
+    """The lists of ``rules/behnevis_writing.yaml``."""
+
+    ra: str
+    markers: dict[str, str]
+    pronouns_always: frozenset[str]
+    pronouns_alone: frozenset[str]
+    verb_prefixes: dict[str, str]
+    verb_particles: dict[str, str]
+    endings: dict[str, dict[str, Any]]
+    prepositions: dict[str, str]
+    prepositions_ambiguous: frozenset[str]
+    stressed_i: dict[str, str]
+    conjunctions: frozenset[str]
+    notes: dict[str, dict[str, str]]
+
+    @classmethod
+    def from_dict(cls, raw: dict[str, Any]) -> Rules:
+        """Read the YAML's shape."""
+        return cls(
+            ra=raw["ra"],
+            markers=dict(raw["markers"]),
+            pronouns_always=frozenset(plain(p) for p in raw["pronouns_always"]),
+            pronouns_alone=frozenset(plain(p) for p in raw["pronouns_alone"]),
+            verb_prefixes=dict(raw["verb_prefixes"]),
+            verb_particles=dict(raw["verb_particles"]),
+            endings=dict(raw["endings"]),
+            # The preposition without its é → as the rule writes it.
+            prepositions={plain(p)[:-1]: p for p in raw["prepositions"]},
+            prepositions_ambiguous=frozenset(
+                plain(p)[:-1] for p in raw["prepositions_ambiguous"]
+            ),
+            stressed_i={plain(w): w for w in raw["stressed_i"]},
+            conjunctions=frozenset(plain(c) for c in raw["conjunctions"]),
+            notes=dict(raw["notes"]),
+        )
+
+
+@lru_cache(maxsize=1)
+def load(path: Path = RULES) -> Rules:
+    """The rules file, read once."""
+    return Rules.from_dict(yaml.safe_load(path.read_text(encoding="utf-8")))
+
+
+def _joinable(pieces: list[Piece], i: int) -> bool:
+    """Piece ``i`` and the next counted word stand together, no punctuation between."""
+    return (
+        i + 1 < len(pieces)
+        and pieces[i].latin is not None
+        and pieces[i + 1].latin is not None
+        and not pieces[i].after
+        and bool(pieces[i].written)
+        and bool(pieces[i + 1].written)
+    )
+
+
+def _note(piece: Piece, rule: str, what: str, done: bool) -> None:
+    piece.notes.append(Note(rule, what, done))
+
+
+def _into(piece: Piece, into: Piece) -> None:
+    """``piece`` is now written as part of ``into``, and its notes go there."""
+    into.notes[:0] = piece.notes
+    piece.written, piece.after, piece.notes = "", "", []
+
+
+def write(
+    words: Sequence[tuple[str, str, str | None, str | None]],
+    *,
+    verse: bool = False,
+    start: bool = True,
+    known: Callable[[str], bool] = lambda spelling: False,
+    rules: Rules | None = None,
+) -> list[Piece]:
+    """A line of readings as Behnevis writes it.
+
+    ``words`` are the line's parts in order: (as written, punctuation after
+    it, the spelling key or None, the transcriber's reading or None).
+    ``verse`` follows rule 24 for capitals, prose rule 3b; ``start`` says the
+    line begins a text (verse) or a paragraph (prose). ``known`` says whether
+    the bank holds a spelling (for rule 18).
+    """
+    rules = rules or load()
+    pieces = [
+        Piece(
+            fa,
+            latin,
+            latin if latin is not None else fa,
+            after.translate(_PUNCTUATION).replace(_ZWNJ, ""),
+            spelling,
+        )
+        for fa, after, spelling, latin in words
+    ]
+    for piece in pieces:
+        if piece.spelling is not None and piece.latin is None:
+            piece.latin, piece.written = "", piece.fa
+            _note(piece, "", "no_reading", False)
+    for i, piece in enumerate(pieces):
+        if piece.latin:
+            _word_rules(pieces, i, rules, known)
+    _conjunctions(pieces, rules)
+    for i in range(len(pieces)):
+        _joins(pieces, i, rules)
+    _capitals(pieces, verse=verse, start=start)
+    return pieces
+
+
+def _word_rules(
+    pieces: list[Piece], i: int, rules: Rules, known: Callable[[str], bool]
+) -> None:
+    """Rules 3, 12, 13, 17 and 18: what one word's own form shows."""
+    piece = pieces[i]
+    latin = piece.latin or ""
+    base = plain(latin)
+    followed = i + 1 < len(pieces) and pieces[i + 1].latin and not piece.after
+    bare = base[:-1] if base.endswith("e") and base not in rules.prepositions else base
+    if bare in rules.prepositions and followed:  # rule 13
+        if latin[:1].isupper() or bare in rules.prepositions_ambiguous:
+            _note(piece, "13", "preposition_noun", False)
+        else:
+            piece.written = rules.prepositions[bare]
+            _note(piece, "13", "preposition", True)
+    if base in rules.stressed_i:  # rule 18, the book's own list
+        if latin[:1].isupper():
+            _note(piece, "18", "stressed_noun", False)
+        else:
+            piece.written = rules.stressed_i[base]
+            _note(piece, "18", "stressed", True)
+    elif latin[:1].isupper() and latin.endswith("i") and _noun_and_i(piece, known):
+        # A noun and an -i: the indefinite or unity -í, or a word of its own.
+        _note(piece, "18", "indefinite", False)
+    fa = piece.fa.rstrip(_ZWNJ)
+    if fa.endswith(_EZAFE_MARKS) and not piece.written.endswith("é"):  # rule 17
+        vowel = piece.written[-1:] in ("ā", "u", "o")
+        piece.written += "yé" if vowel else "é"
+        _note(piece, "17", "ezafe", True)
+    spelling = piece.spelling or ""
+    if any(letter in spelling[1:] for letter in _GLOTTAL) and "ˈ" not in latin:
+        _note(piece, "3", "glottal", False)  # rule 3: karbon's to write
+    if spelling == "ای" and base == "ey" and followed:
+        _note(piece, "12", "vocative", False)
+
+
+def _noun_and_i(piece: Piece, known: Callable[[str], bool]) -> bool:
+    """The spelling is a word the bank holds, with ی (or ای, یی) after it."""
+    spelling = piece.spelling or ""
+    if not spelling.endswith("ی"):
+        return False
+    bases = [spelling[:-1]]
+    if spelling.endswith(("ای", "یی")):
+        bases.append(spelling[:-2])
+    return any(base and known(base) for base in bases)
+
+
+def _conjunctions(pieces: list[Piece], rules: Rules) -> None:
+    """Rule 23: two to four words that make one fixed conjunction."""
+    i = 0
+    while i < len(pieces):
+        for size in (4, 3, 2):
+            run = list(range(i, i + size))
+            if run[-1] >= len(pieces) or not all(
+                _joinable(pieces, j) for j in run[:-1]
+            ):
+                continue
+            joined = "".join(plain(pieces[j].written) for j in run)
+            if joined in rules.conjunctions:
+                pieces[i].written = "".join(pieces[j].written for j in run)
+                pieces[i].after = pieces[run[-1]].after
+                for j in run[1:]:
+                    _into(pieces[j], pieces[i])
+                _note(pieces[i], "23", "conjunction", False)
+                i = run[-1]
+                break
+        i += 1
+
+
+def _host(pieces: list[Piece], i: int) -> int | None:
+    """The word before ``i`` that an ending joins: no punctuation between."""
+    j = i - 1
+    while j >= 0 and not pieces[j].written:
+        j -= 1
+    if j < 0 or pieces[j].latin is None or pieces[j].after:
+        return None
+    return j
+
+
+def _joins(pieces: list[Piece], i: int, rules: Rules) -> None:
+    """Rules 4, 8, 10, 11, 14 and 20: words Persian writes apart, joined."""
+    piece = pieces[i]
+    spelling = piece.spelling or ""
+    if not piece.written or piece.latin is None:
+        return
+    if spelling == rules.ra or spelling in rules.endings:  # rules 10, 8, 14, 20
+        host = _host(pieces, i)
+        if host is None:
+            return
+        if spelling == rules.ra:
+            ending, rule, what, sure = "rā", "10", "ra", True
+        else:
+            entry = rules.endings[spelling]
+            ending, rule, what = entry["latin"], str(entry["rule"]), "ending"
+            sure = not entry.get("open")
+        pieces[host].written += ending
+        pieces[host].after = piece.after
+        _into(piece, pieces[host])
+        _note(pieces[host], rule, what, True)
+        if not sure:
+            _note(pieces[host], rule, "ending_word", False)
+        return
+    if not _joinable(pieces, i):
+        return
+    nxt = pieces[i + 1]
+    following = plain(nxt.written)
+    if spelling in rules.verb_prefixes:  # rule 4
+        if nxt.written[:1].isupper():
+            _note(piece, "4", "prefix_mey", False)
+            return
+        # A particle may already stand before the prefix (bar + mi).
+        latin = piece.latin or ""
+        particle = piece.written[: len(piece.written) - len(latin)]
+        nxt.written = particle + rules.verb_prefixes[spelling] + nxt.written
+        _into(piece, nxt)
+        _note(nxt, "4", "prefix", True)
+        if spelling == "می" and plain(piece.latin) != "mi":
+            _note(nxt, "4", "prefix_mey", False)
+    elif spelling in rules.verb_particles and following.startswith(
+        ("mi", "nemi", "hami")
+    ):
+        nxt.written = rules.verb_particles[spelling] + nxt.written
+        _into(piece, nxt)
+        _note(nxt, "4", "particle", False)
+    elif spelling in rules.markers:  # rule 11
+        if following in rules.pronouns_always:
+            alone = True
+        elif following in rules.pronouns_alone:
+            after = pieces[i + 2] if i + 2 < len(pieces) else None
+            # A noun's capital says it goes with one; no reading says nothing.
+            noun = (
+                after is not None
+                and after.latin is not None
+                and not nxt.after
+                and (not after.latin or after.written[:1].isupper())
+            )
+            alone = not noun
+            _note(nxt, "11", "pronoun_alone", False)
+        else:
+            return
+        if alone:
+            nxt.written = rules.markers[spelling] + nxt.written
+            _into(piece, nxt)
+            _note(nxt, "11", "pronoun", True)
+
+
+def _capitals(pieces: list[Piece], *, verse: bool, start: bool) -> None:
+    """Rule 3b (prose) and rule 24 (verse): a capital where a sentence starts."""
+    starts = start
+    for piece in pieces:
+        if piece.latin and piece.written:
+            if starts and not piece.written[:1].isupper():
+                piece.written = piece.written[:1].upper() + piece.written[1:]
+                _note(piece, "24" if verse else "3b", "capital", True)
+            starts = False
+        if piece.after.rstrip("»”\"'").endswith(_FULL_STOP) or (
+            piece.latin is None and piece.written.strip().endswith(_FULL_STOP)
+        ):
+            starts = True
+
+
+def text(pieces: Sequence[Piece]) -> str:
+    """The line as one string."""
+    out: list[str] = []
+    for piece in pieces:
+        if piece.written:
+            out.append(piece.written + piece.after)
+        elif piece.after and out:
+            out[-1] += piece.after
+    return " ".join(out)
+
+
+def annotate_line(
+    line: dict[str, Any],
+    latin_of: dict[int, str | None],
+    *,
+    verse: bool,
+    start: bool,
+    known: Callable[[str], bool],
+) -> None:
+    """Write a reading screen's line (:func:`.serve.annotate`) by the rules.
+
+    ``latin_of`` maps each counted word's dict (by ``id``) to its reading.
+    Sets the line's ``written`` and, on each word with an ``auto``, its
+    ``written`` (empty where joined into a neighbour) and its ``rules``.
+    """
+    from murfulu.behnevis.transcribe import key  # transcribe imports nothing here
+
+    every = line.get("words") or []
+    pieces = write(
+        [
+            (
+                w["fa"],
+                w.get("after", ""),
+                key(w["s"]) if w.get("s") else None,
+                latin_of.get(id(w)),
+            )
+            for w in every
+        ],
+        verse=verse,
+        start=start,
+        known=known,
+    )
+    line["written"] = text(pieces)
+    for word, piece in zip(every, pieces, strict=True):
+        if "auto" in word:
+            word["auto"]["written"] = piece.written
+            if piece.notes:
+                word["auto"]["rules"] = [note.as_dict() for note in piece.notes]

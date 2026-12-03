@@ -34,7 +34,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from murfulu.behnevis import suggest, unsure
+from murfulu.behnevis import suggest, unsure, writing
 from murfulu.behnevis.inflect import Inflector
 from murfulu.behnevis.metre import Metre, patterns
 from murfulu.behnevis.transcribe import (
@@ -263,6 +263,11 @@ def annotate(
     Sets ``auto`` on the word's dict, read line by line so each word has its
     neighbours. A note's lines carry no words and are passed over. With the
     text's ``metre`` label, each verse half's words are weighed against it.
+
+    The book's writing rules then set how the line is written
+    (:mod:`.writing`): each word's ``auto["written"]`` (empty where it is
+    joined into a neighbour) and ``auto["rules"]``, and the line's
+    ``written``. The reading screen does not show these yet.
     """
     allowed = patterns(metre) if metre else frozenset()
     weigher = Metre(functions=frozenset(transcriber.functions)) if allowed else None
@@ -271,7 +276,7 @@ def annotate(
         verse = {"couplet": True, "half": True, "prose": False}.get(
             unit.get("kind") or ""
         )
-        for line in unit.get("lines") or []:
+        for number, line in enumerate(unit.get("lines") or []):
             words = [w for w in line.get("words") or [] if w.get("s")]
             keys = [key(w["s"]) for w in words]
             reads: list[Word] = [
@@ -321,6 +326,17 @@ def annotate(
                 marked = vocalise_written(word["fa"], read.latin)
                 if marked != word["fa"]:
                     word["auto"]["fa_marked"] = marked
+            if words:
+                # Verse: a capital only where the text starts (rule 24); prose:
+                # where each paragraph does (rule 3b).
+                starts = number == 0 and (not verse or unit.get("index") == 0)
+                writing.annotate_line(
+                    line,
+                    {id(w): r.latin for w, r in zip(words, reads, strict=True)},
+                    verse=bool(verse),
+                    start=starts,
+                    known=lambda spelling: spelling in transcriber.bank,
+                )
 
 
 def _weighed(metre: Metre, reads: list[Word], allowed: frozenset[str]) -> list[Word]:

@@ -9,11 +9,12 @@ Things we need answered before or during planning. Move each one to
 
 ### S55. The next versions: 2026-12-02, and how the Behnevis rules map onto murfulu
 
-Built 2026-12-03 (DECISIONS 2026-12-03, both entries): the archive folders,
-the register, the rule-by-rule comparison, the comparison by content for a
-version written before the numbers were fixed, and the Behnevis book compared
-by writing rule. Filed and compared the same day: word-formation version 4
-(2026-12-02) and Behnevis versions 9, 10 and 11. Open:
+Built 2026-12-03 (DECISIONS 2026-12-03, all three entries): the archive
+folders, the register, the rule-by-rule comparison, the comparison by content
+for a version written before the numbers were fixed, and the Behnevis book
+compared by writing rule. Filed and compared the same day: word-formation
+version 4 (2026-12-02) and Behnevis versions 9, 10, 11 and the linguist's
+version 1 (12), whose writing rules are applied locally. Open:
 
 1. **Importing version 4** waits for the linguist (FOR_THE_LINGUIST L55): the
    five pairs matched only by resemblance, the rules folded into the new rule
@@ -24,17 +25,24 @@ by writing rule. Filed and compared the same day: word-formation version 4
    record the release in `rules/document_versions.yaml`. Nothing goes live
    before the linguist has confirmed the change list and the project lead has
    said so.
-2. **The joining rules on the reading screen.** The automatic Behnevis writes
-   one Latin word per Persian word, so Behnevis rules 6, 8, 9 and 21
-   (*Ketābrā*, *beman*, *azānjāke*, *rafteast*; a separate «است» stays
-   apart since version 11) are not applied. Whether to build that, and when:
-   it changes how the reading screen splits a line into words.
-3. **The classical verbal -í** (Behnevis rule 16 since version 10,
-   word-formation rule 230; the book writes *barāmadí*). Not yet checked how
-   the reading screen writes such forms. Follows from 1.
-4. **The first change list to send.** The 2 → 3 list tested the format; the
-   3 → 4 list and the two Behnevis lists are the ones to send. The project
-   lead decides when and how (the .docx files are in the Drive folders).
+2. **The written line on the reading screen.** Version 1's writing rules
+   are applied since 2026-12-03 (`murfulu/behnevis/writing.py`): every line
+   carries how Behnevis writes it, and every word its rules, locally. Open:
+   the screen does not show them yet (show the written line, and the open
+   notes in a word's panel), and deploying waits for the linguist's look at
+   the sample texts (L56) and the project lead's word.
+3. **The classical verbal -í** (rule 18 of version 1, word-formation rule
+   230; the book writes *barāmadí*). The sample applies the rule's list of
+   vague words; a verbal *-í* is not recognised. Follows from 1.
+4. **The lists to send.** The 3 → 4 word-formation list, the Behnevis lists
+   «پیش‌نویس ۳ → نسخه ۱» and the sample texts (Drive,
+   `Forschung/Behnevis-Regeln/`) are the ones to send; the project lead
+   decides when and how.
+5. **What the sample shows wrong in the readings** (FINDINGS 2026-12-03,
+   third): «است» read *Est* (a tie in the model, 0.378 each), verbs read as
+   nouns and so capitalised, the ezafe left out where the text does not mark
+   it, «ۀ» not normalised by `transcribe.key`. Each a fix in the transcriber,
+   not in the writing rules; none built yet.
 
 ---
 

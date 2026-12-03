@@ -12,7 +12,10 @@ compares two:
 
 * the writing rules **by number**, as the word-formation rules are (the same
   agreement of 2026-12-03 fixes these numbers); a rule's text and examples are
-  compared line by line;
+  compared line by line. A version that renumbers its rules is compared **by
+  content** instead (``by_content``): each rule is paired with the one that
+  says the same, and a paragraph of the text that became a numbered rule is
+  shown as such;
 * the rest of the text **paragraph by paragraph**, each change placed under
   the chapter heading it falls in;
 * the tables **cell by cell**, by their place in the document.
@@ -28,7 +31,6 @@ import hashlib
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
 
 from murfulu.rules.document.read import norm
 
@@ -91,6 +93,12 @@ def split_book(
         numbered = _NUMBERED.match(text)
         if numbered:
             number = numbered.group(1).translate(_TO_WESTERN)
+            # A number written twice: the second rule is told apart as «3b».
+            taken = {rule.number for rule in rules}
+            for letter in "bcdefgh":
+                if number not in taken:
+                    break
+                number = numbered.group(1).translate(_TO_WESTERN) + letter
             rules.append(WritingRule(number, text[numbered.end() :].strip()))
         elif rules:
             last = rules[-1]
@@ -131,6 +139,10 @@ class RuleChange:
     number: str
     old: WritingRule | None = None
     new: WritingRule | None = None
+    #: Compared by content: the number the rule had in the older version.
+    old_number: str | None = None
+    #: Kind ``from_text``: the chapter whose paragraph became this rule.
+    chapter: str | None = None
 
     def removed(self) -> list[str]:
         """Lines the older version has and the newer does not."""
@@ -176,14 +188,38 @@ class BookDiff:
     cells: list[CellChange] = field(default_factory=list)
     #: Tables whose shape changed: (table, old rows×columns, new rows×columns).
     reshaped: list[tuple[int, str, str]] = field(default_factory=list)
-    #: Numbers a version writes more than once.
+    #: Numbers a version writes more than once, and the rules' openings.
     duplicates: list[str] = field(default_factory=list)
+    twice: dict[str, list[str]] = field(default_factory=dict)
     #: A line one rule lost and another rule now holds: line → that rule.
     moved: dict[str, str] = field(default_factory=dict)
+    #: Compared by content: (old number, new number) of every rule that says
+    #: the same under another number.
+    renumbered: list[tuple[str, str]] = field(default_factory=list)
+    by_content: bool = False
 
     def of(self, kind: str) -> list[RuleChange]:
         """The writing-rule changes of one kind, in number order."""
         return [c for c in self.rules if c.kind == kind]
+
+    def shifts(self) -> list[tuple[str, str, str, str]]:
+        """Runs of renumbered rules: (old first, old last, new first, new last)."""
+        runs: list[list[tuple[str, str]]] = []
+        for old, new in sorted(self.renumbered, key=lambda pair: order(pair[1])):
+            last = runs[-1][-1] if runs else None
+            if (
+                last is not None
+                and old.isdigit()
+                and new.isdigit()
+                and last[0].isdigit()
+                and last[1].isdigit()
+                and int(old) == int(last[0]) + 1
+                and int(new) == int(last[1]) + 1
+            ):
+                runs[-1].append((old, new))
+            else:
+                runs.append([(old, new)])
+        return [(r[0][0], r[-1][0], r[0][1], r[-1][1]) for r in runs]
 
     @property
     def empty(self) -> bool:
@@ -191,17 +227,25 @@ class BookDiff:
         return not (self.rules or self.prose or self.cells or self.reshaped)
 
 
-def _numbered(rules: list[WritingRule]) -> dict[str, WritingRule]:
-    return {rule.number: rule for rule in rules}
+def order(number: str) -> tuple[int, str]:
+    """A rule number's place: «3» before «3b» before «4»."""
+    digits = re.match(r"\d+", number)
+    return (int(digits.group()) if digits else 0, number)
 
 
-def compare_books(old: Book, new: Book) -> BookDiff:
-    """Writing rules by number, the text by paragraph, the tables by cell."""
-    diff = BookDiff()
-    numbers = [rule.number for rule in new.rules]
-    diff.duplicates = sorted({n for n in numbers if numbers.count(n) > 1}, key=int)
-    old_by, new_by = _numbered(old.rules), _numbered(new.rules)
-    for number in sorted(old_by.keys() | new_by.keys(), key=int):
+def _alike(a: str, b: str) -> float:
+    """How alike two paragraphs are, word for word."""
+    return difflib.SequenceMatcher(None, a.split(), b.split(), autojunk=False).ratio()
+
+
+#: How alike two rules' first paragraphs must be to count as one rule changed.
+_SAME_RULE = 0.6
+
+
+def _by_number(diff: BookDiff, old: Book, new: Book) -> None:
+    old_by = {rule.number: rule for rule in old.rules}
+    new_by = {rule.number: rule for rule in new.rules}
+    for number in sorted(old_by.keys() | new_by.keys(), key=order):
         before, after = old_by.get(number), new_by.get(number)
         if before and after and before.body() == after.body():
             diff.unchanged_rules += 1
@@ -211,11 +255,89 @@ def compare_books(old: Book, new: Book) -> BookDiff:
             diff.rules.append(RuleChange("new", number, new=after))
         else:
             diff.rules.append(RuleChange("dropped", number, old=before))
-    holder = {line: rule.number for rule in new.rules for line in rule.body()}
-    for change in diff.rules:
-        for line in change.removed():
-            if line in holder and holder[line] != change.number:
-                diff.moved[line] = holder[line]
+
+
+def _by_content(diff: BookDiff, old: Book, new: Book) -> None:
+    """Pair each rule with the one that says the same, whatever its number."""
+    left = list(old.rules)
+    paired: dict[str, WritingRule] = {}
+    for rule in new.rules:  # the same body first
+        same = next((o for o in left if o.body() == rule.body()), None)
+        if same is not None:
+            left.remove(same)
+            paired[rule.number] = same
+    for rule in new.rules:  # then the same opening paragraph, nearly
+        if rule.number in paired or not left:
+            continue
+        best = max(left, key=lambda o: _alike(norm(o.text), norm(rule.text)))
+        if _alike(norm(best.text), norm(rule.text)) >= _SAME_RULE:
+            left.remove(best)
+            paired[rule.number] = best
+    removed = [(p.chapter, line) for p in diff.prose for line in p.removed]
+    absorbed: set[str] = set()
+    for rule in new.rules:
+        before = paired.get(rule.number)
+        if before is not None and before.body() == rule.body():
+            diff.unchanged_rules += 1
+        elif before is not None:
+            diff.rules.append(
+                RuleChange("changed", rule.number, before, rule, before.number)
+            )
+        else:
+            source = max(
+                removed, key=lambda r: _alike(r[1], norm(rule.text)), default=None
+            )
+            if source and _alike(source[1], norm(rule.text)) >= _SAME_RULE:
+                absorbed.add(source[1])
+                text = WritingRule("", source[1])
+                diff.rules.append(
+                    RuleChange("from_text", rule.number, text, rule, chapter=source[0])
+                )
+            else:
+                diff.rules.append(RuleChange("new", rule.number, new=rule))
+        if before is not None and before.number != rule.number:
+            diff.renumbered.append((before.number, rule.number))
+    for rule in left:
+        diff.rules.append(RuleChange("dropped", rule.number, old=rule))
+    diff.rules.sort(key=lambda c: order(c.number))
+    kept = []
+    for change in diff.prose:
+        gone = tuple(line for line in change.removed if line not in absorbed)
+        if gone or change.added:
+            kept.append(ProseChange(change.chapter, gone, change.added))
+    diff.prose = kept
+
+
+def _rows(
+    diff: BookDiff, table: int, before: list[list[str]], after: list[list[str]]
+) -> None:
+    """A table that gained or lost rows: each such row whole, as column 0."""
+    old_rows = [tuple(norm(cell) for cell in row) for row in before]
+    new_rows = [tuple(norm(cell) for cell in row) for row in after]
+    matcher = difflib.SequenceMatcher(None, old_rows, new_rows, autojunk=False)
+    for op, i1, i2, j1, j2 in matcher.get_opcodes():
+        if op == "equal":
+            continue
+        for i in range(i1, i2):
+            diff.cells.append(CellChange(table, i + 1, 0, " | ".join(before[i]), ""))
+        for j in range(j1, j2):
+            diff.cells.append(CellChange(table, j + 1, 0, "", " | ".join(after[j])))
+
+
+def compare_books(old: Book, new: Book, *, by_content: bool = False) -> BookDiff:
+    """Writing rules by number (or content), the text by paragraph, tables by cell."""
+    diff = BookDiff(by_content=by_content)
+    for rule in new.rules:
+        diff.twice.setdefault(re.sub(r"\D", "", rule.number), []).append(rule.text)
+    diff.twice = {n: texts for n, texts in diff.twice.items() if len(texts) > 1}
+    diff.duplicates = sorted(
+        {
+            re.sub(r"\D", "", rule.number)
+            for rule in new.rules
+            if not rule.number.isdigit()
+        },
+        key=int,
+    )
 
     old_text = [norm(text) for _, text in old.prose]
     new_text = [norm(text) for _, text in new.prose]
@@ -228,6 +350,18 @@ def compare_books(old: Book, new: Book) -> BookDiff:
             ProseChange(chapter, tuple(old_text[i1:i2]), tuple(new_text[j1:j2]))
         )
 
+    if by_content:
+        _by_content(diff, old, new)
+    else:
+        _by_number(diff, old, new)
+    holder = {line: rule.number for rule in new.rules for line in rule.body()}
+    for change in diff.rules:
+        if change.kind == "from_text":
+            continue
+        for line in change.removed():
+            if line in holder and holder[line] != change.number:
+                diff.moved[line] = holder[line]
+
     for index, (before_t, after_t) in enumerate(
         zip(old.tables, new.tables, strict=False)
     ):
@@ -235,6 +369,8 @@ def compare_books(old: Book, new: Book) -> BookDiff:
         shape_b = f"{len(after_t)}×{len(after_t[0]) if after_t else 0}"
         if shape_a != shape_b:
             diff.reshaped.append((index + 1, shape_a, shape_b))
+            if shape_a.split("×")[1] == shape_b.split("×")[1]:
+                _rows(diff, index + 1, before_t, after_t)
             continue
         for r, (row_a, row_b) in enumerate(zip(before_t, after_t, strict=True)):
             for c, (a, b) in enumerate(zip(row_a, row_b, strict=True)):
@@ -245,29 +381,3 @@ def compare_books(old: Book, new: Book) -> BookDiff:
     for index in range(len(new.tables), len(old.tables)):
         diff.reshaped.append((index + 1, f"{len(old.tables[index])} rows", "–"))
     return diff
-
-
-def as_json(diff: BookDiff, old: Any, new: Any) -> dict[str, Any]:
-    """Every change as data."""
-    return {
-        "old": {"version": old.number, "dated": old.dated},
-        "new": {"version": new.number, "dated": new.dated},
-        "unchanged_rules": diff.unchanged_rules,
-        "rules": [
-            {
-                "kind": c.kind,
-                "number": c.number,
-                "removed": c.removed(),
-                "added": c.added(),
-            }
-            for c in diff.rules
-        ],
-        "prose": [
-            {"chapter": p.chapter, "removed": list(p.removed), "added": list(p.added)}
-            for p in diff.prose
-        ],
-        "cells": [vars(c) for c in diff.cells],
-        "reshaped": [list(r) for r in diff.reshaped],
-        "duplicates": diff.duplicates,
-        "moved": diff.moved,
-    }

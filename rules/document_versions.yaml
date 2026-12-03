@@ -86,16 +86,18 @@ families:
       # rules. The linguist numbers neither version nor book, so the numbers
       # are the project's, following the linguist's «ویرایش ۸».
       - version: 9
+        linguist_label: پیش‌نویس ۱
         dated: "2026-12-02"
         received: "2026-12-02"
-        file: بهنویسی_فارسی_نسخه_۹_…_۲۰۲۶۱۲۰۲.docx
+        file: بهنویسی_فارسی_پیش‌نویس_۱_…_۲۰۲۶۱۲۰۲.docx
         sent_as: Farsi, Behnevis.docx
         sha256: c8b0fc64763e79bc0b0c758c19d7f2acb48ef55fc8a81a254ecf1ea7cc3bd127
         note: The first draft of the book, sent at night; 21 writing rules.
       - version: 10
+        linguist_label: پیش‌نویس ۲
         dated: "2026-12-02"
         received: "2026-12-02"
-        file: بهنویسی_فارسی_نسخه_۱۰_…_۲۰۲۶۱۲۰۲.docx
+        file: بهنویسی_فارسی_پیش‌نویس_۲_…_۲۰۲۶۱۲۰۲.docx
         sent_as: Behnevisié Fārsi.docx
         sha256: d5ca2929efdfcc2b91f2bdd183e7dd35c2529f22f3cec82d96248574b4038dda
         replaces: [9]
@@ -106,13 +108,33 @@ families:
       - version: 11
         dated: "2026-12-03"
         received: "2026-12-03"
-        file: بهنویسی_فارسی_نسخه_۱۱_…_۲۰۲۶۱۲۰۳.docx
+        file: بهنویسی_فارسی_پیش‌نویس_۳_…_۲۰۲۶۱۲۰۳.docx
         sent_as: Behnevisié Fārsi.docx
         sha256: e151b1f3ddc2928b9ebbd79e7caacdd6ce0c0d8c56cc62363e7381f604f1b722
         replaces: [10]
+        linguist_label: پیش‌نویس ۳
         note: >-
           The version the linguist calls final. Adds ع and ء, written ˈ, to
           the letter table, and the copula است written apart (rule 6).
+      # From 2026-12-03 17:19 the linguist numbers the book's versions: the
+      # version below is «نسخه ۱». Versions 9–11 are the drafts before it,
+      # «پیش‌نویس ۱–۳» in what the linguist reads; `version` stays the
+      # project's sequence, `linguist_label` is the linguist's name for it.
+      - version: 12
+        linguist_label: نسخه ۱
+        dated: "2026-12-03"
+        received: "2026-12-03"
+        file: بهنویسی_فارسی_نسخه_۱_…_۲۰۲۶۱۲۰۳.docx
+        sent_as: Behnevisié Fārsi-1.docx
+        sha256: 47535957327233efce5bd3d6c85e3903ee0b09837bf7c8b6ca5d55b7cbaa315c
+        replaces: [11]
+        note: >-
+          The linguist's version 1, sent to be applied: "for now the final
+          version". The three
+          paragraphs of chapter 4 on ow, the glide and ع/ء become writing
+          rules 1–3, and the 24 rules before them move to 3–26 unchanged, so
+          the number 3 is written twice (asked, FOR_THE_LINGUIST L56). Its
+          numbers are the writing rules' fixed numbers from here on.
 
   stem_rules:
     title: the stem rules and the Latin alphabet

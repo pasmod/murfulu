@@ -2,9 +2,8 @@
 
 The linguist gets a list in Persian (:func:`lines_fa`): each writing rule that
 changed, by its number, with the lines it gained and lost; then the book's
-other text and the tables. The project lead gets a German summary
-(:func:`summary_de`) that also names, for each change, which part of the
-system it would touch (``rules/behnevis_areas.yaml``).
+other text and the tables. The project lead's German summary is
+:mod:`.behnevis_summary`'s.
 """
 
 from __future__ import annotations
@@ -12,9 +11,13 @@ from __future__ import annotations
 import difflib
 import re
 from collections.abc import Mapping, Sequence
-from typing import Any
 
-from murfulu.rules.document.behnevis import BookDiff, ProseChange, RuleChange
+from murfulu.rules.document.behnevis import (
+    BookDiff,
+    CellChange,
+    ProseChange,
+    RuleChange,
+)
 from murfulu.rules.document.persian import Line, Version, fa_digits, latin
 
 #: Arabic-script letters: a line holding one is Persian, else Latin.
@@ -26,14 +29,8 @@ _LONGEST = 300
 #: How alike two paragraphs must be (word for word) to be shown as one edited.
 _EDITED = 0.4
 
-AREAS_DE = {
-    "bank": "Wortbank (Formen aus karbon)",
-    "reading_screen": "automatische Umschrift",
-    "word_formation": "Wortbildung",
-    "terms": "Grammatikbegriffe",
-    "conjugation": "Verbformen",
-    "none": "nichts im Projekt",
-}
+#: More edits than this in one paragraph read as a rewrite, not a list.
+_MANY = 8
 
 
 def _short(text: str) -> str:
@@ -92,6 +89,11 @@ def changes_fa(
             added.remove(line)
             lost, gained = _words_changed(match, line)
             where = f"در «{_short(' '.join(line.split()[:6]))} …»"
+            if len(lost) + len(gained) > _MANY:
+                # Rewritten more than edited: say so, the text is in the book.
+                many = fa_digits(len(lost) + len(gained))
+                phrases.append(f"{where}: بازنویسی شد ({many} جا)")
+                continue
             edits = [f"افزوده شد {quote(g)}" for g in gained]
             edits += [f"برداشته شد {quote(x)}" for x in lost]
             phrases.append(f"{where}: " + "، ".join(edits))
@@ -115,8 +117,23 @@ def _prose_fa(change: ProseChange) -> str:
     )
 
 
-def _rule_fa(change: RuleChange, moved: Mapping[str, str]) -> str:
-    head = f"دستور {fa_digits(change.number)}"
+def rule_fa(number: str) -> str:
+    """A writing rule's number for the linguist: «۳», «۳ (دومین)» for «3b»."""
+    if number[-1:].isalpha():
+        nth = {"b": "دومین", "c": "سومین", "d": "چهارمین"}.get(number[-1], number[-1])
+        return f"{fa_digits(number[:-1])} ({nth})"
+    return fa_digits(number)
+
+
+def _rule_fa(change: RuleChange, moved: Mapping[str, str], old: Version) -> str:
+    head = f"دستور {rule_fa(change.number)}"
+    if change.old_number and change.old_number != change.number:
+        head += f" (در {old.short_fa()}: {rule_fa(change.old_number)})"
+    if change.kind == "from_text" and change.old and change.new:
+        where = _chapter_fa(change.chapter or "")
+        return f"{head}: پیش‌تر بندی از {where} بود، بی‌شماره؛ " + "؛ ".join(
+            changes_fa(change.old.body(), change.new.body(), moved)
+        )
     if change.kind == "new" and change.new:
         extra = len(change.new.lines)
         tail = f" (و {fa_digits(extra)} سطر نمونه)" if extra else ""
@@ -134,24 +151,32 @@ def lines_fa(
 ) -> list[Line]:
     """The linguist's change list for the Behnevis book."""
     changed, fresh, dropped = diff.of("changed"), diff.of("new"), diff.of("dropped")
-    total = diff.unchanged_rules + len(changed) + len(fresh)
+    from_text = diff.of("from_text")
+    total = diff.unchanged_rules + len(changed) + len(fresh) + len(from_text)
+    counts = (
+        f"{new.fa()} {fa_digits(total)} دستور نوشتن دارد: "
+        f"{fa_digits(diff.unchanged_rules)} بی‌تغییر، "
+        f"{fa_digits(len(changed))} تغییرکرده، {fa_digits(len(fresh))} تازه، "
+    )
+    if from_text:
+        counts += f"{fa_digits(len(from_text))} برآمده از متن کتاب، "
+    counts += (
+        f"و {fa_digits(len(dropped))} کنار رفته. افزون بر آن، متن کتاب در "
+        f"{fa_digits(len(diff.prose))} جا و جدول‌ها در "
+        f"{fa_digits(len(diff.cells))} خانه یا ردیف تغییر کرده‌اند."
+    )
+    how = (
+        "در این نسخه شمارهٔ دستورها جابه‌جا شده است؛ از این رو دستورها با "
+        "متنشان سنجیده شده‌اند و شمارهٔ پیشین هر دستور کنار شمارهٔ تازه آمده است."
+        if diff.by_content
+        else "دستورهای نوشتن با شماره‌شان سنجیده شده‌اند، همچون دستورهای "
+        "واژه‌سازی: شمارهٔ هر دستور ثابت می‌ماند."
+    )
     lines: list[Line] = [
         ("h1", "فهرست تغییرهای بهنویسی فارسی"),
         ("p", f"از {old.fa()} به {new.fa()}"),
-        (
-            "p",
-            f"{new.fa()} {fa_digits(total)} دستور نوشتن دارد: "
-            f"{fa_digits(diff.unchanged_rules)} بی‌تغییر، "
-            f"{fa_digits(len(changed))} تغییرکرده، {fa_digits(len(fresh))} تازه و "
-            f"{fa_digits(len(dropped))} کنار رفته. افزون بر آن، متن کتاب در "
-            f"{fa_digits(len(diff.prose))} جا و جدول‌ها در "
-            f"{fa_digits(len(diff.cells) + len(diff.reshaped))} خانه تغییر کرده‌اند.",
-        ),
-        (
-            "p",
-            "دستورهای نوشتن با شماره‌شان سنجیده شده‌اند، همچون دستورهای "
-            "واژه‌سازی: شمارهٔ هر دستور ثابت می‌ماند.",
-        ),
+        ("p", counts),
+        ("p", how),
     ]
     if not in_use:
         lines.append(
@@ -161,33 +186,33 @@ def lines_fa(
                 "خواسته بودید.",
             )
         )
-    for number in diff.duplicates:
-        lines.append(
-            (
-                "p",
-                f"شمارهٔ {fa_digits(number)} دو بار آمده است؛ "
-                "هر شماره تنها یک دستور است.",
-            )
+    twice = [
+        f"شمارهٔ {fa_digits(number)} دو بار آمده است: "
+        + " و ".join(
+            f"«{_short(' '.join(text.split()[:8]))} …»"
+            for text in diff.twice.get(number, [])
         )
+        + ". هر شماره تنها یک دستور است؛ دستور دوم چه شماره‌ای بگیرد؟"
+        for number in diff.duplicates
+    ]
     sections: list[tuple[str, list[str]]] = [
-        ("دستورهای نوشتن که تغییر کرده‌اند", [_rule_fa(c, diff.moved) for c in changed]),
-        ("دستورهای تازه", [_rule_fa(c, diff.moved) for c in fresh]),
-        ("دستورهای کنار رفته", [_rule_fa(c, diff.moved) for c in dropped]),
-        ("متن کتاب", [_prose_fa(p) for p in diff.prose]),
+        ("نیازمند تصمیم شما", twice),
         (
-            "جدول‌ها",
-            [
-                f"جدول {fa_digits(c.table)}، ردیف {fa_digits(c.row)}، ستون "
-                f"{fa_digits(c.column)}: "
-                + (f"{quote(c.old)} شد " if c.old.strip() else "خالی بود، اکنون ")
-                + (quote(c.new) if c.new.strip() else "خالی")
-                for c in diff.cells
-            ]
-            + [
-                f"جدول {fa_digits(t)}: اندازه {fa_digits(a)} شد {fa_digits(b)}"
-                for t, a, b in diff.reshaped
-            ],
+            "دستورهای نوشتن که تغییر کرده‌اند",
+            [_rule_fa(c, diff.moved, old) for c in changed],
         ),
+        (
+            "بندهایی از متن که اکنون دستور شماره‌دار شده‌اند",
+            [_rule_fa(c, diff.moved, old) for c in from_text],
+        ),
+        ("دستورهای تازه", [_rule_fa(c, diff.moved, old) for c in fresh]),
+        ("دستورهای کنار رفته", [_rule_fa(c, diff.moved, old) for c in dropped]),
+        (
+            "دستورهایی که بی‌تغییر، اما با شمارهٔ تازه آمده‌اند",
+            [_shift_fa(shift, old) for shift in diff.shifts()],
+        ),
+        ("متن کتاب", [_prose_fa(p) for p in diff.prose]),
+        ("جدول‌ها", [_cell_fa(c) for c in diff.cells]),
     ]
     for heading, items in sections:
         if items:
@@ -196,101 +221,27 @@ def lines_fa(
     return lines
 
 
-def _areas_de(names: list[str]) -> str:
-    return ", ".join(AREAS_DE.get(name, name) for name in names)
-
-
-def _count_de(n: int, one: str, many: str) -> str:
-    return f"{n} {one if n == 1 else many}"
-
-
-def _chapter_key(chapter: str) -> str:
-    digits = re.match(r"\s*([0-9۰-۹]+)", chapter)
-    if not digits:
-        return "preface"
-    number = digits.group(1).translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹", "0123456789"))
-    return "letters" if number == "4" else f"chapter_{number}"
-
-
-def summary_de(
-    diff: BookDiff,
-    old: Version,
-    new: Version,
-    *,
-    areas: Mapping[str, Any],
-    report_name: str,
-) -> str:
-    """A short German summary, with what each change would touch."""
-    rules: Mapping[Any, Any] = areas.get("writing_rules", {})
-    book: Mapping[str, Any] = areas.get("book", {})
-    tables: Mapping[Any, Any] = areas.get("tables", {})
-
-    def rule_areas(number: str) -> str:
-        entry = rules.get(int(number)) or rules.get(number) or {}
+def _shift_fa(shift: tuple[str, str, str, str], old: Version) -> str:
+    old_first, old_last, new_first, new_last = shift
+    if old_first == old_last:
         return (
-            _areas_de(entry.get("areas", ["none"]))
-            if entry
-            else "noch nicht zugeordnet"
+            f"دستور {rule_fa(old_first)} {old.short_fa()}: اکنون {rule_fa(new_first)}"
         )
-
-    changed, fresh, dropped = diff.of("changed"), diff.of("new"), diff.of("dropped")
-    places, cells = len(diff.prose), len(diff.cells) + len(diff.reshaped)
-    rest = (
-        "Buchtext und Tabellen sind unverändert."
-        if not (places or cells)
-        else f"Dazu hat sich der Buchtext an {_count_de(places, 'Stelle', 'Stellen')} "
-        f"geändert und die Tabellen in {_count_de(cells, 'Zelle', 'Zellen')}."
+    return (
+        f"دستورهای {rule_fa(old_first)} تا {rule_fa(old_last)} {old.short_fa()}: "
+        f"اکنون {rule_fa(new_first)} تا {rule_fa(new_last)}"
     )
-    out = [
-        f"# Behnevis-Buch: {old.de()} → {new.de()}",
-        "",
-        f"{new.de()} hat {diff.unchanged_rules + len(changed) + len(fresh)} "
-        f"Schreibregeln: {diff.unchanged_rules} unverändert, {len(changed)} "
-        f"geändert, {len(fresh)} neu, {len(dropped)} gestrichen. {rest}",
-        "",
-    ]
-    if diff.empty:
-        out += ["Die beiden Fassungen sagen dasselbe.", ""]
-    for title, items in (
-        ("Geändert", changed),
-        ("Neu", fresh),
-        ("Gestrichen", dropped),
-    ):
-        if items:
-            out += [f"**{title}:**", ""]
-            out += [
-                f"- Regel {c.number} (betrifft: {rule_areas(c.number)})" for c in items
-            ]
-            out.append("")
-    if diff.prose:
-        out += ["**Buchtext:**", ""]
-        for change in diff.prose:
-            key = _chapter_key(change.chapter)
-            what = (
-                "neuer Absatz"
-                if not change.removed
-                else "Absatz gestrichen"
-                if not change.added
-                else "Absatz geändert"
-            )
-            entry = book.get(key, {})
-            place = "der Einleitung" if key == "preface" else change.chapter
-            out.append(
-                f"- {what} in {place}"
-                f" (betrifft: {_areas_de(entry.get('areas', ['none']))})"
-            )
-        out.append("")
-    if diff.cells or diff.reshaped:
-        out += ["**Tabellen:**", ""]
-        for cell in diff.cells:
-            entry = tables.get(cell.table, {})
-            out.append(
-                f"- Tabelle {cell.table}, Zeile {cell.row}, Spalte {cell.column}: "
-                f"«{cell.old or 'leer'}» → «{cell.new or 'leer'}» "
-                f"(betrifft: {_areas_de(entry.get('areas', ['none']))})"
-            )
-        for table, before, after in diff.reshaped:
-            out.append(f"- Tabelle {table}: Größe {before} → {after}")
-        out.append("")
-    out += [f"Die Liste für den Linguisten (Persisch): {report_name}", ""]
-    return "\n".join(out)
+
+
+def _cell_fa(c: CellChange) -> str:
+    if c.column == 0:
+        table, row = fa_digits(c.table), fa_digits(c.row)
+        if c.new:
+            return f"جدول {table}، ردیف تازهٔ {row}: {quote(c.new)}"
+        return f"جدول {table}، ردیف {row} برداشته شد: {quote(c.old)}"
+    return (
+        f"جدول {fa_digits(c.table)}، ردیف {fa_digits(c.row)}، ستون "
+        f"{fa_digits(c.column)}: "
+        + (f"{quote(c.old)} شد " if c.old.strip() else "خالی بود، اکنون ")
+        + (quote(c.new) if c.new.strip() else "خالی")
+    )

@@ -2,6 +2,48 @@
 
 Settled choices, with the reason. Append; do not rewrite history.
 
+## 2026-12-03 (third) — the linguist's version 1 numbers the Behnevis book, and its writing rules are applied to running text
+
+The linguist sent «نسخه ۱» of the Behnevis book on 2026-12-03 at 17:19 to be
+applied (filed as version 12). Built as follows, locally; nothing is
+deployed. The parts marked *unconfirmed* wait for the linguist (L56).
+
+- **What the linguist reads uses the linguist's labels.** From version 1 the
+  linguist numbers the book's versions. The register keeps the project's
+  numbers (8–12) so that every version has one, and records the linguist's
+  name beside them (`linguist_label`: «پیش‌نویس ۱–۳» for 9–11, «نسخه ۱» for
+  12). Persian change lists and the Drive file names use the labels; the
+  copies of the three drafts in Drive were renamed from «نسخه_۹–۱۱». Reason:
+  a «نسخه ۱۰» beside the linguist's «نسخه ۱» would read as a later version.
+- **Version 1's writing-rule numbers are the fixed ones.** It moved the
+  drafts' 24 rules to 3–26, so the drafts are compared with it by content
+  (`tools/diff_behnevis_document.py --by-content`); a paragraph of the book's
+  text that became a numbered rule is reported as such, not as a new rule.
+  `rules/behnevis_areas.yaml` is numbered as version 1 and maps the drafts'
+  numbers through `draft_numbers`. The second rule numbered 3 is «3b» until
+  the linguist gives it a number (*unconfirmed*; we propose 27).
+- **The writing rules are applied where the words and their order show
+  them** (`murfulu/behnevis/writing.py`, lists copied from the rules'
+  examples into `rules/behnevis_writing.yaml`): «را» and the endings written
+  apart join the word before (rules 10, 8, 14, 20); a verb's prefix and a
+  particle before it join the verb (4); «به», «از», «برای» join a pronoun
+  (11); a preposition takes *é* (13); the rule-18 list writes *-í*; fixed
+  conjunctions are one word (23); a sentence starts with a capital (3b in
+  prose, 24 in verse). Where the words alone cannot decide, the word gets an
+  **open note with the rule's number**, never a silent guess. `serve.annotate`
+  sets each line's `written` and each word's `written` and `rules`; the
+  reading screen does not show them yet. *Unconfirmed* as a whole.
+- **The ezafe is written only where the text marks it** (a kasra, ـٔ or ۀ).
+  Finding an unmarked ezafe needs the sentence's structure; writing none is
+  visible and honest, guessing would put wrong *é*s into correct lines.
+- **The sample marks what the system calls unsure, below 0.7** (`serve.MID`),
+  so the linguist sees the words the reading screen marks; the 0.7–0.9 band
+  is counted in the German summary only. At 0.9 half the words were marked,
+  too many to read through.
+- **The German summary of a book version moved** to
+  `murfulu/rules/document/behnevis_summary.py`, to keep files under 400
+  lines.
+
 ## 2026-12-03 — the version of 2026-12-02 is read by content, and the Behnevis book by writing rule
 
 Two documents arrived on 2026-12-02 and 2026-12-03 (filed as word-formation

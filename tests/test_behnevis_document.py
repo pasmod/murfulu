@@ -14,13 +14,15 @@ import pytest
 import yaml
 
 from murfulu.rules.document.behnevis import Book, compare_books, read_book, split_book
-from murfulu.rules.document.behnevis_report import changes_fa, lines_fa, summary_de
+from murfulu.rules.document.behnevis_report import changes_fa, lines_fa
+from murfulu.rules.document.behnevis_summary import summary_de
 from murfulu.rules.document.persian import Version
 
 ROOT = Path(__file__).resolve().parent.parent
 AREAS = yaml.safe_load((ROOT / "rules" / "behnevis_areas.yaml").read_text("utf-8"))
 
-V10, V11 = Version(10, "2026-12-02"), Version(11, "2026-12-03")
+V10, V11 = Version(10, "2026-12-02"), Version(11, "2026-12-03", "پیش‌نویس ۳")
+V12 = Version(12, "2026-12-03", "نسخه ۱")
 
 HEAD = [
     "دیباچه",
@@ -125,10 +127,48 @@ def test_a_docx_is_read(tmp_path: Path):
     assert book.tables == [[["", ""], ["", "Ā ā"]]]
 
 
-def test_every_writing_rule_of_the_final_version_has_its_areas():
+def test_every_writing_rule_of_version_1_has_its_areas():
     known = {"bank", "reading_screen", "word_formation", "terms", "conjugation", "none"}
     rules = AREAS["writing_rules"]
-    assert sorted(rules) == list(range(1, 25))
+    assert set(rules) == {str(n) for n in range(1, 27)} | {"3b"}
+    assert set(AREAS["draft_numbers"].values()) <= set(rules)
     entries = [*rules.values(), *AREAS["book"].values(), *AREAS["tables"].values()]
     for entry in entries:
         assert entry["topic"] and set(entry["areas"]) <= known
+
+
+def test_a_renumbered_version_is_read_by_content():
+    """The linguist's version 1: a paragraph became rule 1, the rest moved up."""
+    glottal = "«ع» و «ء» در بهنویس با «ˈ» نوشته می‌شوند، همچون Maˈlum."
+    old = _book(HEAD[:-1] + [glottal, HEAD[-1]] + RULES)
+    renumbered = [
+        "۱-" + glottal,
+        "۱-نویسهِ نخست واژه بزرگ نوشته می‌شود.",
+        RULES[1],
+        "۲-پیشوندِ کارواژه به کارواژه می‌پیوندند، همچون",
+        RULES[3],
+        "۳-پیشوند be- واج‌میانجی y می‌گیرد، همچون",
+        RULES[5],
+    ]
+    new = _book(HEAD + renumbered)
+    assert [r.number for r in new.rules] == ["1", "1b", "2", "3"]
+    by_number = compare_books(old, new)
+    assert [c.kind for c in by_number.rules] == ["changed", "new"]
+    diff = compare_books(old, new, by_content=True)
+    assert diff.unchanged_rules == 3 and not diff.prose
+    [rule] = diff.rules
+    assert (rule.kind, rule.number, rule.chapter) == (
+        "from_text",
+        "1",
+        "۴-نویسانِ بهنویس",
+    )
+    assert diff.renumbered == [("1", "1b")] and diff.duplicates == ["1"]
+
+    text = "\n".join(t for _, t in lines_fa(diff, V11, V12))
+    assert "از پیش‌نویس ۳ (۳ دسامبر ۲۰۲۶) به نسخهٔ ۱ (۳ دسامبر ۲۰۲۶)" in text
+    assert "دستور ۱: پیش‌تر بندی از فصل «۴-نویسانِ بهنویس» بود" in text
+    assert "دستور ۱ پیش‌نویس ۳: اکنون ۱ (دومین)" in text
+    assert "شمارهٔ ۱ دو بار آمده است" in text
+    summary = summary_de(diff, V11, V12, areas=AREAS, report_name="x")
+    assert "Version 12 = «نسخه ۱»" in summary
+    assert "- Regel 1 (betrifft: Wortbank (Formen aus karbon))" in summary

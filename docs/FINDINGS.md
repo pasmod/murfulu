@@ -5,6 +5,56 @@ Each entry: what we looked at, what we found, what it means for Murfulu.
 
 ---
 
+## 2026-12-03 (third) — the linguist's version 1, applied to four sample texts
+
+**Version 1 of the Behnevis book** arrived on 2026-12-03 at 17:19, sent «to
+be applied» and called final for now (`rules/document_versions.yaml`,
+version 12, «نسخه ۱»). From here the linguist numbers the versions; the three
+drafts before it are «پیش‌نویس ۱–۳» (the project's 9–11). Compared by content
+with the last draft (`docs/rule_changes/behnevis-v11-v12.*`): the three
+paragraphs of chapter 4 on *ow*, the glide and ع/ء became writing rules 1–3,
+lightly reworded, and the 24 rules moved to 3–26, so the number 3 is written
+twice (L56). Rule 24 still points to rule 17 for the comma, which is now 19.
+The letter table gained ب, خ and the ezafe ـِ → *é*; table 7 drops «ساخت
+پیشنهادی» at three tenses; the preface is rewritten and signed.
+
+**The writing rules on running text** (`murfulu/behnevis/writing.py`,
+DECISIONS 2026-12-03, third entry) were tried on four texts from the corpus:
+Saadi's Golestan preface (prose with verse), five couplets of a Hafez ghazal,
+a paragraph of Bayhaqi, eight couplets of Iraj Mirza. The corpus holds no
+modern prose; Iraj Mirza's 20th-century verse stands in for language close
+to today's. Counted by `tools/behnevis_sample.py`
+(`docs/rule_changes/behnevis-v12-sample.*`):
+
+- **370 words; 131 read below 0.7** (the reading screen's *unsure*), 54
+  between 0.7 and 0.9, and **32 writing decisions left open**. Bayhaqi is
+  hardest (40 of 84 unsure, partly Arabic quotations), Iraj Mirza easiest (23
+  of 95). **The readings, not the writing rules, are what stands between
+  this and a usable text.**
+- **«است» is written *Est* everywhere.** The bank holds three readings
+  (*Ost*, *Est*, *ast*), the function-word list leaves است to the
+  inflection analyser, and the model gives *Est* and *ast* the same
+  probability, 0.378; the tie falls to *Est*. The commonest verb of prose is
+  wrong and capitalised in every line.
+- **Capitals show a wrong word class.** Behnevis writes nouns with a capital,
+  so a verb read as a noun stands out mid-sentence: رفت *Raft*, نبرد
+  *Nabard*, داری *Dāri*, برسی *Barsi*.
+- **The ezafe is missing wherever the text does not mark it**: 15 marked
+  places get *é*; «باران رحمت» stays *Bārān rahmat* (the book: *Bārāné
+  Rahmat*). The largest gap of the writing rules.
+- **Rule 3**: 12 words with ع/ء inside have a bank reading without `ˈ`
+  (UPSTREAM A19). **Arabic quotations** (Bayhaqi) are read as Persian words;
+  the book has no rule (L56).
+- Applied and right where the words show it: «را» joined (8 places),
+  capitals at a sentence's start (8), the rule-18 list (*ruzí*, 3), a
+  particle before *mi* (*forumiravad*, *barmiāid*, left open).
+- **Small faults**: «ۀ» (one letter for ه with the ezafe hamza) is not
+  normalised by `transcribe.key`, so «سینۀ» found no reading; a half-space
+  before a space reached the Latin line (fixed); and writing the tests found
+  a particle before a separate «می» lost (*bar mi āyad* → *miāyad*; fixed).
+
+---
+
 ## 2026-12-03 (second) — the rules of 2026-12-02 move most numbers, and the Behnevis rules are now a book
 
 Two sets of files arrived on 2026-12-02 and 2026-12-03 and were filed as

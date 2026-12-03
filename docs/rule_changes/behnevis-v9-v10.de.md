@@ -1,6 +1,6 @@
-# Behnevis-Buch: Version 9 (2.12.2026) → Version 10 (2.12.2026)
+# Behnevis-Buch: Version 9 = «پیش‌نویس ۱» (2.12.2026) → Version 10 = «پیش‌نویس ۲» (2.12.2026)
 
-Version 10 (2.12.2026) hat 24 Schreibregeln: 18 unverändert, 3 geändert, 3 neu, 0 gestrichen. Buchtext und Tabellen sind unverändert.
+Version 10 = «پیش‌نویس ۲» (2.12.2026) hat 24 Schreibregeln: 18 unverändert, 3 geändert, 3 neu, 0 gestrichen. Buchtext und Tabellen sind unverändert.
 
 **Geändert:**
 
@@ -15,6 +15,7 @@ Version 10 (2.12.2026) hat 24 Schreibregeln: 18 unverändert, 3 geändert, 3 neu
 - Regel 24 (betrifft: nichts im Projekt)
 
 Die Liste für den Linguisten (Persisch): behnevis-v9-v10.fa.docx
+
 ## Was sich inhaltlich ändert (von Hand ergänzt)
 
 Version 9 ist der erste Entwurf von 2.12., 03:26 Uhr; Version 10 die korrigierte Fassung von 13:23 Uhr.

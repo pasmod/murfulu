@@ -1,6 +1,6 @@
-# Behnevis-Buch: Version 10 (2.12.2026) → Version 11 (3.12.2026)
+# Behnevis-Buch: Version 10 = «پیش‌نویس ۲» (2.12.2026) → Version 11 = «پیش‌نویس ۳» (3.12.2026)
 
-Version 11 (3.12.2026) hat 24 Schreibregeln: 23 unverändert, 1 geändert, 0 neu, 0 gestrichen. Dazu hat sich der Buchtext an 1 Stelle geändert und die Tabellen in 3 Zellen.
+Version 11 = «پیش‌نویس ۳» (3.12.2026) hat 24 Schreibregeln: 23 unverändert, 1 geändert, 0 neu, 0 gestrichen. Dazu hat sich der Buchtext an 1 Stelle geändert und die Tabellen in 3 Zellen.
 
 **Geändert:**
 
@@ -17,6 +17,7 @@ Version 11 (3.12.2026) hat 24 Schreibregeln: 23 unverändert, 1 geändert, 0 neu
 - Tabelle 9, Zeile 18, Spalte 6: «leer» → «معلول، جمع» (betrifft: Wortbank (Formen aus karbon))
 
 Die Liste für den Linguisten (Persisch): behnevis-v10-v11.fa.docx
+
 ## Was sich inhaltlich ändert (von Hand ergänzt)
 
 Version 11 vom 3.12., 10:36 Uhr, ist die Fassung, die der Linguist „endgültig“ nennt.

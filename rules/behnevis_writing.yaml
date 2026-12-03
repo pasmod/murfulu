@@ -1,0 +1,133 @@
+# The writing rules of the linguist's Behnevis book that the automatic
+# Behnevis applies to a line of running text (src/murfulu/behnevis/writing.py).
+#
+# Numbered as in the linguist's «نسخه ۱» of 2026-12-03 (rules/behnevis_areas.yaml
+# says what every rule feeds). The transcriber reads one Latin word per
+# Persian word; these rules then say which words are written together and
+# where a capital goes. Every list below is copied from the rule's own
+# examples; nothing is added that the book does not name, except where a
+# comment says so.
+#
+# **Applied from 2026-12-03, not yet seen by the linguist** (FOR_THE_LINGUIST
+# L56: the sample texts are the first look). A rule the words alone cannot
+# decide is not guessed silently: the word gets an *open* note with the rule's
+# number, for a person to decide.
+version: 1
+book_version: 12
+
+# Rule 10: «را» is joined to the end of the word before it (Ketābrā, urā).
+ra: را
+
+# Rule 11: «به», «از» and «برای» are joined to a pronoun, not to a noun.
+markers:
+  به: be
+  از: az
+  برای: barāyé
+# Pronouns these markers are always joined to (beman, azxod, bekasí): the
+# personal, reflexive, reciprocal and indefinite pronouns of rule 11's lists.
+# Compared without the stress accent and without case.
+pronouns_always: [man, to, u, mā, šomā, išān, vey, inhā, ānhā, inān, ānān,
+  xod, xodam, xodat, xodaš, xodemān, xodetān, xodešān, xiš, xištan,
+  yekdigar, hamdigar, kasí, čizí, yekí, digarí, baʿzí, barxí, čandí,
+  harke, harče, harkodām, haryek, hičkas, hiččiz, hičkodām, hičyek]
+# Joined only when they stand for a noun («Bein Negāh kon»), apart when they
+# go with one («Be in Ketāb Negāh kon»): the demonstrative and interrogative
+# pronouns. Told apart by the next word's capital (a noun's, rule 3b), which
+# is a guess: such a word always gets an open note.
+pronouns_alone: [in, ān, hamin, hamān, haminhā, hamānhā, ke, če, ki, či,
+  kodām, kodāmhā, čand, čandtā, hame, hamegān, ham]
+
+# Rule 4: a verb's prefix is joined to it (migoft, hamigoft, barmigardam).
+# Persian sometimes writes the prefix apart («می رود»).
+verb_prefixes:
+  می: mi
+  همی: hami
+  نمی: nemi
+# Particles of a compound verb joined to it (barmigardam, forurixt,
+# farāzāmad). Only joined before a form that starts with mi-, nemi- or
+# hami-, since each is also a preposition or adverb; always with an open note.
+verb_particles:
+  بر: bar
+  فرو: foru
+  فرا: farā
+  فراز: farāz
+  باز: bāz
+  در: dar
+
+# Endings Persian sometimes writes apart, joined to the word before.
+# Rule 8: personal endings and the enclitic copula; a separate «است» stays
+# apart (Ketāb ruyé Miz ast). Rule 14: -hā, -tar, -tarin. Rule 20: the
+# possessive endings. `open` marks an ending that is also a word of its own
+# (تر *tar* "wet", شان *Šān* "rank", مان *mān*- "stay").
+endings:
+  ام: {latin: am, rule: "8"}
+  ایم: {latin: im, rule: "8"}
+  اید: {latin: id, rule: "8"}
+  اند: {latin: and, rule: "8"}
+  ها: {latin: hā, rule: "14"}
+  # The ezafe is assumed (Ketābhāyé); rule 17 decides, so it is open.
+  های: {latin: hāyé, rule: "14", open: true}
+  تر: {latin: tar, rule: "14", open: true}
+  ترین: {latin: tarin, rule: "14"}
+  اش: {latin: aš, rule: "20"}
+  ات: {latin: at, rule: "20"}
+  مان: {latin: mān, rule: "20", open: true}
+  تان: {latin: tān, rule: "20"}
+  شان: {latin: šān, rule: "20", open: true}
+
+# Rule 13: a preposition takes the ezafe é at its end. Applied where the
+# transcriber read the preposition (lower case) and a word follows; where it
+# read the noun written the same way (Sar, Pā, Ru), the note stays open.
+prepositions: [bahré, bālāyé, barābaré, barāyé, barxelāfé, beduné, besāné,
+  beyné, biruné, damé, daruné, dāxelé, donbālé, doré, gerdé, hamānandé,
+  hamrāhé, hengāmé, jeloyé, kenāré, lāyé, mānandé, miyāné, nazdé, nazidké,
+  pahluyé, pasé, pāyé, pāyiné, pirāmuné, pišé, pošté, qeyré, ruberuyé, ruyé,
+  samté, saré, suyé, tahé, tarafé, tebqé, teyyé, tuyé, vāseyé, xārejé,
+  xelāfé, ziré]
+# Of those, the ones that are as often a noun, adverb or conjunction of their
+# own (pas "then", piš "before", Sar "head", Dam "breath"): never given é by
+# the system, always an open note.
+prepositions_ambiguous: [pasé, pišé, saré, damé, tahé, doré, lāyé, pāyé,
+  bahré, hengāmé, gerdé, samté, tarafé]
+
+# Rule 18: the -i that makes no new word (indefinite, unity, vague) is
+# written -í. These are the rule's own lists of vague words; their nouns
+# (Kasi, Čizi …) keep -i, so a capitalised reading stays open.
+stressed_i: [andakí, bahmāní, barxí, basí, besyārí, čandāní, čandí,
+  čandtāí, čizí, degarí, digarí, dirgāhí, folāní, gāhí, goruhí, hamegí,
+  harkasí, harčizí, hargāhí, haryekí, hiččizí, hičgāhí, hičkasí, jāyí,
+  kamí, kasí, pāreyí, qadrí, ruzí, šabí, šomārí, xeylí, yekí, inyekí,
+  ānyekí, āndigarí, zamāní, hičí]
+
+# Rule 23: fixed compound conjunctions are written as one (azānjāke), when
+# the words work together as one conjunction; apart when each keeps its own
+# role («Az ānjā, ke to zendegi mikoni»). Joined only where no punctuation
+# stands between, and always with an open note. The rule's own list.
+conjunctions: [agarče, aknunke, āngāhke, ānjāke, azānke, azānjāke, azbaske,
+  azbahreānke, azinru, azinruy, azinruyke, azirā, bāānke, bāinke, banābarin,
+  barāyeānke, barāyeinke, bāvojudeinke, biānke, čandānke, čonānče, čonānke,
+  čunke, gozašteazinke, hamānke, hamānguneke, haminke, hargāhke, harzamānke,
+  hengāmike, inke, magarinke, tājāyike, vagarne, yāinke, yāke, zirāke,
+  bekojā, azkojā, ānguneke, ānčonānke, bāinvojud]
+
+# What a note says, for the linguist (fa) and the project lead (de).
+notes:
+  ra: {fa: "«را» به واژهٔ پیش از آن پیوست", de: "«rā» an das Wort davor gehängt"}
+  pronoun: {fa: "نشانگر به جانام پیوست", de: "Präposition an das Pronomen gehängt"}
+  pronoun_alone: {fa: "جانام تنها یا همراه نام؟ با بزرگیِ نویسهٔ واژهٔ پسین سنجیده شد", de: "Pronomen allein oder vor einem Nomen? nach der Großschreibung des nächsten Worts entschieden"}
+  prefix: {fa: "پیشوند کارواژه پیوست", de: "Verbpräfix angehängt"}
+  prefix_mey: {fa: "«می» پیشوند است یا «مِی» (شراب)؟", de: "«می» Präfix oder «mey» (Wein)?"}
+  particle: {fa: "پیشواژهٔ کارواژه است یا پیش‌واژه؟", de: "Verbpartikel oder Präposition?"}
+  ending: {fa: "پسوند جدا نوشته‌شده پیوست", de: "getrennt geschriebene Endung angehängt"}
+  ending_word: {fa: "پسوند است یا واژه‌ای جدا؟", de: "Endung oder eigenes Wort?"}
+  preposition: {fa: "پیش‌واژه é گرفت", de: "Präposition mit é"}
+  preposition_noun: {fa: "نام است یا پیش‌واژه با é؟", de: "Nomen oder Präposition mit é?"}
+  stressed: {fa: "ی ناروشنی: í", de: "unbestimmtes -í"}
+  stressed_noun: {fa: "کارنام با -i یا ناروشن‌واژه با -í؟", de: "Nomen auf -i oder unbestimmtes -í?"}
+  indefinite: {fa: "ی نکره یا یگانگی (í)، یا ی برنام‌ساز (i)؟", de: "-í (unbestimmt, „ein“) oder -i (Adjektiv)?"}
+  ezafe: {fa: "کسرهٔ اضافه در متن: é", de: "Ezafe im Text markiert: é"}
+  conjunction: {fa: "پیوندگر ترکیبی پیوسته نوشته شد؛ اگر سازه‌ها جدا کار کنند، جدا", de: "zusammengesetzte Konjunktion zusammengeschrieben; getrennt, wenn die Teile eigene Rollen haben"}
+  vocative: {fa: "«ای» ندایی: دستور ۱۲ «Eydust» پیوسته می‌نویسد، نمونه‌های دستور ۲۴ «ey Del» جدا", de: "Vokativ «ey»: Regel 12 schreibt «Eydust» zusammen, die Beispiele von Regel 24 «ey Del» getrennt"}
+  glottal: {fa: "«ع» یا «ء» در میان یا پایان واژه، اما خوانش «ˈ» ندارد (کاربن)", de: "ع oder ء im Wort, aber die Lesung hat kein ˈ (Sache von karbon)"}
+  capital: {fa: "آغاز واژه‌چین: نویسهٔ بزرگ", de: "Satzanfang: groß"}
+  no_reading: {fa: "خوانشی یافت نشد", de: "keine Lesung gefunden"}

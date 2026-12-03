@@ -37,6 +37,8 @@ questions, row by row:
 | L48 | **new, not blocking** (2026-11-21) | which short-vowel marks the app puts on Persian words — made from the reading, for display only; our rule is every unwritten short vowel and the tashdid, never a sokun |
 | L54 | **new** (2026-12-03) | now that a rule's number is fixed: the number 46 is written twice (prefix rows 46 and 48), and rule 132 is rule 120 cell for cell |
 | L55 | **new** (2026-12-03) | the rules of 2026-12-02 and the Behnevis book: five rules paired only by resemblance, rules folded into the new rule 230, the class name Čonidekārbahr, how the next version numbers its rules, and an empty «» in the book's ع/ء paragraph |
+| L56 | **new** (2026-12-03) | version 1 of the Behnevis book and the sample texts written by it: the number 3 written twice, rule 24's reference to rule 17, «ای» joined or apart, *Xāneé* or *Xāneyé*, Arabic quotations; and the sample file itself |
+| L55, question 7 | **answered by version 1** (2026-12-03) | rule 3 of version 1 writes «ˈ» where version 11 had empty quotes |
 | L44 | **answered by version 4, unconfirmed** (2026-12-03) | version 4 writes Barjākārbahr everywhere; Kāridekārbahr no longer occurs. Settled once the 3 → 4 change list is confirmed |
 
 The rest of the table below stands as it was.
@@ -3233,3 +3235,50 @@ counts as changed rather than new and dropped, and the class a rule builds;
 (5) whether the new rule builds from the present stem at all; (6) whether the
 next comparison runs by number or by content again; (7) nothing in the code,
 only the book's wording.
+
+## L56. Version 1 of the Behnevis book, and the sample texts written by it
+
+Asked 2026-12-03, **blocks deploying the writing rules** (the reading screen
+stays as it is). The linguist sent «نسخه ۱» on 2026-12-03 at 17:19 to be
+applied, called it final for now, and asked to see it on sample texts first.
+The change list from the last draft is
+`docs/rule_changes/behnevis-v11-v12.fa.md`; the sample texts are
+`docs/rule_changes/behnevis-v12-sample.fa.md` (in Drive:
+`بهنویسی_نسخه_۱_روی_نمونه‌متن‌ها_۲۰۲۶۱۲۰۳.docx`).
+
+**What was measured.** Version 1 has 27 writing rules under 26 numbers: the
+three paragraphs of chapter 4 on *ow*, the glide and ع/ء became rules 1–3,
+and the 24 rules of the last draft moved to 3–26, unchanged but for one. On
+four corpus texts (Saadi's Golestan, a ghazal of Hafez, Bayhaqi, Iraj Mirza;
+370 words) the system was unsure of 131 readings and left 32 writing
+decisions open (DECISIONS 2026-12-03, third entry; FINDINGS 2026-12-03,
+third).
+
+**What we did meanwhile.** The writing rules that the words and their order
+show are applied locally (`rules/behnevis_writing.yaml`), each where the
+system is unsure marked with the rule's number; nothing is deployed. The
+second rule 3 is called «3b» in the code and «۳ (دومین)» in the lists.
+
+### The questions
+
+1. «شمارهٔ ۳ دو بار آمده است (ع و ء، و نویسهٔ بزرگ). کدام شمارهٔ تازه را
+   می‌گیرد؟» Our proposal: the capital rule takes 27, the next free number,
+   since numbers are never reused or shifted.
+2. «دستور ۲۴ برای درنگ‌نشان (ویرگول) به "دستور ۱۷" برمی‌گردد؛ در نسخهٔ ۱
+   درنگ‌نشان دستور ۱۹ است. آیا ۱۹ منظور است؟» Our proposal: yes.
+3. «"ای" ندایی: دستور ۱۲ Eydust را پیوسته می‌نویسد، نمونه‌های دستور ۲۴
+   ey Del و ey Dust را جدا. کدام درست است؟» Meanwhile «ای» stays apart with
+   an open note.
+4. «اضافه پس از "ه" پایانی: دستورهای ۸، ۱۷ و ۲۰ Xāneé می‌نویسند،
+   دستورهای ۲۳ و ۲۴ Xāneyé. کدام درست است؟» Meanwhile the system writes
+   *Xāneé*, as rule 17 does.
+5. «جمله‌های عربی در متن فارسی (آیه، حدیث، مَثَل): چگونه نوشته شوند؟» The
+   book has no rule; the system reads them as Persian words.
+6. The sample file as a whole: which of the system's choices are wrong, beyond
+   the words it marked. The linguist's answers go into the lists of
+   `rules/behnevis_writing.yaml` or into the bank (karbon).
+
+**What changes with each answer**: (1)–(2) only the numbering the lists use;
+(3)–(4) one line in `rules/behnevis_writing.yaml` each; (5) a new step that
+recognises Arabic before reading; (6) the lists, and the readings karbon is
+asked to correct.

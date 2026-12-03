@@ -45,10 +45,19 @@ class Version:
     number: int | str
     #: The date the document carries, ISO.
     dated: str
+    #: The linguist's own name for the version, where it differs from the
+    #: project's number: «پیش‌نویس ۳», «نسخه ۱». What the linguist reads uses it.
+    label: str | None = None
+
+    def short_fa(self) -> str:
+        """«نسخهٔ ۳», or the linguist's own name for it."""
+        if self.label:
+            return self.label.replace("نسخه ", "نسخهٔ ")
+        return f"نسخهٔ {fa_digits(self.number)}"
 
     def fa(self) -> str:
         """«نسخهٔ ۳ (۱۹ نوامبر ۲۰۲۶)»."""
-        return f"نسخهٔ {fa_digits(self.number)} ({fa_date(self.dated)})"
+        return f"{self.short_fa()} ({fa_date(self.dated)})"
 
     def date_de(self) -> str:
         """As in "19.11.2026"."""
@@ -56,7 +65,9 @@ class Version:
         return f"{int(day)}.{int(month)}.{year}"
 
     def de(self) -> str:
-        """As in "Version 3 (19.11.2026)"."""
+        """As in "Version 3 (19.11.2026)", with the linguist's name beside it."""
+        if self.label:
+            return f"Version {self.number} = «{self.label}» ({self.date_de()})"
         return f"Version {self.number} ({self.date_de()})"
 
 

@@ -178,7 +178,13 @@ What an import records, and where:
 compared the same way but not imported: `python tools/diff_behnevis_document.py
 OLD.docx NEW.docx` compares its numbered writing rules by number, its text by
 paragraph and its tables by cell, and the German summary names for each change
-the part of the system it would touch (`rules/behnevis_areas.yaml`).
+the part of the system it would touch (`rules/behnevis_areas.yaml`, numbered
+as the linguist's version 1). `--by-content` pairs the writing rules by what
+they say, for a version that renumbers them, as version 1 did. The writing
+rules themselves are applied to running text from
+`rules/behnevis_writing.yaml` (`murfulu/behnevis/writing.py`);
+`python tools/behnevis_sample.py DOCUMENTS.json` writes sample texts by them
+for the linguist to check.
 
 ### Traceability
 

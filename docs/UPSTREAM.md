@@ -1112,6 +1112,15 @@ and ء everywhere except word-initially; the letter model's عالم `aālam` an
 معلوم `maalum` would then learn *Ālam* and *Maˈlum* (change list
 `docs/rule_changes/behnevis-v10-v11.fa.md`).
 
+**Version 1, 2026-12-03.** The linguist's «نسخه ۱» (the project's version 12)
+makes this paragraph writing rule 3, word for word the same ruling, now with
+«ˈ» in the quotes where version 11 had empty ones. **Measured on the sample
+texts of 2026-12-03** (four corpus texts, 370 words,
+`docs/rule_changes/behnevis-v12-sample.de.md`): 12 words have ع or ء after
+their first letter and a bank reading without `ˈ` (*neamat* for نعمت,
+*maašuqe* for معشوقه, *sāat* for ساعت, *anvāe* for انواع). murfulu marks each
+with an open note for rule 3 and writes the bank's reading as it is.
+
 ### A20. 142 spellings whose one bank reading an automatic reading contradicts, 73 of them backed by the editions' marks
 
 Measured 2026-11-22 on corpus v22 and `lexicon-20261111` (karbon 1.3.2), with
