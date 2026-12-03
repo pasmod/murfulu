@@ -26,7 +26,7 @@ from typing import Any
 
 import yaml
 
-from murfulu.behnevis import verbs
+from murfulu.behnevis import ezafe, verbs
 
 RULES = Path(__file__).resolve().parents[3] / "rules" / "behnevis_writing.yaml"
 
@@ -106,6 +106,9 @@ class Rules:
     ezafe_before: frozenset[str] = frozenset()
     indefinite_before: frozenset[str] = frozenset()
     numerals: frozenset[str] = frozenset()
+    #: Where the unmarked ezafe is written (:mod:`.ezafe`): "off", "prose"
+    #: or "all".
+    unmarked_ezafe: str = "off"
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> Rules:
@@ -130,6 +133,7 @@ class Rules:
             indefinite_before=frozenset(raw["indefinite_cues"]["before"]),
             numerals=frozenset(raw["indefinite_cues"]["numerals"]),
             ezafe_before=frozenset(plain(p) for p in raw.get("ezafe_before", ())),
+            unmarked_ezafe=str(raw.get("unmarked_ezafe", "off")),
         )
 
 
@@ -182,6 +186,7 @@ def write(
     known: Callable[[str], bool] = lambda spelling: False,
     verb: Callable[[str], bool] = lambda spelling: False,
     rules: Rules | None = None,
+    classes: ezafe.Classes = lambda fa, latin: (),
 ) -> list[Piece]:
     """A line of readings as Behnevis writes it.
 
@@ -190,7 +195,8 @@ def write(
     ``verse`` follows rule 24 for capitals, prose rule 3b; ``start`` says the
     line begins a text (verse) or a paragraph (prose). ``known`` says whether
     the bank holds a spelling, ``verb`` whether the stems build a finite verb
-    form of it (both for rule 18).
+    form of it (both for rule 18), ``classes`` the bank's word classes of a
+    word's reading (for the unmarked ezafe, :mod:`.ezafe`).
     """
     rules = rules or load()
     pieces = [
@@ -209,7 +215,7 @@ def write(
             _note(piece, "", "no_reading", False)
     for i, piece in enumerate(pieces):
         if piece.latin:
-            _word_rules(pieces, i, rules, known, verb, verse=verse)
+            _word_rules(pieces, i, rules, known, verb, verse=verse, classes=classes)
     _conjunctions(pieces, rules)
     for i in range(len(pieces)):
         _joins(pieces, i, rules)
@@ -225,6 +231,7 @@ def _word_rules(
     verb: Callable[[str], bool] = lambda spelling: False,
     *,
     verse: bool = False,
+    classes: ezafe.Classes = lambda fa, latin: (),
 ) -> None:
     """Rules 3, 12, 13, 17 and 18: what one word's own form shows."""
     piece = pieces[i]
@@ -263,16 +270,34 @@ def _word_rules(
         piece.written += "yé" if vowel else "é"
         _note(piece, "17", "ezafe", True)
     elif (
-        latin[:1].isupper()
+        (
+            latin[:1].isupper()
+            or (rules.unmarked_ezafe != "off" and ezafe.adjective(classes, piece))
+        )
         and followed
         and not piece.written.endswith("é")
         and plain(pieces[i + 1].latin or "") in rules.ezafe_before
         and not _object(pieces, i + 1, rules)
     ):
-        # Rule 17 unwritten: a noun straight before a personal pronoun.
+        # Rule 17 unwritten: a noun, or an adjective by the bank's classes
+        # (delnegarāné to), straight before a personal pronoun.
         vowel = piece.written[-1:] in _GLIDE_BEFORE_EZAFE
         piece.written += "yé" if vowel else "é"
         _note(piece, "17", "ezafe_pronoun", True)
+    elif rules.unmarked_ezafe in ("all", "prose" if not verse else "") and (
+        ezafe.unmarked(
+            pieces,
+            i,
+            classes=classes,
+            verb=verb,
+            ra=rules.ra,
+            numerals=rules.numerals,
+        )
+    ):
+        # Rule 17 unwritten elsewhere: the phrase's classes show it.
+        vowel = piece.written[-1:] in _GLIDE_BEFORE_EZAFE
+        piece.written += "yé" if vowel else "é"
+        _note(piece, "17", "ezafe_unmarked", True)
     spelling = piece.spelling or ""
     if any(letter in spelling[1:] for letter in _GLOTTAL) and "ˈ" not in latin:
         _note(piece, "3", "glottal", False)  # rule 3: karbon's to write
@@ -502,6 +527,7 @@ def annotate_line(
     start: bool,
     known: Callable[[str], bool],
     verb: Callable[[str], bool] = lambda spelling: False,
+    classes: ezafe.Classes = lambda fa, latin: (),
 ) -> None:
     """Write a reading screen's line (:func:`.serve.annotate`) by the rules.
 
@@ -526,6 +552,7 @@ def annotate_line(
         start=start,
         known=known,
         verb=verb,
+        classes=classes,
     )
     line["written"] = text(pieces)
     for word, piece in zip(every, pieces, strict=True):

@@ -255,3 +255,50 @@ def test_rule_17_a_noun_before_a_personal_pronoun_takes_the_ezafe():
     assert text(_line("رفت=raft", "او=u")) == "raft u"
     # «را» after the pronoun: it may be the object, the noun its subject.
     assert text(_line("زوزنی=Zuzani", "او=u", "را=rā")) == "Zuzani urā"
+
+
+_CLASSES = {
+    "Šahr": ("نام",),
+    "bozorg": ("برنام",),
+    "Sag": ("نام",),
+    "sefid": ("برنام",),
+    "Ketāb": ("نام",),
+    "Mardomān": ("نام",),
+    "Zabān": ("نام",),
+    "delnegarān": ("برنام",),
+    "diruz": ("نام", "چون‌واژه"),
+    "Ruz": ("نام",),
+    "Vāže": ("نام",),
+}
+
+
+def _classed(*words: str | tuple[str, str], **options: Any) -> list[Piece]:
+    options.setdefault("classes", lambda fa, latin: _CLASSES.get(latin, ()))
+    options.setdefault("verb", lambda spelling: spelling in ("است", "آمد"))
+    return _line(*words, **options)
+
+
+def test_the_unmarked_ezafe_between_a_noun_and_its_adjective():
+    pieces = _classed("شهر=Šahr", "بزرگ=bozorg")
+    assert text(pieces) == "Šahré bozorg"
+    assert ("17", "ezafe_unmarked", True) in _notes(pieces)
+    # Before a verb the adjective is the predicate: no ezafe.
+    assert text(_classed("شهر=Šahr", "بزرگ=bozorg", "است=ast")) == "Šahr bozorg ast"
+    # Punctuation between, an adverb, a numeral before, a noun after: none.
+    assert text(_classed(("شهر=Šahr", "،"), "بزرگ=bozorg")) == "Šahr, bozorg"
+    assert text(_classed("شهر=Šahr", "دیروز=diruz")) == "Šahr diruz"
+    assert text(_classed("سه=se", "روز=Ruz", "بزرگ=bozorg")) == "se Ruz bozorg"
+    assert text(_classed("مردمان=Mardomān", "زبان=Zabān")) == "Mardomān Zabān"
+    # In verse it stays off (a predicate adjective whose verb is a line away).
+    assert text(_classed("سگ=Sag", "سفید=sefid", verse=True)) == "Sag sefid"
+
+
+def test_after_the_plural_with_its_ezafe_a_noun_may_follow():
+    pieces = _classed("کتاب‌های=Ketābhāy", "واژه=Vāže")
+    assert text(pieces) == "Ketābhāyé Vāže"
+
+
+def test_an_adjective_takes_the_ezafe_before_a_personal_pronoun():
+    assert text(_classed("دلنگران=delnegarān", "تو=to", "هستم=hastam")) == (
+        "delnegarāné to hastam"
+    )

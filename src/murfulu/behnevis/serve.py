@@ -42,6 +42,7 @@ from murfulu.behnevis.transcribe import (
     Transcriber,
     Word,
     bank_from,
+    classes_from,
     key,
     load_function_readings,
 )
@@ -102,6 +103,12 @@ def _load(model: str, changed: float, snapshot_id: str) -> Transcriber:
         )
         inflection = Analyser(held_from(lexicon))
     transcriber = Transcriber.load(Path(model), bank, inflection)
+    transcriber.classes = classes_from(
+        (r.spelling_fa, latin, r.bank_groups)
+        for r in readings
+        for latin in r.all_latin
+        if latin
+    )
     transcriber.inflector = Inflector.from_readings(readings, inflection)
     transcriber.verbs = Verbs.from_inflector(transcriber.inflector)
     return transcriber
@@ -347,6 +354,7 @@ def annotate(
                         transcriber.verbs is not None
                         and transcriber.verbs.finite(spelling)
                     ),
+                    classes=transcriber.word_classes,
                 )
 
 

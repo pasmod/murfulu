@@ -125,6 +125,13 @@ indefinite_cues:
 # (tools/measure_behnevis_gold.py), the false positives counted there.
 ezafe_before: [man, to, u, mā, šomā, išān, vey]
 
+# Rule 17 where the text writes no kasra and no pronoun follows: decided by
+# the smallest analysis of the phrase (src/murfulu/behnevis/ezafe.py) from the
+# bank's word classes, the verb test and punctuation. "off", "prose" or "all"
+# (prose and verse). Measured for false ezafes on the book's examples and the
+# four corpus texts (tools/measure_behnevis_ezafe.py); unconfirmed.
+unmarked_ezafe: prose
+
 # Rule 23: fixed compound conjunctions are written as one (azānjāke), when
 # the words work together as one conjunction; apart when each keeps its own
 # role («Az ānjā, ke to zendegi mikoni»). Joined only where no punctuation
@@ -151,8 +158,11 @@ notes:
   preposition_noun: {fa: "نام است یا پیش‌واژه با é؟", de: "Nomen oder Präposition mit é?"}
   stressed: {fa: "ی ناروشنی: í", de: "unbestimmtes -í"}
   stressed_noun: {fa: "کارنام با -i یا ناروشن‌واژه با -í؟", de: "Nomen auf -i oder unbestimmtes -í?"}
+  indefinite_place: {fa: "ی نکره یا یگانگی، از جای واژه در جمله: í", de: "-í (unbestimmt), aus der Stellung im Satz"}
   indefinite: {fa: "ی نکره یا یگانگی (í)، یا ی برنام‌ساز (i)؟", de: "-í (unbestimmt, „ein“) oder -i (Adjektiv)?"}
   ezafe: {fa: "کسرهٔ اضافه در متن: é", de: "Ezafe im Text markiert: é"}
+  ezafe_pronoun: {fa: "نام پیش از جانام: é", de: "Nomen vor Pronomen: é"}
+  ezafe_unmarked: {fa: "کسرهٔ اضافه از گروه واژه‌ها سنجیده شد: é (پیشنهاد ما)", de: "Ezafe aus der Wortgruppe erschlossen: é (unser Vorschlag)"}
   conjunction: {fa: "پیوندگر ترکیبی پیوسته نوشته شد؛ اگر سازه‌ها جدا کار کنند، جدا", de: "zusammengesetzte Konjunktion zusammengeschrieben; getrennt, wenn die Teile eigene Rollen haben"}
   vocative: {fa: "«ای» ندایی: دستور ۱۲ «Eydust» پیوسته می‌نویسد، نمونه‌های دستور ۲۴ «ey Del» جدا", de: "Vokativ «ey»: Regel 12 schreibt «Eydust» zusammen, die Beispiele von Regel 24 «ey Del» getrennt"}
   glottal: {fa: "«ع» یا «ء» در میان یا پایان واژه، اما خوانش «ˈ» ندارد (کاربن)", de: "ع oder ء im Wort, aber die Lesung hat kein ˈ (Sache von karbon)"}

@@ -487,3 +487,24 @@ def test_an_ending_after_a_half_space_is_read_apart(transcriber: Transcriber):
     assert word.latin == "Kāri"
     [plural] = transcriber.line("دست‌ها")
     assert plural.latin == "Dasthā"
+
+
+def test_a_readings_word_classes_come_from_the_bank_by_reading():
+    from murfulu.behnevis.transcribe import classes_from
+
+    model = Transcriber(
+        bank=bank_from([("بزرگ", "bozorg"), ("دستور", "Dastur")]),
+        letters=LetterModel.train([("بزرگ", "bozorg")]),
+        choice=ChoiceModel(),
+        classes=classes_from(
+            [
+                ("بزرگ", "bozorg", ["برنام"]),
+                ("بزرگ", "Bazrag", ["نام"]),
+                ("دستور", "Dastur", ["نام"]),
+            ]
+        ),
+    )
+    assert model.word_classes("بزرگ", "bozorg") == ("برنام",)
+    assert model.word_classes("بزرگ", "Bozorg") == ()  # a case the bank lacks
+    # A word and an ending after a half-space: the word's classes.
+    assert model.word_classes("دستور‌های", "Dasturhāy") == ("نام",)

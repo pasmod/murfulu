@@ -188,6 +188,10 @@ class Transcriber:
     #: first use.
     use_families: bool = True
     families: Families | None = None
+    #: Spelling → reading → the bank's word classes of that reading (karbon's
+    #: groups: نام، برنام، چون‌واژه …), for the unmarked ezafe (:mod:`.ezafe`).
+    #: Set where the bank is read (``serve``); empty, no class is known.
+    classes: dict[str, dict[str, tuple[str, ...]]] = field(default_factory=dict)
 
     def fitted(self, kind: str) -> float:
         """The measured share of a pattern family's built readings that fit."""
@@ -388,6 +392,22 @@ class Transcriber:
         order += [(b, None) for b, _ in built]
         return Word(written, spelling, latin, confidence, source, self._unique(order))
 
+    def word_classes(self, written: str, latin: str) -> tuple[str, ...]:
+        """The bank's classes of this reading of a word, or none.
+
+        A word with an ending after a half-space (دستور‌های) has the classes
+        of the word before the ending, read as the reading begins.
+        """
+        found = self.classes.get(key(written), {})
+        if latin in found:
+            return found[latin]
+        head, joiner, _ = written.strip(ZWNJ).rpartition(ZWNJ)
+        if joiner and head:
+            for reading, groups in self.classes.get(key(head), {}).items():
+                if reading and latin.startswith(reading):
+                    return groups
+        return ()
+
     def choose(
         self,
         spelling: str,
@@ -578,6 +598,19 @@ class Transcriber:
             # A model built before decisions existed has none.
             decided=Decided.from_dict(raw.get("decided") or {}) or None,
         )
+
+
+def classes_from(
+    readings: Iterable[tuple[str, str, Iterable[str]]],
+) -> dict[str, dict[str, tuple[str, ...]]]:
+    """(spelling, reading, its classes) triples as :attr:`Transcriber.classes`."""
+    found: dict[str, dict[str, list[str]]] = {}
+    for spelling, latin, groups in readings:
+        if not latin:
+            continue
+        known = found.setdefault(key(spelling), {}).setdefault(latin, [])
+        known += [g for g in groups if g not in known]
+    return {k: {r: tuple(g) for r, g in v.items()} for k, v in found.items()}
 
 
 def bank_from(readings: Iterable[tuple[str, str]]) -> dict[str, tuple[str, ...]]:
