@@ -43,9 +43,10 @@ auxiliaries: [بود, باش, بو, شد, شو, خواه, است, هست, نیس
 # A word followed by one of these starts a new clause, so a verb before it can
 # end its own: the subordinating conjunctions of rule 23's list, and the
 # coordinating ones that join clauses only. و and یا are left out: they join
-# nouns as often (Raft o Āmad, Gol o Bār).
+# nouns as often (Raft o Āmad, Gol o Bār). The vocative «ای» opens a call
+# of its own (rule 12: *xāh, ey Del*), so the word before it ends its clause.
 clause_words: [که, تا, اگر, گر, چون, چو, اما, ولی, لیکن, ولیکن, بلکه, زیرا,
-  پس, هرچند, اگرچه, چونکه, زیراکه, وگرنه, ورنه]
+  پس, هرچند, اگرچه, چونکه, زیراکه, وگرنه, ورنه, ای]
 
 # A verb never stands straight after a preposition: a word after one of these
 # is its noun, whatever else its letters could be (rule 9).
@@ -56,3 +57,15 @@ prepositions: [به, از, در, با, بر, بی, برای, بهر, جز, ان�
 # often a noun (Kār, Bār): it is taken as a verb only in verse, at a clause's
 # end, and not after one of these, which a noun follows.
 determiners: [هر, این, آن, یک, دو, سه, چند, همه, همان, همین, چه, کدام, فلان]
+
+# The copula written on to a personal pronoun (rule 8's -am, -i, -ast, -im,
+# -id, -and; the book's «Man delnegarāné toam», «Hamsāyeyé māst»): at a
+# clause's end the spelling is the pronoun and the copula, not a noun the bank
+# holds under the same letters (ماست *Māst* "yogurt") or a guess (توام).
+# After a consonant Persian writes the copula's bare letters (منم *manam*);
+# after a vowel its alef, or the glide ی (توام *toam*, تویی *toyi*, ماییم
+# *māyim*). The y is written where the Persian writes ی (question L62).
+pronouns: {من: man, تو: to, او: u, ما: mā, شما: šomā, ایشان: išān}
+copula_after_consonant: {م: am, ی: i, یم: im, ید: id, ند: and}
+copula_after_vowel: {ام: am, ای: i, یی: yi, ست: st, است: ast, ایم: im,
+  ییم: yim, اید: id, یید: yid, اند: and}

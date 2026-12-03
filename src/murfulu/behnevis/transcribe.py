@@ -23,6 +23,7 @@ from typing import TYPE_CHECKING, Any
 import yaml
 
 from murfulu.behnevis.choice import ChoiceModel, ranked
+from murfulu.behnevis.families import Families
 from murfulu.behnevis.inflect import Inflector
 from murfulu.behnevis.letters import LetterModel
 from murfulu.corpus.inflection import Analyser
@@ -182,6 +183,11 @@ class Transcriber:
     #: all like places, set at the *sure* level so the screen stops asking;
     #: the linguist's timed sample is what can measure it.
     decided_confidence: float = 0.95
+    #: Whether the bank's word families weigh in on the choice among its
+    #: readings (:meth:`choose`, :mod:`.families`); built from the bank on
+    #: first use.
+    use_families: bool = True
+    families: Families | None = None
 
     def fitted(self, kind: str) -> float:
         """The measured share of a pattern family's built readings that fit."""
@@ -367,12 +373,10 @@ class Transcriber:
                 # The text's signs fit none of the bank's readings: a person decides.
                 coverage = 0.0
 
-        probs = self.choice.probabilities(
+        chosen = self.choose(
             spelling, candidates, before, after, function[0] if function else None
         )
-        order: list[tuple[str, float | None]] = [
-            (c, p * coverage) for c, p in ranked(probs)
-        ]
+        order: list[tuple[str, float | None]] = [(c, p * coverage) for c, p in chosen]
         latin, best = order[0]
         confidence = best or 0.0
         if latin in function:
@@ -383,6 +387,39 @@ class Transcriber:
         # beside the bank's *Rud*): alternatives to pick, not to propose.
         order += [(b, None) for b, _ in built]
         return Word(written, spelling, latin, confidence, source, self._unique(order))
+
+    def choose(
+        self,
+        spelling: str,
+        candidates: list[str],
+        before: str | None,
+        after: str | None,
+        function_reading: str | None,
+    ) -> list[tuple[str, float]]:
+        """The candidates in the order the model chooses them, each with its number.
+
+        The order weighs the marked corpus's answers against the bank's word
+        families (:mod:`.families`); the number is never higher than the
+        answers alone give the reading. The families are counted, not measured
+        against an unbiased sample, so they may put *Gol* before *Gel* but
+        not make the screen surer of it.
+        """
+        alone = self.choice.probabilities(
+            spelling, candidates, before, after, function_reading
+        )
+        if not self.use_families or function_reading in alone or len(alone) < 2:
+            return ranked(alone)
+        if self.families is None:
+            self.families = Families(self.bank)
+        weighed = self.choice.probabilities(
+            spelling,
+            candidates,
+            before,
+            after,
+            function_reading,
+            family=self.families.counts(spelling, list(alone)),
+        )
+        return [(c, min(p, alone[c])) for c, p in ranked(weighed)]
 
     def _joined(
         self,

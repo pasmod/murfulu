@@ -25,7 +25,7 @@ confidence is 0.9 or more (about half the cases), 94 %.
 from __future__ import annotations
 
 from collections import Counter, defaultdict
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -107,11 +107,21 @@ class ChoiceModel:
         after: str | None = None,
         function_reading: str | None = None,
         function_prior: float | None = None,
+        family: Mapping[str, int] | None = None,
     ) -> dict[str, float]:
         """Each candidate's probability for this spelling between these neighbours.
 
         ``function_prior`` overrides the model's for one call: the verse rule
         for و starts at its own, lower confidence.
+
+        ``family`` (:mod:`.families`) gives, per candidate, how many of the
+        bank's words are built on it. Without it all candidates start alike
+        and the prior is worth ``prior_strength`` answers. With it each starts
+        at its share of the family (plus one), and the family is worth as many
+        answers as the marked corpus gives for the spelling, at least
+        ``prior_strength``: the editions' marks say which readings occur, but
+        they over-count the unusual one (DECISIONS 2026-12-03, sixth), so
+        neither witness outweighs the other.
         """
         unique = list(dict.fromkeys(candidates))
         if not unique:
@@ -127,13 +137,18 @@ class ChoiceModel:
             rest = (1 - start) / (len(unique) - 1)
             probs = {c: start if c == function_reading else rest for c in unique}
         else:
-            prior = {c: 1 / len(unique) for c in unique}
             seen = self.alone.get(spelling, Counter())
             total = sum(seen[c] for c in unique)
+            strength = self.prior_strength
+            prior = {c: 1 / len(unique) for c in unique}
+            if family is not None:
+                size = sum(family.get(c, 0) for c in unique)
+                prior = {
+                    c: (family.get(c, 0) + 1) / (size + len(unique)) for c in unique
+                }
+                strength = max(float(total), self.prior_strength)
             probs = {
-                c: (seen[c] + self.prior_strength * prior[c])
-                / (total + self.prior_strength)
-                for c in unique
+                c: (seen[c] + strength * prior[c]) / (total + strength) for c in unique
             }
             probs = self._near(
                 probs,

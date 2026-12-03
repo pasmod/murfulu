@@ -26,7 +26,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from murfulu.behnevis.choice import Answered, ranked
+from murfulu.behnevis.choice import Answered
 from murfulu.behnevis.folds import fold_model, held_out
 from murfulu.behnevis.inflect import Inflector
 from murfulu.behnevis.letters import LetterModel, latin_key, shape
@@ -237,10 +237,11 @@ def main(argv: list[str] | None = None) -> int:
         if len(candidates) < 2:
             continue  # a pick of a word with one reading is no choice to measure
         function = model.functions.get(a.spelling, ())
-        probs = fold.choice.probabilities(
+        # As the screen chooses: the answers weighed against the bank's word
+        # families (Transcriber.choose).
+        best = fold.choose(
             a.spelling, candidates, a.before, a.after, function[0] if function else None
-        )
-        best = ranked(probs)[0]
+        )[0]
         choice_only.append((best[1], best[0] == a.reading, a.author))
 
     # 2. unknown words: letters, one bank word in ten held out ------------------

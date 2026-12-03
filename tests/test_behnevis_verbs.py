@@ -79,3 +79,38 @@ def test_a_bare_stem_is_an_imperative_only_in_verse_and_not_at_the_line_end():
     assert _settle([("باش", "", "Bāš"), ("که", "", "ke")], verse=True)[0] == "bāš"
     assert _settle([("باش", "", "Bāš"), ("که", "", "ke")])[0] == "Bāš"
     assert _settle([("دل", "", "Del"), ("باش", "", "Bāš")], verse=True)[1] == "Bāš"
+
+
+def test_a_guess_from_the_letters_at_a_clause_end_takes_the_stems_form():
+    words: list[dict[str, Any]] = [
+        {"fa": "بدار", "after": ""},
+        {"fa": "که", "after": ""},
+    ]
+    reads = [
+        Word("بدار", "بدار", "bodār", 0.3, "letters", (("bodār", 0.3),)),
+        Word("که", "که", "ke", 0.9, "function", (("ke", 0.9),)),
+    ]
+    # In verse too: the guess's letters are no evidence the metre must keep.
+    settled = settle(words, ["بدار", "که"], reads, _verbs(), verse=True)
+    assert settled[0].latin == "bedār"
+    assert settled[0].confidence == 0.3  # still a guess as far as the screen goes
+
+
+def test_a_pronoun_and_the_copula_at_a_clause_end():
+    verbs = _verbs()
+    assert ("toam", FINITE) in verbs.forms("توام")
+    assert ("māst", FINITE) in verbs.forms("ماست")
+    assert ("manam", FINITE) in verbs.forms("منم")
+    assert ("māyim", FINITE) in verbs.forms("ماییم")
+    assert _settle([("او", "", "u"), ("ماست", ".", "Māst")]) == ["u", "māst"]
+    # Before a noun it stays the bank's noun.
+    assert _settle([("ماست", "", "Māst"), ("خوب", ".", "xub")])[0] == "Māst"
+
+
+def test_the_vocative_opens_a_clause_of_its_own():
+    assert (
+        _settle([("باش", "", "Bāš"), ("ای", "", "ey"), ("دل", "", "Del")], verse=True)[
+            0
+        ]
+        == "bāš"
+    )

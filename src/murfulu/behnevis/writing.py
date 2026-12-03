@@ -26,6 +26,8 @@ from typing import Any
 
 import yaml
 
+from murfulu.behnevis import verbs
+
 RULES = Path(__file__).resolve().parents[3] / "rules" / "behnevis_writing.yaml"
 
 #: Persian punctuation as Behnevis writes it.
@@ -149,6 +151,19 @@ def _joinable(pieces: list[Piece], i: int) -> bool:
     )
 
 
+def _complement(pieces: Sequence[Piece], i: int, verb: Callable[[str], bool]) -> bool:
+    """Whether word ``i`` stands where a preposition and its complement stand.
+
+    Not after a determiner (هر، این، آن …), which a noun follows, and not
+    before a finite verb, which no preposition takes.
+    """
+    before = pieces[i - 1].spelling if i else None
+    after = pieces[i + 1].spelling if i + 1 < len(pieces) else None
+    if before is not None and before in verbs.load().determiners:
+        return False
+    return not (after is not None and verb(after))
+
+
 def _note(piece: Piece, rule: str, what: str, done: bool) -> None:
     piece.notes.append(Note(rule, what, done))
 
@@ -194,7 +209,7 @@ def write(
             _note(piece, "", "no_reading", False)
     for i, piece in enumerate(pieces):
         if piece.latin:
-            _word_rules(pieces, i, rules, known, verb)
+            _word_rules(pieces, i, rules, known, verb, verse=verse)
     _conjunctions(pieces, rules)
     for i in range(len(pieces)):
         _joins(pieces, i, rules)
@@ -208,6 +223,8 @@ def _word_rules(
     rules: Rules,
     known: Callable[[str], bool],
     verb: Callable[[str], bool] = lambda spelling: False,
+    *,
+    verse: bool = False,
 ) -> None:
     """Rules 3, 12, 13, 17 and 18: what one word's own form shows."""
     piece = pieces[i]
@@ -216,8 +233,19 @@ def _word_rules(
     followed = i + 1 < len(pieces) and pieces[i + 1].latin and not piece.after
     bare = base[:-1] if base.endswith("e") and base not in rules.prepositions else base
     if bare in rules.prepositions and followed:  # rule 13
-        if latin[:1].isupper() or bare in rules.prepositions_ambiguous:
+        if bare in rules.prepositions_ambiguous or (latin[:1].isupper() and verse):
             _note(piece, "13", "preposition_noun", False)
+        elif latin[:1].isupper() and not _complement(pieces, i, verb):
+            # After a determiner it is the noun («az in ruy»), and a finite
+            # verb is no preposition's complement («pāyin āmad»).
+            _note(piece, "13", "preposition_noun", False)
+        elif latin[:1].isupper():
+            # Prose: a word of the rule's own list, straight before another
+            # word, is the preposition even where the bank holds only its noun
+            # (روی *Ruy*, بالای *Bālāy*). Verse keeps it open: there روی is
+            # as often the face (روی تو). Unconfirmed.
+            piece.written = rules.prepositions[bare]
+            _note(piece, "13", "preposition_prose", True)
         else:
             piece.written = rules.prepositions[bare]
             _note(piece, "13", "preposition", True)

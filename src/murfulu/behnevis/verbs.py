@@ -52,6 +52,11 @@ CAP = 0.8
 #: ``participle`` the past stem with *-e* (rafte).
 FINITE, STEM, PARTICIPLE = "finite", "stem", "participle"
 
+#: Where a reading came from when it is only a guess from the letters
+#: (``transcribe.LETTERS``, ``transcribe.INFLECTED``; named here, since that
+#: module imports this one).
+_GUESSED = frozenset({"letters", "inflected"})
+
 #: Punctuation that ends a clause.
 _CLAUSE_END = set('.,;:!?،؛؟»«"')
 #: Punctuation that ends a sentence: a comma also stands before «که» after a
@@ -74,6 +79,9 @@ class Conjugation:
     clause_words: frozenset[str]
     prepositions: frozenset[str]
     determiners: frozenset[str]
+    pronouns: dict[str, str]
+    copula_after_consonant: dict[str, str]
+    copula_after_vowel: dict[str, str]
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> Conjugation:
@@ -88,6 +96,9 @@ class Conjugation:
             clause_words=frozenset(raw["clause_words"]),
             prepositions=frozenset(raw["prepositions"]),
             determiners=frozenset(raw["determiners"]),
+            pronouns=dict(raw["pronouns"]),
+            copula_after_consonant=dict(raw["copula_after_consonant"]),
+            copula_after_vowel=dict(raw["copula_after_vowel"]),
         )
 
 
@@ -138,7 +149,7 @@ class Verbs:
         return self._forms[spelling]
 
     def _build(self, spelling: str) -> tuple[tuple[str, str], ...]:
-        found: dict[str, str] = {}
+        found: dict[str, str] = dict.fromkeys(self._copula(spelling), FINITE)
         for prefix, latin_prefixes, rest in self._prefixed(spelling):
             for latin, kind in self._stemmed(rest, prefix):
                 for one in latin_prefixes:
@@ -146,6 +157,22 @@ class Verbs:
                     full = one + latin
                     found.setdefault(full, FINITE if one and kind == STEM else kind)
         return tuple(found.items())
+
+    def _copula(self, spelling: str) -> list[str]:
+        """Readings of a spelling as a personal pronoun and the copula (*toam*)."""
+        out: list[str] = []
+        for pronoun, latin in self.rules.pronouns.items():
+            if not spelling.startswith(pronoun):
+                continue
+            endings = (
+                self.rules.copula_after_vowel
+                if latin[-1:] in _VOWELS
+                else self.rules.copula_after_consonant
+            )
+            ending = endings.get(spelling[len(pronoun) :])
+            if ending is not None:
+                out.append(latin + ending)
+        return out
 
     def _prefixed(self, spelling: str) -> list[tuple[str, tuple[str, ...], str]]:
         """(the prefix as written, its readings, what is left) for each prefix."""
@@ -246,7 +273,11 @@ def settle(
     rules = verbs.rules
     out = list(reads)
     for i, read in enumerate(reads):
-        if read.latin is None or not read.latin[:1].isupper():
+        # A guess from the letters has no class and no letters of its own
+        # worth keeping: the stems' verb form is better evidence (بنشان,
+        # guessed *bonšān*, is be + nešān at a verb's place).
+        guessed = read.source in _GUESSED
+        if read.latin is None or not (read.latin[:1].isupper() or guessed):
             continue  # only a reading of the noun's class is in question
         if i and keys[i - 1] in rules.prepositions and not words[i - 1].get("after"):
             continue  # rule 9: a preposition's word is a noun
@@ -279,6 +310,10 @@ def settle(
         same = [latin for latin in wanted if latin.lower() == read.latin.lower()]
         if same:
             chosen = same[0]
+        elif guessed:
+            # The guess's letters are no evidence, in verse either: the
+            # stems' form stands at any clause end (*benešān*, not *bonšān*).
+            chosen = wanted[-1] if participle else wanted[0]
         elif verse:
             continue  # the metre chose the letters; only the class may change
         elif participle or _sentence_ends(words, i):

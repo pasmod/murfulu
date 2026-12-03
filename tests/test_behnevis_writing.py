@@ -101,8 +101,22 @@ def test_the_ezafe_where_the_text_marks_it():
 def test_prepositions_take_e_where_the_reading_is_one():
     pieces = _line("روی=ruy", "میز=Miz")
     assert text(pieces) == "ruyé Miz" and ("13", "preposition", True) in _notes(pieces)
-    # Read as the noun, or one that is as often a word of its own: open.
-    assert ("13", "preposition_noun", False) in _notes(_line("روی=Ruy", "میز=Miz"))
+    # Read as the noun: in prose the rule's list decides (unconfirmed), in
+    # verse it stays open, and so does one that is as often a word of its own.
+    pieces = _line("روی=Ruy", "میز=Miz")
+    assert text(pieces) == "ruyé Miz"
+    assert ("13", "preposition_prose", True) in _notes(pieces)
+    pieces = _line("روی=Ruy", "میز=Miz", verse=True)
+    assert ("13", "preposition_noun", False) in _notes(pieces)
+    # After a determiner it is the noun; before a verb it takes no é.
+    pieces = _line("این=in", "روی=Ruy", "میز=Miz")
+    assert ("13", "preposition_noun", False) in _notes(pieces)
+    pieces = write(
+        [("پایین", "", "پایین", "Pāyin"), ("آمد", "", "آمد", "āmad")],
+        start=False,
+        verb=lambda spelling: spelling == "آمد",
+    )
+    assert text(pieces) == "Pāyin āmad"
     pieces = _line("پس=pas", "از=az")
     assert text(pieces) == "pas az"
     assert ("13", "preposition_noun", False) in _notes(pieces)

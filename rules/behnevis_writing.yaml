@@ -76,8 +76,9 @@ endings:
   شان: {latin: šān, rule: "20", open: true}
 
 # Rule 13: a preposition takes the ezafe é at its end. Applied where the
-# transcriber read the preposition (lower case) and a word follows; where it
-# read the noun written the same way (Sar, Pā, Ru), the note stays open.
+# transcriber read the preposition (lower case) and a word follows. Where it
+# read the noun written the same way (Ruy, Bālāy), prose takes the
+# preposition too (unconfirmed, 2026-12-03) and verse leaves the note open.
 prepositions: [bahré, bālāyé, barābaré, barāyé, barxelāfé, beduné, besāné,
   beyné, biruné, damé, daruné, dāxelé, donbālé, doré, gerdé, hamānandé,
   hamrāhé, hengāmé, jeloyé, kenāré, lāyé, mānandé, miyāné, nazdé, nazidké,
@@ -146,6 +147,7 @@ notes:
   ending: {fa: "پسوند جدا نوشته‌شده پیوست", de: "getrennt geschriebene Endung angehängt"}
   ending_word: {fa: "پسوند است یا واژه‌ای جدا؟", de: "Endung oder eigenes Wort?"}
   preposition: {fa: "پیش‌واژه é گرفت", de: "Präposition mit é"}
+  preposition_prose: {fa: "در نثر، واژهٔ فهرست دستور ۱۳ پیش از واژه‌ای دیگر: پیش‌واژه با é (پیشنهاد ما)", de: "Prosa: Wort aus der Liste von Regel 13 vor einem Wort: Präposition mit é (unser Vorschlag)"}
   preposition_noun: {fa: "نام است یا پیش‌واژه با é؟", de: "Nomen oder Präposition mit é?"}
   stressed: {fa: "ی ناروشنی: í", de: "unbestimmtes -í"}
   stressed_noun: {fa: "کارنام با -i یا ناروشن‌واژه با -í؟", de: "Nomen auf -i oder unbestimmtes -í?"}
