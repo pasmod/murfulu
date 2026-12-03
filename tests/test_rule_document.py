@@ -17,15 +17,10 @@ import pytest
 
 from murfulu.rules.document.diff import compare
 from murfulu.rules.document.merge import ImportRefusedError, merge
+from murfulu.rules.document.persian import LRI, Version, markdown_fa, write_docx_fa
 from murfulu.rules.document.read import read_document, rules_of, transcribe
 from murfulu.rules.document.report_de import summary_de
-from murfulu.rules.document.report_fa import (
-    LRI,
-    Version,
-    lines_fa,
-    markdown_fa,
-    write_docx_fa,
-)
+from murfulu.rules.document.report_fa import lines_fa
 
 ROOT = Path(__file__).resolve().parent.parent
 RULES = ROOT / "rules"

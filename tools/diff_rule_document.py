@@ -23,6 +23,11 @@ Writes four files into ``--out`` (default ``build/rule-changes``):
 * ``…de.md``: a short summary for the project lead, in German;
 * ``…json``: every change as data.
 
+``--by-content`` matches rules by what they say instead of by number, for a
+version written before the numbers were fixed (2026-12-02 moved most of
+them): each rule keeps its fixed number and the document's is recorded beside
+it; a new rule gets the next free number (``murfulu.rules.document.realign``).
+
 ``--import`` then takes **only the new and changed rules** into
 ``rules/affix_source_rows.json`` (every other row stays byte for byte), marks
 dropped rows ``dropped_in`` without removing them, and writes the
@@ -50,14 +55,10 @@ import yaml
 
 from murfulu.rules.document.diff import DocumentDiff, compare
 from murfulu.rules.document.merge import ImportRefusedError, merge, update_row_map
+from murfulu.rules.document.persian import Version, markdown_fa, write_docx_fa
 from murfulu.rules.document.read import read_document, rules_of
 from murfulu.rules.document.report_de import as_json, summary_de
-from murfulu.rules.document.report_fa import (
-    Version,
-    lines_fa,
-    markdown_fa,
-    write_docx_fa,
-)
+from murfulu.rules.document.report_fa import lines_fa
 
 FAMILY = "word_formation"
 
@@ -91,14 +92,27 @@ def _version(
 
 
 def _write_reports(
-    diff: DocumentDiff, old: Version, new: Version, out: Path, *, in_use: bool
+    diff: DocumentDiff,
+    old: Version,
+    new: Version,
+    out: Path,
+    *,
+    in_use: bool,
+    retired: set[str],
 ) -> tuple[Path, str]:
     out.mkdir(parents=True, exist_ok=True)
     stem = f"changes-v{old.number}-v{new.number}"
-    lines = lines_fa(diff, old, new, in_use=in_use)
+    lines = lines_fa(diff, old, new, in_use=in_use, retired=retired)
     (out / f"{stem}.fa.md").write_text(markdown_fa(lines), encoding="utf-8")
     write_docx_fa(lines, out / f"{stem}.fa.docx")
-    summary = summary_de(diff, old, new, report_name=f"{stem}.fa.docx", in_use=in_use)
+    summary = summary_de(
+        diff,
+        old,
+        new,
+        report_name=f"{stem}.fa.docx",
+        in_use=in_use,
+        retired=retired,
+    )
     (out / f"{stem}.de.md").write_text(summary, encoding="utf-8")
     (out / f"{stem}.json").write_text(
         json.dumps(as_json(diff, old, new), ensure_ascii=False, indent=1) + "\n",
@@ -134,6 +148,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dated", help="the new version's date, YYYY-MM-DD")
     parser.add_argument("--against-version", help="the older version's number")
     parser.add_argument("--against-dated", help="the older version's date")
+    parser.add_argument(
+        "--by-content",
+        action="store_true",
+        help="match rules by what they say: a version written before 2026-12-03",
+    )
     parser.add_argument(
         "--import",
         dest="do_import",
@@ -192,11 +211,18 @@ def main(argv: list[str] | None = None) -> int:
         for record in records
         if record.get("dropped_in") and record["row"]
     }
-    diff = compare(rules_of(old_dump), rules_of(new_dump), retired_numbers=retired)
+    diff = compare(
+        rules_of(old_dump),
+        rules_of(new_dump),
+        retired_numbers=retired,
+        by_content=args.by_content,
+    )
     # The newer version already runs when it is what the stored rows hold.
     stored_sha = json.loads(stored_path.read_text(encoding="utf-8"))["source_sha256"]
     in_use = new_dump["source_sha256"] == stored_sha
-    stem, summary = _write_reports(diff, old, new, args.out, in_use=in_use)
+    stem, summary = _write_reports(
+        diff, old, new, args.out, in_use=in_use, retired=retired
+    )
     print(summary)
     print(f"reports: {stem}.fa.md, .fa.docx, .de.md, .json")
 

@@ -2,6 +2,61 @@
 
 Settled choices, with the reason. Append; do not rewrite history.
 
+## 2026-12-03 — the version of 2026-12-02 is read by content, and the Behnevis book by writing rule
+
+Two documents arrived on 2026-12-02 and 2026-12-03 (filed as word-formation
+version 4 and Behnevis versions 9, 10 and 11; `rules/document_versions.yaml`).
+Built as follows; the parts marked *unconfirmed* wait for the linguist
+(FOR_THE_LINGUIST L55).
+
+- **Version 4 of the word-formation rules is matched by content, not by
+  number.** It was written the day before the numbers were fixed: rules were
+  put in where they belong and every number after them moved (66–114 became
+  69–117, 206–208 became 66–68, and so on). Compared by number, only 64
+  rules match: 139 read as renumbered and 13 numbers as given to another
+  rule. `tools/diff_rule_document.py --by-content` matches the rules by what
+  they say instead (`murfulu/rules/document/realign.py`):
+  every rule keeps its fixed number from version 3, the document's number is
+  shown beside it and, on import, recorded as `written_as`; a new rule takes
+  the next free number, 230. *Unconfirmed*: the linguist may prefer that the
+  next version write the fixed numbers back, or that the project accept the
+  document's numbering once; the change list asks.
+- **The stress accent does not hide a rule.** Version 4 writes the stressed
+  suffix *-í* where version 3 wrote *-i* (Behnevis rule 16). Similarity for
+  pairing ignores the acute accent (`read.unstressed`); the accent is still
+  reported as a change. A pair matched only by resemblance (below 0.8) is put
+  to the linguist as a question, never taken as settled.
+- **Version 4 is compared, not imported.** A trial import on 2026-12-03 went
+  through mechanically and was reset. It would leave 9 rules flagged for an
+  expert's check: 5 by the new class name *Čonidekārbahr*, which the parser
+  does not know, 1 by a typo (*Čonvāče*), 1 by the merged rule's base
+  (*kamtar bā Konunkārbon*) and 2 by new semantic tags. Those are the
+  linguist's to settle, with the five resemblance pairs and the rules folded
+  into the new rule 230, before an import makes sense.
+- **The Behnevis book is compared by writing rule, paragraph and table cell**
+  (`tools/diff_behnevis_document.py`, `murfulu/rules/document/behnevis.py`).
+  From version 9 the Behnevis document is a whole book: terms, declension,
+  conjugation, and chapter 4 with the letter table and 24 numbered writing
+  rules. The writing rules are compared by their numbers, which the same
+  agreement fixes; the rest paragraph by paragraph; the nine tables cell by
+  cell. Nothing is imported: the book feeds no stored transcription.
+- **What the Behnevis book feeds, decided from the code**
+  (`rules/behnevis_areas.yaml`): the letter table and the sounds of the
+  letters belong to karbon, which makes the word bank's Latin forms
+  (docs/OWNERSHIP.md); version 11's rule that ع and ء are written *ˈ* is the
+  ruling UPSTREAM A19 asked for, except that it leaves the mark out at a
+  word's start (*Elm*, *Ālam*). The writing rules land mostly on murfulu's
+  automatic Behnevis for running text, which writes one Latin word per Persian
+  word and so applies none of the rules that join words Persian writes apart:
+  «کتاب را به من … از آنجا که رفته است» comes out as twelve words, where rules
+  6, 8, 9 and 21 ask for *Ketābrā*, *beman*, *azānjāke*, *rafteast* (checked
+  on 2026-12-03 with `search.texts.tokens`); rules 3, 13, 14, 15 and 16
+  also touch the word formation; rules 17, 23 and 24 touch nothing here.
+  Chapters 1–3 are the grammar's terms and paradigms: the class names in
+  `murfulu/rules/source_text.py` and the verb forms in `behnevis/inflect.py`.
+  Nothing in the code changes now; each change is taken up when it is
+  confirmed.
+
 ## 2026-12-03 — the linguist's rule documents are versioned, and a new version is read rule by rule
 
 The linguist sends the whole rules document again with every change, and each

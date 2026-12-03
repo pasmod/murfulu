@@ -51,6 +51,19 @@ families:
           The first numbered version, rules 1–229 in three tables. Replaces
           version 2, and version 1's two rule tables (not its glides). Its
           numbers are fixed from here on.
+      - version: 4
+        dated: "2026-12-02"
+        received: "2026-12-02"
+        file: دستورهای_واژه‌سازی_نسخه_۴_…_۲۰۲۶۱۲۰۲.docx
+        sent_as: Dasturhāyeé Vāžesāzi.docx
+        sha256: ade0d17bb8f212b88eafecfee51f828a1ed26aa3b0ba4c9f49d4eb7e059a8b13
+        replaces: [3]
+        note: >-
+          224 rules. Written the day before the numbers were fixed, so it puts
+          rules in where they belong and moves most numbers after them; read
+          by content (tools/diff_rule_document.py --by-content), every rule
+          keeps its version-3 number. Compared, not yet imported: the change
+          list waits for the linguist (docs/rule_changes/changes-v3-v4.*).
 
   behnevis:
     title: Behnevis (until 2026-11 Vājnevisi), the transcription rules
@@ -67,6 +80,39 @@ families:
           Edits to single rules of an earlier version (rule 15 removed, rule
           25 reworded, …), not the rules in full. Versions 1–7 are not in the
           archive.
+      # From version 9 the document is a whole book, «Behnevisié Fārsi»: the
+      # grammar's terms (chapter 1), declension and conjugation (2, 3), and
+      # the Behnevis script (4): the letter table and 24 numbered writing
+      # rules. The linguist numbers neither version nor book, so the numbers
+      # are the project's, following the linguist's «ویرایش ۸».
+      - version: 9
+        dated: "2026-12-02"
+        received: "2026-12-02"
+        file: بهنویسی_فارسی_نسخه_۹_…_۲۰۲۶۱۲۰۲.docx
+        sent_as: Farsi, Behnevis.docx
+        sha256: c8b0fc64763e79bc0b0c758c19d7f2acb48ef55fc8a81a254ecf1ea7cc3bd127
+        note: The first draft of the book, sent at night; 21 writing rules.
+      - version: 10
+        dated: "2026-12-02"
+        received: "2026-12-02"
+        file: بهنویسی_فارسی_نسخه_۱۰_…_۲۰۲۶۱۲۰۲.docx
+        sent_as: Behnevisié Fārsi.docx
+        sha256: d5ca2929efdfcc2b91f2bdd183e7dd35c2529f22f3cec82d96248574b4038dda
+        replaces: [9]
+        note: >-
+          The corrected version, sent the same afternoon; 24 writing rules.
+          Downloaded as «Behnevisié Fārsi (2).docx»; told apart from version
+          11 by content (no ع/ء rule) and its creation date.
+      - version: 11
+        dated: "2026-12-03"
+        received: "2026-12-03"
+        file: بهنویسی_فارسی_نسخه_۱۱_…_۲۰۲۶۱۲۰۳.docx
+        sent_as: Behnevisié Fārsi.docx
+        sha256: e151b1f3ddc2928b9ebbd79e7caacdd6ce0c0d8c56cc62363e7381f604f1b722
+        replaces: [10]
+        note: >-
+          The version the linguist calls final. Adds ع and ء, written ˈ, to
+          the letter table, and the copula است written apart (rule 6).
 
   stem_rules:
     title: the stem rules and the Latin alphabet

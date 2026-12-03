@@ -149,6 +149,10 @@ arrived:
    import (a renumbered rule, a reused number, a new rule without a number)
    and what to raise with the linguist (a number written twice, a rule
    repeated cell for cell).
+   A version written before the numbers were fixed (2026-12-02) moves most
+   numbers; compare it with `--by-content`: rules are matched by what they
+   say, each keeps its fixed number, the list names the document's beside it
+   and asks about every pair matched only by resemblance.
 3. **Import.** The same with `--import`; where flagged, `--keep-numbers` or
    `--accept OLD=NEW`, and `--family NUMBER=V|N` for a new rule whose base
    does not say. It changes `affix_source_rows.json` and `affix_rows.yaml`.
@@ -169,6 +173,12 @@ What an import records, and where:
 | `affix_rows.yaml`, an entry | `document`, `dropped` | the version a new id was issued for; the date of the version that dropped it |
 | `rule_ids.json` | `source`, `current_source`, `retired_on` | the version that issued an id, the one whose text it has now, the one that dropped it |
 | the pack | `source.document` | the version the rule's text is from; a dropped rule is retired with the reason |
+
+**The Behnevis book** (`Forschung/Behnevis-Regeln/`, family `behnevis`) is
+compared the same way but not imported: `python tools/diff_behnevis_document.py
+OLD.docx NEW.docx` compares its numbered writing rules by number, its text by
+paragraph and its tables by cell, and the German summary names for each change
+the part of the system it would touch (`rules/behnevis_areas.yaml`).
 
 ### Traceability
 

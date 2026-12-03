@@ -117,16 +117,31 @@ def skeleton(text: str) -> str:
     return re.sub(r"[\s,;.،؛]+", "", unicodedata.normalize("NFC", text)).casefold()
 
 
+def unstressed(text: str) -> str:
+    """The text without the acute accent: *-í* → *-i*, *Soxané* → *Soxane*.
+
+    Behnevis marks stress and the ezafe with an acute (é, í), and the version
+    of 2026-12-02 added it to rules that kept their content. Only
+    :func:`similarity` folds it; a changed accent is still a change.
+    """
+    decomposed = unicodedata.normalize("NFD", text).replace("\u0301", "")
+    return unicodedata.normalize("NFC", decomposed)
+
+
+def _bare(text: str) -> str:
+    return skeleton(unstressed(text))
+
+
 def _affix_core(affix: str) -> str:
     """The affix without its tag and hyphens: "-āne (Vābast)" → "āne"."""
-    return skeleton(re.sub(r"\(.*?\)", "", affix).replace("-", "").replace("‒", ""))
+    return _bare(re.sub(r"\([^)]*\)", "", affix).replace("-", "").replace("‒", ""))
 
 
 def _example_words(examples: str) -> set[str]:
     return {
-        skeleton(word)
+        _bare(word)
         for word in re.split(r"[\n,/،]+", unicodedata.normalize("NFC", examples))
-        if skeleton(word)
+        if _bare(word)
     }
 
 
@@ -198,17 +213,37 @@ def similarity(a: Rule, b: Rule) -> float:
 
     The affix weighs most (half when it is written the same, a little less
     when only its tag differs), then the examples the two share, then the
-    wording of base and result.
+    wording of base and result. The stress accent is not counted
+    (:func:`unstressed`).
     """
     score = 0.0
-    if skeleton(a.affix) and skeleton(a.affix) == skeleton(b.affix):
+    if _bare(a.affix) and _bare(a.affix) == _bare(b.affix):
         score += 0.5
     elif _affix_core(a.affix) and _affix_core(a.affix) == _affix_core(b.affix):
         score += 0.35
     words_a, words_b = _example_words(a.examples), _example_words(b.examples)
     if words_a | words_b:
         score += 0.35 * len(words_a & words_b) / len(words_a | words_b)
-    rest_a = f"{norm(a.attaches_to)} | {norm(a.produces)}"
-    rest_b = f"{norm(b.attaches_to)} | {norm(b.produces)}"
+    rest_a = unstressed(f"{norm(a.attaches_to)} | {norm(a.produces)}")
+    rest_b = unstressed(f"{norm(b.attaches_to)} | {norm(b.produces)}")
     score += 0.15 * difflib.SequenceMatcher(None, rest_a, rest_b).ratio()
     return score
+
+
+def _tags(affix: str) -> set[str]:
+    inside = " ".join(re.findall(r"\(([^)]*)\)", affix))
+    return {_bare(word) for word in re.split(r"[\s,،]+", inside) if _bare(word)}
+
+
+def shared_tags(a: Rule, b: Rule) -> float:
+    """How many of the fewer tags the other affix names too, from 0 to 1.
+
+    "-i (Ārezuyi)" and "-í (Pišingozarāni, Ārezuyi, Agari, …)" share theirs:
+    the sign a rule was folded into another. A word inside another counts
+    (*Gozarāni* in *Pišingozarāni*).
+    """
+    tags_a, tags_b = _tags(a.affix), _tags(b.affix)
+    if not tags_a or not tags_b:
+        return 0.0
+    fewer, more = sorted((tags_a, tags_b), key=len)
+    return sum(any(t in m for m in more) for t in fewer) / len(fewer)

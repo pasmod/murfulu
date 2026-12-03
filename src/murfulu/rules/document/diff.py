@@ -3,8 +3,10 @@
 Rules are matched by number. Content decides only where a number cannot, and
 what it finds is reported, never acted on: the same content under another
 number is ``renumbered``, a number carrying another rule is ``reused``. When
-the older version has no numbers at all (the draft of 2026-11-18), rules are
-matched by what they say: identical rows first, then the most similar.
+the older version has no numbers at all (the draft of 2026-11-18), or its
+numbers cannot be trusted (``by_content``: the version of 2026-12-02, written
+before the numbers were fixed, moved most of them), rules are matched by what
+they say: identical rows first, then the most similar.
 """
 
 from __future__ import annotations
@@ -20,6 +22,7 @@ from murfulu.rules.document.read import (
     TABLES,
     Rule,
     norm,
+    shared_tags,
     similarity,
     skeleton,
 )
@@ -42,6 +45,12 @@ BLOCKING: tuple[Kind, ...] = ("renumbered", "reused", "unnumbered")
 #: rule when numbers cannot say it.
 SIMILAR = 0.5
 
+#: Below this, a pair matched by content is shown for a person to confirm.
+SURE = 0.8
+
+#: How alike a rule left over must be to another to be named beside it.
+HINT = 0.25
+
 
 @dataclass(frozen=True)
 class Change:
@@ -53,6 +62,13 @@ class Change:
     #: For a rule only one side has: the most similar rule on the other side,
     #: offered for a person to check, never acted on.
     resembles: Rule | None = None
+    #: For a pair matched by content: how alike the two are (:func:`similarity`).
+    score: float | None = None
+
+    @property
+    def unsure(self) -> bool:
+        """A pair matched by content that a person should confirm."""
+        return self.score is not None and self.score < SURE
 
     @property
     def changed_fields(self) -> tuple[str, ...]:
@@ -78,8 +94,11 @@ class DocumentDiff:
     """Every rule of two versions, each sorted into one kind of change."""
 
     changes: list[Change]
-    #: False when the older version has no numbers and content had to decide.
+    #: False when content decided: the older version has no numbers, or the
+    #: newer one's could not be trusted.
     by_number: bool = True
+    #: False when the older version has no numbers at all.
+    old_numbered: bool = True
     #: Numbers the newer version writes more than once.
     duplicates: list[str] = field(default_factory=list)
     #: Rules of the newer version that say exactly what an earlier one says:
@@ -94,6 +113,21 @@ class DocumentDiff:
     def blocking(self) -> list[Change]:
         """What stops an import until a person decides."""
         return self.of(*BLOCKING)
+
+    @property
+    def realigned(self) -> bool:
+        """Matched by content although both versions are numbered."""
+        return not self.by_number and self.old_numbered
+
+    def fixed_key(self, written: str | None) -> str | None:
+        """The fixed number of the rule the newer version writes as ``written``.
+
+        ``None`` for a rule the older version does not have.
+        """
+        for change in self.changes:
+            if change.new is not None and change.new.key == written and change.old:
+                return change.old.key
+        return None
 
     def counts(self) -> dict[str, int]:
         """How many rules of each kind."""
@@ -153,13 +187,34 @@ def _compare_by_content(old: list[Rule], new: list[Rule]) -> list[Change]:
     rest_old = [rule for rules in waiting.values() for rule in rules]
     rest_old.sort(key=lambda r: (TABLES.index(r.table), r.position))
     paired = _pair_similar(rest_old, rest_new)
-    for old_rule, new_rule, _score in paired:
-        changes.append(Change("changed", old=old_rule, new=new_rule))
+    for old_rule, new_rule, score in paired:
+        changes.append(Change("changed", old=old_rule, new=new_rule, score=score))
     taken_old = {id(o) for o, _, _ in paired}
     taken_new = {id(n) for _, n, _ in paired}
-    changes += [Change("new", new=r) for r in rest_new if id(r) not in taken_new]
-    changes += [Change("dropped", old=r) for r in rest_old if id(r) not in taken_old]
+    left_new = [r for r in rest_new if id(r) not in taken_new]
+    left_old = [r for r in rest_old if id(r) not in taken_old]
+    # A leftover rule may have gone into one that changed, not only a new one.
+    edited_old = left_old + [o for o, _, _ in paired]
+    edited_new = left_new + [n for _, n, _ in paired]
+    changes += [Change("new", new=r, resembles=_best(r, edited_old)) for r in left_new]
+    changes += [
+        Change("dropped", old=r, resembles=_best(r, edited_new)) for r in left_old
+    ]
     return changes
+
+
+def _best(rule: Rule, others: list[Rule]) -> Rule | None:
+    """The most similar of ``others``, if any is at least :data:`HINT` alike.
+
+    Not one to one: several rules folded into one all point to it. A shared
+    tag counts here, where it only names a rule, not where it pairs two.
+    """
+    scored = [
+        (similarity(rule, other) + 0.15 * shared_tags(rule, other), i)
+        for i, other in enumerate(others)
+    ]
+    best = max(scored, default=(0.0, -1))
+    return others[best[1]] if best[0] >= HINT else None
 
 
 def compare(
@@ -167,6 +222,7 @@ def compare(
     new: Sequence[Rule],
     *,
     retired_numbers: Iterable[str] = (),
+    by_content: bool = False,
 ) -> DocumentDiff:
     """Sort every rule of two versions into one kind of change.
 
@@ -181,6 +237,11 @@ def compare(
     other side (``resembles``), for a person to check: a rule moved to another
     number and edited at the same time cannot be told apart from one dropped
     and one added.
+
+    ``by_content`` matches by what the rules say even though both versions
+    are numbered, for a version written before the numbers were fixed: the
+    older rule's number is the fixed one, the newer's is how the document
+    writes it, and a moved number is no change.
     """
     numbers = [r.number for r in new if r.number]
     duplicates = sorted({n for n in numbers if numbers.count(n) > 1}, key=numeric)
@@ -195,11 +256,13 @@ def compare(
         else:
             first[content] = rule.key
 
-    if not any(r.key for r in old):
+    old_numbered = any(r.key for r in old)
+    if by_content or not old_numbered:
         matched = _compare_by_content(list(old), list(new))
         return DocumentDiff(
             sorted(matched, key=_order),
             by_number=False,
+            old_numbered=old_numbered,
             duplicates=duplicates,
             repeats=repeats,
         )

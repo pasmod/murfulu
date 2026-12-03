@@ -9,25 +9,32 @@ Things we need answered before or during planning. Move each one to
 
 ### S55. The next versions: 2026-12-02, and how the Behnevis rules map onto murfulu
 
-Built 2026-12-03 (DECISIONS 2026-12-03): the archive folders, the register and
-the rule-by-rule comparison, tested on 2026-11-18 → 2026-11-19. Open:
+Built 2026-12-03 (DECISIONS 2026-12-03, both entries): the archive folders,
+the register, the rule-by-rule comparison, the comparison by content for a
+version written before the numbers were fixed, and the Behnevis book compared
+by writing rule. Filed and compared the same day: word-formation version 4
+(2026-12-02) and Behnevis versions 9, 10 and 11. Open:
 
-1. **The word-formation rules of 2026-12-02** are still to be filed and
-   compared with 2026-11-19. If they renumber, the import stops until a person
-   decides; nothing goes live before the linguist has confirmed the change
-   list and the project lead has said so.
-2. **Which part of murfulu the Behnevis rules feed, if any.** The word bank's
-   Latin forms come from karbon, which implements the transcription; but the
-   automatic Behnevis for running text (`src/murfulu/behnevis/`, the reading
-   screen) writes by the same rules itself: function-word readings, capitals,
-   vowel marks. The archive's version 8 is a list of edits, not the rules in
-   full. To decide once the newer versions are here: which rules of a version
-   touch what murfulu writes itself, and which only what karbon holds (those
-   belong in UPSTREAM).
-3. **The first change list to send.** The 2 → 3 list is a test of the format
-   (version 3 has been in use since 2026-11-19). Whether the project lead
-   sends it to the linguist anyway, for the two questions in it (L54), or
-   waits for the 3 → 4 list.
+1. **Importing version 4** waits for the linguist (FOR_THE_LINGUIST L55): the
+   five pairs matched only by resemblance, the rules folded into the new rule
+   230, the class name Čonidekārbahr, the typo Čonvāče and the new rule's
+   base. A trial import ran through and left 9 rules flagged. Once answered:
+   import with `--by-content`, add Čonidekārbahr and the tags Nesbati and
+   Nārowšani to the class map and `rules/semantic_tags.yaml`, rebuild, and
+   record the release in `rules/document_versions.yaml`. Nothing goes live
+   before the linguist has confirmed the change list and the project lead has
+   said so.
+2. **The joining rules on the reading screen.** The automatic Behnevis writes
+   one Latin word per Persian word, so Behnevis rules 6, 8, 9 and 21
+   (*Ketābrā*, *beman*, *azānjāke*, *rafteast*; a separate «است» stays
+   apart since version 11) are not applied. Whether to build that, and when:
+   it changes how the reading screen splits a line into words.
+3. **The classical verbal -í** (Behnevis rule 16 since version 10,
+   word-formation rule 230; the book writes *barāmadí*). Not yet checked how
+   the reading screen writes such forms. Follows from 1.
+4. **The first change list to send.** The 2 → 3 list tested the format; the
+   3 → 4 list and the two Behnevis lists are the ones to send. The project
+   lead decides when and how (the .docx files are in the Drive folders).
 
 ---
 

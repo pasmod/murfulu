@@ -5,6 +5,68 @@ Each entry: what we looked at, what we found, what it means for Murfulu.
 
 ---
 
+## 2026-12-03 (second) — the rules of 2026-12-02 move most numbers, and the Behnevis rules are now a book
+
+Two sets of files arrived on 2026-12-02 and 2026-12-03 and were filed as
+word-formation version 4 and Behnevis versions 9, 10 and 11
+(`rules/document_versions.yaml`; told apart by sha256 and the files' own
+creation dates, since two came with the same name). The change lists are in
+`docs/rule_changes/` (Persian `.fa.md`, German `.de.md`).
+
+**Version 4 of the word-formation rules renumbers.** It was written the day
+before the numbers were fixed. The linguist put rules where they belong, and
+every number after them moved in seven blocks: 66–114 → 69–117, 116–141 →
+119–144, 142 → 118, 143–147 → 146–150, 153–205 → 152–204, 206–208 → 66–68,
+209–229 → 205–225. Compared by number only 64 of 224 rules match. Compared by
+content (DECISIONS 2026-12-03, the second entry): **203 unchanged, 20
+changed, 1 new, 6 dropped.**
+
+- **The accent of rule 16 reaches the word-formation rules.** Three *-i*
+  rules now write *-í* in affix and examples (fixed 110 *Šegefti*, 111
+  *Peyvandi*, 114 *Nārowšani*, formerly *Barjastegi*), and 184 *Yeki* in its
+  examples (*Sālí*). The pairing ignores the accent; the list still reports
+  it.
+- **One new rule takes in six.** Document 151 (fixed number 230) is the
+  classical verbal *-í*: wish, condition, supposition, dream-telling,
+  repeated past (*barāmadí*, *Daryāstí*). Rules 148–152 of version 3, five
+  separate verbal *-i* rules, are gone, and 115 *-i (Zamān)* resembles 114.
+  This is the same move as Behnevis rule 16 in version 10.
+- **Class names.** Čonyāftekārbahr is gone and Čonidekārbahr stands in its
+  five rows; Kāridekārbahr is gone, so the renaming L44 asked about is
+  complete; the three Šāyestan rules (206–208) now build Barnām, not
+  Šāyestbarnām. The parser knows neither Čonidekārbahr nor the typo
+  *Čonvāče* (fixed 144).
+- **A trial import works and is not kept.** It ran through mechanically and
+  left 9 rules flagged for an expert (5 by the new class name, 1 by the
+  typo, 1 by the new rule's base «kamtar bā Konunkārbon», 2 by new tags).
+  Version 3 stays in use until the linguist has answered (L55).
+
+**The Behnevis rules come as a book now**, «Behnevisié Fārsi»: a preface,
+the grammar's terms, declension, conjugation, and chapter 4 with the letter
+table and the numbered writing rules (21 in version 9, 24 in 10 and 11);
+nine tables, the ninth the alphabet. Version 8 in the archive was a list of
+edits; from version 9 the whole rules can be compared.
+
+- **9 → 10** (the same day, night draft to afternoon correction): rule 16
+  widens the stressed *-í* to the classical verbal *-í* and lists the nouns
+  that keep a plain *-i* (*Andaki*, *Yeki*); rule 17 adds a comma; rule 21
+  hands its pronoun lists and the domain note to new rules 23 and 24; new
+  rule 22 sets capitals in classical verse (a sentence's start and names,
+  not every line).
+- **10 → 11** (the one called final): rule 6 writes a separate «است» apart
+  (*Ketāb ruyé Miz ast.*); chapter 4 gains the glottal stop: ع and ء are
+  written *ˈ*, except at a word's start (*Elm*, *Maˈlum*, *Jamˈ*), and the
+  alphabet table gains that row. One example in it has empty quotes «»
+  where *ˈ* is meant (asked, L55).
+
+**What the book feeds here** (`rules/behnevis_areas.yaml`): the letters are
+karbon's (UPSTREAM A19 now carries the ruling); most writing rules land on
+the reading screen, which applies none of the rules that join words Persian
+writes apart (rules 6, 8, 9, 21; checked with `search.texts.tokens`); five
+touch word formation (3, 13–16); three touch nothing (17, 23, 24).
+
+---
+
 ## 2026-12-03 — the draft of 2026-11-18 against the rules of 2026-11-19: the first test of reading a version rule by rule
 
 The new comparison (`tools/diff_rule_document.py`, DECISIONS 2026-12-03) read

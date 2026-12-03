@@ -36,6 +36,8 @@ questions, row by row:
 | L47 | **new** | rows 209–211 need a Šomār, and the bank has no numeral group; they build nothing yet |
 | L48 | **new, not blocking** (2026-11-21) | which short-vowel marks the app puts on Persian words — made from the reading, for display only; our rule is every unwritten short vowel and the tashdid, never a sokun |
 | L54 | **new** (2026-12-03) | now that a rule's number is fixed: the number 46 is written twice (prefix rows 46 and 48), and rule 132 is rule 120 cell for cell |
+| L55 | **new** (2026-12-03) | the rules of 2026-12-02 and the Behnevis book: five rules paired only by resemblance, rules folded into the new rule 230, the class name Čonidekārbahr, how the next version numbers its rules, and an empty «» in the book's ع/ء paragraph |
+| L44 | **answered by version 4, unconfirmed** (2026-12-03) | version 4 writes Barjākārbahr everywhere; Kāridekārbahr no longer occurs. Settled once the 3 → 4 change list is confirmed |
 
 The rest of the table below stands as it was.
 
@@ -3173,3 +3175,61 @@ list, 2026-11-18 → 2026-11-19, names both (`docs/rule_changes/`).
 filed under, in the next version; (2) whether one more rule is built, or one
 number is retired.
 
+## L55. The rules of 2026-12-02 and the Behnevis book of 2026-12-03
+
+Asked 2026-12-03, **blocks the import of version 4** (not the app: version 3
+stays in use). Version 4 of the word-formation rules (2026-12-02) was written
+the day before the numbers were fixed, so most of its numbers moved: rules
+went in where they belong and every rule after them shifted (DECISIONS
+2026-12-03). The comparison matched the rules by what they say; each keeps
+its number from version 3, and the change list shows version 4's number
+beside it (`docs/rule_changes/changes-v3-v4.fa.md`). The Behnevis book came
+in three versions (2026-12-02 night, 2026-12-02 afternoon, 2026-12-03); its
+change lists are `behnevis-v9-v10.fa.md` and `behnevis-v10-v11.fa.md`.
+
+**What was measured.** Version 4 has 224 rules: 203 unchanged, 20 changed,
+1 new, 6 dropped. Five pairs were matched only by resemblance (fixed 114 =
+document 117, 142 = 118, 143 = 146, 144 = 147, 184 = 183); the change list
+asks each. A trial import (reset afterwards) left 9 rules the checks flag,
+for the reasons asked below. In version 4 the class Čonyāftekārbahr no longer
+occurs and Čonidekārbahr appears in its five rows (fixed 116, 117, 118, 141,
+143); Kāridekārbahr no longer occurs either (L44).
+
+**What we did meanwhile.** Nothing is imported; version 3 stays in use. The
+rule-by-rule reading, the change lists and the fixed-number bookkeeping are
+built and tested.
+
+### The questions
+
+1. **The five pairs** — in the change list, section «نیازمند تصمیم شما».
+   Our proposal: all five are the same rule, rewritten (the accent *-í*, a
+   label added).
+2. «دستورهای ۱۴۸ تا ۱۵۲ نسخهٔ ۳ (-i (Gozarāni)، -i (Ārezuyi)، -i (Agari)،
+   -i (āri)، -i (Royā, Gomān)) در نسخهٔ ۴ نیستند و دستور تازه، ۱۵۱ در نسخهٔ
+   ۴، همهٔ این کاربردها را در بر دارد. آیا این پنج دستور در دستور تازه یکی
+   شده‌اند؟ و دستور ۱۱۵ نسخهٔ ۳ (-i (Zamān)، šabi، ruzi) در دستور ۱۱۷ نسخهٔ
+   ۴ (-í (Nārowšani)، šabí) آمده است؟» Our proposal: yes; the six are marked
+   dropped, each pointing to the rule that took it in.
+3. «Čonidekārbahr نام تازهٔ Čonyāftekārbahr است؟» Our proposal: yes, a
+   rename; the five rules build what they built.
+4. «در دستور ۱۴۷ نسخهٔ ۴ نوشته شده Čonvāče. منظور Čonvāže است؟» Our proposal:
+   yes, a typo.
+5. «دستور تازه به Pišinkārbon و "kamtar bā Konunkārbon" افزوده می‌شود. آیا
+   هر دو کاربن را بسازیم و کنون‌کاربن را کم‌کاربردتر نشان دهیم؟» Our
+   proposal: yes, as *bištar* is read on the -ār rows (L3).
+6. «از این پس شمارهٔ هر دستور ثابت است. آیا در نسخهٔ بعدی شماره‌های ثابت را
+   (همان شماره‌های نسخهٔ ۳، و ۲۳۰ برای دستور تازه) می‌نویسید، یا شماره‌های
+   نسخهٔ ۴ را یک بار برای همیشه بپذیریم؟» Our proposal: the fixed numbers,
+   so that every list after this one compares by number; the order of the
+   rows in the table can stay as the linguist wants it.
+7. «در نسخهٔ ۱۱ بهنویسی، بند ع و ء: "به گونه «» در بهنویس نوشته می‌شوند" —
+   میان دو گیومه چیزی نیست. منظور «ˈ» است؟» Our proposal: yes.
+
+With 230 taken by the new rule, L54's proposal for the second 46 becomes the
+next free number after it, 231.
+
+**What changes with each answer**: (1)–(4) which rules version 4's import
+counts as changed rather than new and dropped, and the class a rule builds;
+(5) whether the new rule builds from the present stem at all; (6) whether the
+next comparison runs by number or by content again; (7) nothing in the code,
+only the book's wording.

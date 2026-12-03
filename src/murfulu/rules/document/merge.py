@@ -16,8 +16,8 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from murfulu.rules.document.diff import DocumentDiff, numeric
+from murfulu.rules.document.persian import fa_date, fa_digits
 from murfulu.rules.document.read import COLUMNS, TABLES, Rule
-from murfulu.rules.document.report_fa import fa_date, fa_digits
 from murfulu.rules.source_text import parse_input
 
 
@@ -95,10 +95,13 @@ def merge(
     number and the document's is recorded as ``written_as``; a rule written
     under a reused number, or under none, gets the next free number) or
     ``accept`` names a renumbering, old key → new key, as the same rule now
-    under its new number.
+    under its new number. A diff matched by content (``DocumentDiff.realigned``)
+    holds the fixed numbers throughout: the document's number is recorded as
+    ``written_as`` wherever it differs, and a new rule takes the next free one.
     """
     accept = dict(accept or {})
-    if not diff.by_number:
+    realigned = diff.realigned
+    if not diff.old_numbered:
         raise ImportRefusedError(
             "the stored version has no rule numbers; import it whole, not as a diff"
         )
@@ -148,6 +151,8 @@ def merge(
 
     for change in diff.changes:
         old, new = change.old, change.new
+        if realigned and old and new and old.key != new.key:
+            _find(merged, old)["written_as"] = new.number
         if change.kind == "unchanged":
             continue
         if change.kind == "changed":
@@ -161,7 +166,7 @@ def merge(
                 result.moved.append(
                     (old.table, new.table, record["row"], record["docx_row_position"])
                 )
-        elif change.kind == "new":
+        elif change.kind == "new" and not realigned:
             assert new is not None and new.number is not None
             _append(new, new.number, None)
         elif change.kind == "dropped":
@@ -183,7 +188,7 @@ def merge(
                 record["document"] = received
             else:
                 record["written_as"] = new.number
-        else:  # reused, unnumbered: a fresh number, held by keep_numbers
+        else:  # new when realigned, reused, unnumbered: the next free number
             assert new is not None
             _append(new, str(fresh), new.number)
             fresh += 1

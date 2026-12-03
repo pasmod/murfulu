@@ -1,4 +1,4 @@
-"""Versions of the linguist's word-formation document, compared by rule number.
+"""Versions of the linguist's rule documents, compared by rule number.
 
 The linguist sharpens the word-formation rules continuously and sends the whole
 .docx again each time. Since 2026-12-03 (DECISIONS) **a rule's number is
@@ -15,7 +15,13 @@ against the one before instead of being transcribed from scratch.
   transcription and teaches the row map (``rules/affix_rows.yaml``) what
   changed;
 * :mod:`.report_fa` writes the change list for the linguist, in Persian, and
-  :mod:`.report_de` the summary for the project lead, in German.
+  :mod:`.report_de` the summary for the project lead, in German;
+  :mod:`.persian` holds what both Persian lists share;
+* :mod:`.realign` explains a version written before the numbers were fixed
+  (2026-12-02), matched by content: every rule keeps its fixed number;
+* :mod:`.behnevis` and :mod:`.behnevis_report` do the same for the Behnevis
+  book: its numbered writing rules by number, its text by paragraph, its
+  tables by cell (``tools/diff_behnevis_document.py``).
 
 Nothing here interprets a cell. **Renumbering is never accepted silently**:
 the same content under another number, or a number that now carries another

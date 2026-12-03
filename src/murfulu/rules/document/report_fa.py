@@ -5,24 +5,20 @@ Three readers, three forms, one source (a
 
 * the **linguist** gets a list in Persian, one line per rule that changed:
   its number, then what it said before and what it says now, in short
-  (:func:`lines_fa`, written as Markdown by :func:`markdown_fa` and as a Word
-  file by :func:`write_docx_fa`, which is what gets forwarded);
+  (:func:`lines_fa`, written as Markdown and as the Word file that gets
+  forwarded by :mod:`.persian`);
 * the **project lead** gets a short summary in German, and the next import
   every change as data (:mod:`murfulu.rules.document.report_de`).
-
-The linguist's own cell values are Latin (Behnevis) and stay as he wrote them.
-Inside Persian text each is wrapped in a left-to-right isolate, so "-āne"
-does not turn into "āne-" on a right-to-left line.
 """
 
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
-from pathlib import Path
-from typing import Any
+from collections.abc import Iterable
 
+from murfulu.rules.document import realign
 from murfulu.rules.document.diff import Change, DocumentDiff
+from murfulu.rules.document.persian import Line, Version, fa_date, fa_digits, latin
 from murfulu.rules.document.read import Rule
 
 #: The linguist's own column names, in Persian.
@@ -42,67 +38,10 @@ TABLE_FA = {
 }
 
 
-MONTHS_FA = (
-    "ژانویه",
-    "فوریه",
-    "مارس",
-    "آوریل",
-    "مه",
-    "ژوئن",
-    "ژوئیه",
-    "اوت",
-    "سپتامبر",
-    "اکتبر",
-    "نوامبر",
-    "دسامبر",
-)
-
 ORDINAL_FA = {2: "دومین", 3: "سومین", 4: "چهارمین"}
 
 #: How many times, in words, for the counts a list names in a sentence.
 TIMES_FA = {2: "دو", 3: "سه", 4: "چهار"}
-
-
-_DIGITS_FA = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
-
-#: Left-to-right isolate and its end: a Latin value inside a Persian line.
-LRI, PDI = "\u2066", "\u2069"
-
-#: Left-to-right mark, for the Word file (see :func:`write_docx_fa`).
-LRM = "\u200e"
-
-
-@dataclass(frozen=True)
-class Version:
-    """One version of the document as a report names it."""
-
-    number: int | str
-    #: The date the document carries, ISO.
-    dated: str
-
-    def fa(self) -> str:
-        """«نسخهٔ ۳ (۱۹ نوامبر ۲۰۲۶)»."""
-        return f"نسخهٔ {fa_digits(self.number)} ({fa_date(self.dated)})"
-
-    def date_de(self) -> str:
-        """As in "19.11.2026"."""
-        year, month, day = self.dated.split("-")
-        return f"{int(day)}.{int(month)}.{year}"
-
-    def de(self) -> str:
-        """As in "Version 3 (19.11.2026)"."""
-        return f"Version {self.number} ({self.date_de()})"
-
-
-def fa_digits(value: object) -> str:
-    """Western digits as Persian digits."""
-    return str(value).translate(_DIGITS_FA)
-
-
-def fa_date(iso: str) -> str:
-    """``2026-11-19`` → «۱۹ نوامبر ۲۰۲۶»."""
-    year, month, day = (int(part) for part in iso.split("-"))
-    return f"{fa_digits(day)} {MONTHS_FA[month - 1]} {fa_digits(year)}"
 
 
 def fa_key(key: str | None) -> str:
@@ -114,16 +53,6 @@ def fa_key(key: str | None) -> str:
         return fa_digits(number)
     nth = ORDINAL_FA.get(int(occurrence), f"{fa_digits(occurrence)}مین")
     return f"{fa_digits(number)} ({nth})"
-
-
-def latin(text: str) -> str:
-    """A cell value as written, quoted and isolated left to right."""
-    text = re.sub(r"\s+", " ", text).strip()
-    if not text:
-        return "(خالی)"
-    # The quotation marks go inside the isolate: outside, on a right-to-left
-    # line, a renderer mirrors them and the pair no longer closes.
-    return f"{LRI}«{text}»{PDI}"
 
 
 def _words(examples: str) -> list[str]:
@@ -172,26 +101,35 @@ def _describe_fa(rule: Rule) -> str:
     )
 
 
-def _changed_line_fa(change: Change) -> str:
+def _changed_line_fa(change: Change, realigned_to: Version | None = None) -> str:
     assert change.old is not None and change.new is not None
     old, new = change.old.fields(), change.new.fields()
     parts = [_field_change_fa(n, old[n], new[n]) for n in change.changed_fields]
-    head = f"{_name_fa(change.new)} ({latin(change.new.affix)})"
-    return f"{head}: " + "؛ ".join(parts)
-
-
-#: One line of a report: its kind ("h1", "h2", "p" or "li") and its text.
-Line = tuple[str, str]
+    name = (
+        realign.written_fa(change, realigned_to)
+        if realigned_to
+        else _name_fa(change.new)
+    )
+    return f"{name} ({latin(change.new.affix)}): " + "؛ ".join(parts)
 
 
 def lines_fa(
-    diff: DocumentDiff, old: Version, new: Version, *, in_use: bool = False
+    diff: DocumentDiff,
+    old: Version,
+    new: Version,
+    *,
+    in_use: bool = False,
+    retired: Iterable[str] = (),
 ) -> list[Line]:
     """The linguist's change list, one line per rule that changed.
 
     ``in_use`` says the newer version already runs in the system (as version
-    3 has since 2026-11-19), so the list asks for no confirmation.
+    3 has since 2026-11-19), so the list asks for no confirmation. A diff
+    matched by content although both versions are numbered names each rule by
+    its fixed number and the document's (:mod:`.realign`); ``retired`` are
+    numbers dropped earlier, which no new rule may take.
     """
+    moved = new if diff.realigned else None
     counts = diff.counts()
     total = sum(1 for c in diff.changes if c.new is not None)
     real = [c for c in diff.of("changed") if not c.cosmetic]
@@ -200,13 +138,18 @@ def lines_fa(
         ("h1", "فهرست تغییرهای دستورهای واژه‌سازی"),
         ("p", f"از {old.fa()} به {new.fa()}"),
     ]
+
+    def count(n: int, verb: str) -> str:
+        # One rule takes the singular verb: «۱ دستور تازه است».
+        return f"{fa_digits(n)} دستور {verb}" + ("‌اند" if n != 1 else " است")
+
     summary = (
         f"{new.fa()} {fa_digits(total)} دستور دارد. "
-        f"{fa_digits(counts.get('unchanged', 0))} دستور بی‌تغییر مانده‌اند، "
-        f"{fa_digits(len(real) + len(cosmetic))} دستور تغییر کرده‌اند"
+        f"{count(counts.get('unchanged', 0), 'بی‌تغییر مانده')}، "
+        f"{count(len(real) + len(cosmetic), 'تغییر کرده')}"
         + (f" (در {fa_digits(len(cosmetic))} دستور تنها نوشتار)" if cosmetic else "")
-        + f"، {fa_digits(counts.get('new', 0))} دستور تازه‌اند و "
-        f"{fa_digits(counts.get('dropped', 0))} دستور کنار رفته‌اند."
+        + f"، {count(counts.get('new', 0), 'تازه')} و "
+        f"{count(counts.get('dropped', 0), 'کنار رفته')}."
     )
     lines.append(("p", summary))
     if diff.by_number:
@@ -218,6 +161,8 @@ def lines_fa(
                 "کنار رفته به دستور دیگری داده نمی‌شود.",
             )
         )
+    elif moved:
+        lines.append(realign.note_fa(diff, new, retired))
     else:
         lines.append(
             (
@@ -246,9 +191,14 @@ def lines_fa(
             )
         )
 
+    def named(key: str | None) -> str:
+        return realign.named_fa(diff, key, new) if moved else f"دستور {fa_key(key)}"
+
     flagged = diff.blocking
-    if flagged or diff.duplicates or diff.repeats:
+    unsure = realign.unsure_fa(diff, new) if moved else []
+    if flagged or diff.duplicates or diff.repeats or unsure:
         lines.append(("h2", "نیازمند تصمیم شما"))
+        lines += unsure
         for change in flagged:
             lines.append(("li", _flag_line_fa(change)))
         for number in diff.duplicates:
@@ -275,25 +225,32 @@ def lines_fa(
             lines.append(
                 (
                     "li",
-                    f"دستور {fa_key(later)} درست همان دستور {fa_key(first)} است، "
+                    f"{named(later)} درست همان {named(first)} است، "
                     "خانه به خانه. آیا یکی از آن دو باید برداشته شود؟",
                 )
             )
 
     if real:
         lines.append(("h2", "دستورهای تغییرکرده"))
-        lines += [("li", _changed_line_fa(c)) for c in real]
+        lines += [("li", _changed_line_fa(c, moved)) for c in real]
     if diff.of("new"):
         lines.append(("h2", "دستورهای تازه"))
+        fresh = realign.next_free(diff, retired)
         for change in diff.of("new"):
             assert change.new is not None
-            lines.append(("li", f"{_name_fa(change.new)}: {_describe_fa(change.new)}"))
+            name = _name_fa(change.new)
+            if moved:
+                name = f"{named(change.new.key)} (شمارهٔ ثابت: {fa_digits(fresh)})"
+                fresh += 1
+            lines.append(("li", f"{name}: {_describe_fa(change.new)}"))
     if diff.of("dropped"):
         lines.append(("h2", "دستورهای کنار رفته"))
         for change in diff.of("dropped"):
             assert change.old is not None
             text = f"{_name_fa(change.old, old)}: {_describe_fa(change.old)}"
-            if change.resembles is not None:
+            if change.resembles is not None and moved:
+                text += f". شاید در {named(change.resembles.key)} آمده باشد"
+            elif change.resembles is not None:
                 text += (
                     f". شاید همان {_name_fa(change.resembles)} باشد که تغییر کرده است"
                 )
@@ -307,7 +264,9 @@ def lines_fa(
                 "شده است، نه خود دستور.",
             )
         )
-        lines += [("li", _changed_line_fa(c)) for c in cosmetic]
+        lines += [("li", _changed_line_fa(c, moved)) for c in cosmetic]
+    if moved:
+        lines += realign.shifts_fa(diff, new)
     return lines
 
 
@@ -332,61 +291,3 @@ def _flag_line_fa(change: Change) -> str:
         f"دستوری بی‌شماره در جدول «{TABLE_FA[new.table]}»: {_describe_fa(new)}. "
         "این دستور شمارهٔ آزاد بعدی را می‌گیرد."
     )
-
-
-def markdown_fa(lines: list[Line]) -> str:
-    """The Persian list as Markdown, for the repository."""
-    out: list[str] = []
-    for kind, text in lines:
-        if kind == "h1":
-            out += [f"# {text}", ""]
-        elif kind == "h2":
-            out += ["", f"## {text}", ""]
-        elif kind == "li":
-            out.append(f"- {text}")
-        else:
-            out += [text, ""]
-    return "\n".join(out).rstrip() + "\n"
-
-
-def write_docx_fa(lines: list[Line], path: Path) -> None:
-    """The Persian list as a right-to-left Word file, the one to forward."""
-    import docx
-    from docx.oxml import OxmlElement
-    from docx.oxml.ns import qn
-
-    document = docx.Document()
-    style = document.styles["Normal"]
-    style.font.name = "Tahoma"
-    style.element.rPr.rFonts.set(qn("w:cs"), "Tahoma")
-
-    def _rtl_paragraph(paragraph: Any) -> None:
-        properties = paragraph._p.get_or_add_pPr()
-        properties.insert(0, OxmlElement("w:bidi"))
-
-    def _add_runs(paragraph: Any, text: str) -> None:
-        # Persian runs are right to left; a Latin value is its own run, left
-        # to right, so Word lays out the line the way the isolates ask for.
-        for piece in re.split(f"({LRI}.*?{PDI})", text):
-            if not piece:
-                continue
-            if piece.startswith(LRI):
-                # A left-to-right mark on each side holds a leading or
-                # trailing hyphen to its Latin word; Word does not understand
-                # the isolates everywhere.
-                paragraph.add_run(f"{LRM}{piece[1:-1]}{LRM}")
-            else:
-                run = paragraph.add_run(piece)
-                run._r.get_or_add_rPr().append(OxmlElement("w:rtl"))
-
-    for kind, text in lines:
-        if kind in ("h1", "h2"):
-            paragraph = document.add_heading(level=1 if kind == "h1" else 2)
-        elif kind == "li":
-            paragraph = document.add_paragraph(style="List Bullet")
-        else:
-            paragraph = document.add_paragraph()
-        _rtl_paragraph(paragraph)
-        _add_runs(paragraph, text)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    document.save(str(path))

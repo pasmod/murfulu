@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from typing import Any
 
-from murfulu.rules.document.diff import DocumentDiff
+from murfulu.rules.document import realign
+from murfulu.rules.document.diff import Change, DocumentDiff
+from murfulu.rules.document.persian import Version
 from murfulu.rules.document.read import Rule
-from murfulu.rules.document.report_fa import Version
 
 FIELD_DE = {
     "table": "Tabelle",
@@ -35,6 +37,7 @@ def summary_de(
     *,
     report_name: str,
     in_use: bool = False,
+    retired: Iterable[str] = (),
 ) -> str:
     """A short German summary for the project lead."""
     counts = diff.counts()
@@ -57,7 +60,9 @@ def summary_de(
             "Änderungsliste künftig aussieht.",
             "",
         ]
-    if not diff.by_number:
+    if diff.realigned:
+        lines += realign.numbers_de(diff, new, retired)
+    elif not diff.by_number:
         lines += [
             f"{old.de()} hatte noch keine Regelnummern. Das Werkzeug hat die "
             "Regeln deshalb nach ihrem Inhalt zugeordnet; die Nummern in der "
@@ -99,6 +104,9 @@ def summary_de(
                 "Nummer darf nur eine Regel tragen."
             )
         for first, later in diff.repeats:
+            if diff.realigned:
+                first = diff.fixed_key(first) or f"{first} (im Dokument)"
+                later = diff.fixed_key(later) or f"{later} (im Dokument)"
             lines.append(f"- Regel {later} ist wortgleich mit Regel {first}.")
         lines.append("")
     else:
@@ -110,9 +118,17 @@ def summary_de(
         for change in real:
             assert change.new is not None
             parts = ", ".join(FIELD_DE[name] for name in change.changed_fields)
-            lines.append(f"- Regel {change.new.key} ({change.new.affix}): {parts}")
+            lines.append(f"- {_key_de(change, diff)} ({change.new.affix}): {parts}")
         lines.append("")
-    if diff.of("new"):
+    if diff.of("new") and diff.realigned:
+        fresh = realign.next_free(diff, retired)
+        numbers = ", ".join(
+            f"Nummer {c.new.key} im Dokument ({c.new.affix}), feste Nummer {fresh + i}"
+            for i, c in enumerate(c for c in diff.of("new") if c.new)
+            if c.new
+        )
+        lines += [f"**Neu:** {numbers}.", ""]
+    elif diff.of("new"):
         numbers = ", ".join(c.new.key or "?" for c in diff.of("new") if c.new)
         lines += [f"**Neu:** Regel {numbers}.", ""]
     if diff.of("dropped"):
@@ -124,6 +140,16 @@ def summary_de(
         lines += [f"**Gestrichen:** {dropped}.", ""]
     lines += [f"Die Liste für den Linguisten (Persisch): {report_name}", ""]
     return "\n".join(lines)
+
+
+def _key_de(change: Change, diff: DocumentDiff) -> str:
+    """Name a rule by its fixed number, and the document's where it moved."""
+    assert change.new is not None
+    if not diff.realigned or change.old is None:
+        return f"Regel {change.new.key}"
+    if change.old.key == change.new.key:
+        return f"Regel {change.old.key}"
+    return f"Regel {change.old.key} (im Dokument {change.new.key})"
 
 
 def _rule_json(rule: Rule | None) -> dict[str, Any] | None:
@@ -142,6 +168,7 @@ def as_json(diff: DocumentDiff, old: Version, new: Version) -> dict[str, Any]:
         "old": {"version": old.number, "dated": old.dated},
         "new": {"version": new.number, "dated": new.dated},
         "by_number": diff.by_number,
+        "realigned": diff.realigned,
         "counts": diff.counts(),
         "duplicates": diff.duplicates,
         "repeats": [list(pair) for pair in diff.repeats],
@@ -150,6 +177,7 @@ def as_json(diff: DocumentDiff, old: Version, new: Version) -> dict[str, Any]:
                 "kind": change.kind,
                 "fields": list(change.changed_fields),
                 "cosmetic": change.cosmetic,
+                "score": change.score,
                 "old": _rule_json(change.old),
                 "new": _rule_json(change.new),
                 "resembles": _rule_json(change.resembles),

@@ -1100,6 +1100,18 @@ from the bank, so its guesses carry the same habit into the text (عالم
 readings above do, so a reading says how many syllables its word has. A9's
 `-āe` for ـاه is the same kind of fault for ه.
 
+**The linguist's ruling, 2026-12-03.** Version 11 of the Behnevis book (the
+one called final; `rules/document_versions.yaml`, family `behnevis`) makes
+this a rule, with one exception the request above did not have: ع and ء are a
+glottal stop written `ˈ` between vowels (*Soˈāl*, *Sāˈat*), after a vowel
+before a consonant (*Maˈlum*, *baˈd*) and at a word's end (*Jamˈ*, *Nowˈ*),
+but **not at a word's start**, where it is not heard (*Elm*, *Ālam*, *Amal*,
+*Asr*); a final ء that is no longer heard drops (*Emzā*, *Enšā*). The letter
+table (table 9) gained the row ع، ء → `ˈ`. So the request reads: `ˈ` for ع
+and ء everywhere except word-initially; the letter model's عالم `aālam` and
+معلوم `maalum` would then learn *Ālam* and *Maˈlum* (change list
+`docs/rule_changes/behnevis-v10-v11.fa.md`).
+
 ### A20. 142 spellings whose one bank reading an automatic reading contradicts, 73 of them backed by the editions' marks
 
 Measured 2026-11-22 on corpus v22 and `lexicon-20261111` (karbon 1.3.2), with
