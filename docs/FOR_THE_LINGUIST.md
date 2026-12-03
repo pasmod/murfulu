@@ -3267,7 +3267,7 @@ the example sentences of rules 17–24 and the four corpus texts.
 | L63 | rule 18's list writes basí, xeylí; the examples basi, xeili | the list everywhere | 3 / 0 | -i before the word it qualifies: 2 / 3 |
 | L64 | rule 12 joins «ey» (Eydust); every example sentence writes it apart | apart | 0 / 0 (only rule 12's own «Eydust», in a word list outside the counted sentences) | joined: 3 / 3 |
 | L65 | rule 23's list joins azinruy; the examples write «az in Ruy» twice | always joined, unless punctuation splits it | 2 / 0 | apart where each word keeps its sense: 18 / 0 |
-| L66 | no rule for Arabic sentences in Persian text | keep them in Arabic script, in «» | 0 / 22 (counted by hand) | own transliteration rules |
+| L66 | no rule for Arabic sentences in Persian text | keep them in Arabic script, between quotation marks («…») | 0 / 22 (counted by hand) | own transliteration rules |
 
 **What we did meanwhile.** L61 and L62 are built as proposed and marked
 unconfirmed; the others keep the system as it was (rule 11 joins, nouns are
