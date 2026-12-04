@@ -134,10 +134,22 @@ def test_rule_18_the_book_list_and_the_open_cases():
     assert ("18", "indefinite", False) in _notes(pieces)
 
 
-def test_open_notes_for_the_glottal_the_vocative_and_a_missing_reading():
-    assert ("3", "glottal", False) in _notes(_line("نعمت=neamat"))
+def test_rule_3_writes_the_glottal_stop_and_leaves_the_unclear_open():
+    pieces = _line("نعمت=neamat")
+    assert text(pieces) == "neˈmat" and _notes(pieces) == [("3", "glottal", True)]
     assert not _notes(_line("نعمت=neˈmat"))
     assert not _notes(_line("علی=Ali"))  # at the word's start: no mark
+    # Then the other rules: the ezafe after the ˈ, the -í before it.
+    assert text(_line("جمعِ=jama", "دوستان=Dustān")) == "jamˈé Dustān"
+    # A place rule 3 does not name: the reading stays, the note is open.
+    pieces = _line("کنعان=Kanān")
+    assert text(pieces) == "Kanān"
+    assert _notes(pieces) == [("3", "glottal_after_consonant", False)]
+    assert _notes(_line("امضاء=Emzā")) == [("3", "glottal_dropped", True)]
+    assert _notes(_line("پائیز=Pāyiz")) == [("2", "glide_yi", True)]
+
+
+def test_open_notes_for_the_vocative_and_a_missing_reading():
     assert ("12", "vocative", False) in _notes(_line("ای=ey", "دل=Del"))
     pieces = _line("سینۀ")
     assert text(pieces) == "سینۀ" and _notes(pieces) == [("", "no_reading", False)]
@@ -170,7 +182,7 @@ def test_a_reading_screen_line_is_written():
 def test_the_written_parts_carry_punctuation_and_the_open_notes():
     words = [
         {"fa": "«"},
-        _word("نعمت", "neamat"),
+        _word("کنعان", "Kanān"),
         {"fa": "»", "after": "،"},
         _word("سینۀ", None),
     ]
@@ -179,11 +191,9 @@ def test_the_written_parts_carry_punctuation_and_the_open_notes():
     annotate_line(line, latin_of, verse=False, start=True, known=lambda s: False)
     first, word, closing, unread = line["written_parts"]
     assert (first["text"], first["latin"]) == ("«", False)
-    assert word["text"] == "Neamat" and word["latin"]
+    assert word["text"] == "Kanān" and word["latin"]
     # The glottal note is open, and its label goes with the word as written.
-    assert word["open"] == [
-        "«ع» یا «ء» در میان یا پایان واژه، اما خوانش «ˈ» ندارد (کاربن)"
-    ]
+    assert word["open"] == ["«ع» یا «ء» پس از همخوان: دستور ۳ این جایگاه را نام نمی‌برد"]
     assert (closing["text"], closing["after"]) == ("»", ",")
     assert unread == {
         "word": 3,
@@ -199,12 +209,12 @@ def test_a_sample_line_marks_the_unsure_and_hands_on_a_joined_doubt():
         _word("کتاب", "Ketāb"),
         _word("را", "rā", 0.4),
         _word("دید", "did", 0.8),
-        _word("نعمت", "neamat", 0.5),
+        _word("کنعان", "Kanān", 0.5),
     ]
     line = lay_out_line(
         {"words": words}, verse=False, start=True, known=lambda s: False
     )
-    assert line.latin_text("[{}]") == "[Ketābrā] did [neamat]"
+    assert line.latin_text("[{}]") == "[Ketābrā] did [Kanān]"
     first, second = line.marks
     assert (first.fa, first.confidence) == ("کتاب", 0.4)  # را's doubt, on its host
     assert second.confidence == 0.5 and [n.rule for n in second.notes] == ["3"]

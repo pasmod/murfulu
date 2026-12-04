@@ -30,6 +30,7 @@ from typing import Any
 
 import yaml
 
+from murfulu.behnevis import gold as gold_check
 from murfulu.behnevis import writing
 
 RULES = Path(__file__).resolve().parents[3] / "rules" / "behnevis_gold_causes.yaml"
@@ -125,6 +126,14 @@ def classify(facts: Facts, causes: Causes | None = None) -> str:
     causes = causes or load()
     rules = writing.load()
     gold, system, verdict = facts.gold, facts.system, facts.verdict
+    if "ˈ" in system and "ˈ" not in gold:
+        # Rule 3's ˈ, which the example leaves out (since murfulu writes it,
+        # 2026-12-04): the example against its rule if nothing else differs;
+        # otherwise the rest decides, as before the ˈ was written.
+        system = system.replace("ˈ", "")
+        verdict = gold_check.pair(gold, system) or ""
+        if not verdict:
+            return "c_glottal_unwritten"
     plain_gold, plain_system = writing.plain(gold), writing.plain(system)
     if (
         plain_system in rules.stressed_i

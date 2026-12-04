@@ -3246,6 +3246,51 @@ counts as changed rather than new and dropped, and the class a rule builds;
 next comparison runs by number or by content again; (7) nothing in the code,
 only the book's wording.
 
+## L67. Rule 3's ˈ: the places the rule does not name
+
+Gathered 2026-12-04, **not yet a question in the app**. Since 2026-12-04
+murfulu writes rule 3's ˈ for ع and ء itself, from the Persian spelling and
+karbon's reading (FINDINGS 2026-12-04, DECISIONS 2026-12-04): between two
+vowels, after a vowel before a consonant, and at a word's end, nothing at a
+word's start, a final اء after *ā* dropped. On the dictionary's own vowel
+marks 550 of 564 written places are right. Where the rule does not say, the
+system writes nothing and leaves an open note on the reading screen. Counts
+are places in the bank's 1,791 readings whose spelling has ع, ء, ئ, ؤ or أ
+after the first letter.
+
+1. **ع or ء after a consonant, before a vowel** (300 places): کنعان *konān*
+   in the sample texts, جرعه‌نوش *jorenuš* and جرعه‌دان *jorahdān* in the
+   bank; common words of the same shape are قطعه, مسئله, وضعیت. Rule 3 names
+   "after a vowel" only. Our proposal: write ˈ here too (*Konˈān*), since it
+   is heard; meanwhile open.
+2. **Between two consonants** (122): چارعمل *čāramal* (written as one word),
+   مشعلی *mašali* when its *a* may be the stand-in, and the end of a
+   compound's first part, نوع‌دوست *navadust*, جمع‌ها. Our proposal: as 1, and
+   a part's end as a word's end (*Nowˈdust*, *Jamˈhā*); meanwhile open.
+3. **At the start of a compound's part, or after the article ال** (43):
+   بی‌عفافی, خوش‌عقیده *xošaqide*, the Arabic phrase's العفو and العافین. Is a
+   part's start a word's start (no ˈ), or inside the word (*biˈefāfi*)?
+   Meanwhile open; the Arabic phrase is L66's question.
+4. **ئ read *y* in an Arabic word** (55): دائم *dāym*, فائده *fāyde*, دائره,
+   مسائل, شقائق; and a final ئی (خطائی *xatāi*). Rule 2 writes *yi* only for
+   Persian words. Is دائماً *dāyman* (rule 2's glide) or *dāˈeman* (rule 3)?
+   Meanwhile: ئ before *i* in a Persian word counts as rule 2's glide (پائیز
+   *Pāyiz*, 271 places); the Arabic cases stay open.
+5. **Which final اء is dropped.** The rule says "some" words; its three
+   examples (*Emzā*, *Enšā*, *Estesnā*) all end in اء after *ā*, so murfulu
+   drops every such ء (15 places). Is there a word that keeps it (*Ensāˈ*)?
+6. **A seat read as *ā*** (تأثیر read *tāsir*): the reading has no place for
+   ˈ. The rule's own example writes *Taˈsir*. Meanwhile open.
+7. **Two of the book's examples leave the ˈ out**: rule 19's «سهراب، که شاعر
+   واژه‌ها بود» writes *Šāeré*, and the Saadi verse writes *Sadiyā*, where
+   rule 3 would write *Šāˈeré* and *Saˈdiyā*. Two others write it (*Sāˈatí*,
+   *baˈd*). The measure counts *Sadiyā* as the example against its rule
+   (cause `c_glottal_unwritten`).
+
+**What changes with each answer**: 1–3 turn open notes into written ˈ (a line
+in `murfulu/behnevis/glottal.py`); 4–6 decide which rule's note a word gets;
+7 changes the examples, not the code.
+
 ## L58–L66. The Behnevis rules, one problem at a time
 
 Asked 2026-12-03 (late), **in the app** (`rules/questions_fa.yaml`), not in a

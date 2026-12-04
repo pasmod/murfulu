@@ -775,7 +775,36 @@ entries with کتاب, 30 with صبح, 13 with عالم, 13 with حساب, 10 wi
 with عمر, and none of the seven base words is in the bank. An issue with this
 list and A19's ع/ء count is drafted for the next batch, not posted.
 
+**Reshaped into a request, 2026-12-04.** The project lead ruled that none of
+these items is a fault in karbon's code and that the linguist gives the final
+approval. The draft (kept outside this repository, not posted) now asks to
+add **34 base words** to the lexicon, flagged for the linguist's review, one
+row per word: the Persian, the linguist's form in the book, what the bank
+holds (nothing), a sentence of the book, and how often. Re-measured after
+murfulu began writing rule 3's ˈ (FINDINGS 2026-12-04): **70 words** have the
+cause (32 and 38; سعدیا left it for `c_glottal_unwritten`), and **53 of them
+are the 34 base words**: کتاب 11, عمر 3, یورو 3, اول/اولین 2, قرمز 2, عالم 2,
+دماوند 2, سهراب 2, and once each متر, حساب, ماشین, نوبت, خاطر, ادامه, گونه,
+متافیزیک, ارسطو, عزت, خمار, صحبت, بعد, لیل, بلبل, قافله, طرب, حریف, عاشق, غنیمت,
+صبح, حلاوت, شاهد, ساقی, ارادت, بقا. ساعت and نعمت are added to the request
+without a count: the bank lacks them too, though no counted word depends on
+them. **Not in the request, the other 17:** forms murfulu builds itself from
+a base word the bank holds (جایی, دمی, نمایی, رندان, بی‌بهره‌ای, شناختمش,
+نوشته‌شده, واژه‌سازی: 8), رزی three times (the bank holds رز as *raz*, *rez*:
+B16), the compound conjunctions (3, rule 23's list, ours to read) and میدهم
+three times (the present stem of دادن, *deh* in the bank, *dah* in the book;
+a question for the linguist, not a missing word). That the first 8 still
+differ is murfulu's to fix (reading a known word with its ending, prefix or
+second part); they are counted under this cause because the cause's test
+(`rules/behnevis_gold_causes.yaml`, `endings`) does not try those endings.
+The ع/ء section of the draft is gone (A19).
+
 ### B16. Readings the bank lacks for a spelling it holds
+
+**2026-12-04: these wait for the linguist's answers** and are not part of the
+B15 request. Now 15 words (6 and 9): ساعتی left this cause when murfulu began
+writing its ˈ, since *Sāˈati* differs from the linguist's *Sāˈatí* only by the
+-í.
 
 Same measure, cause `a_bank_reading`: 16 words (7 and 9), where the bank has
 the spelling but not the linguist's reading or not its case:
@@ -1238,6 +1267,21 @@ two words of an Arabic phrase, which L66 proposes to keep in Arabic script).
 The letter model writes ع as a vowel because the bank does: of its 1,791
 readings with ع, ء, ئ, ؤ or أ after the first letter, 6 write `ˈ`. Fixing the
 bank fixes both.
+
+**Solved on murfulu's side, 2026-12-04; no longer a request.** The project
+lead ruled that rule 3 may be murfulu's writing rule. murfulu now writes ˈ
+itself (`murfulu/behnevis/glottal.py`, FINDINGS 2026-12-04), from the Persian
+spelling and karbon's reading as it stands: the vowel karbon writes for ع is
+either the ع's own (ˈ goes before it) or a stand-in (ˈ replaces it). Of the
+1,791 readings above, 972 now carry ˈ, and on the 564 places the dictionary's
+own vowel marks can check, 550 are right. In the sample texts 8 of the 12
+places are written, and 4 stay open with a note. What stays open (after a
+consonant, between consonants, a compound's part start, a glide) is a question
+of the rule, not of karbon's data, and goes to the linguist
+(FOR_THE_LINGUIST L67). Nothing here needs karbon to change, and the karbon
+draft dropped its ع/ء section. One thing a bank reading would still improve:
+an Arabic form whose doubled middle consonant the reading lacks (تعجب *taajab*
+becomes *taˈjab*, where the word is *taˈajjob*).
 
 ### A20. 142 spellings whose one bank reading an automatic reading contradicts, 73 of them backed by the editions' marks
 

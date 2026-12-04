@@ -2,6 +2,50 @@
 
 Settled choices, with the reason. Append; do not rewrite history.
 
+## 2026-12-04 — murfulu applies Behnevis rule 3 itself, and the missing base words go to the linguist's review as a request
+
+HQ relayed the project lead's ruling (2026-12-04): none of the bank's items
+is a fault in karbon's code; the linguist gives the final approval; rule 3 may
+be murfulu's writing rule; the missing base words go to the linguist's
+approval queue in karbon.
+
+- **murfulu writes ˈ for ع and ء** in the writing step
+  (`murfulu/behnevis/glottal.py`, called from `writing.py` before the other
+  word rules), from the Persian spelling and karbon's reading, instead of
+  asking karbon to change its readings. Reason: karbon's readings already say
+  where the ع stands (a vowel letter, rule D4 of its engine), the placement
+  agrees with the dictionary's own vowel marks on 550 of 564 places (FINDINGS
+  2026-12-04), and the measure lost no word in either half. Unconfirmed: our
+  reading of rule 3, for the linguist (FOR_THE_LINGUIST L67).
+- **A vowel karbon wrote for ع is its stand-in unless something shows it is
+  the ع's own**: a vowel sign in the text, a vowel other than *a*, a long
+  vowel before it, a doubled consonant after it, or a syllable that would be
+  impossible otherwise. Reason: on the dictionary's marks the stand-in is the
+  likelier reading of a lone *a*; the syllable check catches *taˈlq*.
+- **Every final اء whose reading ends in *ā* is dropped**, though rule 3 says
+  "some". Reason: all three of the rule's examples are of this shape, and the
+  rule gives no test for which words keep the hamza. Asked in L67.
+- **ئ read *y* before *i* counts as rule 2's glide** (پائیز *Pāyiz*), and gets
+  a note for rule 2, not rule 3. A final ئی read without *y* stays open, since
+  rule 2 says the yi spelling is for Persian words only.
+- **What the rule does not place stays open, with a note on the reading
+  screen**: ع or ء after a consonant or between consonants, at the start of a
+  compound's part or after the article ال, a glide either rule might claim, a
+  seated hamza read as *ā*, and any letter the ways of lining up disagree on.
+  Reason: the project's rule that unclear cases go to the linguist as
+  questions, not into a guess. The readings are left as karbon wrote them
+  there.
+- **An example that leaves out a ˈ rule 3 writes is the example against its
+  own rule** (cause `c_glottal_unwritten`), when nothing else differs; with
+  other differences, the rest decides the cause as before.
+- **The karbon issue becomes a request**: add 34 base words to the lexicon,
+  flagged for the linguist's review, one row per word with the linguist's form
+  and a sentence of the book. Left out: forms murfulu builds itself, the 16
+  readings the bank holds differently (B16, waiting for the linguist), the
+  compound conjunctions and the present stem of دادن. The ع/ء section is
+  dropped. Not posted; it goes upstream with the next batch on the project
+  lead's word.
+
 ## 2026-12-03 (sixth) — the bank's families order the readings, the unmarked ezafe is written in prose only, and the reading screen shows the written line
 
 HQ relayed the project lead's word (2026-12-03): fix the Behnevis errors that

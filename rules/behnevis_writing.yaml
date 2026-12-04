@@ -165,6 +165,16 @@ notes:
   ezafe_unmarked: {fa: "کسرهٔ اضافه از گروه واژه‌ها سنجیده شد: é (پیشنهاد ما)", de: "Ezafe aus der Wortgruppe erschlossen: é (unser Vorschlag)"}
   conjunction: {fa: "پیوندگر ترکیبی پیوسته نوشته شد؛ اگر سازه‌ها جدا کار کنند، جدا", de: "zusammengesetzte Konjunktion zusammengeschrieben; getrennt, wenn die Teile eigene Rollen haben"}
   vocative: {fa: "«ای» ندایی: دستور ۱۲ «Eydust» پیوسته می‌نویسد، نمونه‌های دستور ۲۴ «ey Del» جدا", de: "Vokativ «ey»: Regel 12 schreibt «Eydust» zusammen, die Beispiele von Regel 24 «ey Del» getrennt"}
-  glottal: {fa: "«ع» یا «ء» در میان یا پایان واژه، اما خوانش «ˈ» ندارد (کاربن)", de: "ع oder ء im Wort, aber die Lesung hat kein ˈ (Sache von karbon)"}
+  # Rule 3, applied by murfulu since 2026-12-04 (behnevis/glottal.py): the
+  # bank's reading has no ˈ; the spelling and the reading's vowels place it.
+  glottal: {fa: "«ع» یا «ء» با «ˈ» نوشته شد (دستور ۳)", de: "ع oder ء als ˈ geschrieben (Regel 3)"}
+  glottal_dropped: {fa: "همزهٔ پایانی که در فارسی آوانیده نمی‌شود، نوشته نشد (Emzā)", de: "am Wortende nicht mehr gesprochenes ء weggelassen (Emzā)"}
+  glottal_after_consonant: {fa: "«ع» یا «ء» پس از همخوان: دستور ۳ این جایگاه را نام نمی‌برد", de: "ع oder ء nach einem Konsonanten: Regel 3 nennt diese Stelle nicht"}
+  glottal_between_consonants: {fa: "«ع» یا «ء» میان دو همخوان: دستور ۳ این جایگاه را نام نمی‌برد", de: "ع oder ء zwischen zwei Konsonanten: Regel 3 nennt diese Stelle nicht"}
+  glottal_part_start: {fa: "«ع» در آغاز بخشی از واژه (بی‌عفافی، العفو): آغاز واژه، بی «ˈ»، یا نه؟", de: "ع am Anfang eines Wortteils (بی‌عفافی, العفو): Wortanfang ohne ˈ oder nicht?"}
+  glottal_glide: {fa: "«ئ» با y خوانده شده: y دستور ۲ (واژهٔ فارسی) یا «ˈ» دستور ۳ (وام‌واژهٔ عربی)؟", de: "ئ als y gelesen: y nach Regel 2 (persisches Wort) oder ˈ nach Regel 3 (arabisches Lehnwort)?"}
+  glottal_seat: {fa: "همزه روی «ا» یا «و»: خوانش واکهٔ پیرامون همزه را نشان نمی‌دهد", de: "Hamza auf ا oder و: die Lesung zeigt den Vokal um die Hamza nicht"}
+  glottal_unclear: {fa: "جای «ˈ» از خوانش روشن نیست", de: "Stelle des ˈ aus der Lesung nicht klar"}
+  glide_yi: {fa: "«ئ» پیش از «ی» با y نوشته شد، همچون ruyine (دستور ۲)", de: "ئ vor ی als y geschrieben, wie ruyine (Regel 2)"}
   capital: {fa: "آغاز واژه‌چین: نویسهٔ بزرگ", de: "Satzanfang: groß"}
   no_reading: {fa: "خوانشی یافت نشد", de: "keine Lesung gefunden"}

@@ -54,7 +54,7 @@ tables:
 writing_rules:
   "1": {topic: ow is written as its own letter (dow, Rowšan), areas: [bank]}
   "2": {topic: the glide y between two vowels is written, the glottal stop there is not (ruyine), areas: [bank, word_formation]}
-  "3": {topic: ع and ء are written ˈ, except at a word's start (Elm, Maˈlum, Jamˈ), areas: [bank]}
+  "3": {topic: ع and ء are written ˈ, except at a word's start (Elm, Maˈlum, Jamˈ), areas: [bank, reading_screen]}
   "3b": {topic: capitals at a sentence's start and on every noun, areas: [bank, reading_screen, word_formation]}
   "4": {topic: a verb's prefixes are joined to it (mi-, hami-, bar-), areas: [reading_screen, bank]}
   "5": {topic: be- takes the glide y before a vowel (beyāvaram), areas: [word_formation, conjugation]}

@@ -5,6 +5,100 @@ Each entry: what we looked at, what we found, what it means for Murfulu.
 
 ---
 
+## 2026-12-04 — murfulu writes ˈ for ع and ء itself (Behnevis rule 3), and the missing base words become a request for the linguist's review
+
+**The task** (HQ, relaying the project lead's ruling of 2026-12-04 that none of
+the bank's items is a fault in karbon's code and that the linguist gives the
+final approval): find out whether murfulu can apply writing rule 3 from the
+Persian spelling and karbon's reading, build it if it can, and turn the karbon
+issue draft into a request to add the missing base words to the linguist's
+review.
+
+**Rule 3, version 1, word for word** (docx sha `47535957…`): ع and ء are a
+glottal stop written ˈ between two vowels (*Soˈāl*, *Raˈis*, *Sāˈat*,
+*tabiˈi*), after a vowel before a consonant (*Moˈmen*, *Taˈsir*, *Maˈlum*,
+*Maˈni*, *baˈd*) and at a word's end (*Jozˈ*, *Šeyˈ*, *Suˈ*, *Jamˈ*, *Šamˈ*,
+*Nowˈ*); nothing at a word's start (*Elm*, *Ālam*, *Amal*, *Omān*, *Asr*); in
+"some" words a final hamza is no longer said (*Emzā*, *Enšā*, *Estesnā*, all
+ending in اء). The rule names no place after a consonant before a vowel, and
+none between two consonants.
+
+**It can be done, from what karbon's readings already carry.** karbon's engine
+(rule D4 of its phonemizer) writes ع as a vowel letter: the vowel of the
+dictionary's bracket if there is one, else a stand-in *a* (*maalum* for
+معلوم, where the second *a* only stands for ع); ء is written as nothing.
+`murfulu/behnevis/glottal.py` lines the Persian letters up with the reading
+(every way they can, up to 400), and for each glottal letter tries two edits:
+the vowel is the letter's own, so ˈ goes before it (*Sāat* → *Sāˈat*), or the
+vowel is the stand-in, so ˈ replaces it (*maalum* → *maˈlum*). Which comes
+first is decided by, in order: a vowel sign in the text (fatha, kasra, damma:
+its own; sukun: the stand-in); a vowel at the reading's end or before another
+vowel (the stand-in); a vowel other than *a*, or one after a long vowel or
+before a doubled consonant (its own); otherwise the stand-in. A result must be
+a Persian syllable string (no two vowels next to ˈ, at most one consonant
+before the first vowel, two after the last, three between vowels), or the next
+edit is tried: تعلق *taalq* becomes *taˈalq*, not *taˈlq*. A place is written
+only when every way of lining up agrees.
+
+**Checked against the dictionary's own vowel marks.** The bank stores
+Dehkhoda's harakat for many of its words. On the 564 places where both a mark
+and a written ˈ exist, 529 agree automatically (93.8 %) and 35 differ; read by
+hand, 21 of the 35 are right after all, so **550 of 564 are right (97.5 %)**.
+Of the 14 left, 6 are a wrong choice of the stand-in (معربد *moˈarbed*, بعمد
+*beˈamd*, نعم *naˈam*, شعف *šaˈaf*, معنبر *moˈanbar*, and جعفر read *jaafr*),
+1 is doubtful (معل), and 7 come from a reading that
+is itself off (اعتقاد with *ā*) or from a compound written without a
+half-space (استاعلم, پاعلم).
+
+**Bank-wide** (1,791 readings of `lexicon-20261111` whose spelling has ع, ء,
+ئ, ؤ or أ after the first letter, 1,814 places): readings with ˈ went from 6 to
+972. By place: 976 written, 15 dropped (a final اء), 271 are rule 2's glide
+(ئ read *y* before *i*, پائیز *Pāyiz*), 6 already had ˈ, and **546 stay open**:
+300 after a consonant, 122 between consonants, 55 a glide rule 2 or 3 might
+claim, 43 at the start of a compound's part or after the article ال, 24 with
+no place in the reading, 2 with two.
+
+**Measured** (`tools/measure_behnevis_gold.py`, `tools/behnevis_sample.py`):
+
+| | before | after |
+|---|---:|---:|
+| development half (386) | 301, 78.0 % | 301, 78.0 % |
+| held-out half (400) | 284, 71.0 % | 284, 71.0 % |
+| corpus unsure words (of 370) | 124 | 124 |
+| sample-text words with an open rule note | 28 | 20 |
+| sample-text places with ع or ء after the first letter | 12 open | 8 written, 4 open |
+
+Written in the sample texts: نعمت *neˈmat* three times, نعمتی *neˈmati*, طاعتش
+*tāˈatš*, انواع *anvāˈ*, معشوقه *maˈšuqe*, ساعت *sāˈat*. Open: العفو and
+العافین (inside the Arabic phrase, after the article), کنعان (after a
+consonant), دائماً (a glide). No other word of the sample texts changed.
+**The linguist's examples have 4 such places; two write ˈ and two do not,
+and no word matched before or after.** ساعتی is now *Sāˈati*, the ˈ where the
+linguist's *Sāˈatí* has it (only the -í is left, so its cause moved from the
+bank's reading to the -í); بعد is *beˈd*, the ˈ where the linguist's *baˈd*
+has it (the vowel is guessed, since the bank lacks بعد). شاعر is *šāˈer*
+where the linguist writes *Šāeré* (still counted as the missing ezafe), and
+سعدیا *Saˈdiyā* where the linguist writes *Sadiyā*: both examples leave out
+the ˈ that rule 3 writes between vowels and after a vowel, so سعدیا is now
+cause `c_glottal_unwritten`, the example against its own rule. The causes moved accordingly: development `a_bank_reading` 7 → 6,
+`a_indefinite` 3 → 4; held out `a_bank_missing` 39 → 38,
+`c_glottal_unwritten` 0 → 1. `tools/behnevis_questions.py`: nothing moved.
+
+**A known weakness in running text**: an Arabic form with a doubled middle
+consonant whose reading lacks the doubling (تعجب *taajab* → *taˈjab*, where
+the word is *taˈajjob*; also تعصب, معما, معظم, شعرا *šoʕarā*). The stand-in is
+chosen because nothing shows the doubling. A bank reading with it fixes this.
+
+**What it means.** Rule 3 no longer needs anything from karbon: UPSTREAM A19
+is closed on our side, and the karbon issue draft drops its ع/ء section. What
+rule 3 leaves open goes to the linguist (FOR_THE_LINGUIST L67). The missing
+base words stay the largest single cause: **53 of the 201 differing words**
+differ because the base word is not in the bank (34 base words; the other 17
+of the 70 with that cause are forms murfulu builds from a base word the bank
+holds, a reading the bank holds differently, or questions of ours). The draft
+now asks to add those 34 to the lexicon for the linguist's review (UPSTREAM
+B15).
+
 ## 2026-12-03 (sixth) — the bank's word families weigh the readings, the unmarked ezafe in prose, and the written line on the reading screen: 78.0 % and 71.0 %
 
 **The task** (HQ, relaying the project lead, 2026-12-03): fix the Behnevis

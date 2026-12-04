@@ -26,7 +26,7 @@ from typing import Any
 
 import yaml
 
-from murfulu.behnevis import ezafe, verbs
+from murfulu.behnevis import ezafe, glottal, verbs
 
 RULES = Path(__file__).resolve().parents[3] / "rules" / "behnevis_writing.yaml"
 
@@ -36,7 +36,6 @@ _PUNCTUATION = str.maketrans({"،": ",", "؛": ";", "؟": "?", "٪": "%"})
 _FULL_STOP = (".", "!", "?", "؟")
 #: The kasra written for the ezafe, and the hamza over a final ه (خانهٔ).
 _EZAFE_MARKS = ("\u0650", "\u0654", "\u06c0")
-_GLOTTAL = ("ع", "ء", "ئ", "ؤ", "أ", "إ")
 _ZWNJ = "\u200c"
 #: Rule 17 after a vowel: the ezafe is spoken with the glide y (rule 2), and
 #: Persian writes it (خانهٔ, خانه‌ی, سبوی): *Xāneyé*, *Sabuyé*. Rule 17's own
@@ -236,6 +235,7 @@ def _word_rules(
     """Rules 3, 12, 13, 17 and 18: what one word's own form shows."""
     piece = pieces[i]
     latin = piece.latin or ""
+    _glottal(piece)
     base = plain(latin)
     followed = i + 1 < len(pieces) and pieces[i + 1].latin and not piece.after
     bare = base[:-1] if base.endswith("e") and base not in rules.prepositions else base
@@ -299,10 +299,41 @@ def _word_rules(
         piece.written += "yé" if vowel else "é"
         _note(piece, "17", "ezafe_unmarked", True)
     spelling = piece.spelling or ""
-    if any(letter in spelling[1:] for letter in _GLOTTAL) and "ˈ" not in latin:
-        _note(piece, "3", "glottal", False)  # rule 3: karbon's to write
     if spelling == "ای" and base == "ey" and followed:
         _note(piece, "12", "vocative", False)
+
+
+#: Rule 3's open places (:class:`.glottal.Place`) → the note's label.
+_GLOTTAL_OPEN = {
+    "after_consonant": "glottal_after_consonant",
+    "between_consonants": "glottal_between_consonants",
+    "part_start": "glottal_part_start",
+    "glide": "glottal_glide",
+    "seat": "glottal_seat",
+}
+
+
+def _glottal(piece: Piece) -> None:
+    """Rule 3: ع and ء written ˈ where the spelling and reading place it.
+
+    karbon's readings do not write ˈ; :mod:`.glottal` places it from the
+    word as written and the reading's vowels (since 2026-12-04, unconfirmed:
+    DECISIONS). Applied to the reading before any other rule adds to it.
+    """
+    if not piece.latin or not glottal.glottal_after_start(piece.fa):
+        return
+    written, places = glottal.place(piece.fa, piece.written)
+    piece.written = written
+    for place in places:
+        if place.outcome == "written":
+            _note(piece, "3", "glottal", True)
+        elif place.outcome == "dropped":
+            _note(piece, "3", "glottal_dropped", True)
+        elif place.outcome == "glide":
+            _note(piece, "2", "glide_yi", True)
+        elif place.outcome == "open":
+            what = _GLOTTAL_OPEN.get(place.why, "glottal_unclear")
+            _note(piece, "3", what, False)
 
 
 def _indefinite(

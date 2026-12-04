@@ -18,6 +18,10 @@ component, not a fix; the project lead chooses the order:
    spellings, 7 + 9 missing readings) through the path that exists. An issue
    for karbon is drafted (missing loanwords and ع/ء without ˈ), not posted;
    it goes with the next batch on the project lead's word.
+   **2026-12-04:** murfulu writes rule 3's ˈ itself, so the draft no longer
+   asks about ع/ء; it is now a request to add 34 base words (53 of the
+   differing words) to the lexicon for the linguist's review (UPSTREAM B15).
+   The 15 readings the bank holds differently (B16) wait for the linguist.
 2. **A reading prior from fully vowelled text.** The bank's word families
    (built 2026-12-03, sixth) took the rarer-reading errors from 13 to 2 in
    the development half but only from 13 to 10 in the held-out half. The

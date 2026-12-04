@@ -78,6 +78,12 @@ causes:
     kind: c
     question: L65
     de: "Das Beispiel schreibt eine Konjunktion aus der Liste von Regel 23 getrennt (az in Ruy für azinruy)"
+  c_glottal_unwritten:
+    kind: c
+    # Gathered in docs/FOR_THE_LINGUIST.md L67 with rule 3's other open
+    # places, for the one conversation at the end; not a question in the app.
+    question: L67
+    de: "Das Beispiel schreibt kein ˈ für ع oder ء, wo Regel 3 es schreibt (Sadiyā für Saˈdiyā)"
   b_counted_noun:
     kind: b
     question: L59
