@@ -954,3 +954,27 @@ ran). No migration, no `.env` change, no data file. **The rollback is
 | 4 | the public address, logged out | 401 on `/` and on `/texts` |
 
 The site password was not used.
+
+## 32. The vowel marks around ع follow rule 3's ˈ — run 2026-12-04
+
+The change of DECISIONS 2026-12-04 (*evening*): the short-vowel marks no
+longer sit on karbon's stand-in vowel for ع (شعَر), but where the word has
+its vowel (شِعر). On the project lead's word («Ja, auf den Server»), relayed
+the same day. `main` was fast-forwarded from `cf58548` to `27d5d2b` (the fix
+`e372790` and the record of its second review) and pushed; run from the main
+checkout, whose untracked `uv.lock` the dry run found identical on the
+server. The server ran `928b13b`'s code (§31). No migration, no `.env`
+change, no data file. **The rollback is `deploy` from `cf58548`.**
+
+| step | command | what it did |
+|---|---|---|
+| — | on the Mac, before | `make check` on the merged `main`: ruff, mypy, pytest 4,231 passed, 179 skipped; `tools/public_check.py --all` clean. No file under `web/` changed, so the web checks were not run |
+| 0 | the dry run (`rsync -n -c --itemize-changes`, `deploy`'s options) | 9 files differ: this change's 8 and `DEPLOY.md` (§31's record); the rest differ only in time stamp; nothing deleted |
+| 1 | inside the api, before | `vocalise`: *šear* شعَر, *maani* معَنی, *lal* لعل, *taan* طعَن, *Ešq* عِشق, *mosāel* مُسائل. Ghazal 161 (`ganjoor:hafez:2290`) through the api: شعَر, معَنی, لعلِ unmarked, طعَنِ |
+| 2 | `deploy/server.sh deploy` | api rebuilt and recreated, healthy; the web image came from the cache and its container was left running (1 min 8 s) |
+| 3 | `deploy/server.sh check` | all checks passed, corpus v22, `lexicon-20261111`, 43 questions; the site answers 401 logged out |
+| 4 | inside the api, after | شِعر, مَعنی, لَعل, طَعن, عِشق, مُسائِل. Ghazal 161, all 110 words: exactly these four changed, to شِعر, مَعنی, لَعلِ, طَعنِ. Ghazal 3 (`ganjoor:hafez:2132`), 159 words: two changed, دعَا → دُعا and سعَادَتمَند → سَعادَتمَند; the other 157 as before. The first request for ghazal 161 after the restart took 13 s |
+| 5 | both ghazals through an SSH tunnel to the web container, headless Chromium at 375 px | ghazal 161 opens on «کی شعر تر انگیزد خاطر که حزین باشد»: شِعر in verse 1, مَعنی in its second half, لَعلِ in verse 2, طَعنِ in verse 3; none of شعَر, معَنی, طعَنِ on the page. Ghazal 3 shows its usual words (عِشق, عِصمت, لَعلِ, دُعا). Both pages stay 375 px wide. Every request but a GET was blocked, and none was made. Nothing was saved |
+| 6 | the public address, logged out | 401 on `/`, `/texts` and `/api/texts/ganjoor:hafez:2290` |
+
+The site password was not used.
