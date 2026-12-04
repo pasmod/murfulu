@@ -62,7 +62,11 @@ fell back to the old marks because the alignment could not read the ˈ of
 the أ. Still as before: a reading that writes ˈ for a seated hamza (مؤمن
 *moˈmen*) does not line up and leaves the word bare.
 
-**Checks:** 4,231 tests pass (179 skipped), ruff and mypy clean.
+**Checks:** 4,231 tests pass (179 skipped), ruff and mypy clean. A second
+Codex check found the fixes correct (the same ways in the same order, the
+400-way cap included; no wrong mark from reading the seats) and one slow case
+that `main` has too: the alignment itself takes about 3 s on 300 ع letters
+with a 150-letter reading. Not a word anyone writes; left as it is.
 
 ---
 
