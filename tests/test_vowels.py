@@ -102,8 +102,14 @@ class TestTheReviewOf20261121:
         assert vocalise("دره‌ام", "darream") == "دَرّه‌ام"
 
     def test_a_silent_ain_inside_a_word_takes_no_vowel(self) -> None:
-        """*lal*: لَعل or لعَل? The letters cannot say, so neither."""
-        assert vocalise("لعل", "lal") == "لعل"
+        """*lal*: لَعل or لعَل? Rule 3 says: *laˈl*, so the ل's.
+
+        Until 2026-12-04 the letters alone were asked and could not say, so
+        neither took it. Where rule 3 leaves the place open, they still
+        cannot: کنعان's ن and ع take nothing.
+        """
+        assert vocalise("لعل", "lal") == "لَعل"
+        assert vocalise("کنعان", "kanaān") == "کَنعان"
 
     def test_a_consonant_vav_takes_the_mark_of_the_diphthongs_vowel(self) -> None:
         """*vey* and *vay* are two words in the bank, and must not look alike.
@@ -139,3 +145,97 @@ def test_a_search_hit_is_marked_with_its_variants_in_mind() -> None:
     )
     assert hit["spelling_fa_marked"] == "برنا"
     assert hit["spelling_fa"] == "برنا"
+
+
+class TestTheStandInVowelOfAin:
+    """karbon writes ع as a vowel letter, and *a* where it carries none.
+
+    That stand-in put a zabar on the ع and left the real vowel before it
+    bare: شعَر for شِعر, 411 words in Hafez's ghazals (FINDINGS 2026-12-04).
+    The reading now takes rule 3's *ˈ* before it is lined up.
+    """
+
+    @pytest.mark.parametrize(
+        ("spelling", "reading", "marked"),
+        [
+            # Inside the word, the stand-in before a consonant: the vowel
+            # before the ع is marked, the ع takes nothing.
+            ("شعر", "šear", "شِعر"),
+            ("معنی", "maani", "مَعنی"),
+            ("بعد", "baad", "بَعد"),
+            ("نعمت", "neamat", "نِعمَت"),
+            ("شعله", "šoale", "شُعله"),
+            ("معشوق", "maašuq", "مَعشوق"),
+            # The stand-in before a vowel: before a long one, and before a
+            # short one the script leaves out.
+            ("دعا", "doaā", "دُعا"),
+            ("سعادت", "saaādat", "سَعادَت"),
+            # The ع's own vowel, after a long vowel or before a doubled
+            # consonant: it keeps its mark.
+            ("ساعتی", "sāati", "ساعَتی"),
+            ("معلم", "moallem", "مُعَلِّم"),
+            # At the word's end: the last letter never carries a mark, and
+            # the vowel before it is the word's own.
+            ("جمع", "jama", "جَمع"),
+            ("طمع", "tamaa", "طَمَع"),
+            ("منبع", "manba", "مَنبَع"),
+            ("طلوع", "tolu", "طُلوع"),
+            # At a part's end, before a joined ending.
+            ("شمع‌ها", "šamhā", "شَمع‌ها"),
+            # At the word's start rule 3 writes nothing: the ع carries the
+            # vowel itself, as before.
+            ("علم", "Elm", "عِلم"),
+            ("عمر", "Omr", "عُمر"),
+            ("عشق", "Ešq", "عِشق"),
+            ("عالم", "ālam", "عالَم"),
+            # A compound part's start, and after the article ال: rule 3
+            # leaves those open, so the ع carries its vowel as before.
+            ("بی‌عفافی", "biefāfi", "بی‌عِفافی"),
+            ("العفو", "aleafu", "اَلعَفو"),
+            # The tatweel stretches the line and is no letter.
+            ("شـعر", "šear", "شِـعر"),
+            # Rule 3 places ئ too: مسائل's ئ takes its own kasra.
+            ("مسائل", "mosāel", "مُسائِل"),
+            # A hamza on a seat is read as the seat, so the compound's ع
+            # still gets its fix (the review of 2026-12-04).
+            ("تأثیر‌معلوم", "tasirmaalum", "تأثیر‌مَعلوم"),
+        ],
+    )
+    def test_the_vowel_is_where_the_word_says_it(
+        self, spelling: str, reading: str, marked: str
+    ) -> None:
+        assert vocalise(spelling, reading) == marked
+
+    def test_a_reading_with_the_glottal_mark_agrees(self) -> None:
+        """One pronunciation: karbon's *šear* and Behnevis's *šeˈr*."""
+        assert vocalise("شعر", "šeˈr") == "شِعر"
+        assert vocalise("شعر", "šear", ("šeˈr",)) == "شِعر"
+
+    def test_the_reading_screen_marks_it_the_same_way(self) -> None:
+        """The screen's own path; a word its source marked stays as written."""
+        from murfulu.behnevis.vowels import vocalise_written
+
+        assert vocalise_written("شعر", "šear") == "شِعر"
+        assert vocalise_written("شعرِ", "šear") == "شِعرِ"
+        assert vocalise_written("شعَر", "šear") == "شعَر"
+
+    def test_an_own_a_before_one_consonant_is_lost_not_misplaced(self) -> None:
+        """A known omission: *moarbed* is مُعَربِد, but rule 3 reads that *a*.
+
+        After a short vowel, an *a* before a single consonant is taken for the
+        stand-in, so the ع's own zabar goes. A missing mark, not a wrong one
+        (the review of 2026-12-04; FOR_THE_LINGUIST L68).
+        """
+        assert vocalise("معربدوار", "moarbedvār") == "مُعربِدوار"
+
+    def test_a_long_reading_that_does_not_line_up_is_quick(self) -> None:
+        """The placement's walk once took over 20 s on such a reading."""
+        started = time.perf_counter()
+        assert vocalise("خانه " * 40 + "شعر", "xāne" * 40 + "šeax").endswith("شعر")
+        assert vocalise("خانه " * 16 + "عب", "xāne" * 16 + "ax").endswith("عب")
+        assert time.perf_counter() - started < 0.5
+
+    def test_a_phrase_is_lined_up_as_given(self) -> None:
+        """Rule 3 places the ˈ in a word: a long phrase is not placed."""
+        marked = vocalise("کتاب " * 250 + "شعر", "ketāb" * 250 + "šear")
+        assert marked.startswith("کِتاب")

@@ -53,10 +53,8 @@ import re
 import unicodedata
 from dataclasses import dataclass
 
-from murfulu.search.harakat import _UNWRITTEN, LETTERS
+from murfulu.behnevis.glottal_ways import _TABLE, MARK, _ways
 
-#: The mark Behnevis writes for the glottal stop.
-MARK = "ˈ"
 #: The letters rule 3 writes as the glottal stop: ع, ء, and the hamza on its
 #: seats (ئ on ی, أ and إ on ا, ؤ on و).
 GLOTTAL = frozenset("عءئؤأإ")
@@ -65,15 +63,6 @@ GLOTTAL = frozenset("عءئؤأإ")
 _SEATED = frozenset("أإؤ")
 _VOWELS = frozenset("aāeiou")
 _LONG = frozenset("āiu")
-#: What each letter may stand for in a reading.
-_TABLE: dict[str, tuple[str, ...]] = {
-    **LETTERS,
-    "أ": LETTERS["ا"],
-    "إ": LETTERS["ا"],
-    "ؤ": LETTERS["و"],
-    # ء is never the glide here: شیء is *šey* and ˈ, not *še* and *y*.
-    "ء": ("", MARK),
-}
 #: A seat's own Latin that is the short vowel before the hamza on it
 #: (سؤال *so*-ˈ-*āl*, تأثیر *ta*-ˈ-*sir*).
 _SEAT_VOWELS = frozenset("aeou")
@@ -82,8 +71,6 @@ _CARRIED = frozenset(_FATHA + _KASRA + _DAMMA + "ًٌٍ")
 _HARAKAT = re.compile("[ً-ٰٕٓـ]")
 _FOLD = str.maketrans({"ي": "ی", "ك": "ک", "ة": "ه", "ۀ": "ه", "ى": "ی"})
 _JOINERS = ("‌", " ", "-")
-#: At most this many ways of lining a word up with its reading are compared.
-_MAX_WAYS = 400
 
 
 @dataclass(frozen=True)
@@ -146,40 +133,6 @@ def letters(written: str) -> Word:
 def glottal_after_start(written: str) -> bool:
     """Whether the word has a letter of rule 3 after its first."""
     return any(ch in GLOTTAL for ch in letters(written).letters[1:])
-
-
-def _ways(word: str, latin: str) -> list[list[tuple[int, str, str]]]:
-    """Every way of lining the letters up with the reading.
-
-    For each letter: where its Latin starts, its own Latin, and the short
-    vowel the script leaves unwritten after it ('' if none). ع never has a
-    vowel of its own *and* an unwritten one: the engine writes one for it.
-    """
-    found: list[list[tuple[int, str, str]]] = []
-
-    def walk(i: int, j: int, pieces: list[tuple[int, str, str]]) -> None:
-        if len(found) >= _MAX_WAYS:
-            return
-        if i == len(word):
-            if j == len(latin):
-                found.append(list(pieces))
-            return
-        letter = word[i]
-        for spelled in _TABLE[letter]:
-            ways = [spelled]
-            if spelled and spelled[0] not in _VOWELS and spelled != MARK:
-                ways.append(spelled[0] + spelled)  # a doubled letter
-            for way in ways:
-                if not latin.startswith(way, j):
-                    continue
-                k = j + len(way)
-                walk(i + 1, k, [*pieces, (j, way, "")])
-                own_vowel = letter == "ع" and way in _VOWELS
-                if k < len(latin) and latin[k] in _UNWRITTEN and not own_vowel:
-                    walk(i + 1, k + 1, [*pieces, (j, way, latin[k])])
-
-    walk(0, 0, [])
-    return found
 
 
 def _plain(reading: str) -> str:

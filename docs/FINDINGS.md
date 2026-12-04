@@ -5,6 +5,67 @@ Each entry: what we looked at, what we found, what it means for Murfulu.
 
 ---
 
+## 2026-12-04 (evening) — the vowel marks read karbon's stand-in for ع as the ع's own vowel; with rule 3's ˈ first, 395 of 411 words in Hafez move
+
+**What was wrong.** karbon writes ع as a vowel letter: its own vowel, or a
+stand-in *a* where it carries none (*šear* for شعر, *maalum* for معلوم;
+FINDINGS 2026-12-04, rule 3). `vowels.vocalise` lined the reading up as it
+stood, so the stand-in became a zabar on the ع and the real vowel before it
+lost its mark: شعَر, معَشوق, یعَنی, دعَا. The reading screen marks every word
+its source left unmarked this way. In Hafez's 495 ghazals (corpus v22, model
+`behnevis-v22`, the readings of the project lead's private ebook) 411 of the
+2,384 read words with ع showed a short vowel on the ع and none on the letter
+before.
+
+**The fix** (DECISIONS 2026-12-04, evening): `vocalise` first gives the
+reading rule 3's ˈ (`glottal.place`, the placement the written line already
+uses), then lines it up. The stand-in becomes ˈ, which carries no mark
+(*šeˈr*, شِعر); a vowel that is the ع's own stays after it (*sāˈati*,
+ساعَتی). A place rule 3 leaves open is lined up as before.
+
+**Measured over all 62,300 words of the Divan, old code against new:** 652
+words change, 650 of them with ع. The other two are مسائل (*mosāel*), whose
+ئ now takes its kasra (مُسائِل), because rule 3 places the ˈ there too. Of
+the 411 words, 395 lose the stand-in's zabar. The 16 left are places rule 3
+leaves open: a compound part's start or the Arabic article (بی‌عَمَل,
+لاله‌عِذار, اَلعَشق; at a part's start the vowel on ع is often right), and
+واعَظ, whose reading *vāeaz* is itself off. Words with ع carrying at least
+one mark: 2,165 → 2,329. لعل (*lal*, 68 times) was bare, because the letters
+alone could not say whose the *a* is, and is now لَعل.
+
+**Against Ganjoor's own marks**, where the source marks the ع or the letter
+before it (111 of the 650 changed words): 2 agreed before, 63 after. Most of
+the other 48 follow a reading with a wrong vowel (*maneam* for منعم, monʿem;
+*maamā* for معما, moʿammā): the marks show the reading, and now show it where
+the old disagreement left a word bare (بعد read *bed*, 18 times, is now
+بِعد). Those are faults of the reading, not of the marks.
+
+**What it costs: an ع's own *a* before a single consonant loses its mark.**
+Rule 3 reads an *a* after a short vowel and before one consonant as the
+stand-in (*maˈlum*), so مُعَربِد (*moarbed*), پُرشَعَفی and مانِعَش come out
+مُعربِد, پُرشَعفی, مانِعش. Of the 385 places in the Divan where the ع loses a
+mark, Ganjoor marks the ع with a vowel in 9, most of them after a reading
+whose vowel is wrong anyway (*maneam*); two more are Ganjoor's sokun, where
+losing the mark is right. A missing mark, not a wrong one, as the module's
+rule prefers.
+
+**The review (Codex, 2026-12-04) found the placement slow and fragile.**
+`glottal.place` walked every dead end again, so a long reading that does not
+line up ran for over 20 s (``خانه`` × 40 with a bad reading), and 1,250
+letters overflowed Python's recursion. The walk now remembers dead ends
+(`glottal_ways.py`, split from `glottal.py` to stay under 400 lines); on all
+62,300 words its ways and `place`'s results are identical to before, and the
+slow inputs take milliseconds. `vocalise` places only a reading that lines
+up as given, on at most 60 characters (a word, not a phrase), with أ, إ and
+ؤ read as their seats as its own alignment reads them; before that, تأثیر‌معلوم
+fell back to the old marks because the alignment could not read the ˈ of
+the أ. Still as before: a reading that writes ˈ for a seated hamza (مؤمن
+*moˈmen*) does not line up and leaves the word bare.
+
+**Checks:** 4,231 tests pass (179 skipped), ruff and mypy clean.
+
+---
+
 ## 2026-12-04 — murfulu writes ˈ for ع and ء itself (Behnevis rule 3), and the missing base words become a request for the linguist's review
 
 **The task** (HQ, relaying the project lead's ruling of 2026-12-04 that none of

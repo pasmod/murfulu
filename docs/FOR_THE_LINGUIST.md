@@ -48,6 +48,7 @@ questions, row by row:
 | L64 | **new, in the app** | the vocative «ey»: joined or apart |
 | L65 | **new, in the app** | rule 23's fixed conjunctions: always joined? |
 | L66 | **new, in the app** | Arabic quotations inside Persian text |
+| L68 | **new, not blocking** (2026-12-04) | the short-vowel marks around ع follow rule 3's ˈ: شِعر, مَعنی, سَعادَت, not شعَر; built, unconfirmed |
 | L55, question 7 | **answered by version 1** (2026-12-03) | rule 3 of version 1 writes «ˈ» where version 11 had empty quotes |
 | L44 | **answered by version 4, unconfirmed** (2026-12-03) | version 4 writes Barjākārbahr everywhere; Kāridekārbahr no longer occurs. Settled once the 3 → 4 change list is confirmed |
 
@@ -3245,6 +3246,39 @@ counts as changed rather than new and dropped, and the class a rule builds;
 (5) whether the new rule builds from the present stem at all; (6) whether the
 next comparison runs by number or by content again; (7) nothing in the code,
 only the book's wording.
+
+## L68. The short-vowel marks around ع
+
+Gathered 2026-12-04, **not yet a question in the app; built, unconfirmed**.
+The marks on Persian words (L48) come from the reading. karbon writes ع as a
+vowel letter, its own vowel or a stand-in *a* (*šear* for شعر), and until
+2026-12-04 that *a* became a zabar on the ع while the real vowel before it
+went unmarked: شعَر, معَشوق, یعَنی, دعَا — 411 words in Hafez's ghazals. Now
+the reading first takes rule 3's ˈ (L67), and the ع carries a mark only where
+the reading gives it a vowel of its own (FINDINGS 2026-12-04, evening):
+
+- **the stand-in, after a vowel**: no mark on ع, the vowel before it marked:
+  شِعر, مَعنی, بَعد, نِعمَت, دُعا, سَعادَت, مَعشوق;
+- **the ع's own vowel**, after a long vowel or before a doubled consonant:
+  ساعَت, طاعَت, مُعَلِّم;
+- **at a word's end**: the last letter carries nothing, as for every word:
+  جَمع, طَمَع, مَنبَع;
+- **at a word's start** the ع carries its vowel as before: عِلم, عُمر, عِشق.
+
+Where rule 3 leaves the place open (L67's 1–3: after a consonant, at a part's
+start, after ال) the marks stay as they were: بی‌عَمَل, اَلعَشق.
+
+**The questions:** (1) Is the vowel before a silent ع marked on the letter
+before it, as above (مَعنی), the way the dictionaries write it? (2) A
+following ع's own vowel: ساعَت with a zabar on ع, as Dehkhoda writes it? (3)
+After L67 is answered, should an open place lose the mark on ع rather than
+keep it? (4) An ع's own *a* after a short vowel and before one consonant
+(مُعَربِد, پُرشَعَف) is taken for the stand-in and loses its zabar: should
+such words be listed, or is the omission acceptable?
+
+**What changes with each answer**: (1)–(2) and (4) a line in
+`murfulu/behnevis/vowels.py`; (3) follows L67 by itself once its places are
+written.
 
 ## L67. Rule 3's ˈ: the places the rule does not name
 

@@ -8,6 +8,8 @@ they do not. The rule's own examples (version 1, writing rule 3) come first.
 
 from __future__ import annotations
 
+import time
+
 import pytest
 
 from murfulu.behnevis.glottal import letters, place
@@ -107,3 +109,12 @@ def test_the_word_as_written():
     assert word.starts == frozenset({0, 4})
     assert "َ" in word.signs[1]  # the fatha on ع
     assert letters("یٔ").letters == "ئ"
+
+
+def test_a_long_reading_that_does_not_line_up_is_placed_quickly() -> None:
+    """Dead ends are walked once: this took over 20 s before 2026-12-04."""
+    started = time.perf_counter()
+    reading = "aoaoaoaoaoaoaoaoaoaoaoaox"
+    assert place("عو" * 12, reading)[0] == reading
+    assert place("خانه " * 40 + "شعر", "xāne" * 40 + "šeax")[0].endswith("šeax")
+    assert time.perf_counter() - started < 0.5

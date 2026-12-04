@@ -2,6 +2,36 @@
 
 Settled choices, with the reason. Append; do not rewrite history.
 
+## 2026-12-04 (evening) — the vowel marks take rule 3's ˈ before they line up a reading
+
+The project lead approved the fix the same day («Ja, beheben»).
+`vowels.vocalise` runs each reading, and each variant, through
+`glottal.place` before lining it up with the letters, so karbon's stand-in
+vowel for ع is not read as the ع's own (شِعر, not شعَر). Reasons:
+
+- **The fix is murfulu's, not karbon's.** The stand-in is karbon's
+  convention, and UPSTREAM already records rule 3 as solved on murfulu's
+  side; karbon needs no change. The written line and the marks now read ع
+  the same way.
+- **Open places stay as they were.** Where rule 3 does not name the place
+  (after a consonant, at a part's start), the reading is lined up as it
+  stands; the linguist's answer to L67 moves them. A placed reading that does
+  not line up falls back to the reading as given; in Hafez that happens
+  twice, both with ؤ, which the marks cannot line up either way.
+- **ئ and ء follow along.** Rule 3 places ˈ for them too; in Hafez this
+  changes one word, مسائل, to مُسائِل.
+- **An own *a* that rule 3 takes for the stand-in loses its mark**
+  (مُعربِد for مُعَربِد). Accepted: a missing mark only leaves the word as it
+  was, a wrong one misleads; L68 asks the linguist.
+- **Bounded work.** `vocalise` places only a reading that lines up as given,
+  on at most 60 characters, with أ, إ, ؤ read as their seats; the walk in
+  `glottal_ways.py` remembers dead ends. Found by the Codex review; the ways
+  found are the same as before on every word of the Divan.
+
+Ours and unconfirmed: FOR_THE_LINGUIST L68. Built on its own branch from
+`main`, so it can be deployed without the ebook; the live app gets it only
+after the project lead's OK.
+
 ## 2026-12-04 (third) — a red dashed box means one thing in both rows of the reading screen
 
 On the live Golestan preface the project lead saw «منت» boxed red in the word

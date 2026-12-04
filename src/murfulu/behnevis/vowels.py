@@ -33,6 +33,22 @@ the second and third:
      و، ی), or a mark on the last letter: a kasra there is read as the
      ezafe, and the silent ه of *-e* carries nothing.
 
+**ع and its stand-in vowel** (2026-12-04; ours, unconfirmed —
+FOR_THE_LINGUIST L68). karbon writes ع as a vowel letter: its own vowel, or an
+*a* that only stands for the letter (*šear* for شعر, *maalum* for معلوم).
+Lined up as it is, that *a* reads as the ع's own vowel and puts a zabar on
+the ع, while the vowel before it, which is real, goes unmarked: شعَر for
+شِعر — 411 words of Hafez's ghazals. So before the letters are lined up, the
+reading is given the *ˈ* where writing rule 3 places it
+(:func:`murfulu.behnevis.glottal.place`, as the written line does): the
+stand-in becomes *ˈ* (*šeˈr*), which carries no mark, and a vowel that is the
+ع's own stays after it (*sāˈati*, ساعَتی). Where rule 3 leaves the place
+open, the reading is lined up as it stands. An own *a* that rule 3 takes for
+the stand-in loses its mark (*moarbed*, مُعربِد for مُعَربِد): a missing
+mark, as below, not a wrong one. The stand-in is karbon's
+convention, not a fault in its data (UPSTREAM: rule 3 is solved on murfulu's
+side), so it is handled here and karbon needs no change.
+
 **Where it says nothing.** A spelling the letter table does not foresee, or a
 reading that does not line up with the letters, is shown as written. Where
 the letters line up with the reading in more than one way and the ways
@@ -45,6 +61,7 @@ from __future__ import annotations
 import unicodedata
 from functools import lru_cache
 
+from murfulu.behnevis.glottal import place
 from murfulu.behnevis.letters import latin_key
 from murfulu.corpus.wordtypes import _FOLD
 from murfulu.search.harakat import _UNWRITTEN, _VOWELS, LETTERS
@@ -244,6 +261,31 @@ def _agreed(plain: str, reading: str) -> list[frozenset[str]] | None:
     return agreed
 
 
+#: Rule 3 places the *ˈ* in a word or a compound, not in a phrase: past this
+#: many characters the reading is lined up as given.
+_PLACED_MAX = 60
+
+
+def _agreed_placed(plain: str, reading: str) -> list[frozenset[str]] | None:
+    """:func:`_agreed`, with the *ˈ* of rule 3 in the reading first.
+
+    The stand-in vowel karbon writes for ع is then no vowel on the ع. The *ˈ*
+    is placed on the letters as they are lined up here, with أ, إ and ؤ read
+    as their seats (``_FOLD``), so no *ˈ* lands where this alignment cannot
+    read it (تأثیر‌معلوم). A reading that does not line up as given, or a
+    phrase past ``_PLACED_MAX``, is not placed: rule 3 could not place it
+    either, and its walk would only cost time.
+    """
+    given = _agreed(plain, reading)
+    if given is None or len(plain) > _PLACED_MAX:
+        return given
+    placed = place(plain.translate(_FOLD), reading)[0]
+    if placed == reading:
+        return given
+    agreed = _agreed(plain, placed)
+    return given if agreed is None else agreed
+
+
 @lru_cache(maxsize=65_536)
 def vocalise(spelling: str, reading: str, variants: tuple[str, ...] = ()) -> str:
     """The spelling with the short vowels its reading has, or the spelling itself.
@@ -262,11 +304,11 @@ def vocalise(spelling: str, reading: str, variants: tuple[str, ...] = ()) -> str
         for ch in unicodedata.normalize("NFC", spelling)
         if not unicodedata.combining(ch)
     )
-    agreed = _agreed(plain, reading)
+    agreed = _agreed_placed(plain, reading)
     for variant in variants:
         if agreed is None:
             break
-        other = _agreed(plain, variant)
+        other = _agreed_placed(plain, variant)
         agreed = (
             None
             if other is None
