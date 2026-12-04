@@ -225,6 +225,89 @@ const AUTO: Text = {
   ],
 };
 
+/**
+ * A line of prose with the written line under it (2026-12-04): منت read
+ * unsure with no rule left open, را read unsure and joined into خدای, و sure.
+ * The written line boxes a form where the word row boxes any word it holds.
+ */
+const DOUBT: Text = {
+  ...TEXT,
+  document_id: "fixture:d:1",
+  behnevis: { sure: 0.9, mid: 0.7 },
+  units: [
+    {
+      index: 0,
+      number: 1,
+      kind: "prose",
+      lines: [
+        {
+          position: "prose",
+          words: [
+            {
+              fa: "منت",
+              s: "منت",
+              auto: {
+                latin: "Manat",
+                confidence: 0.4,
+                level: "unsure",
+                source: "letters",
+                candidates: [["Manat", 0.4]],
+                written: "Manat",
+                rules: [],
+              },
+            },
+            {
+              fa: "خدای",
+              s: "خدای",
+              auto: {
+                latin: "xodāi",
+                confidence: 0.95,
+                level: "sure",
+                source: "choice",
+                candidates: [["xodāi", 0.95]],
+                written: "xodāirā",
+                rules: [{ rule: "10", what: "ra", done: true, fa: "«را» به واژهٔ پیش از آن پیوست" }],
+              },
+            },
+            {
+              fa: "را",
+              s: "را",
+              auto: {
+                latin: "rā",
+                confidence: 0.5,
+                level: "unsure",
+                source: "function",
+                candidates: [["rā", 0.5]],
+                written: "",
+                rules: [],
+              },
+            },
+            {
+              fa: "و",
+              s: "و",
+              auto: {
+                latin: "va",
+                confidence: 0.95,
+                level: "sure",
+                source: "function",
+                candidates: [["va", 0.95]],
+                written: "va",
+                rules: [],
+              },
+            },
+          ],
+          written: "Manat xodāirā va",
+          written_parts: [
+            { word: 0, words: [0], text: "Manat", after: "", latin: true, open: [] },
+            { word: 1, words: [1, 2], text: "xodāirā", after: "", latin: true, open: [] },
+            { word: 3, words: [3], text: "va", after: "", latin: true, open: [] },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
 /** Readings saved for this text before the visit, newest first. */
 let saved: Marked[] = [];
 
@@ -331,6 +414,7 @@ function answer(url: string): unknown {
   }
   if (url.includes("fixture%3Ab%3A1") || url.includes("fixture:b:1")) return AUTO;
   if (url.includes("fixture%3Ac%3A1") || url.includes("fixture:c:1")) return VOWELS;
+  if (url.includes("fixture%3Ad%3A1") || url.includes("fixture:d:1")) return DOUBT;
   if (url.includes("/texts/")) return TEXT;
   return FOUND;
 }
@@ -528,9 +612,14 @@ describe("the reading screen", () => {
     const seen = written.cloneNode(true) as HTMLElement;
     seen.querySelectorAll(".visually-hidden").forEach((hidden) => hidden.remove());
     expect(seen.textContent).toBe("Delé raftand.");
+    // رفتند is read unsure and has a rule left open: boxed, both reasons named.
     const open = within(written).getByText("raftand").closest("[data-open]");
-    expect(open).toHaveAttribute("title", "پسوند است یا واژه‌ای جدا؟");
-    expect(within(written).getByText("Delé").closest("[data-open]")).toBeNull();
+    expect(open).toHaveAttribute("data-unsure");
+    expect(open).toHaveAttribute("title", "خوانش نامطمئن؛ دستوری باز: پسوند است یا واژه‌ای جدا؟");
+    expect(open).toHaveTextContent("(خوانش نامطمئن؛ دستوری باز: پسوند است یا واژه‌ای جدا؟)");
+    const sure = within(written).getByText("Delé").parentElement!;
+    expect(sure).not.toHaveAttribute("data-open");
+    expect(sure).not.toHaveAttribute("data-unsure");
     // The word's panel lists the rules, the open one first and in words.
     await userEvent.click(within(text).getByRole("button", { name: /^رفتند: raftand/ }));
     const rules = await screen.findByRole("list", { name: "دستورهای نوشتن در این واژه" });
@@ -538,6 +627,56 @@ describe("the reading screen", () => {
     expect(item).toHaveAttribute("data-open");
     expect(item).toHaveTextContent("باز");
     expect(item).toHaveTextContent("پسوند است یا واژه‌ای جدا؟");
+  });
+
+  it("boxes a form in the written line wherever the word row boxes a word it holds", async () => {
+    renderApp("/texts?text=fixture%3Ad%3A1");
+    const text = await screen.findByRole("region", { name: "نویسنده · کتاب · باب نخست · حکایت یکم" });
+    // The word row: منت and را unsure, خدای and و sure.
+    expect(within(text).getByRole("button", { name: /^منت: Manat، نامطمئن/ })).toHaveAttribute(
+      "data-level",
+      "unsure",
+    );
+    const written = within(text).getByText(/به‌نویسیِ این سطر/).closest("p")!;
+    const part = (form: string) => within(written).getByText(form).parentElement!;
+    // Read unsure, no rule open: the same dashed box as above, named as such.
+    expect(part("Manat")).toHaveAttribute("data-unsure");
+    expect(part("Manat")).not.toHaveAttribute("data-open");
+    expect(part("Manat")).toHaveAttribute("title", "خوانش نامطمئن");
+    expect(part("Manat")).toHaveTextContent("(خوانش نامطمئن)");
+    // را is joined into خدای: the form holding it carries its doubt.
+    expect(part("xodāirā")).toHaveAttribute("data-unsure");
+    // A sure word with no rule open stays plain: no sure or mid marks here.
+    expect(part("va")).not.toHaveAttribute("data-unsure");
+    expect(part("va")).not.toHaveAttribute("title");
+    expect(written.querySelector("[data-level]")).toBeNull();
+  });
+
+  it("drops the unsure box from the written line once a reader saved a reading", async () => {
+    saved = [
+      {
+        ...MARKED,
+        id: 19,
+        target_id: "رفتند:raftand",
+        spelling_fa: "رفتند",
+        latin: "raftand",
+        written: "رفتند",
+        document_id: "fixture:b:1",
+        unit: 0,
+        line: 0,
+        word: 1,
+        in_bank: false,
+      },
+    ];
+    renderApp("/texts?text=fixture%3Ab%3A1");
+    const text = await screen.findByRole("region", { name: "نویسنده · کتاب · باب نخست · حکایت یکم" });
+    expect(await within(text).findByRole("button", { name: /^رفتند: raftand، ثبت‌شده/ })).toBeInTheDocument();
+    const written = within(text).getByText(/به‌نویسیِ این سطر/).closest("p")!;
+    const part = within(written).getByText("raftand").parentElement!;
+    // Saved, so no longer unsure above; the rule left open still boxes it.
+    expect(part).not.toHaveAttribute("data-unsure");
+    expect(part).toHaveAttribute("data-open");
+    expect(part).toHaveAttribute("title", "دستوری باز: پسوند است یا واژه‌ای جدا؟");
   });
 
   it("collects a typed reading as a proposal for karbon, and changes nothing", async () => {

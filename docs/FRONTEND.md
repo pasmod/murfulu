@@ -503,6 +503,18 @@ reading stands under its word with a check mark on an accent wash
 (`data-level="mine"`), asked for again on every visit (DECISIONS 2026-11-14,
 *a pick is plain to see*). `levels.ts` names the levels.
 
+**Under each line, the line as Behnevis writes it** (since 2026-12-03, live
+since 2026-12-04): left to right, words joined, capitals, *é*, each Latin
+form set apart (`UnitView.tsx`, `WrittenLine`). **A red dashed box means one
+thing in both rows: look here.** A form in the written line carries it where
+any word it holds is boxed in the word row (read unsure, no reading saved),
+or where a writing rule is left open on it; its title and a screen reader
+name each reason («خوانش نامطمئن»، «دستوری باز: …»). Only the red is shared:
+the written line has no green line or amber dots. The API names every word a
+written form holds (`words` on each part), so a word joined into another, as
+را into خدای in *xodāirā*, brings its doubt along (DECISIONS 2026-12-04,
+*third*).
+
 **A reading the word's own harakat rule out is paler** (since 2026-11-14, the
 project lead's choice): under «تُرکِ», *Tarak* and *Tark* in `--ink-faint`,
 *tork* as before. The API names them (`against` on the word); the legend

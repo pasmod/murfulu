@@ -115,6 +115,12 @@ export interface WritingNote {
 export interface WrittenPart {
   /** The index of its word in the line's `words`. */
   word: number;
+  /**
+   * Every word it holds, its own and those joined into it (2026-12-04): so
+   * it can be marked where any of them is read unsure. Absent from an older
+   * API, where only `word` is known.
+   */
+  words?: number[];
   text: string;
   /** Punctuation after it, in Latin. */
   after: string;

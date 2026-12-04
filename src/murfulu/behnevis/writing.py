@@ -77,6 +77,9 @@ class Piece:
     #: The spelling the bank is keyed by; None for what is not a counted word.
     spelling: str | None = None
     notes: list[Note] = field(default_factory=list)
+    #: The pieces joined into this one, so the screen knows every word a
+    #: written form holds (2026-12-04).
+    joined: list[Piece] = field(default_factory=list, compare=False, repr=False)
 
     @property
     def open(self) -> list[Note]:
@@ -174,7 +177,8 @@ def _note(piece: Piece, rule: str, what: str, done: bool) -> None:
 def _into(piece: Piece, into: Piece) -> None:
     """``piece`` is now written as part of ``into``, and its notes go there."""
     into.notes[:0] = piece.notes
-    piece.written, piece.after, piece.notes = "", "", []
+    into.joined.extend([piece, *piece.joined])
+    piece.written, piece.after, piece.notes, piece.joined = "", "", [], []
 
 
 def write(
@@ -554,19 +558,24 @@ def parts(pieces: Sequence[Piece], rules: Rules | None = None) -> list[dict[str,
     """The written line piece by piece, for the reading screen to draw.
 
     One entry for each piece that stands in the line (a piece joined into a
-    neighbour has none): the index of its word in the line (``word``), how it
-    is written (``text``), the punctuation after it (``after``), whether it is
-    a Latin form (``latin``: false for punctuation, a number, or a word
-    without a reading) and the Persian labels of the notes left open on it
-    (``open``), so the screen can mark them as it marks an unsure reading.
+    neighbour has none): the index of its word in the line (``word``), the
+    indices of every word it holds, its own and those joined into it
+    (``words``), how it is written (``text``), the punctuation after it
+    (``after``), whether it is a Latin form (``latin``: false for
+    punctuation, a number, or a word without a reading) and the Persian
+    labels of the notes left open on it (``open``), so the screen can mark
+    it as it marks an unsure reading — where a note is open, or where one of
+    its words is read unsure (2026-12-04).
     """
     labels = (rules or load()).notes
+    index = {id(piece): i for i, piece in enumerate(pieces)}
     out: list[dict[str, Any]] = []
     for i, piece in enumerate(pieces):
         if piece.written:
             out.append(
                 {
                     "word": i,
+                    "words": sorted([i, *(index[id(one)] for one in piece.joined)]),
                     "text": piece.written,
                     "after": piece.after,
                     "latin": bool(piece.latin),

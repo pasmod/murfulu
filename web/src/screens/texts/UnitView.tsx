@@ -10,8 +10,9 @@
  *
  * Under a line the program has read, the line stands once more as the
  * book's writing rules write its readings — words joined, capitals, é — left
- * to right, each Latin form set apart (2026-12-03). A word where a rule is
- * left for a person to decide has the dashed box of an unsure reading there.
+ * to right, each Latin form set apart (2026-12-03). A form has the dashed box
+ * of an unsure reading where the word above has it, or where a rule is left
+ * for a person to decide: red means "look here" in both rows (2026-12-04).
  */
 
 import { Fragment } from "react";
@@ -108,7 +109,15 @@ export function UnitView({
                 ))}
               </div>
               {line.written_parts && line.written_parts.length > 0 ? (
-                <WrittenLine parts={line.written_parts} />
+                <WrittenLine
+                  parts={line.written_parts}
+                  unsure={(wordIndex) =>
+                    shownUnsure(
+                      (line.words ?? [])[wordIndex],
+                      saved?.get(`${unit.index}:${lineIndex}:${wordIndex}`),
+                    )
+                  }
+                />
               ) : null}
             </div>
           ))}
@@ -124,15 +133,35 @@ const OPENING = new Set(["«", "(", "[", "“", "‹"]);
 /** Marks that close one: no space before them. */
 const CLOSING = new Set(["»", ")", "]", "”", "›"]);
 
+/** What the written line says of a form whose reading is unsure. */
+const UNSURE_READING = "خوانش نامطمئن";
+
+/**
+ * Whether the word row shows this word with the dashed box of an unsure
+ * reading: the program read it unsure and no reader has saved a reading for
+ * it (a saved one stands in its place, marked as done).
+ */
+function shownUnsure(word: TextWord | undefined, mine: Saved | undefined): boolean {
+  return !mine && word?.auto?.level === "unsure";
+}
+
 /**
  * The line as the writing rules write the program's readings: a
  * left-to-right line, each Latin form in its own isolated span, so a
- * neighbour's direction cannot reorder it. A part where a rule is left open
- * carries the dashed box of an unsure reading and says which rule in its
- * title and to a screen reader; the word's panel lists the rules in full.
- * It follows the program's readings, not a reading a reader saved.
+ * neighbour's direction cannot reorder it. A part carries the dashed box of
+ * an unsure reading where the word row shows one on any word it holds, or
+ * where a rule is left open on it (2026-12-04: before, only the open rule,
+ * and the two rows' reds read as contradicting each other). Its title and a
+ * screen reader name each reason; the word's panel lists the rules in full.
+ * Only the red is shared: the line keeps no sure or mid marks.
  */
-function WrittenLine({ parts }: { parts: WrittenPart[] }) {
+function WrittenLine({
+  parts,
+  unsure,
+}: {
+  parts: WrittenPart[];
+  unsure: (wordIndex: number) => boolean;
+}) {
   return (
     <p className={styles.written} dir="ltr">
       <span className="visually-hidden">به‌نویسیِ این سطر: </span>
@@ -141,17 +170,23 @@ function WrittenLine({ parts }: { parts: WrittenPart[] }) {
         const space =
           previous !== undefined && !OPENING.has(previous.text) && !CLOSING.has(part.text);
         const open = part.open.length > 0;
+        const doubtful = part.latin && (part.words ?? [part.word]).some(unsure);
+        const reasons = [
+          ...(doubtful ? [UNSURE_READING] : []),
+          ...(open ? [`دستوری باز: ${part.open.join("؛ ")}`] : []),
+        ];
         return (
           <Fragment key={index}>
             {space ? " " : null}
             <span
               className={styles.writtenPart}
               data-open={open || undefined}
-              title={open ? part.open.join("؛ ") : undefined}
+              data-unsure={doubtful || undefined}
+              title={reasons.length > 0 ? reasons.join("؛ ") : undefined}
             >
               {part.latin ? <Latin>{part.text}</Latin> : <bdi>{part.text}</bdi>}
-              {open ? (
-                <span className="visually-hidden"> (دستوری باز: {part.open.join("؛ ")})</span>
+              {reasons.length > 0 ? (
+                <span className="visually-hidden"> ({reasons.join("؛ ")})</span>
               ) : null}
             </span>
             {part.after}

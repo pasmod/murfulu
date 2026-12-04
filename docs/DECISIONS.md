@@ -2,6 +2,26 @@
 
 Settled choices, with the reason. Append; do not rewrite history.
 
+## 2026-12-04 (third) — a red dashed box means one thing in both rows of the reading screen
+
+On the live Golestan preface the project lead saw «منت» boxed red in the word
+row (read unsure) and plain in the written line under it, where only words
+with an open writing rule were red, and asked twice why: the two reds read as
+contradicting each other. Ruled the same day («بله، درست کن»):
+
+- **The written line boxes a form wherever the word row boxes a word it
+  holds**, as well as where a writing rule is left open on it. Reason: red
+  then says "look here" everywhere, and a reader (and the linguist) never
+  has to learn two meanings for one mark. A reading a reader saved takes the
+  word's box away above, so it does here too.
+- **The box names its reasons**: «خوانش نامطمئن», «دستوری باز: …», or both.
+- **Only the red is shared.** The written line keeps no green line or amber
+  dots: it shows how the words are written, and the levels stay with the
+  readings above it.
+- **Each written form names all its words** (`words` in the API), so a word
+  joined into another brings its doubt along. Before, a part named only its
+  own word, and a joined را or می was invisible to the mark.
+
 ## 2026-12-04 (second) — the Behnevis work goes live before the linguist's answers, and the karbon request is posted
 
 The project lead approved four actions in HQ the same day: push `main` with

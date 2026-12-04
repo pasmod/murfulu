@@ -179,8 +179,10 @@
   padding: 0 1px;
 }
 
-/* A rule left for a person to decide: the dashed box of an unsure reading. */
-.writtenPart[data-open] {
+/* A rule left for a person to decide, or a word read unsure in the row
+   above: the dashed box of an unsure reading, the same red in both rows. */
+.writtenPart[data-open],
+.writtenPart[data-unsure] {
   color: var(--level-unsure);
   border: 1px dashed var(--level-unsure);
   border-radius: var(--radius-sm);

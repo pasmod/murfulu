@@ -172,11 +172,29 @@ def test_a_reading_screen_line_is_written():
     assert words[0]["auto"]["rules"] == [
         {"rule": "10", "what": "ra", "done": True, "fa": "«را» به واژهٔ پیش از آن پیوست"}
     ]
-    # Piece by piece for the screen: را is joined into کتاب and stands apart nowhere.
+    # Piece by piece for the screen: را is joined into کتاب and stands apart
+    # nowhere, and the part says it holds both words.
+    shared = {"after": "", "latin": True, "open": []}
     assert line["written_parts"] == [
-        {"word": 0, "text": "Ketābrā", "after": "", "latin": True, "open": []},
-        {"word": 2, "text": "didam", "after": "", "latin": True, "open": []},
+        {"word": 0, "words": [0, 1], "text": "Ketābrā", **shared},
+        {"word": 2, "words": [2], "text": "didam", **shared},
     ]
+
+
+def test_a_written_part_names_the_words_joined_into_it_from_either_side():
+    # «به» joins the pronoun after it (rule 11), «را» the word before it (rule 10):
+    # one written form, three words of the line.
+    words = [
+        _word("به", "be"),
+        _word("من", "man"),
+        _word("را", "rā"),
+        _word("گفت", "goft"),
+    ]
+    line: dict[str, Any] = {"words": words}
+    latin_of = {id(w): w["auto"]["latin"] for w in words}
+    annotate_line(line, latin_of, verse=False, start=False, known=lambda s: False)
+    held = [part["words"] for part in line["written_parts"]]
+    assert held == [[0, 1, 2], [3]]
 
 
 def test_the_written_parts_carry_punctuation_and_the_open_notes():
@@ -197,6 +215,7 @@ def test_the_written_parts_carry_punctuation_and_the_open_notes():
     assert (closing["text"], closing["after"]) == ("»", ",")
     assert unread == {
         "word": 3,
+        "words": [3],
         "text": "سینۀ",
         "after": "",
         "latin": False,
