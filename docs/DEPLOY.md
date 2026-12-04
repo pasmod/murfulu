@@ -889,3 +889,46 @@ table, the compound table, the word bank and the search results, which take
 their marks from the same function (step 4), and the questions screen
 itself. The reading screen's first answer for that long text after the
 restart took 9.6 s.
+
+## 30. The linguist's Behnevis version 1, the written line on the reading screen, and questions L58–L66 — run 2026-12-04
+
+The Behnevis work of 2026-12-03/04 (DECISIONS 2026-12-03 *third* to
+2026-12-04): the writing rules of the linguist's version 1, the readings,
+the unmarked ezafe in prose, rule 3's ˈ, the written line under each line of
+the reading screen, and the nine Behnevis questions in the app. On the
+project lead's word (2026-12-04, four actions: push, deploy, load L58–L66,
+post the karbon request, UPSTREAM B15). `main` was fast-forwarded from
+`fc205fa` to `b41b666` and pushed; run from the worktree of `b41b666` with
+the host files, `.denylist` and the main checkout's untracked `uv.lock`
+copied beside it. No migration, no `.env` change, no data file: the new code
+reads `rules/` (in the image) and the bank's word classes from the lexicon
+already served. **The rollback is `deploy` from `d29b57a`**; the questions
+are in the backup of step 1 (restoring it also drops any answer given
+since, so withdrawing L58–L66 through `rules/questions_fa.yaml` is the
+gentler way).
+
+**The server ran `d29b57a` (§29), not `fca9862`.** The dry run listed 13
+files besides this change's 92 (README, eight docs, four corpus and
+semantic tools); each was byte for byte `d29b57a`'s copy, and `main` changed
+all 13 after that deploy, so nothing the site ran was missing from `main`.
+
+| step | command | what it did |
+|---|---|---|
+| 0 | the dry run (`rsync -n -c --itemize-changes`, `deploy`'s options); `md5sum` on the server | 105 files differ: this change's 92 and the 13 above; nothing deleted. `behnevis-v22.json` (`15a6da99…`) and `lexicon-20261111.sqlite` (`f3f1471c…`) are the files the measure below ran with |
+| — | on the Mac, before | `make check`: ruff, mypy, pytest 4,200 passed, 179 skipped; `tools/public_check.py --all` clean; `tools/measure_behnevis_gold.py run`: development half 301/386 (78.0 %), held-out half 284/400 (71.0 %). The web checks: lint (2 warnings) and types clean; Vitest 515 of 516, the one failure a time limit in `build.test.tsx` that fails the same way on `fc205fa` and passes alone (OPEN_QUESTIONS S57) |
+| 1 | `pg_dump` on the server | `data/backups/db-before-behnevis-20261204.dump`, 13 tables, read back with `pg_restore -l` |
+| 2 | inside the api, before (through an SSH tunnel to the web container) | 34 questions: 14 blocking and unanswered, 2 open, 2 answered, 16 withdrawn. The Golestan's preface (`ganjoor:saadi:41293`): 120 units, 199 lines, none with a written line; readings 1,064 sure, 394 mid, 984 unsure |
+| 3 | `deploy/server.sh deploy` | api and web rebuilt and recreated, one restart each, both healthy (1 min 28 s); db, Elasticsearch, Caddy and the tunnel left running |
+| 4 | `deploy/server.sh check` | all checks passed, corpus v22, `lexicon-20261111`; the site answers 401 logged out |
+| 5 | inside the api, after | the preface: 199 of 199 lines carry the written line (*Az Dast o Zabān ke bar āid*); readings 1,088 sure, 401 mid, 953 unsure. The first request after the restart took 15 s |
+| 6 | `deploy/server.sh questions`, then `--apply`, then again | dry run: 9 added (L58–L66, 3 or 4 options each), 16 unchanged, L21 kept (answered), nothing reworded or withdrawn; applied; the second dry run: 25 unchanged, nothing to do. `/questions`: 43, of them 23 blocking and unanswered |
+| 7 | the pages through the same tunnel, headless Chromium at 375 px | the questions screen counts 25 unanswered; each of L58–L66 shows its example table (4 to 10 rows) and the page stays 375 px wide; the preface shows the written line under each of its 199 lines, 375 px wide. Nothing was saved |
+| 8 | the public address, logged out | 401 on `/`, `/questions`, `/api/questions` and `/texts` |
+
+The site password was not used. Not looked at on the server: the desktop
+width, a word's panel with its rule list, and verse (all on the local run of
+2026-12-03). The browser layout tests could not be judged on the Mac: its
+local stack runs an image older than the server's (no `/corpus/centuries`)
+and timed out under the run; 40 tests failed with this change and 55 with
+`fc205fa`'s frontend against the same stack, none of the difference caused
+by this change (S57).

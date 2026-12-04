@@ -777,7 +777,9 @@ list and A19's ع/ء count is drafted for the next batch, not posted.
 
 **Reshaped into a request, 2026-12-04.** The project lead ruled that none of
 these items is a fault in karbon's code and that the linguist gives the final
-approval. The draft (kept outside this repository, not posted) now asks to
+approval. **Posted 2026-12-04** on the project lead's word, as
+kp-multiverse/karbon#9 (the text below the draft's notes, nothing else). The
+draft (kept outside this repository) asks to
 add **34 base words** to the lexicon, flagged for the linguist's review, one
 row per word: the Persian, the linguist's form in the book, what the bank
 holds (nothing), a sentence of the book, and how often. Re-measured after

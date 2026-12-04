@@ -5,6 +5,26 @@ Things we need answered before or during planning. Move each one to
 
 ---
 
+## Opened 2026-12-04 (the Behnevis deploy)
+
+### S57. Two web checks that do not pass on the Mac, neither caused by a change
+
+Found running `make check-all` before the deploy of 2026-12-04 (DEPLOY §30):
+
+1. **One Vitest test runs out of time** in the full run: `build.test.tsx`,
+   «shows a group's first rows and offers the rest, saying how many», 5.7 to
+   6.3 s against the 5 s default. It fails the same way on `fc205fa` and
+   passes alone (44 of 44 in 13 s). A longer limit for that test, or fewer
+   rows in it, would make `check-all` pass again.
+2. **The browser layout tests read the Mac's own stack**, and that stack
+   runs an image older than the server's (no `/corpus/centuries`) and was
+   too slow under the run (30 s timeouts): 40 failed with `b41b666`, 55 with
+   `fc205fa`'s frontend. Rebuilding the Mac's stack from `main` before such a
+   run, or pointing the tests at a throwaway API on the branch's code,
+   would make them say something about the change.
+
+---
+
 ## Opened 2026-12-03 (Behnevis against the linguist's examples)
 
 ### S56. What to build next for Behnevis: karbon's bank, a reading prior, or a parser
@@ -21,6 +41,7 @@ component, not a fix; the project lead chooses the order:
    **2026-12-04:** murfulu writes rule 3's ˈ itself, so the draft no longer
    asks about ع/ء; it is now a request to add 34 base words (53 of the
    differing words) to the lexicon for the linguist's review (UPSTREAM B15).
+   **Posted 2026-12-04** on the project lead's word, as kp-multiverse/karbon#9.
    The 15 readings the bank holds differently (B16) wait for the linguist.
 2. **A reading prior from fully vowelled text.** The bank's word families
    (built 2026-12-03, sixth) took the rarer-reading errors from 13 to 2 in
@@ -64,7 +85,10 @@ version 1 (12), whose writing rules are applied locally. Open:
    carries how Behnevis writes it, and every word its rules, locally. Open:
    the screen does not show them yet (show the written line, and the open
    notes in a word's panel), and deploying waits for the linguist's answers
-   to L58–L66 in the app and the project lead's word.
+   to L58–L66 in the app and the project lead's word. **Shown since
+   2026-12-03 (sixth) and live since 2026-12-04** (DEPLOY §30), before the
+   answers, on the project lead's word (DECISIONS 2026-12-04, second);
+   L58–L66 are in the live app.
 3. **The classical verbal -í** (rule 18 of version 1, word-formation rule
    230; the book writes *barāmadí*). The sample applies the rule's list of
    vague words; a verbal *-í* is not recognised. Follows from 1.

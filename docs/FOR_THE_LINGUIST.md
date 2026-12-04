@@ -3294,7 +3294,7 @@ in `murfulu/behnevis/glottal.py`); 4–6 decide which rule's note a word gets;
 ## L58–L66. The Behnevis rules, one problem at a time
 
 Asked 2026-12-03 (late), **in the app** (`rules/questions_fa.yaml`), not in a
-file. They replace the nine questions that closed the sample file of
+file; loaded into the live app's store on 2026-12-04 (DEPLOY §30). They replace the nine questions that closed the sample file of
 2026-12-03 (L56 and L57 below). Each is one problem found by measuring the
 system against the linguist's own examples and sorting every difference by
 its cause (FINDINGS 2026-12-03, fifth), with real examples from the book and

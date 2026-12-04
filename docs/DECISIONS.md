@@ -2,6 +2,21 @@
 
 Settled choices, with the reason. Append; do not rewrite history.
 
+## 2026-12-04 (second) — the Behnevis work goes live before the linguist's answers, and the karbon request is posted
+
+The project lead approved four actions in HQ the same day: push `main` with
+the Behnevis work, deploy it, load questions L58–L66 into the live store,
+and post the request for 34 base words in karbon's tracker. Done that day
+(DEPLOY §30; the issue is kp-multiverse/karbon#9).
+
+- **Live before the answers**, where S55 had planned to wait for them.
+  Reason: the linguist answers L58–L66 in the app and sees the written line
+  on the reading screen there, so both have to be live first; the messages
+  to the linguist and the karbon maintainer go out afterwards and point at
+  the app and the issue. The project lead sends them, not an agent.
+- **Only the nine questions were loaded**; the dry run showed nothing else
+  to change in the store.
+
 ## 2026-12-04 — murfulu applies Behnevis rule 3 itself, and the missing base words go to the linguist's review as a request
 
 HQ relayed the project lead's ruling (2026-12-04): none of the bank's items
