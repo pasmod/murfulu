@@ -932,3 +932,25 @@ local stack runs an image older than the server's (no `/corpus/centuries`)
 and timed out under the run; 40 tests failed with this change and 55 with
 `fc205fa`'s frontend against the same stack, none of the difference caused
 by this change (S57).
+
+## 31. One red on the reading screen: the written line boxes what the word row boxes — run 2026-12-04
+
+The change of DECISIONS 2026-12-04 (*third*), on the project lead's word
+(«بله، درست کن») the same day: a form in the written line carries the red
+dashed box wherever the word row boxes a word it holds, as well as where a
+writing rule is left open on it, and each written part names all its words
+(`words`). Run from the worktree of `main` at `928b13b`, one commit on
+`9aeaca3` (§30's record, docs only, on `b41b666`, which was what the server
+ran). No migration, no `.env` change, no data file. **The rollback is
+`deploy` from `b41b666`.**
+
+| step | command | what it did |
+|---|---|---|
+| — | on the Mac, before | `make check`: ruff, mypy, pytest 4,201 passed, 179 skipped; `tools/public_check.py --all` clean; the gold measure unchanged (78.0 % and 71.0 %); Vitest 517 of 518, the one failure the time limit of OPEN_QUESTIONS S57 |
+| 0 | the dry run (`rsync -n -c --itemize-changes`, `deploy`'s options) | 13 files differ: this change's 9 and four docs of §30's record, older on the server; nothing deleted |
+| 1 | `deploy/server.sh deploy` | api and web rebuilt and recreated, one restart each, both healthy (1 min 17 s) |
+| 2 | `deploy/server.sh check` | all checks passed, corpus v22, `lexicon-20261111`, 43 questions; the site answers 401 logged out |
+| 3 | the preface (`ganjoor:saadi:41293`) through an SSH tunnel to the web container, headless Chromium at 375 px | in its second line «منّت» is boxed in both rows, the same red (`rgb(163, 51, 42)`, dashed); the written form's title says «خوانش نامطمئن». On the whole text 953 forms of the written line carry the unsure box and 953 words of the word row are unsure; 135 forms have a rule left open; the page stays 375 px wide. Nothing was saved |
+| 4 | the public address, logged out | 401 on `/` and on `/texts` |
+
+The site password was not used.
