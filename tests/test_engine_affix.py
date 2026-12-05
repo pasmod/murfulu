@@ -580,3 +580,34 @@ class TestAPrefixThatMakesAnInfinitive:
         )
         assert built.latin == "farāzāmadan"
         assert not built.latin.endswith("anan")
+
+
+# -- writing rule 5 of his book: be- before a vowel (L25) ---------------------
+
+
+@pytest.mark.parametrize(
+    ("base", "fa", "latin", "written"),
+    [
+        ("afkandan", "افکندن", "beyafkandan", "بیفکندن"),  # his own example
+        ("āvardan", "آوردن", "beyāvardan", "بیاوردن"),
+        ("oftādan", "افتادن", "beyoftādan", "بیفتادن"),
+        ("raftan", "رفتن", "beraftan", "برفتن"),  # a consonant: no glide
+    ],
+)
+def test_be_before_a_vowel_initial_verb_takes_y(
+    base: str, fa: str, latin: str, written: str
+) -> None:
+    pack = PACK
+    built = apply(
+        pack, pack.by_id("V-087"), Word(latin=base, fa=fa, word_class="nabesudkarvaze")
+    )
+    assert (built.latin, built.fa) == (latin, written)
+
+
+def test_be_before_a_noun_and_bi_before_a_verb_take_no_glide() -> None:
+    """Rule 5 is be- on a verb only; Biāvardan shows bi- without one."""
+    pack = PACK
+    noun = apply(
+        pack, pack.by_id("N-004"), Word(latin="Andāze", fa="اندازه", word_class="nam")
+    )
+    assert noun.latin == "beandāze"

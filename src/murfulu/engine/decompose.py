@@ -28,6 +28,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from murfulu.engine import glides
+from murfulu.engine.affix import be_glide_undone
 from murfulu.rules.pack import Rule, RulePack
 
 
@@ -133,14 +134,16 @@ def propose(pack: RulePack, form: str) -> list[Proposal]:
         if rule.kind == "suffix":
             remainders = _suffix_remainders(pack, rule.affix, form)
         elif rule.kind == "prefix":
-            # A prefix goes in front, and the forward engine joins it by
-            # plain concatenation — so no glide fired there and none is
-            # undone here. **Whether one should** is FOR_THE_LINGUIST L25:
-            # *be-* + *Emšipāš* puts two vowels together, which the glide
-            # chapter opens by saying Persian does not do. Unconfirmed either
-            # way; the two directions stay identical until it is settled.
+            # A prefix goes in front by plain concatenation, except be- on a
+            # verb starting with ā, a, u or o, which takes the glide y (rule
+            # 5 of the linguist's Behnevis book; L25 settled 2026-12-05). The
+            # glide is undone here as the forward engine puts it in, so the
+            # two directions stay identical: beyāvardan leaves āvardan.
             head = _strip_prefix(rule.affix, form)
             remainders = [(head, None)] if head else []
+            unglided = be_glide_undone(rule.affix, form)
+            if unglided:
+                remainders.append((unglided, None))
         else:
             continue
         for stripped, glide_id in remainders:

@@ -26,11 +26,16 @@
 #   rows              how many rows carry the group in lexicon-20261111
 #   note              why
 #
-# The switch at the bottom holds the one open ruling that changes what the
-# groups feed (L26 with L18).
+# The switch at the bottom holds the one ruling that changes what the groups
+# feed (L26 with L18), settled by the linguist's book on 2026-12-05.
 
 version: 1.1.0
 measured_against: lexicon-20261111 (karbon 1.3.2)
+
+# The numerals, which his bank files under برنام and کارنام with no group of
+# their own, are listed apart and are also a Šomār (ours, unconfirmed; L47 withdrawn,
+# book rule 18 names the numeral as a kind).
+numerals_file: numerals.yaml
 
 groups:
   - key: نابسودکارواژه
@@ -60,7 +65,7 @@ groups:
     note: >-
       Abstract and verbal nouns. Since 2026-10-24 the linguist files the former
       اسم مصدر here too, so the group grew from about 1,990 to 10,866. Whether
-      a rule that asks for a نام also takes a کارنام is L26 — see the switch.
+      a rule that asks for a نام also takes a کارنام was L26 — see the switch.
 
   - key: برنام
     label_fa: برنام
@@ -104,7 +109,8 @@ groups:
     rows: 1106
     split:
       # His four participle kinds, each by the endings his book gives it
-      # (Behnevis book v1, chapter 1), first match wins. Settled by his answer
+      # (Behnevis book v1, chapter 1) and his rows build it with, first match
+      # wins. Settled by his answer
       # to L17d (2026-12-05): sort by the rule that builds the word, never by
       # the dictionary's label.
       by_ending:
@@ -118,6 +124,11 @@ groups:
         # -ār on the past stem is both kinds in his book: xaridār is a doer,
         # goftār and mordār are done. The ending alone cannot tell which.
         - endings: [ār]
+          word_classes: [karandekarbahr, karidekarbahr]
+        # -āk on the present stem is both kinds in his rules of 2026-12-02:
+        # row 124 builds a doer (Rostāk), row 131 a done (Kāvāk). The book's
+        # chapter 1 does not name it; his rows do, and they build the word.
+        - endings: [āk]
           word_classes: [karandekarbahr, karidekarbahr]
         # Čonidekārbahr: -ān and -ā on the present stem (ravān, dānā); -u
         # (āšu, zāyu) is the same pattern in an older form.
@@ -190,15 +201,16 @@ groups:
       (نام، برنام، کارنام، چون‌واژه) build nothing either.
 
 switches:
-  # L26 with L18: does «نام» in the rule table take a کارنام too? Asked of
-  # the linguist since his corrected rules arrived (2026-11-19), with our
-  # proposal that only the ten rows whose own examples rest on a کارنام take
-  # one; **not** answered here. false is today's behaviour: the 102 rules that
-  # ask for a نام take a نام only (measured 2026-11-19: 3.9 M forms in the
-  # build pool, 51.2 M with the switch on). true widens
-  # every active rule whose input names نام to take a کارنام as well — affix
-  # rules and compounding slots alike, the engine's own built کارنام (دانش) as
-  # much as the lexicon's — and marks the rule pack's version, so nothing built
-  # under one setting is mistaken for the other. tools/measure_karnam_switch.py
-  # counts what each setting builds.
-  karnam_counts_as_nam: false
+  # L26 with L18: does «نام» in the rule table take a کارنام too? Settled by
+  # the linguist's own book (Behnevis book v1, 2026-12-03, chapter 1, «نام و
+  # کارنام»): a نام names either a thing (ناکارنام) or the act itself
+  # (کارنام), so کارنام is a kind of نام, and a rule that asks for a نام takes
+  # both. His tables name کارنام alone only where they want nothing else
+  # (rows 19 and 129 of version 4). On since 2026-12-05; was false.
+  # true widens every active rule whose input names نام to take a کارنام as
+  # well — affix rules and compounding slots alike, the engine's own built
+  # کارنام (دانش) as much as the lexicon's — and marks the rule pack's
+  # version, so nothing built under one setting is mistaken for the other.
+  # Measured 2026-11-19 on the build pool at depth 2: 3.9 M forms off, 51.2 M
+  # on; tools/measure_karnam_switch.py counts what each setting builds.
+  karnam_counts_as_nam: true

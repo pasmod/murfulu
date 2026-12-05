@@ -95,14 +95,30 @@ def test_a_verb_reaches_the_templates_and_a_noun_is_told_why_it_cannot(
     assert "not a verb" in noun["skipped"]["template"]
 
 
-def test_a_word_no_rule_accepts_says_which_class_it_is(client: TestClient) -> None:
+def test_a_word_no_rule_accepts_says_which_class_it_is(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
     """Zero built, and nothing wrong — the screen has to be able to say why.
 
-    پی is filed اسم معنی, which the source grammar makes a **kārnām**, and all
-    six slot rules take a **nām** in front. So it is shut out of every
-    compounding rule in the pack (L18; 1,949 readings are in that position) and
-    the route used to report a bare zero with no reason on it.
+    پی is filed اسم معنی, which the source grammar makes a **kārnām**, and the
+    slot rules take a **nām** in front. With the switch off, as shipped until
+    2026-12-05, it was shut out of every compounding rule (L18), and the route
+    used to report a bare zero with no reason on it. The pack is patched to
+    the narrow reading here, because the switch now ships on (L26).
     """
+    from murfulu.api import compound
+    from murfulu.rules.pack import load, loaded
+
+    rules = Path(__file__).resolve().parents[1] / "rules"
+    for name in ("verb_stems", "nominals", "glides", "stem_rules"):
+        (tmp_path / f"{name}.yaml").write_text(
+            (rules / f"{name}.yaml").read_text(encoding="utf-8"), encoding="utf-8"
+        )
+    (tmp_path / "bank_groups.yaml").write_text(
+        "switches:\n  karnam_counts_as_nam: false\n", encoding="utf-8"
+    )
+    narrow = load(tmp_path)
+    monkeypatch.setattr(compound, "loaded", lambda: narrow)
     body = client.get("/compound", params={"word": "پی", "attested": False}).json()
     reading = _reading(body)
 
@@ -110,6 +126,16 @@ def test_a_word_no_rule_accepts_says_which_class_it_is(client: TestClient) -> No
     assert reading["word_classes"] == ["karnam"]
     assert "nam" in reading["slot_wants"]
     assert "karnam" in reading["skipped"]["slot"]
+    assert loaded() is not narrow  # nothing leaks out of the test
+
+
+def test_with_the_book_a_karnam_takes_the_noun_slots(client: TestClient) -> None:
+    """L26, settled by his book: a کارنام is a نام, so پی fills a noun slot."""
+    body = client.get("/compound", params={"word": "پی", "attested": False}).json()
+    reading = _reading(body)
+
+    assert reading["built"] > 0
+    assert "slot" not in reading["skipped"]
 
 
 def test_the_answer_says_what_it_set_aside(client: TestClient) -> None:

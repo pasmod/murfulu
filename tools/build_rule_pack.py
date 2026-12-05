@@ -344,8 +344,15 @@ def _affix_rows(
         }
         for entry in entries:
             if "same_as" in entry:
+                # Shown by the number his latest document writes the repeat
+                # under, like every other number (fixed 132 is 135 in v4).
+                written = [
+                    r.get("written_as")
+                    for (number, _), r in records.items()
+                    if number == entry["row"]
+                ]
                 repeats.setdefault(f"{table}:{entry['same_as']}", []).append(
-                    entry["row"]
+                    (written[0] if written else None) or entry["row"]
                 )
                 continue
             found = [

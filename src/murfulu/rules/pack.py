@@ -18,6 +18,7 @@ from typing import Any
 
 import yaml
 
+from murfulu.rules import conditions as _conditions
 from murfulu.rules.types import is_word_class
 
 #: Where the authored rule files live. Configuration, never a literal.
@@ -43,10 +44,11 @@ STRENGTHS = {"obligatory", "typical", "occasional", None}
 #: :mod:`murfulu.lexicon.bank`'s.
 BANK_GROUPS_FILE = "bank_groups.yaml"
 
-#: The open ruling L26 (with L18): does «نام» in the rule table take a کارنام
-#: too? Off is today's behaviour. On widens every active rule that names نام
-#: as its input — and every slot rule whose front is a نام — to take a کارنام
-#: as well, and marks the pack's version with :data:`KARNAM_AS_NAM_MARK`.
+#: The ruling L26 (with L18): does «نام» in the rule table take a کارنام too?
+#: Settled by the linguist's book on 2026-12-05 — yes — so it is on. On widens
+#: every active rule that names نام as its input — and every slot rule whose
+#: front is a نام — to take a کارنام as well, and marks the pack's version
+#: with :data:`KARNAM_AS_NAM_MARK`.
 KARNAM_AS_NAM = "karnam_counts_as_nam"
 KARNAM_AS_NAM_MARK = "+karnam-as-nam"
 
@@ -111,6 +113,20 @@ class Rule:
     #: from what :data:`FRONT_CLASS` says for its affix. Empty for every rule
     #: as authored; set only by :func:`widen_nam_to_karnam`.
     front_types: tuple[str, ...] = ()
+    #: What the source says about the base beyond its class, read from the
+    #: conditions table of the pack this rule was loaded with. Bound here so
+    #: two packs in one process each keep their own table (a measurement
+    #: compares an old pack with a new one); see :meth:`stated_condition`.
+    condition: _conditions.Condition | None = None
+    #: True once :func:`load` has looked the condition up, even when the rule
+    #: has none. A rule built by hand falls back to the default table.
+    condition_read: bool = False
+
+    def stated_condition(self) -> _conditions.Condition | None:
+        """The condition on this rule's base, from its own pack's table."""
+        if self.condition_read:
+            return self.condition
+        return _conditions.loaded().get(self.id)
 
     @property
     def family(self) -> str:
@@ -369,6 +385,12 @@ def load(directory: Path | None = None) -> RulePack:
                 pack.glides.append(item)
             else:
                 pack.rules.append(item)
+
+    table = _conditions.load(base)
+    pack.rules = [
+        replace(rule, condition=table.get(rule.id), condition_read=True)
+        for rule in pack.rules
+    ]
 
     tags_path = base / SEMANTIC_TAGS_FILE
     if tags_path.exists():

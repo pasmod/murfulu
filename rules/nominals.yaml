@@ -3749,8 +3749,8 @@ rules:
   active: false
   retired_reason: 'Not word formation: the -i of exclamation (če Goli!, če Soxané zešti!), an enclitic
     on a word in a sentence. Not run, as N-099.'
-  retired_reason_fa: 'واژه‌سازی نیست: ـi شگفتی پی‌واژه‌ای است بر واژه‌ای در جمله (če Goli!). مانند N-099
-    اجرا نمی‌شود.'
+  retired_reason_fa: 'واژه‌سازی نیست: ـi شگفتی پی‌واژه‌ای است بر واژه‌ای در جمله (če Goli!)، و مانند «ی»
+    نکره اجرا نمی‌شود.'
 - id: N-123
   source:
     document: '2026-12-02'
@@ -3783,8 +3783,8 @@ rules:
   active: false
   retired_reason: 'Not word formation: the -i before a relative clause (Ketābi ke…), an enclitic. Not
     run, as N-099.'
-  retired_reason_fa: 'واژه‌سازی نیست: ـi پیوندی پیش از جملهٔ وابسته می‌آید (Ketābi ke…). مانند N-099 اجرا
-    نمی‌شود.'
+  retired_reason_fa: 'واژه‌سازی نیست: ـi پیوندی پیش از جملهٔ وابسته می‌آید (Ketābi ke…)، و مانند «ی» نکره
+    اجرا نمی‌شود.'
 - id: N-124
   source:
     document: '2026-11-19'
@@ -4057,7 +4057,7 @@ rules:
   explanation_fa: از نام با پسوند -hā نام ساخته می‌شود
   active: false
   retired_reason: 'Inflection, not word formation: the plural -hā (Kuhhā, Sanghā). Not run, as N-127.'
-  retired_reason_fa: 'واژه‌سازی نیست: ـhā نشانهٔ جمع است (Kuhhā). مانند N-127 اجرا نمی‌شود.'
+  retired_reason_fa: 'واژه‌سازی نیست: ـhā نشانهٔ جمع است (Kuhhā)، و مانند دیگر نشانه‌های جمع اجرا نمی‌شود.'
 - id: N-133
   source:
     document: '2026-12-02'
@@ -4088,7 +4088,8 @@ rules:
   active: false
   retired_reason: 'Not word formation: the -i of one (Sāli barāmad — a year passed), the same enclitic
     as the indefinite -í of N-099. Not run, as N-099.'
-  retired_reason_fa: 'واژه‌سازی نیست: ـi یکی همان پی‌واژهٔ نکره است (Sāli barāmad). مانند N-099 اجرا نمی‌شود.'
+  retired_reason_fa: 'واژه‌سازی نیست: ـi یکی همان پی‌واژهٔ نکره است (Sāli barāmad)، و مانند «ی» نکره اجرا
+    نمی‌شود.'
 - id: N-134
   source:
     document: '2026-11-19'

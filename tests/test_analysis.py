@@ -139,3 +139,15 @@ def test_a_search_that_ran_out_of_room_is_not_a_refusal(
     found = Result(form="X", searched_partially=["afkandan"])
     found.analyses.append(object())  # type: ignore[arg-type]
     assert found.settled is True
+
+
+def test_the_be_glide_is_taken_back_out(pack: RulePack):
+    """*beyāvardan* is *be-* + *āvardan*; the *y* is the glide of book rule 5.
+
+    The forward engine puts it in (rule 5 of the linguist's Behnevis book, L25
+    settled 2026-12-05), so taking the word apart must take it out again, or
+    the two directions disagree.
+    """
+    for word, base in (("beyāvardan", "āvardan"), ("beyoftādan", "oftādan")):
+        proposed = {(one.rule.affix, one.base) for one in propose(pack, word)}
+        assert ("be-", base) in proposed, word

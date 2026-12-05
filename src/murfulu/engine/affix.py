@@ -16,7 +16,6 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from murfulu.engine.glides import join, join_fa
-from murfulu.rules.conditions import check as check_condition
 from murfulu.rules.pack import Rule, RulePack
 
 #: Word classes written with a capital first letter: a word being used to name
@@ -43,6 +42,47 @@ SUPPORTED = {"suffix", "prefix", "none"}
 #: states the converse: *removing -an from the end of every infinitive leaves
 #: kārbon-e yek*. So a stem plus -an is the infinitive, for every verb.
 INFINITIVE = ("an", "ن")
+
+#: Writing rule 5 of the linguist's Behnevis book (v1, 2026-12-03): «پیشوند
+#: be- با کارواژه‌هایی که با ā, a, u, o آغاز می‌شوند، واج‌میانجی y می‌گیرد» —
+#: beyāvaram, beyoftad, beyafkandan. Only be-, and only on a verb: bi- does
+#: not (Biāvardan), and every other vowel meeting at a prefix keeps the
+#: glottal stop his rule 2 leaves unwritten (bāoftādan). Settles L25.
+BE_GLIDE_STARTS = ("ā", "a", "u", "o")
+_VERB_CLASSES = frozenset({"nabesudkarvaze", "karbon_yek", "karbon_do"})
+
+
+def _prefixed(affix: str, affix_fa: str, word: Word) -> tuple[str, str]:
+    """A prefix in front of a word, Latin and Persian, glide included."""
+    rest = word.latin[0].lower() + word.latin[1:]
+    if (
+        affix == "be"
+        and word.word_class in _VERB_CLASSES
+        and rest.startswith(BE_GLIDE_STARTS)
+    ):
+        # The Persian drops the base's alef behind the glide's ی, and an
+        # alef with madda becomes a plain alef: بیاورم، بیفتد، بیفکندن.
+        fa = word.fa
+        if fa.startswith("آ"):
+            fa = "ا" + fa[1:]
+        elif fa.startswith("ا"):
+            fa = fa[1:]
+        return affix + "y" + rest, affix_fa + "ی" + fa
+    return affix + rest, affix_fa + word.fa
+
+
+def be_glide_undone(affix: str, form: str) -> str | None:
+    """What is left of *form* once a be- and the glide behind it come off.
+
+    The way back from :func:`_prefixed`: *beyāvardan* leaves *āvardan*,
+    *beyoftādan* leaves *oftādan*. None when the form does not have that shape.
+    Whether the remainder is a verb is the caller's question, answered by
+    rebuilding the word.
+    """
+    if affix.rstrip("-") != "be" or not form.lower().startswith("bey"):
+        return None
+    rest = form[3:]
+    return rest if len(rest) > 1 and rest.startswith(BE_GLIDE_STARTS) else None
 
 
 class CannotApplyError(ValueError):
@@ -143,7 +183,7 @@ def can_apply(rule: Rule, word: Word) -> bool:
         and bool(rule.output_types)
     ):
         return False
-    condition, _ = check_condition(rule.id, word.latin)
+    condition = rule.stated_condition()
     return condition is None or not condition.refuses(word.latin)
 
 
@@ -168,7 +208,8 @@ def apply(pack: RulePack, rule: Rule, word: Word) -> DerivedForm:
     # stops the rule running — it is recorded so the result can be weighed —
     # but a stated ending does (the linguist's answer to L3, 2026-12-05; see
     # murfulu/rules/conditions.py).
-    condition, met = check_condition(rule.id, word.latin)
+    condition = rule.stated_condition()
+    met = condition.met_by(word.latin) if condition is not None else None
     if condition is not None and condition.refuses(word.latin):
         raise CannotApplyError(
             f"{rule.id} takes only a base ending in "
@@ -200,8 +241,7 @@ def apply(pack: RulePack, rule: Rule, word: Word) -> DerivedForm:
         #
         # What the result *is* was already written on the first letter by
         # `cased`, so nothing is lost. See FOR_THE_LINGUIST L9.
-        latin = affix + word.latin[0].lower() + word.latin[1:]
-        form_fa = affix_fa + word.fa
+        latin, form_fa = _prefixed(affix, affix_fa, word)
 
         # **A prefix rule can still have to finish a word.** Seven rules —
         # V-070 to V-076 — take kārbon-e yek and say they produce a
@@ -273,8 +313,5 @@ def with_prefix(rule: Rule, word: Word) -> Word:
     affix = _bare(rule.affix or "")
     if not affix:
         raise CannotApplyError(f"{rule.id} has no affix to put in front")
-    return Word(
-        latin=affix + word.latin[0].lower() + word.latin[1:],
-        fa=(rule.affix_fa or "") + word.fa,
-        word_class=word.word_class,
-    )
+    latin, fa = _prefixed(affix, rule.affix_fa or "", word)
+    return Word(latin=latin, fa=fa, word_class=word.word_class)

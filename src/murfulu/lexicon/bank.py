@@ -20,10 +20,13 @@ Three rules, all in :func:`word_classes_of`:
   own endings (book v1, chapter 1), and his answer to L17d says to sort them
   by the rule that builds them, never by the dictionary's label. A word that
   is itself a bare verb stem (listed in ``rules/participle_bare_stems.yaml``)
-  or that ends in none of the endings gets no participle kind.
+  or that ends in none of the endings gets no participle kind;
+- a reading listed in ``rules/numerals.yaml`` is also a numeral (Šomār):
+  his bank files numerals under برنام and has no group of their own (L47,
+  withdrawn 2026-12-05: the list is ours until karbon has the group).
 
-The file also holds the one switch an open ruling decides,
-``karnam_counts_as_nam`` (L26 with L18). The rule pack reads it
+The file also holds the one switch a ruling decides,
+``karnam_counts_as_nam`` (L26 with L18, on since 2026-12-05). The rule pack reads it
 (:func:`murfulu.rules.pack.load`), because it widens what rules accept rather
 than what words are.
 """
@@ -139,6 +142,9 @@ class BankMapping:
     groups: dict[str, BankGroup]
     karnam_counts_as_nam: bool = False
     version: str = ""
+    #: (Persian, Latin) of every reading that is also a numeral (Šomār), from
+    #: ``rules/numerals.yaml``: his bank has no numeral group (L47).
+    numerals: frozenset[tuple[str, str]] = frozenset()
 
     def group(self, key: str) -> BankGroup:
         """One group, or :class:`UnknownBankGroupError` naming it."""
@@ -153,6 +159,9 @@ class BankMapping:
 
 
 _GROUNDINGS = frozenset({"linguist", "source", "ours"})
+
+#: The class rows 205–207 of his rules take, given by ``rules/numerals.yaml``.
+NUMERAL = "somar"
 
 
 def _load_split(path: Path, key: str, raw: dict[str, Any]) -> EndingSplit:
@@ -229,10 +238,18 @@ def load(directory: Path | None = None) -> BankMapping:
             split=split,
         )
     switches = document.get("switches") or {}
+    numerals: frozenset[tuple[str, str]] = frozenset()
+    if document.get("numerals_file"):
+        listed = path.parent / str(document["numerals_file"])
+        found = yaml.safe_load(listed.read_text(encoding="utf-8")) or {}
+        numerals = frozenset(
+            (str(one["fa"]), str(one["latin"])) for one in found.get("numerals") or []
+        )
     return BankMapping(
         groups=groups,
         karnam_counts_as_nam=bool(switches.get(KARNAM_AS_NAM, False)),
         version=str(document.get("version", "")),
+        numerals=numerals,
     )
 
 
@@ -277,6 +294,8 @@ def word_classes_of(
         for name in group.classes_for(reading):
             if name not in classes:
                 classes.append(name)
+    if (reading.spelling_fa, reading.latin) in held.numerals and NUMERAL not in classes:
+        classes.append(NUMERAL)
     if not classes:
         raise UnmappableCategoryError(
             f"{reading.latin}: its groups ({', '.join(reading.bank_groups)}) "

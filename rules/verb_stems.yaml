@@ -1232,7 +1232,7 @@ rules:
     written_as: '123'
     number: '123'
     also_rows:
-    - '132'
+    - '135'
   kind: suffix
   affix: -āk
   affix_source: -āk
@@ -2862,7 +2862,7 @@ rules:
   retired_reason: 'Inflection, not word formation: -gān here is the plural of a participle (Mordegān,
     Raftegān — the dead, the departed). Not run, as N-090 and N-099 are not.'
   retired_reason_fa: 'واژه‌سازی نیست: ـgān در این ردیف نشانهٔ جمع است (Mordegān، Raftegān) و واژهٔ تازه‌ای
-    نمی‌سازد. مانند N-090 و N-099 اجرا نمی‌شود؛ شناسه و آوانگاشت ردیف بر جای مانده است.'
+    نمی‌سازد. مانند کسرهٔ اضافه و «ی» نکره اجرا نمی‌شود؛ شناسه و آوانگاشت ردیف بر جای مانده است.'
 - id: V-093
   source:
     document: '2026-11-19'
@@ -2921,7 +2921,9 @@ rules:
   retired_reason: 'Inflection, not word formation: the habitual -i on an inflected verb (raftami, budandi).
     No word-bank group holds inflected verbs, and the form is the same verb, not a new word.'
   retired_reason_fa: 'واژه‌سازی نیست: ـi گذرانی بر کارواژهٔ صرف‌شده می‌نشیند (raftami، budandi) و همان
-    کارواژه را می‌سازد، نه واژه‌ای تازه. اجرا نمی‌شود؛ شناسه و آوانگاشت ردیف بر جای مانده است.'
+    کارواژه را می‌سازد، نه واژه‌ای تازه. اجرا نمی‌شود؛ شناسه و آوانگاشت ردیف بر جای مانده است. در نسخهٔ
+    ۲ دسامبر این ردیف همراه چهار ردیف دیگرِ ـi بر کارواژهٔ صرف‌شده در ردیف ۱۵۱ یکی شده است، و آن ردیف
+    هم، چنان‌که دستور ۱۸ «بهنویسی فارسی» می‌گوید، واژهٔ تازه‌ای نمی‌سازد.'
 - id: V-095
   source:
     document: '2026-11-19'
@@ -2954,8 +2956,9 @@ rules:
   active: false
   retired_reason: 'Inflection, not word formation: the -i of wish on an inflected verb (didami, nadādandi).
     Not run, as V-094.'
-  retired_reason_fa: 'واژه‌سازی نیست: ـi آرزویی بر کارواژهٔ صرف‌شده می‌نشیند (didami). مانند V-094 اجرا
-    نمی‌شود.'
+  retired_reason_fa: 'واژه‌سازی نیست: ـi آرزویی بر کارواژهٔ صرف‌شده می‌نشیند (didami)، پس اجرا نمی‌شود.
+    در نسخهٔ ۲ دسامبر این ردیف همراه چهار ردیف دیگرِ ـi بر کارواژهٔ صرف‌شده در ردیف ۱۵۱ یکی شده است، و
+    آن ردیف هم، چنان‌که دستور ۱۸ «بهنویسی فارسی» می‌گوید، واژهٔ تازه‌ای نمی‌سازد.'
 - id: V-096
   source:
     document: '2026-11-19'
@@ -2988,8 +2991,9 @@ rules:
   active: false
   retired_reason: 'Inflection, not word formation: the -i of condition on an inflected verb (šodami, dānestami).
     Not run, as V-094.'
-  retired_reason_fa: 'واژه‌سازی نیست: ـi اگری بر کارواژهٔ صرف‌شده می‌نشیند (šodami). مانند V-094 اجرا
-    نمی‌شود.'
+  retired_reason_fa: 'واژه‌سازی نیست: ـi اگری بر کارواژهٔ صرف‌شده می‌نشیند (šodami)، پس اجرا نمی‌شود.
+    در نسخهٔ ۲ دسامبر این ردیف همراه چهار ردیف دیگرِ ـi بر کارواژهٔ صرف‌شده در ردیف ۱۵۱ یکی شده است، و
+    آن ردیف هم، چنان‌که دستور ۱۸ «بهنویسی فارسی» می‌گوید، واژهٔ تازه‌ای نمی‌سازد.'
 - id: V-097
   source:
     document: '2026-11-19'
@@ -3017,10 +3021,11 @@ rules:
   label_fa: کارواژه + -i
   explanation_fa: از کارواژه با پسوند -i کارواژه ساخته می‌شود
   active: false
-  retired_reason: 'Inflection, not word formation: an -i on an inflected verb (Bedidami, beraftami), whose
-    meaning label is asked (L43). Not run, as V-094.'
-  retired_reason_fa: 'واژه‌سازی نیست: ـi بر کارواژهٔ صرف‌شده می‌نشیند (Bedidami). مانند V-094 اجرا نمی‌شود؛
-    برچسب معنای آن پرسیده شده است (L43).'
+  retired_reason: 'Inflection, not word formation: an -i on an inflected verb (Bedidami, beraftami). Not
+    run, as V-094. Version 4 merges it into row 151 (V-099), and L43 is withdrawn.'
+  retired_reason_fa: 'واژه‌سازی نیست: ـi بر کارواژهٔ صرف‌شده می‌نشیند (Bedidami)، پس اجرا نمی‌شود. در
+    نسخهٔ ۲ دسامبر این ردیف همراه چهار ردیف دیگرِ ـi بر کارواژهٔ صرف‌شده در ردیف ۱۵۱ یکی شده است، و آن
+    ردیف هم، چنان‌که دستور ۱۸ «بهنویسی فارسی» می‌گوید، واژهٔ تازه‌ای نمی‌سازد.'
 - id: V-098
   source:
     document: '2026-11-19'
@@ -3051,8 +3056,9 @@ rules:
   active: false
   retired_reason: 'Inflection, not word formation: the -i of dream and supposition on an inflected verb
     (barāmadi, pendāri). Not run, as V-094.'
-  retired_reason_fa: 'واژه‌سازی نیست: ـi رؤیا و گمان بر کارواژهٔ صرف‌شده می‌نشیند (pendāri). مانند V-094
-    اجرا نمی‌شود.'
+  retired_reason_fa: 'واژه‌سازی نیست: ـi رؤیا و گمان بر کارواژهٔ صرف‌شده می‌نشیند (pendāri)، پس اجرا نمی‌شود.
+    در نسخهٔ ۲ دسامبر این ردیف همراه چهار ردیف دیگرِ ـi بر کارواژهٔ صرف‌شده در ردیف ۱۵۱ یکی شده است، و
+    آن ردیف هم، چنان‌که دستور ۱۸ «بهنویسی فارسی» می‌گوید، واژهٔ تازه‌ای نمی‌سازد.'
 - id: V-099
   source:
     document: '2026-12-02'

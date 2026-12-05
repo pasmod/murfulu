@@ -1,0 +1,49 @@
+# The numerals (شمار), for the three rules that build from one.
+#
+# **Why a list here.** Rows 205–207 of the linguist's rules (version 4 of
+# 2026-12-02: -gāne, -om, -tā; dogāne, sevom, dotā) take a Šomār, but his word
+# bank has no group for numerals: it files «دو»، «سه»، «پنج» under برنام and
+# کارنام. Feeding those rows every برنام would build xubom and xubtā from every
+# adjective, so until 2026-12-05 they built nothing. His group would be
+# the right home, and the request for one is in docs/UPSTREAM.md; meanwhile
+# this list says which readings are numerals. **Ours, unconfirmed**
+# (docs/FOR_THE_LINGUIST.md): the cardinals one to twenty, the tens, two
+# hundred and a thousand, as the lexicon spells them. صد, شصت and the hundreds
+# from three to nine are filed وام‌واژه in his bank, and a loanword builds
+# nothing, so they are not listed (a fault for docs/UPSTREAM.md). L47 was
+# withdrawn on 2026-12-05: his book (writing rule 18) names the numeral as a
+# kind of its own, which is what this list makes it.
+#
+# Read by murfulu.lexicon.bank: a reading whose Persian and Latin match an
+# entry here is also a Šomār, beside whatever its groups make it.
+
+measured_against: lexicon-20261111 (karbon 1.3.2)
+numerals:
+  - {fa: یک, latin: yek}
+  - {fa: دو, latin: do}
+  - {fa: سه, latin: se}
+  - {fa: چهار, latin: čahār}
+  - {fa: پنج, latin: panj}
+  - {fa: شش, latin: Šeš}
+  - {fa: هفت, latin: haft}
+  - {fa: هشت, latin: hašt}
+  - {fa: نه, latin: noh}
+  - {fa: ده, latin: dah}
+  - {fa: یازده, latin: yāzdah}
+  - {fa: دوازده, latin: davāzdah}
+  - {fa: سیزده, latin: sizdah}
+  - {fa: چهارده, latin: čahārdah}
+  - {fa: پانزده, latin: pānzdah}
+  - {fa: هفده, latin: hefdah}
+  - {fa: هجده, latin: Hejdah}
+  - {fa: هیجده, latin: hijdah}
+  - {fa: نوزده, latin: nuzdah}
+  - {fa: بیست, latin: bist}
+  - {fa: سی, latin: si}
+  - {fa: چهل, latin: čehel}
+  - {fa: پنجاه, latin: panjāh}
+  - {fa: هفتاد, latin: haftād}
+  - {fa: هشتاد, latin: haštād}
+  - {fa: نود, latin: navad}
+  - {fa: دویست, latin: devist}
+  - {fa: هزار, latin: hezār}

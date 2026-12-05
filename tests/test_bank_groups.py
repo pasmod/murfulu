@@ -218,22 +218,36 @@ def test_the_loader_refuses_an_unknown_class_and_a_repeat(tmp_path: Path) -> Non
 # -- the L26 switch -----------------------------------------------------------
 
 
-def test_the_switch_is_off_as_shipped() -> None:
-    """Today's behaviour until the linguist's corrected rules arrive."""
-    assert karnam_counts_as_nam(RULES) is False
-    assert bank.load(RULES).karnam_counts_as_nam is False
-    assert not loaded().version.endswith(KARNAM_AS_NAM_MARK)
+def _narrow(tmp_path: Path) -> Path:
+    """The rule files with the switch off, as shipped until 2026-12-05."""
+    for name in ("verb_stems", "nominals", "glides", "stem_rules"):
+        (tmp_path / f"{name}.yaml").write_text(
+            (RULES / f"{name}.yaml").read_text(encoding="utf-8"), encoding="utf-8"
+        )
+    (tmp_path / "bank_groups.yaml").write_text(
+        "switches:\n  karnam_counts_as_nam: false\n", encoding="utf-8"
+    )
+    return tmp_path
 
 
-def test_off_a_karnam_cannot_take_a_nam_rule() -> None:
-    pack = load(RULES)
+def test_the_switch_is_on_as_shipped() -> None:
+    """Settled by his book (v1, chapter 1): a کارنام is a kind of نام (L26)."""
+    assert karnam_counts_as_nam(RULES) is True
+    assert bank.load(RULES).karnam_counts_as_nam is True
+    assert loaded().version.endswith(KARNAM_AS_NAM_MARK)
+
+
+def test_off_a_karnam_cannot_take_a_nam_rule(tmp_path: Path) -> None:
+    pack = load(_narrow(tmp_path))
     rule = pack.by_id("N-071")  # -mand, dānešmand
     with pytest.raises(CannotApplyError):
         apply(pack, rule, Word(latin="Dāneš", fa="دانش", word_class="karnam"))  # type: ignore[arg-type]
 
 
-def test_on_every_nam_rule_takes_a_karnam_and_nothing_else_moves() -> None:
-    pack = load(RULES)
+def test_on_every_nam_rule_takes_a_karnam_and_nothing_else_moves(
+    tmp_path: Path,
+) -> None:
+    pack = load(_narrow(tmp_path))
     wide = widen_nam_to_karnam(pack)
     assert wide.version == pack.version + KARNAM_AS_NAM_MARK
     for before, after in zip(pack.rules, wide.rules, strict=True):
@@ -248,9 +262,9 @@ def test_on_every_nam_rule_takes_a_karnam_and_nothing_else_moves() -> None:
     assert widen_nam_to_karnam(wide).version == wide.version
 
 
-def test_on_a_karnam_may_stand_in_front_of_a_noun_slot() -> None:
+def test_on_a_karnam_may_stand_in_front_of_a_noun_slot(tmp_path: Path) -> None:
     """L18: soxanguy — سخن is a کارنام, V-078 wants a نام in front."""
-    pack = load(RULES)
+    pack = load(_narrow(tmp_path))
     rule = pack.by_id("V-078")
     front = Word(latin="Soxan", fa="سخن", word_class="karnam")
     behind = Word(latin="gu", fa="گو", word_class="karbon_do")
@@ -329,3 +343,33 @@ def test_a_loan_verb_is_no_compounding_partner(tmp_path: Path) -> None:
     with Lexicon.open(path, overrides=Overrides()) as lexicon:
         partners = partners_from(lexicon)
     assert [verb.past_stem.latin for verb in partners.verbs] == ["raft"]
+
+
+# -- the numerals (L47) ------------------------------------------------------
+
+
+def test_a_listed_numeral_is_also_a_somar() -> None:
+    """His bank files «دو» under برنام and کارنام; the list adds Šomār."""
+    mapping = bank.load(RULES)
+    two = Reading(
+        spelling_fa="دو",
+        spelling_normalized="دو",
+        latin="do",
+        lexicon_categories=(None,),
+        bank_groups=("برنام", "کارنام"),
+    )
+    assert bank.word_classes_of(two, mapping) == ("barnam", "karnam", "somar")
+
+
+def test_only_the_listed_reading_is_a_numeral() -> None:
+    """نه the numeral is *noh*; نه the word «no» (*na*) is not one."""
+    mapping = bank.load(RULES)
+    no = Reading(
+        spelling_fa="نه",
+        spelling_normalized="نه",
+        latin="na",
+        lexicon_categories=(None,),
+        bank_groups=("چون‌واژه",),
+    )
+    assert "somar" not in bank.word_classes_of(no, mapping)
+    assert ("نه", "noh") in mapping.numerals

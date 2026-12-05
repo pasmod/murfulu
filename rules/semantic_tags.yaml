@@ -95,7 +95,8 @@ tags:
   gloss_template_fa: null
   needs_expert_check: true
   note: The 2026-11-19 document writes «-i (āri)» at row 151. The 18 November draft had «-i
-    (Vābastāri)»; the label looks cut by a find-and-replace that removed «Vābast». Asked (L43).
+    (Vābastāri)»; the label looks cut by a find-and-replace that removed «Vābast». Version 4
+    (2026-12-02) drops the row, so L43 was withdrawn on 2026-12-05.
   used_by:
   - suffixes:151
 - tag: askaregi
@@ -357,7 +358,9 @@ tags:
   gloss_template_fa: null
   needs_expert_check: true
   note: The 2026-11-19 document writes «-é (egi)» at row 179, the ezāfe that was «Vābastegi».
-    The label looks cut by the same find-and-replace. Asked (L43).
+    The label looks cut by the same find-and-replace. Version 4 keeps it at row 178; it is the
+    é of book writing rule 17 and builds nothing (N-090 inactive), so the label changes no
+    word and is shown as written. L43 withdrawn on 2026-12-05.
   used_by:
   - suffixes:179
 - tag: goman

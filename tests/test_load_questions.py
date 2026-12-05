@@ -143,19 +143,17 @@ def test_a_dry_run_writes_nothing(session: Session, data: dict) -> None:
     session.rollback()
     assert store.by_reference(session, "L5").state == "open"
     with pytest.raises(store.UnknownQuestionError):
-        store.by_reference(session, "L26")
+        store.by_reference(session, "L28")
 
 
 def test_apply_adds_rewords_and_withdraws(session: Session, data: dict) -> None:
     plan = tool.load(session, data)
     session.commit()
 
-    # Deferred until the corrected rules arrived on 2026-11-19; asked now.
-    asked = store.by_reference(session, "L26")
+    asked = store.by_reference(session, "L28")
     assert asked.state == "blocked" and asked.blocks_work
-    assert asked.context["covers"] == ["L18", "L26", "L35"]
     assert "deferred_because" not in asked.context
-    assert [c["id"] for c in store.choices_of(asked)][0] == "nam_or_karnam"
+    assert [c["id"] for c in store.choices_of(asked)][0] == "new_row"
 
     reworded = store.by_reference(session, "L2")
     assert reworded.state == "blocked"
@@ -169,7 +167,7 @@ def test_apply_adds_rewords_and_withdraws(session: Session, data: dict) -> None:
 
     assert plan.withdrawn == 10  # L1 L5 L6 L7 L8 L9 L12 L13 L14 L15
     assert plan.reworded == 3  # L2 L3 L10
-    assert plan.deferred == 0  # L26 was, until 2026-11-19
+    assert plan.deferred == 0  # L26 was, until 2026-11-19; withdrawn 2026-12-05
     assert plan.added == len(data["questions"]) - 3
 
 
@@ -236,12 +234,13 @@ def test_a_blocking_question_listed_for_withdrawal_is_withdrawn(
     assert "جانام" in closed.context["withdrawn_because"]
 
 
-def _with_l26_deferred(data: dict) -> dict:
-    """The file as it stood before 2026-11-19, when L26 waited for the rules.
+def _with_l28_deferred(data: dict) -> dict:
+    """A copy of the file that sets one question aside, as L26 once was.
 
-    The deferral itself is still the loader's to honour, so its tests run on
-    a copy that defers L26 again rather than on the file, which no longer
-    defers anything.
+    L26 waited for the corrected rules until 2026-11-19 and was withdrawn on
+    2026-12-05, when the linguist's book settled it. The deferral itself is
+    still the loader's to honour, so its tests run on a copy that defers L28
+    rather than on the file, which no longer defers anything.
     """
     deferred = dict(data)
     deferred["questions"] = [
@@ -252,7 +251,7 @@ def _with_l26_deferred(data: dict) -> dict:
                 {k: v for k, v in c.items() if k != "suggested"} for c in one["choices"]
             ],
         }
-        if one["reference"] == "L26"
+        if one["reference"] == "L28"
         else one
         for one in data["questions"]
     ]
@@ -262,15 +261,15 @@ def _with_l26_deferred(data: dict) -> dict:
 def test_a_deferred_question_comes_back_when_its_deferral_is_lifted(
     session: Session, data: dict
 ) -> None:
-    tool.load(session, _with_l26_deferred(data))
-    assert store.by_reference(session, "L26").state == "deferred"
+    tool.load(session, _with_l28_deferred(data))
+    assert store.by_reference(session, "L28").state == "deferred"
     lifted = dict(data)
     lifted["questions"] = [
         {key: value for key, value in one.items() if key != "defer"}
-        for one in _with_l26_deferred(data)["questions"]
+        for one in _with_l28_deferred(data)["questions"]
     ]
     tool.load(session, lifted)
-    back = store.by_reference(session, "L26")
+    back = store.by_reference(session, "L28")
     assert back.state == "blocked"
     assert "deferred_because" not in back.context
 
@@ -305,21 +304,60 @@ def test_the_store_refuses_to_defer_an_answered_question_or_without_reason(
 def test_a_deferred_question_takes_no_ruling_and_does_not_block(
     session: Session, data: dict
 ) -> None:
-    tool.load(session, _with_l26_deferred(data))
-    deferred = store.by_reference(session, "L26")
+    tool.load(session, _with_l28_deferred(data))
+    deferred = store.by_reference(session, "L28")
     author = session.query(User).first()
     with pytest.raises(store.RulingRefusedError, match="deferred"):
         store.rule_on(session, author=author, question=deferred, ruling_fa="بله")
     blocking = {q.reference for q in store.questions(session, blocking_only=True)}
-    assert "L26" not in blocking and "L13" not in blocking
+    assert "L28" not in blocking and "L13" not in blocking
 
 
 def test_a_deferred_question_can_be_withdrawn_by_listing_it(
     session: Session, data: dict
 ) -> None:
-    tool.load(session, _with_l26_deferred(data))
+    tool.load(session, _with_l28_deferred(data))
     moved = dict(data)
-    moved["questions"] = [q for q in data["questions"] if q["reference"] != "L26"]
-    moved["withdraw"] = {**data["withdraw"], "L26": "دیگر لازم نیست."}
+    moved["questions"] = [q for q in data["questions"] if q["reference"] != "L28"]
+    moved["withdraw"] = {**data["withdraw"], "L28": "دیگر لازم نیست."}
     tool.load(session, moved)
-    assert store.by_reference(session, "L26").state == "withdrawn"
+    assert store.by_reference(session, "L28").state == "withdrawn"
+
+
+#: Settled by the linguist's own documents on 2026-12-05 — his rules of
+#: 2 December, «بهنویسی فارسی» and his answers — and so withdrawn, not asked.
+SETTLED_BY_HIS_DOCUMENTS = (
+    "L25",
+    "L26",
+    "L18",
+    "L35",
+    "L43",
+    "L44",
+    "L45",
+    "L46",
+    "L47",
+)
+
+
+def test_what_his_documents_settle_is_withdrawn_not_asked(data: dict) -> None:
+    """Ask him nothing his documents already answer (project lead, 2026-12-05).
+
+    Each reason names the document that settles it, so the screen tells him
+    where the answer stands, not only that the question is gone.
+    """
+    asked = {one["reference"] for one in data["questions"]}
+    for reference in SETTLED_BY_HIS_DOCUMENTS:
+        assert reference not in asked, reference
+        why = data["withdraw"][reference]
+        assert "بهنویسی فارسی" in why or "۲ دسامبر" in why, reference
+
+
+def test_a_blocking_question_his_book_settles_is_withdrawn(
+    session: Session, data: dict
+) -> None:
+    """L26 blocked work in the app; the book's «نام و کارنام» settles it."""
+    store.ask(session, reference="L26", question_fa="پرسش ۲۶", blocks_work=True)
+    tool.load(session, data)
+    closed = store.by_reference(session, "L26")
+    assert closed.state == "withdrawn"
+    assert "کارنام" in closed.context["withdrawn_because"]

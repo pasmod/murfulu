@@ -214,3 +214,30 @@ def test_the_engine_refuses_nothing_on_a_verb_stem():
             and rule.output_types
         }
         assert applied == expected
+
+
+def test_each_pack_keeps_its_own_conditions(tmp_path: Path):
+    """Two packs in one process each read their own conditions table.
+
+    A measurement loads the pack before a change and the pack after it in one
+    run. Until 2026-12-05 the conditions came from one table cached for the
+    process, so the older pack refused by the newer table's endings. Here the
+    copy has no condition on V-023, and only the copy builds from xaridār.
+    """
+    import shutil
+
+    from murfulu.engine.affix import can_apply
+    from murfulu.rules.pack import load as load_pack
+
+    copy = tmp_path / "rules"
+    shutil.copytree(PACK, copy)
+    path = copy / conditions.CONDITIONS_FILE
+    document = yaml.safe_load(path.read_text(encoding="utf-8"))
+    document["conditions"] = [
+        one for one in document["conditions"] if one["rule"] != "V-023"
+    ]
+    path.write_text(yaml.safe_dump(document, allow_unicode=True), encoding="utf-8")
+
+    bare = Word(latin="xaridār", fa="خریدار", word_class="karandekarbahr")
+    assert not can_apply(load_pack(PACK).by_id("V-023"), bare)
+    assert can_apply(load_pack(copy).by_id("V-023"), bare)
