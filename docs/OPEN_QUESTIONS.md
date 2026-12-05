@@ -14,7 +14,7 @@ The linguist answered four more questions on the screen after the deploy of
 followed in code or docs:
 
 1. **L28** (`new_row`): the compound of two nāms is a rule of its own,
-   «ثبت کنید به عنوان دستور ۲۲۶» — a new row 226, noun + noun.
+   «این دستور را به عنوان دستور ۲۲۶ ثبت کنید» — a new row 226, nām + nām.
 2. **L58** (`joined`): the marker always joins the pronoun, and rule 18's
    example is written «Beman begu».
 3. **L59** (`capital`): a nām is always capitalised in Behnevis; the examples
