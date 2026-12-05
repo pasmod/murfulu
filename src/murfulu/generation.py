@@ -34,7 +34,7 @@ from murfulu.engine import (
     deduplicate,
     generate,
 )
-from murfulu.engine.meaning import opening
+from murfulu.engine.meaning import VerbSaid, opening
 from murfulu.lexicon.bank import is_excluded, word_classes_of
 from murfulu.lexicon.categories import UnmappableCategoryError
 from murfulu.lexicon.entries import Reading
@@ -141,12 +141,23 @@ def from_reading(
     # form built from it in one step can say it; a two-step form's base is a
     # word the engine built, which no dictionary defines.
     defined = opening(reading.definition_fa, bool(reading.definition_truncated))
+    # The verb a stem belongs to, for «{کارواژه}» and «{می‌کند}»: known only
+    # when the last step was applied to this verb's own stem or infinitive. A
+    # prefixed verb's stem (هم‌اندیش) is the engine's, and how such a verb is
+    # said in the present is not a thing to guess; its sentence is left out.
+    verb = _verb_of(reading)
+    own = (
+        {reading.past_stem_fa, reading.present_stem_fa, reading.spelling_fa}
+        if verb
+        else set()
+    )
     for form in forms:
         meaning = compose(
             pack,
             _as_derived(form),
             sentences,
             defined if form.depth == 1 else None,
+            verb if form.base_fa in own else None,
         )
         if meaning:
             meanings[form.key] = meaning
@@ -157,6 +168,17 @@ def from_reading(
         meanings=meanings,
         bases=tuple(bases),
         truncated=truncated,
+    )
+
+
+def _verb_of(reading: Reading) -> VerbSaid | None:
+    """The verb a reading is, as a meaning sentence names it; None if not a verb."""
+    if not (reading.is_infinitive and reading.has_both_stems):
+        return None
+    return VerbSaid.of(
+        reading.spelling_fa,
+        reading.present_stem_fa or "",
+        reading.present_stem_latin or "",
     )
 
 

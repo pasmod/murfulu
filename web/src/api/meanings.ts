@@ -29,6 +29,44 @@ export interface SentenceRule {
   active: boolean;
 }
 
+/** How often the corpus has a spelling: times, texts, authors. */
+export interface Counts {
+  count: number;
+  texts: number;
+  authors: number;
+}
+
+/**
+ * One example of a sentence: a word the rule builds, said in a line, and
+ * where it comes from. Never an invented word: it is in his table of
+ * 2 December, or the corpus has it, or both.
+ */
+export interface Example {
+  fa: string;
+  latin: string;
+  /** One short plain sentence on what the word means. */
+  gloss_fa: string;
+  /** One of his own table's examples. */
+  table: boolean;
+  /** The corpus counts of the spelling, or null where it does not occur. */
+  corpus: Counts | null;
+  /** Whether Dehkhoda (the lexicon's copy) has this spelling. */
+  dehkhoda: boolean | null;
+  /** False where the sentence does not fit this word; the gloss says why. */
+  fits: boolean;
+  /** Other spellings of the same word, with their counts. */
+  also?: { fa: string; corpus: Counts | null }[];
+  /** What the count also covers: another word spelled the same. */
+  count_note_fa?: string;
+}
+
+/** His version of one example, for a correction: our word, his explanation. */
+export interface ExampleIn {
+  fa: string;
+  latin: string;
+  gloss_fa: string;
+}
+
 export interface Decision {
   action: Action;
   /** His wording, for a correction. */
@@ -36,6 +74,10 @@ export interface Decision {
   note_fa: string | null;
   /** The draft as it read when he decided. */
   draft_fa: string;
+  /** The examples as they stood when he decided. */
+  draft_examples: Example[] | null;
+  /** His examples, for a correction. */
+  examples: Example[] | null;
   created_at: string | null;
 }
 
@@ -52,6 +94,12 @@ export interface Sentence {
   state: SentenceState;
   /** Our own note on the draft, in English; not shown to him. */
   note_en: string | null;
+  /** Our examples for the draft. */
+  examples: Example[];
+  /** What we say about the examples, above all why there are few. */
+  examples_note_fa: string | null;
+  /** The examples as accepted: ours, or his correction of them. */
+  accepted_examples: Example[] | null;
   /** The rule, or null if the pack no longer has it. */
   rule: SentenceRule | null;
   /** Every decision on it, oldest first. */
@@ -61,8 +109,13 @@ export interface Sentence {
 export interface Sentences {
   count: number;
   counts: Record<SentenceState, number>;
-  /** The two placeholders a sentence may use, as the API spells them. */
-  placeholders: { base: string; base_meaning: string };
+  /** The placeholders a sentence may use, as the API spells them. */
+  placeholders: {
+    base: string;
+    base_meaning: string;
+    verb: string;
+    does: string;
+  };
   deciding_as: string | null;
   sentences: Sentence[];
 }
@@ -74,7 +127,12 @@ export interface DecisionIn {
    * reworded it since: he decides on the wording he read, never on another.
    */
   draft_fa: string;
+  /** The examples as the screen showed them, refused with 409 the same way. */
+  draft_examples: Example[];
+  draft_examples_note_fa: string | null;
   text_fa?: string | null;
+  /** For a correction: ours with his explanations, less any he dropped. */
+  examples?: ExampleIn[] | null;
   note_fa?: string | null;
 }
 

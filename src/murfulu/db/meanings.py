@@ -10,6 +10,7 @@ from __future__ import annotations
 import re
 from collections.abc import Sequence
 from datetime import UTC, datetime
+from typing import Any
 
 from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
@@ -21,6 +22,8 @@ from murfulu.db.models.meanings import (
     ACTIONS,
     BASE,
     BASE_MEANING,
+    DOES,
+    VERB,
     MeaningSentence,
     MeaningSentenceDecision,
 )
@@ -30,7 +33,13 @@ _PLACEHOLDER = re.compile(r"\{[^{}]*\}")
 
 #: The placeholders a sentence may use. Anything else in braces would reach a
 #: reader as raw text, so it is refused on the way in.
-KNOWN = frozenset({BASE, BASE_MEANING})
+KNOWN = frozenset({BASE, BASE_MEANING, VERB, DOES})
+
+#: How many examples a sentence may carry. The project lead's brief asks for
+#: three to five, and our drafts stop at five so the list stays readable on a
+#: phone, except that every word of his own table is shown: his table names
+#: up to seven for one rule. The ceiling leaves him room for one more.
+MAX_EXAMPLES = 8
 
 
 class MeaningRefusedError(ValueError):
@@ -72,9 +81,141 @@ def _checked(text: str, what: str) -> str:
     if stray := unknown_placeholders(cleaned):
         raise MeaningRefusedError(
             f"{what} has {', '.join(stray)}; "
-            f"only {BASE} and {BASE_MEANING} are filled in"
+            f"only {', '.join(sorted(KNOWN))} are filled in"
         )
     return cleaned
+
+
+def _said(value: object, what: str) -> str:
+    """A line of Persian or Latin, its spaces tidied, never empty or braced."""
+    cleaned = " ".join(str(value or "").split())
+    if not cleaned:
+        raise MeaningRefusedError(f"{what} is empty")
+    if "{" in cleaned or "}" in cleaned:
+        raise MeaningRefusedError(f"{what} has a brace; an example is not a template")
+    return cleaned
+
+
+def _counts(value: object, what: str) -> dict[str, int] | None:
+    """Corpus counts as stored: how often, in how many texts, by how many authors."""
+    if value is None:
+        return None
+    if not isinstance(value, dict):
+        raise MeaningRefusedError(f"{what} is not a set of counts")
+    try:
+        counts = {key: int(value[key]) for key in ("count", "texts", "authors")}
+    except (KeyError, TypeError, ValueError):
+        raise MeaningRefusedError(
+            f"{what} needs count, texts and authors as whole numbers"
+        ) from None
+    if counts["count"] <= 0:
+        return None
+    return counts
+
+
+def checked_examples(items: object, what: str) -> list[dict[str, Any]]:
+    """Our examples for one sentence, checked and tidied. Refuses rather than guesses.
+
+    Each is a word (``fa``, ``latin``), a one-line explanation (``gloss_fa``)
+    and where it comes from: ``table`` (his table of 2 December), ``corpus``
+    (its counts), ``dehkhoda`` (whether the dictionary has the spelling),
+    ``also`` (other spellings of the same word, counted) and
+    ``count_note_fa`` (what the count also covers). ``fits`` is false where
+    the sentence does not fit the word, which is said rather than hidden.
+
+    **Never an invented word presented as existing**: an example is in his
+    table or the corpus attests it, or it is refused.
+    """
+    if items is None:
+        return []
+    if not isinstance(items, list):
+        raise MeaningRefusedError(f"the examples for {what} are not a list")
+    if len(items) > MAX_EXAMPLES:
+        raise MeaningRefusedError(
+            f"{what} has {len(items)} examples; at most {MAX_EXAMPLES}"
+        )
+    found: list[dict[str, Any]] = []
+    seen: set[tuple[str, str]] = set()
+    for at, item in enumerate(items, 1):
+        if not isinstance(item, dict):
+            raise MeaningRefusedError(f"example {at} of {what} is not a mapping")
+        name = f"example {at} of {what}"
+        one: dict[str, Any] = {
+            "fa": _said(item.get("fa"), f"the word of {name}"),
+            "latin": _said(item.get("latin"), f"the Latin of {name}"),
+            "gloss_fa": _said(item.get("gloss_fa"), f"the explanation of {name}"),
+            "table": bool(item.get("table", False)),
+            "corpus": _counts(item.get("corpus"), f"the corpus counts of {name}"),
+            "dehkhoda": item.get("dehkhoda"),
+            "fits": bool(item.get("fits", True)),
+        }
+        if one["dehkhoda"] is not None:
+            one["dehkhoda"] = bool(one["dehkhoda"])
+        also = []
+        for other in item.get("also") or []:
+            if not isinstance(other, dict):
+                raise MeaningRefusedError(
+                    f"another spelling of {name} is not a mapping"
+                )
+            spelled = _said(other.get("fa"), f"another spelling of {name}")
+            also.append(
+                {
+                    "fa": spelled,
+                    "corpus": _counts(other.get("corpus"), f"the counts of {spelled}"),
+                }
+            )
+        if also:
+            one["also"] = also
+        if item.get("count_note_fa"):
+            one["count_note_fa"] = _said(
+                item["count_note_fa"], f"the count note of {name}"
+            )
+        if not one["table"] and one["corpus"] is None:
+            raise MeaningRefusedError(
+                f"{name}, {one['fa']}, is neither in his table nor seen in the "
+                "corpus; an invented word is never shown as one that exists"
+            )
+        key = (one["fa"], one["latin"])
+        if key in seen:
+            raise MeaningRefusedError(f"{what} lists {one['fa']} twice")
+        seen.add(key)
+        found.append(one)
+    return found
+
+
+def _his_examples(
+    ours: list[dict[str, Any]], given: object, what: str
+) -> list[dict[str, Any]]:
+    """His correction of our examples: our words, his explanations, fewer if he drops.
+
+    He may reword an explanation or drop an example; he cannot add a word,
+    since a word needs its source and counts, nor change one. Everything but
+    the explanation is copied from ours.
+    """
+    if not isinstance(given, list):
+        raise MeaningRefusedError(f"the examples of {what} are not a list")
+    by_word = {(one["fa"], one["latin"]): one for one in ours}
+    kept: list[dict[str, Any]] = []
+    seen: set[tuple[str, str]] = set()
+    for item in given:
+        if not isinstance(item, dict):
+            raise MeaningRefusedError(f"an example of {what} is not a mapping")
+        key = (str(item.get("fa") or ""), str(item.get("latin") or ""))
+        if key not in by_word:
+            raise MeaningRefusedError(
+                f"{key[0] or 'an empty word'} is not one of the examples of {what}; "
+                "an example can be reworded or dropped, not added"
+            )
+        if key in seen:
+            raise MeaningRefusedError(f"{key[0]} is given twice")
+        seen.add(key)
+        kept.append(
+            {
+                **by_word[key],
+                "gloss_fa": _said(item.get("gloss_fa"), f"the explanation of {key[0]}"),
+            }
+        )
+    return kept
 
 
 def sentences(
@@ -132,15 +273,20 @@ def add(
     draft_fa: str,
     note_en: str | None = None,
     position: int = 0,
+    examples: list[dict[str, Any]] | None = None,
+    examples_note_fa: str | None = None,
 ) -> MeaningSentence:
-    """A new draft, waiting for him."""
+    """A new draft, waiting for him, with its examples."""
+    what = f"{rule_id} {sense}"
     row = MeaningSentence(
         rule_id=rule_id,
         sense=sense,
         position=position,
-        draft_fa=_checked(draft_fa, f"the draft for {rule_id} {sense}"),
+        draft_fa=_checked(draft_fa, f"the draft for {what}"),
         note_en=note_en,
         state="draft",
+        examples=checked_examples(examples, what),
+        examples_note_fa=" ".join((examples_note_fa or "").split()) or None,
     )
     session.add(row)
     session.flush()
@@ -154,36 +300,50 @@ def reword(
     draft_fa: str,
     note_en: str | None = None,
     position: int = 0,
+    examples: list[dict[str, Any]] | None = None,
+    examples_note_fa: str | None = None,
 ) -> bool:
-    """Put a new draft in place of an undecided one. True if anything changed.
+    """Put a new draft and examples in place of undecided ones; True if any changed.
 
     **A decided sentence is left alone**: he accepted, corrected or set aside
-    that wording, and changing it under him would change what he decided on.
-    A withdrawn draft that is in the file again comes back as a draft.
+    that wording and those examples, and changing them under him would change
+    what he decided on. A withdrawn draft that is in the file again comes back
+    as a draft.
     """
+    what = f"{row.rule_id} {row.sense}"
     if row.state in ("accepted", "rejected"):
         raise MeaningRefusedError(
-            f"{row.rule_id} {row.sense} is {row.state}; "
-            "a decided sentence is not reworded"
+            f"{what} is {row.state}; a decided sentence is not reworded"
         )
-    draft = _checked(draft_fa, f"the draft for {row.rule_id} {row.sense}")
-    changed = (row.draft_fa, row.note_en, row.position, row.state) != (
-        draft,
-        note_en,
-        position,
-        "draft",
-    )
+    draft = _checked(draft_fa, f"the draft for {what}")
+    listed = checked_examples(examples, what)
+    note = " ".join((examples_note_fa or "").split()) or None
+    before = (row.draft_fa, row.examples or [], row.examples_note_fa)
+    changed = (
+        row.draft_fa,
+        row.note_en,
+        row.position,
+        row.state,
+        row.examples or [],
+        row.examples_note_fa,
+    ) != (draft, note_en, position, "draft", listed, note)
     if not changed:
         return False
-    if row.draft_fa != draft:
+    if before != (draft, listed, note):
         context = dict(row.context or {})
         context["reworded"] = [
             *context.get("reworded", []),
-            {"draft_fa": row.draft_fa, "until": datetime.now(UTC).isoformat()},
+            {
+                "draft_fa": row.draft_fa,
+                "examples": row.examples or [],
+                "examples_note_fa": row.examples_note_fa,
+                "until": datetime.now(UTC).isoformat(),
+            },
         ]
         row.context = context
     row.draft_fa, row.note_en = draft, note_en
     row.position, row.state = position, "draft"
+    row.examples, row.examples_note_fa = listed, note
     session.flush()
     return True
 
@@ -206,16 +366,23 @@ def decide(
     text_fa: str | None = None,
     note_fa: str | None = None,
     seen_draft_fa: str | None = None,
+    seen_examples: list[dict[str, Any]] | None = None,
+    seen_examples_note_fa: str | None = None,
+    examples: list[dict[str, Any]] | None = None,
 ) -> MeaningSentenceDecision:
     """Record his decision and set what a reader sees.
 
-    ``accept`` shows the draft as it stands; ``correct`` shows his wording;
-    ``reject`` shows nothing. A later decision replaces an earlier one — he
-    can change his mind — and the earlier one stays on record.
+    ``accept`` shows the draft and its examples as they stand; ``correct``
+    shows his wording and his examples (ours, reworded or fewer; *examples*
+    None keeps ours); ``reject`` shows nothing. A later decision replaces an
+    earlier one — he can change his mind — and the earlier one stays on
+    record, with the draft and the examples it was made on.
 
-    *seen_draft_fa* is the draft as the screen showed it; if it is not the
-    draft now, :class:`DraftChangedError`, because he would be deciding on a
-    wording he never read.
+    *seen_draft_fa* is the draft as the screen showed it, and *seen_examples*
+    and *seen_examples_note_fa* its examples; if either is not what stands
+    now, :class:`DraftChangedError`, because he would be deciding on a
+    wording or on examples he never read. A screen that names the draft but
+    not the examples is refused the same way when there are examples.
     """
     if action not in ACTIONS:
         raise MeaningRefusedError(f"action must be one of {', '.join(ACTIONS)}")
@@ -225,9 +392,24 @@ def decide(
         raise DraftChangedError(
             "the draft was reworded after it was shown; read it again first"
         )
+    ours = list(sentence.examples or [])
+    if seen_draft_fa is not None and ours and seen_examples is None:
+        raise DraftChangedError(
+            "this sentence has examples the screen did not show; read it again first"
+        )
+    if seen_examples is not None and (
+        list(seen_examples) != ours
+        or (seen_examples_note_fa or None) != sentence.examples_note_fa
+    ):
+        raise DraftChangedError(
+            "the examples changed after they were shown; read them again first"
+        )
     corrected = None
+    his: list[dict[str, Any]] | None = None
     if action == "correct":
         corrected = _checked(text_fa or "", "the correction")
+        if examples is not None:
+            his = _his_examples(ours, examples, f"{sentence.rule_id} {sentence.sense}")
     note = " ".join((note_fa or "").split()) or None
     made = MeaningSentenceDecision(
         sentence_id=sentence.id,
@@ -236,13 +418,17 @@ def decide(
         text_fa=corrected,
         note_fa=note,
         draft_fa=sentence.draft_fa,
+        draft_examples=ours,
+        examples=his,
     )
     session.add(made)
     if action == "reject":
         sentence.state, sentence.text_fa = "rejected", None
+        sentence.accepted_examples = None
     else:
         sentence.state = "accepted"
         sentence.text_fa = corrected or sentence.draft_fa
+        sentence.accepted_examples = his if his is not None else ours
     session.flush()
     return made
 

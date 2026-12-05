@@ -5,6 +5,92 @@ Each entry: what we looked at, what we found, what it means for Murfulu.
 
 ---
 
+## 2026-12-05 (late night) — every meaning sentence rewritten with its examples: 227 sentences, 887 examples, and 58 rules the corpus barely shows
+
+On the project lead's word (DECISIONS, same date), every sentence the
+linguist had not decided on (all of them; he had decided on none) was
+rewritten the way the eight approved samples do it, and each was given its
+examples. The file is `rules/meaning_sentences_fa.yaml`; the counts are
+measured into `rules/meaning_examples_corpus.yaml` against corpus v22 and
+`lexicon-20261111`.
+
+**How the examples were found.** For each rule, the words the program
+itself builds with it from the lexicon, kept where the corpus's
+`word_types-v22` has the spelling (with and without a half-space at the
+join), ranked by how many authors use it, with whether Dehkhoda has it. Each
+list then went through a reader who knows Persian, because **the program's
+candidates are noisy**: any spelling that happens to begin or end with the
+affix is offered (بالا as با + لا, درختان as a place in -ān, باشد as a verb
+form). For the verb prefixes and several verb templates the corpus has very
+few one-word spellings at all: «اندر رسیدن» and «زد و خورد» are written
+apart, so the word is not counted as one.
+
+**What the file holds.**
+
+- **227 sentences for 213 rules** (216 before): 12 rules now have one
+  sentence per meaning, 11 of them new (N-028, N-067, N-093, N-103, N-106,
+  N-140, N-145 ×2, V-003 ×2, V-090; V-072, N-042 and N-068 had theirs).
+  The eight samples are word for word as approved.
+- **887 examples**: 463 from his table of 2 December, 822 seen in the corpus,
+  96 marked as words the sentence does not fit. 563 of the 917 spellings
+  counted (the examples and their other spellings) are Dehkhoda headwords.
+  The 81 the corpus lacks are all his table words or other spellings of a
+  word; no other unattested word is in the file, and the store refuses one.
+- **Sentence by sentence**: 100 have five examples, 47 four, 29 three, 33
+  two and 13 one; five have six or seven: his own table names that many
+  (his rules 111, 28, 82 and 200), and all of his are shown, or (rule 46)
+  his five words, of which the corpus has two, need one it attests.
+- **58 rules have fewer than three examples the corpus attests**, each with a
+  note saying what was looked for: N-009, N-024, N-025, N-029, N-030, N-037,
+  N-038, N-049, N-053, N-054, N-058, N-064, N-066, N-070, N-084, N-087,
+  N-096, N-111, N-112, N-116, N-117, N-126, N-128, N-134, N-135, N-136,
+  V-014, V-018, V-019, V-021, V-031, V-037, V-038, V-039, V-040, V-042,
+  V-043, V-045, V-046, V-047, V-050, V-052, V-055, V-057, V-059, V-060,
+  V-062, V-064, V-067, V-068, V-074, V-075, V-076, V-083, V-088, V-089,
+  V-091, V-093. **Four have
+  none**: his rules 213 (Budonabud), 50, 34 and 42.
+- **29 sentences are marked as guesses** in `note_en`: pairs of rules whose
+  table words cannot be told apart by meaning (V-007 and V-020; V-019, V-046
+  and V-047; N-078 and N-079; N-084 and N-105; V-059 and V-060; the four
+  -var/-ur rules), rules with one table word and no clear corpus family,
+  and V-056, whose old draft pointed outward while his dar- verbs point in.
+
+**What a first draft got wrong, and was removed.** Asked to split a rule
+where its words mean different things, the drafts also split off meanings
+that **another rule with the same affix** already is: ruzāne ("each day",
+rule 109) under rule 66, omidvār ("having", rule 99) under rule 68, kuhsār
+(rule 191) under rule 93, dogāne (rule 205) under rule 77, xande (rule 138)
+under rule 173. Others were not this rule at all: plurals (bandegān,
+āzādegān under -gān), abstract nouns in -gi under an adjective rule,
+aškbār (the stem of bāridan) under -bār "side", dobāre under -bāre "fond
+of", xarbande (the noun xar) under the prefix xar- "big". Eleven such
+senses were dropped, and 26 examples that are another rule's table
+words or another rule's words (pahnā is pahn + -ā, not -nā; xorāk and
+pušāk are rule 123's; doxtarak "little girl" is rule 164's diminutive, not
+rule 162's likeness); rule 67's own meaning (mehrgān) became its main
+sentence in place of the plurals, and rule 44 (sar- on a verb) now leads with
+his tag Āqāz, "beginning", and keeps "the head" (saršekastan) as its second.
+**The lesson**: a rule's semantic tag and its siblings with the same affix
+are the check on every split; the corpus alone splits by whatever is common.
+
+**One sentence could never have been shown**: rule 155's causative on a
+noun (tars → tarsānidan) used «{کارواژه}», which is filled only from a
+verb's own stem. It now names the noun («دچار ترس کردن»).
+
+**An independent review (Codex) found seven things, all fixed**: a corrected
+card showed his examples while «پذیرفتن» sent the draft's (now the draft's
+stay under the draft and his under his decision); the `table` mark was
+trusted, so an unseen invented word could pass as his (now checked against
+his table, within two letters, since 28 of his 463 table words have a slip
+in their Latin, *Gotfār* for *Goftār*); a stem written with its ی got a
+second one in the present (می‌رویید, now می‌روید); rule 118's sentence put
+an infinitive after «می‌توان»; خوانا is passive and is now marked as not
+fitting; a sentence could have no examples at all; and the Elasticsearch
+count could drop a spelling's numbers when it has many readings. A second
+review of the fixes found two slips in them (the draft was not offered again
+when he had corrected only the examples; two whole table words joined could
+pass as one), both fixed.
+
 ## 2026-12-05 (night) — rule 226 explains a quarter of the dictionary's nouns and costs the build screen nothing; his rulings lift the gold check by correcting his examples
 
 **Rule 226, nām + nām (L28, N-145)**, measured with

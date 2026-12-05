@@ -32,6 +32,28 @@ ROOT = Path(__file__).resolve().parent.parent
 
 DAN = "ظرف یا جایی که {پایه} را در آن نگه می‌دارند"
 
+#: Two examples as the loader stores them: his table word, and a corpus word.
+EXAMPLES = [
+    {
+        "fa": "نمکدان",
+        "latin": "Namakdān",
+        "gloss_fa": "ظرفی که نمک را در آن نگه می‌دارند.",
+        "table": True,
+        "corpus": {"count": 311, "texts": 304, "authors": 65},
+        "dehkhoda": True,
+        "fits": True,
+    },
+    {
+        "fa": "گلدان",
+        "latin": "Goldān",
+        "gloss_fa": "ظرفی که گل را در آن می‌گذارند.",
+        "table": False,
+        "corpus": {"count": 33, "texts": 28, "authors": 14},
+        "dehkhoda": True,
+        "fits": True,
+    },
+]
+
 
 def _tool() -> ModuleType:
     name = "load_meaning_sentences"
@@ -208,6 +230,189 @@ def test_an_unreachable_store_shows_nothing(monkeypatch: pytest.MonkeyPatch) -> 
     assert store.load_accepted() == {}
 
 
+# -- examples ----------------------------------------------------------------
+
+
+def test_examples_are_stored_with_the_draft(session: Session) -> None:
+    row = store.add(
+        session,
+        rule_id="N-048",
+        sense="vessel",
+        draft_fa=DAN,
+        examples=EXAMPLES,
+        examples_note_fa="  فقط  دو ",
+    )
+    assert row.examples == EXAMPLES
+    assert row.examples_note_fa == "فقط دو"
+    assert row.accepted_examples is None
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        {"fa": "دانگل", "latin": "dāngol", "gloss_fa": "ساختگی.", "table": False},
+        {**EXAMPLES[0], "gloss_fa": ""},
+        {**EXAMPLES[0], "gloss_fa": "ظرف {پایه}."},
+        {**EXAMPLES[0], "fa": " "},
+        {**EXAMPLES[1], "corpus": {"count": 0, "texts": 0, "authors": 0}},
+    ],
+)
+def test_an_invented_or_broken_example_is_refused(session: Session, bad: dict) -> None:
+    """Never an invented word shown as one that exists; never a raw brace."""
+    with pytest.raises(store.MeaningRefusedError):
+        store.add(
+            session, rule_id="N-048", sense="vessel", draft_fa=DAN, examples=[bad]
+        )
+
+
+def test_too_many_examples_or_one_twice_is_refused(session: Session) -> None:
+    with pytest.raises(store.MeaningRefusedError, match="at most"):
+        store.add(
+            session,
+            rule_id="N-048",
+            sense="vessel",
+            draft_fa=DAN,
+            examples=[
+                {**EXAMPLES[0], "latin": f"x{n}"} for n in range(store.MAX_EXAMPLES + 1)
+            ],
+        )
+    with pytest.raises(store.MeaningRefusedError, match="twice"):
+        store.add(
+            session,
+            rule_id="N-048",
+            sense="vessel",
+            draft_fa=DAN,
+            examples=[EXAMPLES[0], EXAMPLES[0]],
+        )
+
+
+def test_accepting_accepts_the_examples_with_the_sentence(
+    session: Session, author: User
+) -> None:
+    row = store.add(
+        session, rule_id="N-048", sense="vessel", draft_fa=DAN, examples=EXAMPLES
+    )
+    store.decide(
+        session,
+        author=author,
+        sentence=row,
+        action="accept",
+        seen_draft_fa=DAN,
+        seen_examples=EXAMPLES,
+    )
+    assert row.accepted_examples == EXAMPLES
+    (decision,) = store.decisions_on(session, row)
+    assert decision.draft_examples == EXAMPLES
+    assert decision.examples is None
+
+
+def test_a_correction_rewords_an_explanation_and_drops_an_example(
+    session: Session, author: User
+) -> None:
+    row = store.add(
+        session, rule_id="N-048", sense="vessel", draft_fa=DAN, examples=EXAMPLES
+    )
+    store.decide(
+        session,
+        author=author,
+        sentence=row,
+        action="correct",
+        text_fa=DAN,
+        seen_draft_fa=DAN,
+        seen_examples=EXAMPLES,
+        examples=[{"fa": "گلدان", "latin": "Goldān", "gloss_fa": " ظرف  گل. "}],
+    )
+    assert row.accepted_examples == [{**EXAMPLES[1], "gloss_fa": "ظرف گل."}]
+    assert row.examples == EXAMPLES
+    (decision,) = store.decisions_on(session, row)
+    assert decision.examples == row.accepted_examples
+    store.decide(session, author=author, sentence=row, action="reject")
+    assert row.accepted_examples is None
+
+
+@pytest.mark.parametrize(
+    "his",
+    [
+        [{"fa": "شمعدان", "latin": "Šamdān", "gloss_fa": "جای شمع."}],
+        [{"fa": "نمکدان", "latin": "Namakdān", "gloss_fa": ""}],
+        [
+            {"fa": "نمکدان", "latin": "Namakdān", "gloss_fa": "ظرف نمک."},
+            {"fa": "نمکدان", "latin": "Namakdān", "gloss_fa": "ظرف نمک."},
+        ],
+    ],
+)
+def test_a_correction_cannot_add_an_example_or_empty_one(
+    session: Session, author: User, his: list
+) -> None:
+    """He may reword or drop; a word he adds would have no source or counts."""
+    row = store.add(
+        session, rule_id="N-048", sense="vessel", draft_fa=DAN, examples=EXAMPLES
+    )
+    with pytest.raises(store.MeaningRefusedError):
+        store.decide(
+            session,
+            author=author,
+            sentence=row,
+            action="correct",
+            text_fa=DAN,
+            seen_draft_fa=DAN,
+            seen_examples=EXAMPLES,
+            examples=his,
+        )
+    assert row.state == "draft"
+
+
+def test_a_decision_on_examples_changed_since_they_were_read_is_refused(
+    session: Session, author: User
+) -> None:
+    row = store.add(
+        session, rule_id="N-048", sense="vessel", draft_fa=DAN, examples=EXAMPLES
+    )
+    store.reword(session, row, draft_fa=DAN, examples=EXAMPLES[:1])
+    with pytest.raises(store.DraftChangedError):
+        store.decide(
+            session,
+            author=author,
+            sentence=row,
+            action="accept",
+            seen_draft_fa=DAN,
+            seen_examples=EXAMPLES,
+        )
+    # A screen that sends the draft but not the examples has not shown them.
+    with pytest.raises(store.DraftChangedError):
+        store.decide(
+            session, author=author, sentence=row, action="accept", seen_draft_fa=DAN
+        )
+    # Nor one that shows another note on them.
+    with pytest.raises(store.DraftChangedError):
+        store.decide(
+            session,
+            author=author,
+            sentence=row,
+            action="accept",
+            seen_draft_fa=DAN,
+            seen_examples=EXAMPLES[:1],
+            seen_examples_note_fa="یادداشتی دیگر",
+        )
+    assert row.state == "draft"
+    assert row.context["reworded"][0]["examples"] == EXAMPLES
+
+
+def test_the_verb_placeholders_are_known(session: Session, author: User) -> None:
+    row = store.add(
+        session,
+        rule_id="V-022",
+        sense="main",
+        draft_fa="کسی یا چیزی که {می\u200cکند}، یا {کارواژه} پیشهٔ اوست",
+    )
+    store.decide(session, author=author, sentence=row, action="accept")
+    assert row.state == "accepted"
+    with pytest.raises(store.MeaningRefusedError):
+        store.decide(
+            session, author=author, sentence=row, action="correct", text_fa="{میکند}"
+        )
+
+
 # -- the loader --------------------------------------------------------------
 
 
@@ -294,11 +499,130 @@ def test_a_bad_draft_is_refused_before_anything_is_written(
 
 
 def test_a_meaning_drafted_twice_is_refused(tmp_path: Path) -> None:
-    one = {"rule": "N-048", "sense": "vessel", "draft_fa": DAN}
+    one = {
+        "rule": "N-048",
+        "sense": "vessel",
+        "draft_fa": DAN,
+        "examples": [{"fa": "نمکدان", "latin": "Namakdān", "gloss_fa": "ظرف."}],
+        "examples_note_fa": "نمونه‌ای نیست.",
+    }
     path = tmp_path / "drafts.yaml"
     path.write_text(yaml.safe_dump({"sentences": [one, one]}, allow_unicode=True))
     with pytest.raises(ValueError, match="twice"):
-        tool.read(path)
+        tool.read(path, counts=_counted(tmp_path, {"نمکدان": SEEN}))
+
+
+def _counted(tmp_path: Path, words: dict) -> Path:
+    counts = tmp_path / "counts.yaml"
+    counts.write_text(yaml.safe_dump({"words": words}, allow_unicode=True))
+    return counts
+
+
+def _drafted(tmp_path: Path, examples: list, note: str | None = None) -> Path:
+    entry = {"rule": "N-048", "sense": "vessel", "draft_fa": DAN, "examples": examples}
+    if note:
+        entry["examples_note_fa"] = note
+    path = tmp_path / "drafts.yaml"
+    path.write_text(yaml.safe_dump({"sentences": [entry]}, allow_unicode=True))
+    return path
+
+
+SEEN = {"count": 33, "texts": 28, "authors": 14, "dehkhoda": True}
+UNSEEN = {"count": 0, "texts": 0, "authors": 0, "dehkhoda": False}
+
+
+def test_the_loader_joins_the_counts_to_each_example(tmp_path: Path) -> None:
+    words = {"گلدان": SEEN, "قلمدان": SEEN, "شمعدان": SEEN, "گل‌دان": SEEN}
+    examples = [
+        {"fa": "گلدان", "latin": "Goldān", "gloss_fa": "ظرف گل.", "also": ["گل‌دان"]},
+        {"fa": "قلمدان", "latin": "Qalamdān", "gloss_fa": "جعبهٔ قلم."},
+        {"fa": "شمعدان", "latin": "Šamdān", "gloss_fa": "جای شمع.", "fits": False},
+    ]
+    data = tool.read(_drafted(tmp_path, examples), counts=_counted(tmp_path, words))
+    (first, _, third) = data["sentences"][0]["examples"]
+    assert first["corpus"] == {"count": 33, "texts": 28, "authors": 14}
+    assert first["dehkhoda"] is True
+    assert first["also"] == [
+        {"fa": "گل‌دان", "corpus": {"count": 33, "texts": 28, "authors": 14}}
+    ]
+    assert third["fits"] is False
+    assert "3 seen in the corpus" in tool.tally(data)
+
+
+def test_a_word_nobody_counted_stops_the_load(tmp_path: Path) -> None:
+    examples = [{"fa": "گلدان", "latin": "Goldān", "gloss_fa": "ظرف گل."}]
+    with pytest.raises(ValueError, match="has not been counted"):
+        tool.read(_drafted(tmp_path, examples, "کم."), counts=_counted(tmp_path, {}))
+
+
+def test_an_unseen_word_not_in_his_table_stops_the_load(tmp_path: Path) -> None:
+    examples = [{"fa": "دانگل", "latin": "Dāngol", "gloss_fa": "ساختگی."}]
+    with pytest.raises(ValueError, match="invented"):
+        tool.read(
+            _drafted(tmp_path, examples, "کم."),
+            counts=_counted(tmp_path, {"دانگل": UNSEEN}),
+        )
+
+
+def test_his_unseen_table_word_is_kept_and_said_to_be_unseen(tmp_path: Path) -> None:
+    examples = [
+        {"fa": "نمکدان", "latin": "Namakdān", "gloss_fa": "ظرف.", "table": True}
+    ]
+    data = tool.read(
+        _drafted(tmp_path, examples, "تنها نمونهٔ جدول."),
+        counts=_counted(tmp_path, {"نمکدان": UNSEEN}),
+    )
+    (one,) = data["sentences"][0]["examples"]
+    assert one["corpus"] is None
+    assert one["table"] is True
+
+
+def test_a_word_not_in_his_table_cannot_claim_to_be(tmp_path: Path) -> None:
+    """The table mark admits an unseen word, so it is checked against his table."""
+    examples = [
+        {"fa": "دانگل", "latin": "Dāngol", "gloss_fa": "ساختگی.", "table": True}
+    ]
+    with pytest.raises(ValueError, match="marked as his table's"):
+        tool.read(
+            _drafted(tmp_path, examples, "کم."),
+            counts=_counted(tmp_path, {"دانگل": UNSEEN}),
+        )
+
+
+def test_his_table_word_is_recognised_through_a_slip_in_its_latin() -> None:
+    rule = tool.loaded().by_id("V-010")  # his table writes Gotfār for Goftār
+    assert tool.in_his_table("Goftār", rule)
+    assert not tool.in_his_table("Raftār", rule)
+    assert not tool.in_his_table("GoftārJostār", rule)
+    # His table splits Dustgāni as «Dustg», «ani»: the pieces are joined.
+    assert tool.in_his_table("Dustgāni", tool.loaded().by_id("N-067"))
+
+
+def test_a_sentence_without_examples_is_refused(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="has no examples"):
+        tool.read(_drafted(tmp_path, [], "هیچ."), counts=_counted(tmp_path, {}))
+
+
+def test_fewer_than_three_attested_must_say_why(tmp_path: Path) -> None:
+    examples = [{"fa": "گلدان", "latin": "Goldān", "gloss_fa": "ظرف گل."}]
+    with pytest.raises(ValueError, match="examples_note_fa"):
+        tool.read(
+            _drafted(tmp_path, examples), counts=_counted(tmp_path, {"گلدان": SEEN})
+        )
+
+
+def test_the_counts_file_counts_every_example_word(drafts: dict) -> None:
+    """Every word the file names was counted, and the file says against what."""
+    counts = yaml.safe_load(tool.COUNTS.read_text(encoding="utf-8"))
+    assert counts["corpus_version"]
+    assert counts["lexicon"]
+    for one in drafts["sentences"]:
+        assert 1 <= len(one["examples"]) <= store.MAX_EXAMPLES
+        # Ours stop at five; only his own table words may make a list longer.
+        table = sum(1 for example in one["examples"] if example.get("table"))
+        assert len(one["examples"]) <= max(5, table + 1), one["rule"]
+        for example in one["examples"]:
+            assert example["fa"] in counts["words"]
 
 
 def test_the_proofreading_page_names_his_numbers(drafts: dict) -> None:
@@ -334,7 +658,12 @@ def test_the_screen_lists_the_drafts_with_their_rule(client: TestClient) -> None
     body = client.get("/meanings").json()
     assert body["count"] == 2
     assert body["counts"]["draft"] == 2
-    assert body["placeholders"] == {"base": "{پایه}", "base_meaning": "{معنای پایه}"}
+    assert body["placeholders"] == {
+        "base": "{پایه}",
+        "base_meaning": "{معنای پایه}",
+        "verb": "{کارواژه}",
+        "does": "{می\u200cکند}",
+    }
     dan = next(s for s in body["sentences"] if s["rule_id"] == "N-048")
     assert dan["rule"]["number"]
     assert dan["rule"]["examples"]
@@ -395,3 +724,68 @@ def test_an_unknown_sentence_is_a_404(client: TestClient) -> None:
 
 def test_a_bad_state_is_refused(client: TestClient) -> None:
     assert client.get("/meanings", params={"state": "maybe"}).status_code == 400
+
+
+def test_the_route_shows_examples_and_refuses_a_decision_on_changed_ones(
+    url: str, session: Session, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    row = store.add(
+        session, rule_id="N-048", sense="vessel", draft_fa=DAN, examples=EXAMPLES
+    )
+    session.commit()
+    monkeypatch.setenv("MURFULU_DATABASE_URL", url)
+    route.forget()
+    client = TestClient(app)
+    shown = client.get("/meanings").json()["sentences"][0]
+    assert shown["examples"] == EXAMPLES
+    stale = client.post(
+        f"/meanings/{row.id}/decision",
+        json={"action": "accept", "draft_fa": DAN, "draft_examples": EXAMPLES[:1]},
+    )
+    assert stale.status_code == 409
+    blind = client.post(
+        f"/meanings/{row.id}/decision", json={"action": "accept", "draft_fa": DAN}
+    )
+    assert blind.status_code == 409
+    made = client.post(
+        f"/meanings/{row.id}/decision",
+        json={
+            "action": "correct",
+            "draft_fa": DAN,
+            "draft_examples": shown["examples"],
+            "draft_examples_note_fa": shown["examples_note_fa"],
+            "text_fa": DAN,
+            "examples": [{"fa": "نمکدان", "latin": "Namakdān", "gloss_fa": "ظرف نمک."}],
+        },
+    )
+    assert made.status_code == 201, made.text
+    body = made.json()
+    assert body["accepted_examples"] == [{**EXAMPLES[0], "gloss_fa": "ظرف نمک."}]
+    assert body["decisions"][0]["draft_examples"] == EXAMPLES
+    route.forget()
+
+
+def test_a_sentence_on_a_stem_names_the_verb_on_the_build_screen(
+    url: str,
+    session: Session,
+    author: User,
+    lexicon_snapshot: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """رونده says «کسی یا چیزی که می‌رود», not the bare stem رو."""
+    row = store.add(
+        session,
+        rule_id="V-022",
+        sense="main",
+        draft_fa="کسی یا چیزی که {می‌کند}، یا {کارواژه} پیشهٔ اوست",
+    )
+    store.decide(session, author=author, sentence=row, action="accept")
+    session.commit()
+    monkeypatch.setenv("MURFULU_DATABASE_URL", url)
+    monkeypatch.setenv("MURFULU_LEXICON_PATH", str(lexicon_snapshot))
+    route.forget()
+    body = TestClient(app).get("/generate", params={"word": "رفتن", "depth": 1}).json()
+    forms = [f for reading in body["readings"] for f in reading["forms"]]
+    ravande = next(f for f in forms if f["form_latin"] == "ravande")
+    assert ravande["meanings_fa"] == ["کسی یا چیزی که می‌رود، یا رفتن پیشهٔ اوست"]
+    route.forget()

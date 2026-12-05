@@ -20,7 +20,9 @@ from murfulu.db.models.meanings import (
     ACTIONS,
     BASE,
     BASE_MEANING,
+    DOES,
     SENTENCE_STATES,
+    VERB,
     MeaningSentence,
 )
 from murfulu.rules.pack import Rule, RulePack, loaded
@@ -59,9 +61,24 @@ class DecisionIn(BaseModel):
         description="the draft as the screen showed it; refused (409) if it "
         "has been reworded since"
     )
+    draft_examples: list[dict[str, Any]] | None = Field(
+        default=None,
+        description="the examples as the screen showed them; refused (409) if "
+        "they have changed since, or if the sentence has examples and these "
+        "are missing",
+    )
+    draft_examples_note_fa: str | None = Field(
+        default=None, description="the note on the examples as the screen showed it"
+    )
     text_fa: str | None = Field(
         default=None,
-        description=f"his wording, for 'correct'; may use {BASE} and {BASE_MEANING}",
+        description=f"his wording, for 'correct'; may use {BASE}, {BASE_MEANING}, "
+        f"{VERB} and {DOES}",
+    )
+    examples: list[dict[str, Any]] | None = Field(
+        default=None,
+        description="his examples, for 'correct': ours as {fa, latin, gloss_fa}, "
+        "with his explanations, less any he dropped; none keeps ours",
     )
     note_fa: str | None = Field(default=None, description="why, if he says")
 
@@ -104,6 +121,9 @@ def _body(session: Any, pack: RulePack, row: MeaningSentence) -> dict[str, Any]:
         "text_fa": row.text_fa,
         "state": row.state,
         "note_en": row.note_en,
+        "examples": list(row.examples or []),
+        "examples_note_fa": row.examples_note_fa,
+        "accepted_examples": row.accepted_examples,
         "rule": _rule(pack, row.rule_id),
         "decisions": [
             {
@@ -111,6 +131,8 @@ def _body(session: Any, pack: RulePack, row: MeaningSentence) -> dict[str, Any]:
                 "text_fa": one.text_fa,
                 "note_fa": one.note_fa,
                 "draft_fa": one.draft_fa,
+                "draft_examples": one.draft_examples,
+                "examples": one.examples,
                 "created_at": one.created_at.isoformat() if one.created_at else None,
             }
             for one in store.decisions_on(session, row)
@@ -149,7 +171,12 @@ def sentences(
     return {
         "count": len(shown),
         "counts": counts,
-        "placeholders": {"base": BASE, "base_meaning": BASE_MEANING},
+        "placeholders": {
+            "base": BASE,
+            "base_meaning": BASE_MEANING,
+            "verb": VERB,
+            "does": DOES,
+        },
         "deciding_as": who.username,
         "sentences": [_body(session, pack, row) for row in shown],
     }
@@ -170,6 +197,9 @@ def decide(
             text_fa=given.text_fa,
             note_fa=given.note_fa,
             seen_draft_fa=given.draft_fa,
+            seen_examples=given.draft_examples,
+            seen_examples_note_fa=given.draft_examples_note_fa,
+            examples=given.examples,
         )
     except store.UnknownSentenceError as absent:
         raise HTTPException(404, str(absent)) from None

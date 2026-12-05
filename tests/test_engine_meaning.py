@@ -187,3 +187,52 @@ def test_a_grouped_forms_base_is_its_shortest_derivations():
         assert group.base_fa in bases, group.latin
         mixed += len({f.base_fa for f in members}) > 1
     assert mixed, "no form was reached from two bases; the test proves nothing"
+
+
+# -- the verb of a stem: «{کارواژه}» and «{می‌کند}» --------------------------
+#
+# The samples the project lead approved on 2026-12-05 say «کسی که می‌رود»
+# where the drafts said «کسی که کار «رو» را انجام می‌دهد»: the verb a stem
+# belongs to, named as a dictionary names it.
+
+DOES = "{می‌کند}"
+
+
+@pytest.mark.parametrize(
+    ("stem_fa", "stem_latin", "said"),
+    [
+        ("کن", "kon", "می‌کند"),
+        ("رو", "row", "می‌رود"),
+        ("گو", "gu", "می‌گوید"),
+        ("زا", "zā", "می‌زاید"),
+        ("آ", "ā", "می‌آید"),
+        ("ده", "deh", "می‌دهد"),
+        ("آموز", "āmuz", "می‌آموزد"),
+        ("روی", "ru", "می‌روید"),
+        ("زی", "zi", "می‌زید"),
+        ("گری", "geri", "می‌گرید"),
+    ],
+)
+def test_the_present_of_a_stem(stem_fa: str, stem_latin: str, said: str) -> None:
+    """-ad after a consonant, -yad after a vowel, read off the Latin."""
+    from murfulu.engine.meaning import present
+
+    assert present(stem_fa, stem_latin) == said
+
+
+def test_the_verb_placeholders_are_filled_from_the_verb() -> None:
+    from murfulu.engine.meaning import VerbSaid
+
+    verb = VerbSaid.of("رفتن", "رو", "row")
+    assert (
+        fill(f"کسی که {DOES}، یا {{کارواژه}} پیشهٔ اوست", "رو", verb=verb)
+        == "کسی که می‌رود، یا رفتن پیشهٔ اوست"
+    )
+
+
+def test_a_sentence_on_a_verb_is_left_out_without_one() -> None:
+    """Never half-filled: no verb known, no sentence."""
+    assert fill(f"کسی که {DOES}", "رو") is None
+    assert fill("خودِ {کارواژه}", "رو") is None
+    ravande = apply(PACK, PACK.by_id("V-022"), ROW)
+    assert not compose(PACK, ravande, {"V-022": (f"کسی که {DOES}",)})

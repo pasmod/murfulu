@@ -26,7 +26,7 @@ nothing they already answer. The app's questions screen holds 19 questions;
 | L2 | **answered, built** | the two -andan rules take any present stem |
 | L3 | **answered, built** | a stated ending refuses a base that does not end so (six rules) |
 | L17d | **answered, built** | the participle group split into his four kinds by ending |
-| L10, L10b | **answered, built** | a meaning sentence per rule and meaning; 215 drafts wait for him on the new screen «معناها» (not deployed yet) |
+| L10, L10b | **answered, built** | a meaning sentence per rule and meaning; rewritten 2026-12-05 with three to five examples each, 227 drafts wait for him on «معناها» |
 | L10c | **answered, built** | the base meaning from Dehkhoda; a cut definition is marked; the full text asked of karbon |
 | L25 | **withdrawn, settled by the book** (rules 2 and 5) | be- takes y before ā, a, u, o |
 | L26, L18, L35 | **withdrawn, settled by the book** («نام و کارنام») | a kārnām counts as a nām |
@@ -42,8 +42,19 @@ at a time, under the working rule (build what we believe now, mark it):
 - the 28 numerals in `rules/numerals.yaml`, and the class name somar;
 - a participle-group word ending in -ār or -āk gets both kinds its rows
   build; a bare verb stem gets no participle kind;
-- the wording of every meaning sentence (his to accept, correct or set
-  aside on the screen);
+- the wording of every meaning sentence and its examples (his to accept,
+  correct or set aside on the screen, the sentence and its examples
+  together);
+- **where two of his rules share an affix and their table words do not show
+  how they differ, the sentences tell them apart by a guess**, marked as
+  such: rules 208 and 212 (two verb templates of one pattern); 211, 217 and
+  218; 199 and 200 (-vāre: "like" and "hung on"); 201 and 202 (-vand:
+  "owner" and "attached to"); 38 and 39 (farāz-: "up" and "forward"); and
+  the four -var/-ur rules 97, 98, 105 and 107. Whether each pair is two
+  meanings or one rule written twice is his to say;
+- rule 44 (sar- on a verb) leads with his tag, "beginning" (سرزدن), and
+  keeps "the head" (سرشکستن, his own word) as a second meaning; سرآمدن,
+  also his, means "to end" and is marked as not fitting;
 - *doom*, *seom* where his examples write *dovom*, *sevom* (OPEN_QUESTIONS
   S58).
 

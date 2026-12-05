@@ -16,8 +16,18 @@ replaces an earlier one by standing after it, and the earlier one stays.
 
 A sentence names its base with the placeholder ``{پایه}`` — the base word in
 Persian, as he reads it — and may use ``{معنای پایه}``, the opening of the
-base's definition in Dehkhoda (his answer to L10c). Persian placeholders,
-because he is the one who corrects the sentences.
+base's definition in Dehkhoda (his answer to L10c), ``{کارواژه}``, the verb
+the rule's stem belongs to (گفتن for گو), and ``{می‌کند}``, that verb in the
+present (می‌گوید). Persian placeholders, because he is the one who corrects
+the sentences.
+
+**Each sentence carries its examples** (the project lead, 2026-12-05, after
+eight samples: «آره، همه را»): three to five words the rule builds, each with
+a one-line explanation and where it comes from — his table of 2 December, or
+the corpus with its counts. He decides on the sentence and its examples
+together: accepting accepts both, correcting may reword the sentence and each
+explanation or drop an example, and a decision on examples that changed after
+he read them is refused, as one on a reworded draft is.
 """
 
 from __future__ import annotations
@@ -51,6 +61,12 @@ ACTIONS = ("accept", "correct", "reject")
 #: The base word, and the opening of its Dehkhoda definition (L10c).
 BASE = "{پایه}"
 BASE_MEANING = "{معنای پایه}"
+#: The verb the rule's stem belongs to, as an infinitive (گفتن for the stem
+#: گو), and that verb in the present, third person (می‌گوید). With these a
+#: sentence on a stem says what a dictionary says — «کسی که می‌رود» — rather
+#: than quoting the bare stem («کار «رو» را انجام می‌دهد»).
+VERB = "{کارواژه}"
+DOES = "{می‌کند}"
 
 
 class MeaningSentence(Base):
@@ -89,6 +105,19 @@ class MeaningSentence(Base):
     #: Earlier drafts (``reworded``), kept so a decision can be read against
     #: the wording it was made on.
     context: Mapped[Any] = mapped_column(Json, nullable=True)
+    #: **Our examples** for the draft, as a list: each a word (``fa``,
+    #: ``latin``), a one-line explanation (``gloss_fa``), and where it comes
+    #: from — ``table`` (his table of 2 December) and ``corpus`` (counts, or
+    #: null where the corpus does not have the spelling) — with ``dehkhoda``
+    #: and ``fits`` (false where the sentence does not fit the word). Written
+    #: in the file and loaded with the draft; never an invented word.
+    examples: Mapped[Any] = mapped_column(Json, nullable=True)
+    #: What we say about the examples as a whole, above all why there are
+    #: fewer than three the corpus attests.
+    examples_note_fa: Mapped[str | None] = mapped_column(Text)
+    #: **The examples a reader may be shown**, once accepted: ours as he
+    #: accepted them, or his correction of them. Null until then.
+    accepted_examples: Mapped[Any] = mapped_column(Json, nullable=True)
     created_at: Mapped[datetime] = created_at_column()
 
 
@@ -128,4 +157,10 @@ class MeaningSentenceDecision(Base):
     #: The draft exactly as it stood when he decided, since a draft can be
     #: reworded afterwards only by a new draft he decides on again.
     draft_fa: Mapped[str] = mapped_column(Text, nullable=False)
+    #: The examples exactly as they stood when he decided. Null on a decision
+    #: made before sentences carried examples.
+    draft_examples: Mapped[Any] = mapped_column(Json, nullable=True)
+    #: His examples, for ``correct``: ours with his explanations, less any he
+    #: dropped. Null otherwise.
+    examples: Mapped[Any] = mapped_column(Json, nullable=True)
     created_at: Mapped[datetime] = created_at_column()

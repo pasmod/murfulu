@@ -1,0 +1,4593 @@
+# Corpus counts and Dehkhoda for every example word of the meaning
+# sentences. Written by tools/count_meaning_examples.py; do not edit by
+# hand. A count is of a spelling, not a reading.
+
+corpus_version: v22
+lexicon: lexicon-20261111:e300dbc27083
+counted: '2026-12-05'
+words:
+  افتاندن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  پراندن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: true
+  رساندن:
+    count: 66
+    texts: 56
+    authors: 23
+    dehkhoda: true
+  ترساندن:
+    count: 5
+    texts: 5
+    authors: 4
+    dehkhoda: true
+  گرداندن:
+    count: 67
+    texts: 63
+    authors: 10
+    dehkhoda: true
+  پزاندن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: true
+  سوزاندن:
+    count: 3
+    texts: 3
+    authors: 3
+    dehkhoda: true
+  رنجاندن:
+    count: 13
+    texts: 13
+    authors: 8
+    dehkhoda: true
+  جنباندن:
+    count: 9
+    texts: 9
+    authors: 8
+    dehkhoda: true
+  ترسیدن:
+    count: 41
+    texts: 41
+    authors: 20
+    dehkhoda: true
+  خشمیدن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  رقصیدن:
+    count: 11
+    texts: 11
+    authors: 10
+    dehkhoda: false
+  جنگیدن:
+    count: 4
+    texts: 4
+    authors: 4
+    dehkhoda: false
+  خمیدن:
+    count: 77
+    texts: 74
+    authors: 23
+    dehkhoda: true
+  ترسانیدن:
+    count: 18
+    texts: 13
+    authors: 5
+    dehkhoda: true
+  رنجانیدن:
+    count: 28
+    texts: 22
+    authors: 9
+    dehkhoda: true
+  خوابانیدن:
+    count: 2
+    texts: 1
+    authors: 1
+    dehkhoda: true
+  رفتن:
+    count: 3886
+    texts: 3202
+    authors: 208
+    dehkhoda: true
+  کردن:
+    count: 10623
+    texts: 5989
+    authors: 210
+    dehkhoda: true
+  دیدن:
+    count: 4203
+    texts: 3277
+    authors: 208
+    dehkhoda: true
+  گفتن:
+    count: 3959
+    texts: 2980
+    authors: 202
+    dehkhoda: true
+  خوردن:
+    count: 2966
+    texts: 2316
+    authors: 183
+    dehkhoda: true
+  درخواست:
+    count: 264
+    texts: 239
+    authors: 52
+    dehkhoda: true
+  شکست:
+    count: 4760
+    texts: 3547
+    authors: 198
+    dehkhoda: true
+  نشست:
+    count: 4095
+    texts: 3054
+    authors: 198
+    dehkhoda: true
+  خرید:
+    count: 652
+    texts: 550
+    authors: 140
+    dehkhoda: true
+  زده:
+    count: 4920
+    texts: 3492
+    authors: 216
+    dehkhoda: false
+  خورده:
+    count: 2293
+    texts: 1949
+    authors: 201
+    dehkhoda: false
+  آمده:
+    count: 7876
+    texts: 4147
+    authors: 205
+    dehkhoda: true
+  شکسته:
+    count: 4250
+    texts: 3404
+    authors: 213
+    dehkhoda: true
+  پخته:
+    count: 1252
+    texts: 1103
+    authors: 141
+    dehkhoda: true
+  دیده:
+    count: 33664
+    texts: 22763
+    authors: 232
+    dehkhoda: true
+  گفته:
+    count: 6671
+    texts: 4573
+    authors: 209
+    dehkhoda: true
+  خواسته:
+    count: 1233
+    texts: 946
+    authors: 142
+    dehkhoda: true
+  بسته:
+    count: 10952
+    texts: 8380
+    authors: 228
+    dehkhoda: true
+  زاده:
+    count: 1919
+    texts: 1560
+    authors: 177
+    dehkhoda: true
+  گفتار:
+    count: 4821
+    texts: 3466
+    authors: 188
+    dehkhoda: true
+  جستار:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: true
+  کشتار:
+    count: 20
+    texts: 18
+    authors: 14
+    dehkhoda: true
+  دیدار:
+    count: 6323
+    texts: 4435
+    authors: 212
+    dehkhoda: true
+  کردار:
+    count: 2878
+    texts: 2026
+    authors: 161
+    dehkhoda: true
+  خریدار:
+    count: 968
+    texts: 861
+    authors: 152
+    dehkhoda: true
+  دادار:
+    count: 795
+    texts: 505
+    authors: 77
+    dehkhoda: true
+  خواستار:
+    count: 574
+    texts: 227
+    authors: 46
+    dehkhoda: true
+  برخوردار:
+    count: 393
+    texts: 352
+    authors: 95
+    dehkhoda: true
+  فرمانبردار:
+    count: 61
+    texts: 48
+    authors: 18
+    dehkhoda: false
+  فرمان‌بردار:
+    count: 27
+    texts: 21
+    authors: 6
+    dehkhoda: true
+  گرفتار:
+    count: 2315
+    texts: 2064
+    authors: 195
+    dehkhoda: false
+  رفتار:
+    count: 1208
+    texts: 1092
+    authors: 160
+    dehkhoda: true
+  مردار:
+    count: 577
+    texts: 430
+    authors: 95
+    dehkhoda: true
+  پروردگار:
+    count: 905
+    texts: 681
+    authors: 100
+    dehkhoda: true
+  خواستگار:
+    count: 19
+    texts: 19
+    authors: 15
+    dehkhoda: true
+  آفریدگار:
+    count: 538
+    texts: 350
+    authors: 63
+    dehkhoda: false
+  ماندگار:
+    count: 16
+    texts: 11
+    authors: 6
+    dehkhoda: true
+  کردگار:
+    count: 1838
+    texts: 1539
+    authors: 145
+    dehkhoda: true
+  ساختمان:
+    count: 11
+    texts: 9
+    authors: 7
+    dehkhoda: true
+  گفتمان:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  چشم‌داشت:
+    count: 3
+    texts: 3
+    authors: 3
+    dehkhoda: false
+  سرنوشت:
+    count: 433
+    texts: 399
+    authors: 92
+    dehkhoda: true
+  سرگذشت:
+    count: 319
+    texts: 292
+    authors: 97
+    dehkhoda: true
+  دستاورد:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: false
+  دست‌آورد:
+    count: 3
+    texts: 2
+    authors: 1
+    dehkhoda: false
+  زد و خورد:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: true
+  زدوخورد:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  گفت و شنید:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: true
+  گفت‌وشنید:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  آمدورفت:
+    count: 3
+    texts: 3
+    authors: 3
+    dehkhoda: false
+  آمدوشد:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: false
+  دادوستد:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: false
+  گفتگو:
+    count: 891
+    texts: 782
+    authors: 110
+    dehkhoda: true
+  گفت‌وگو:
+    count: 42
+    texts: 38
+    authors: 19
+    dehkhoda: false
+  جستجو:
+    count: 352
+    texts: 329
+    authors: 80
+    dehkhoda: true
+  جست‌وجو:
+    count: 28
+    texts: 28
+    authors: 14
+    dehkhoda: false
+  خورد و خواب:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  خوردوخواب:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  شست‌وشو:
+    count: 5
+    texts: 5
+    authors: 4
+    dehkhoda: false
+  جست‌وخیز:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  ساخت:
+    count: 3978
+    texts: 3079
+    authors: 192
+    dehkhoda: true
+  بافت:
+    count: 148
+    texts: 138
+    authors: 59
+    dehkhoda: true
+  دوخت:
+    count: 390
+    texts: 375
+    authors: 120
+    dehkhoda: true
+  پخت:
+    count: 172
+    texts: 162
+    authors: 63
+    dehkhoda: true
+  بود و نبود:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  بودونبود:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  رونده:
+    count: 360
+    texts: 310
+    authors: 75
+    dehkhoda: true
+  نویسنده:
+    count: 174
+    texts: 128
+    authors: 32
+    dehkhoda: true
+  خواننده:
+    count: 169
+    texts: 131
+    authors: 50
+    dehkhoda: true
+  گوینده:
+    count: 528
+    texts: 458
+    authors: 89
+    dehkhoda: false
+  پرنده:
+    count: 377
+    texts: 299
+    authors: 83
+    dehkhoda: true
+  روندگی:
+    count: 4
+    texts: 4
+    authors: 4
+    dehkhoda: true
+  پایندگی:
+    count: 88
+    texts: 80
+    authors: 44
+    dehkhoda: true
+  بخشندگی:
+    count: 26
+    texts: 24
+    authors: 17
+    dehkhoda: true
+  برندگی:
+    count: 13
+    texts: 13
+    authors: 9
+    dehkhoda: true
+  خوانندگی:
+    count: 8
+    texts: 8
+    authors: 4
+    dehkhoda: true
+  دانا:
+    count: 2764
+    texts: 2118
+    authors: 160
+    dehkhoda: true
+  دارا:
+    count: 656
+    texts: 489
+    authors: 115
+    dehkhoda: true
+  خوانا:
+    count: 33
+    texts: 31
+    authors: 24
+    dehkhoda: false
+  رها:
+    count: 2896
+    texts: 2429
+    authors: 201
+    dehkhoda: true
+  بینا:
+    count: 1397
+    texts: 1237
+    authors: 144
+    dehkhoda: true
+  دانایی:
+    count: 414
+    texts: 383
+    authors: 106
+    dehkhoda: false
+  پارسایی:
+    count: 258
+    texts: 235
+    authors: 74
+    dehkhoda: false
+  پارسائی:
+    count: 59
+    texts: 54
+    authors: 32
+    dehkhoda: true
+  توانایی:
+    count: 368
+    texts: 322
+    authors: 92
+    dehkhoda: false
+  بینایی:
+    count: 551
+    texts: 485
+    authors: 105
+    dehkhoda: true
+  زیبایی:
+    count: 546
+    texts: 482
+    authors: 118
+    dehkhoda: true
+  پنداری:
+    count: 1797
+    texts: 1332
+    authors: 162
+    dehkhoda: true
+  گویی:
+    count: 7526
+    texts: 5576
+    authors: 214
+    dehkhoda: true
+  انگاری:
+    count: 61
+    texts: 55
+    authors: 37
+    dehkhoda: true
+  آموزگار:
+    count: 252
+    texts: 209
+    authors: 55
+    dehkhoda: true
+  آمرزگار:
+    count: 88
+    texts: 83
+    authors: 15
+    dehkhoda: true
+  سازگار:
+    count: 255
+    texts: 242
+    authors: 87
+    dehkhoda: true
+  پرهیزگار:
+    count: 114
+    texts: 97
+    authors: 37
+    dehkhoda: false
+  کامگار:
+    count: 227
+    texts: 211
+    authors: 48
+    dehkhoda: true
+  روان:
+    count: 13178
+    texts: 9247
+    authors: 218
+    dehkhoda: true
+  هستان:
+    count: 22
+    texts: 20
+    authors: 9
+    dehkhoda: true
+  پویان:
+    count: 293
+    texts: 274
+    authors: 67
+    dehkhoda: true
+  خندان:
+    count: 2538
+    texts: 2234
+    authors: 193
+    dehkhoda: true
+  گریان:
+    count: 1752
+    texts: 1569
+    authors: 179
+    dehkhoda: true
+  روانی:
+    count: 562
+    texts: 503
+    authors: 127
+    dehkhoda: true
+  جنبانی:
+    count: 65
+    texts: 62
+    authors: 39
+    dehkhoda: false
+  نگرانی:
+    count: 74
+    texts: 73
+    authors: 34
+    dehkhoda: true
+  پریشانی:
+    count: 1211
+    texts: 1120
+    authors: 155
+    dehkhoda: true
+  گرانی:
+    count: 881
+    texts: 803
+    authors: 139
+    dehkhoda: true
+  شیرینی‌خوران:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: true
+  آب‌پاشان:
+    count: 2
+    texts: 2
+    authors: 1
+    dehkhoda: false
+  گلریزان:
+    count: 28
+    texts: 28
+    authors: 8
+    dehkhoda: false
+  دروگر:
+    count: 33
+    texts: 32
+    authors: 18
+    dehkhoda: true
+  توانگر:
+    count: 922
+    texts: 761
+    authors: 128
+    dehkhoda: true
+  آهنگر:
+    count: 91
+    texts: 81
+    authors: 46
+    dehkhoda: true
+  بازیگر:
+    count: 62
+    texts: 58
+    authors: 39
+    dehkhoda: true
+  خنیاگر:
+    count: 92
+    texts: 85
+    authors: 40
+    dehkhoda: true
+  پذیرش:
+    count: 45
+    texts: 44
+    authors: 19
+    dehkhoda: true
+  کوشش:
+    count: 1223
+    texts: 1105
+    authors: 160
+    dehkhoda: true
+  دانش:
+    count: 4493
+    texts: 3139
+    authors: 186
+    dehkhoda: true
+  روش:
+    count: 1031
+    texts: 914
+    authors: 146
+    dehkhoda: true
+  پرورش:
+    count: 717
+    texts: 569
+    authors: 119
+    dehkhoda: true
+  آویزه:
+    count: 105
+    texts: 104
+    authors: 40
+    dehkhoda: true
+  ماله:
+    count: 168
+    texts: 126
+    authors: 28
+    dehkhoda: true
+  رنده:
+    count: 42
+    texts: 40
+    authors: 25
+    dehkhoda: true
+  تابه:
+    count: 214
+    texts: 198
+    authors: 71
+    dehkhoda: true
+  گیره:
+    count: 28
+    texts: 16
+    authors: 11
+    dehkhoda: true
+  خنده:
+    count: 5053
+    texts: 4119
+    authors: 208
+    dehkhoda: true
+  گریه:
+    count: 5820
+    texts: 4790
+    authors: 202
+    dehkhoda: true
+  رنجه:
+    count: 1000
+    texts: 913
+    authors: 156
+    dehkhoda: true
+  پذیره:
+    count: 420
+    texts: 340
+    authors: 49
+    dehkhoda: true
+  مویه:
+    count: 362
+    texts: 302
+    authors: 80
+    dehkhoda: true
+  ریزه:
+    count: 392
+    texts: 347
+    authors: 107
+    dehkhoda: true
+  شماره:
+    count: 176
+    texts: 161
+    authors: 82
+    dehkhoda: true
+  زایمان:
+    count: 26
+    texts: 16
+    authors: 12
+    dehkhoda: true
+  سازمان:
+    count: 5
+    texts: 3
+    authors: 3
+    dehkhoda: true
+  ریسمان:
+    count: 471
+    texts: 412
+    authors: 107
+    dehkhoda: false
+  خوراک:
+    count: 114
+    texts: 64
+    authors: 20
+    dehkhoda: true
+  پوشاک:
+    count: 14
+    texts: 12
+    authors: 5
+    dehkhoda: false
+  کاراک:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  کاواک:
+    count: 13
+    texts: 11
+    authors: 9
+    dehkhoda: true
+  خشمناک:
+    count: 90
+    texts: 83
+    authors: 29
+    dehkhoda: true
+  اندیشناک:
+    count: 31
+    texts: 28
+    authors: 15
+    dehkhoda: true
+  تابناک:
+    count: 236
+    texts: 219
+    authors: 57
+    dehkhoda: true
+  سوزناک:
+    count: 80
+    texts: 80
+    authors: 42
+    dehkhoda: true
+  سازور:
+    count: 6
+    texts: 6
+    authors: 1
+    dehkhoda: true
+  سوز و گداز:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: true
+  سوزوگداز:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  گیرودار:
+    count: 62
+    texts: 58
+    authors: 26
+    dehkhoda: false
+  پیچ‌وتاب:
+    count: 11
+    texts: 11
+    authors: 5
+    dehkhoda: false
+  کشاکش:
+    count: 402
+    texts: 377
+    authors: 103
+    dehkhoda: true
+  نوشانوش:
+    count: 72
+    texts: 71
+    authors: 44
+    dehkhoda: true
+  پیچاپیچ:
+    count: 52
+    texts: 51
+    authors: 26
+    dehkhoda: true
+  خنداخند:
+    count: 10
+    texts: 10
+    authors: 5
+    dehkhoda: true
+  گیراگیر:
+    count: 10
+    texts: 10
+    authors: 6
+    dehkhoda: true
+  تکاپو:
+    count: 77
+    texts: 77
+    authors: 39
+    dehkhoda: false
+  سوخت‌وساز:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  سوختوساز:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  ریخت‌وپاش:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  ریخت و پاش:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  جست و خیز:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: true
+  پرستار:
+    count: 264
+    texts: 235
+    authors: 70
+    dehkhoda: true
+  دوستدار:
+    count: 274
+    texts: 249
+    authors: 75
+    dehkhoda: true
+  پاسدار:
+    count: 41
+    texts: 40
+    authors: 22
+    dehkhoda: true
+  نگهدار:
+    count: 679
+    texts: 594
+    authors: 123
+    dehkhoda: false
+  پرهیز:
+    count: 943
+    texts: 817
+    authors: 141
+    dehkhoda: true
+  تراش:
+    count: 163
+    texts: 153
+    authors: 61
+    dehkhoda: true
+  گریز:
+    count: 1150
+    texts: 999
+    authors: 160
+    dehkhoda: true
+  ستیز:
+    count: 585
+    texts: 503
+    authors: 99
+    dehkhoda: true
+  کنشت:
+    count: 235
+    texts: 222
+    authors: 79
+    dehkhoda: true
+  خورشت:
+    count: 5
+    texts: 5
+    authors: 5
+    dehkhoda: true
+  آکندن:
+    count: 5
+    texts: 5
+    authors: 3
+    dehkhoda: true
+  آرمیدن:
+    count: 149
+    texts: 133
+    authors: 51
+    dehkhoda: true
+  آسودن:
+    count: 95
+    texts: 93
+    authors: 32
+    dehkhoda: true
+  آمیختن:
+    count: 80
+    texts: 65
+    authors: 37
+    dehkhoda: true
+  آویختن:
+    count: 111
+    texts: 102
+    authors: 44
+    dehkhoda: true
+  اندررسیدن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  اندرخوردن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  اندربایستن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  اندریافتن:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  اندرسوختن:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  برانگیختن:
+    count: 16
+    texts: 14
+    authors: 11
+    dehkhoda: false
+  برنشاندن:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: false
+  برداشتن:
+    count: 319
+    texts: 229
+    authors: 75
+    dehkhoda: false
+  برخاستن:
+    count: 218
+    texts: 174
+    authors: 60
+    dehkhoda: false
+  برکشیدن:
+    count: 33
+    texts: 30
+    authors: 25
+    dehkhoda: false
+  بازگرفتن:
+    count: 5
+    texts: 5
+    authors: 4
+    dehkhoda: false
+  بازآمدن:
+    count: 30
+    texts: 28
+    authors: 18
+    dehkhoda: false
+  بازگشتن:
+    count: 242
+    texts: 204
+    authors: 53
+    dehkhoda: false
+  بازآوردن:
+    count: 5
+    texts: 5
+    authors: 5
+    dehkhoda: false
+  بازگردانیدن:
+    count: 5
+    texts: 5
+    authors: 3
+    dehkhoda: false
+  باژگونیدن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  باژگونه:
+    count: 82
+    texts: 74
+    authors: 38
+    dehkhoda: true
+  درآمدن:
+    count: 30
+    texts: 29
+    authors: 21
+    dehkhoda: false
+  درافتادن:
+    count: 6
+    texts: 6
+    authors: 4
+    dehkhoda: false
+  درکشیدن:
+    count: 10
+    texts: 10
+    authors: 9
+    dehkhoda: false
+  درآمیختن:
+    count: 5
+    texts: 5
+    authors: 4
+    dehkhoda: false
+  دریافتن:
+    count: 65
+    texts: 52
+    authors: 26
+    dehkhoda: false
+  فرسودن:
+    count: 36
+    texts: 35
+    authors: 25
+    dehkhoda: true
+  فرستادن:
+    count: 177
+    texts: 135
+    authors: 47
+    dehkhoda: true
+  فراگرفتن:
+    count: 13
+    texts: 13
+    authors: 9
+    dehkhoda: false
+  فراخواندن:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: false
+  فرارفتن:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  فراسپردن:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  فرانمودن:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  فرازآمدن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  فرازکردن:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  فرازآوردن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  فرورفتن:
+    count: 10
+    texts: 10
+    authors: 8
+    dehkhoda: false
+  فروآمدن:
+    count: 4
+    texts: 4
+    authors: 4
+    dehkhoda: false
+  فروهشتن:
+    count: 3
+    texts: 3
+    authors: 3
+    dehkhoda: false
+  فروریختن:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  فرونشستن:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: false
+  هم‌اندیشیدن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  هم‌گریستن:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  همزدن:
+    count: 4
+    texts: 4
+    authors: 4
+    dehkhoda: false
+  نسوز:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: true
+  نستوه:
+    count: 70
+    texts: 46
+    authors: 13
+    dehkhoda: true
+  ناشناس:
+    count: 118
+    texts: 98
+    authors: 46
+    dehkhoda: true
+  نترس:
+    count: 10
+    texts: 10
+    authors: 9
+    dehkhoda: true
+  ندید:
+    count: 2827
+    texts: 2150
+    authors: 183
+    dehkhoda: true
+  نبود:
+    count: 20933
+    texts: 12743
+    authors: 224
+    dehkhoda: true
+  پدید:
+    count: 6507
+    texts: 3711
+    authors: 183
+    dehkhoda: true
+  پیش‌آمدن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  پیش‌رفتن:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: false
+  پیش‌فکندن:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  واماندن:
+    count: 11
+    texts: 11
+    authors: 5
+    dehkhoda: false
+  وایستادن:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  واداشتن:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  واگرداندن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  واگردیدن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  وازدن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  واگرفتن:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  واخواستن:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  واگشتن:
+    count: 4
+    texts: 4
+    authors: 3
+    dehkhoda: false
+  واشورانیدن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  واپرسیدن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  واگفتن:
+    count: 3
+    texts: 3
+    authors: 1
+    dehkhoda: false
+  وایافتن:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  واشناختن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  وانمودن:
+    count: 8
+    texts: 8
+    authors: 5
+    dehkhoda: true
+  واشکافتن:
+    count: 2
+    texts: 2
+    authors: 1
+    dehkhoda: false
+  واکردن:
+    count: 42
+    texts: 41
+    authors: 8
+    dehkhoda: false
+  واشدن:
+    count: 4
+    texts: 4
+    authors: 4
+    dehkhoda: false
+  وارفتن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  وارهیدن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  واگشادن:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  ورچیدن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  ورآمدن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  ورفتن:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  ورپریدن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  ورگشتن:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  ورافتادن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  ورشکستن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  زیرشدن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  زیرانداختن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  زیرکردن:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  سخنگو:
+    count: 125
+    texts: 121
+    authors: 56
+    dehkhoda: true
+  خداپرست:
+    count: 22
+    texts: 22
+    authors: 15
+    dehkhoda: true
+  دلگیر:
+    count: 365
+    texts: 338
+    authors: 88
+    dehkhoda: true
+  جنگجو:
+    count: 81
+    texts: 80
+    authors: 42
+    dehkhoda: true
+  دادخواه:
+    count: 196
+    texts: 184
+    authors: 76
+    dehkhoda: true
+  دلپذیر:
+    count: 354
+    texts: 335
+    authors: 110
+    dehkhoda: false
+  دل‌پذیر:
+    count: 21
+    texts: 21
+    authors: 14
+    dehkhoda: false
+  دست‌دوز:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: true
+  انگشت‌نما:
+    count: 22
+    texts: 21
+    authors: 14
+    dehkhoda: false
+  دلپسند:
+    count: 80
+    texts: 77
+    authors: 40
+    dehkhoda: false
+  دل‌پسند:
+    count: 6
+    texts: 6
+    authors: 6
+    dehkhoda: false
+  دست‌باف:
+    count: 3
+    texts: 3
+    authors: 1
+    dehkhoda: false
+  خوشنویس:
+    count: 6
+    texts: 6
+    authors: 4
+    dehkhoda: false
+  تندرو:
+    count: 34
+    texts: 33
+    authors: 26
+    dehkhoda: true
+  دوراندیش:
+    count: 95
+    texts: 95
+    authors: 52
+    dehkhoda: false
+  پیشرو:
+    count: 232
+    texts: 210
+    authors: 81
+    dehkhoda: true
+  زودرس:
+    count: 8
+    texts: 8
+    authors: 7
+    dehkhoda: true
+  دیریاب:
+    count: 13
+    texts: 13
+    authors: 9
+    dehkhoda: true
+  دیرجوش:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: true
+  کمیاب:
+    count: 32
+    texts: 31
+    authors: 22
+    dehkhoda: false
+  کم‌یاب:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: false
+  زودیاب:
+    count: 7
+    texts: 7
+    authors: 6
+    dehkhoda: true
+  نوساز:
+    count: 8
+    texts: 8
+    authors: 8
+    dehkhoda: false
+  زدگی:
+    count: 27
+    texts: 25
+    authors: 22
+    dehkhoda: true
+  خستگی:
+    count: 271
+    texts: 234
+    authors: 90
+    dehkhoda: true
+  شکستگی:
+    count: 259
+    texts: 230
+    authors: 69
+    dehkhoda: true
+  آلودگی:
+    count: 225
+    texts: 211
+    authors: 70
+    dehkhoda: true
+  پختگی:
+    count: 166
+    texts: 153
+    authors: 46
+    dehkhoda: true
+  بافتادن:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: false
+  بازدن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  بافکندن:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: false
+  بازشدن:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: false
+  بازدیدن:
+    count: 6
+    texts: 6
+    authors: 5
+    dehkhoda: false
+  بازشناختن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  بازگفتن:
+    count: 13
+    texts: 11
+    authors: 8
+    dehkhoda: false
+  بازپرسیدن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  بازجستن:
+    count: 10
+    texts: 10
+    authors: 6
+    dehkhoda: false
+  بازخواستن:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  بازایستادن:
+    count: 6
+    texts: 6
+    authors: 4
+    dehkhoda: false
+  بازداشتن:
+    count: 51
+    texts: 47
+    authors: 15
+    dehkhoda: false
+  بازماندن:
+    count: 37
+    texts: 30
+    authors: 10
+    dehkhoda: false
+  برفتن:
+    count: 87
+    texts: 83
+    authors: 35
+    dehkhoda: false
+  بشدن:
+    count: 4
+    texts: 4
+    authors: 4
+    dehkhoda: false
+  بخوردن:
+    count: 50
+    texts: 48
+    authors: 27
+    dehkhoda: false
+  بیفکندن:
+    count: 14
+    texts: 14
+    authors: 4
+    dehkhoda: false
+  بیانداختن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  برون‌آمدن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  بیرون‌آمدن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  پس‌آوردن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  پس‌زدن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  سرزدن:
+    count: 3
+    texts: 3
+    authors: 3
+    dehkhoda: false
+  سردادن:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  سرگرفتن:
+    count: 3
+    texts: 3
+    authors: 3
+    dehkhoda: false
+  سرآمدن:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  سرشکستن:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: false
+  سربریدن:
+    count: 9
+    texts: 7
+    authors: 4
+    dehkhoda: false
+  سرفکندن:
+    count: 3
+    texts: 3
+    authors: 3
+    dehkhoda: false
+  سرجنبانیدن:
+    count: 2
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  سرافراشتن:
+    count: 2
+    texts: 2
+    authors: 1
+    dehkhoda: false
+  زاو:
+    count: 26
+    texts: 23
+    authors: 14
+    dehkhoda: true
+  رستاک:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: true
+  سوزاک:
+    count: 9
+    texts: 9
+    authors: 5
+    dehkhoda: true
+  امرداد:
+    count: 27
+    texts: 13
+    authors: 3
+    dehkhoda: true
+  انوش:
+    count: 3
+    texts: 3
+    authors: 2
+    dehkhoda: false
+  اکار:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: true
+  انیران:
+    count: 19
+    texts: 13
+    authors: 5
+    dehkhoda: true
+  انوشه:
+    count: 57
+    texts: 50
+    authors: 15
+    dehkhoda: true
+  باهنر:
+    count: 21
+    texts: 20
+    authors: 17
+    dehkhoda: true
+  باهوش:
+    count: 70
+    texts: 69
+    authors: 29
+    dehkhoda: true
+  بانمک:
+    count: 6
+    texts: 6
+    authors: 1
+    dehkhoda: true
+  بامزه:
+    count: 10
+    texts: 10
+    authors: 10
+    dehkhoda: true
+  باشتاب:
+    count: 20
+    texts: 20
+    authors: 13
+    dehkhoda: true
+  برکنار:
+    count: 181
+    texts: 178
+    authors: 64
+    dehkhoda: true
+  برپای:
+    count: 175
+    texts: 156
+    authors: 62
+    dehkhoda: true
+  برجا:
+    count: 166
+    texts: 159
+    authors: 73
+    dehkhoda: true
+  برحق:
+    count: 22
+    texts: 21
+    authors: 12
+    dehkhoda: true
+  برباد:
+    count: 102
+    texts: 102
+    authors: 48
+    dehkhoda: true
+  بخرد:
+    count: 287
+    texts: 270
+    authors: 75
+    dehkhoda: true
+  بهنام:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: true
+  به‌نام:
+    count: 26
+    texts: 21
+    authors: 10
+    dehkhoda: false
+  بنام:
+    count: 1022
+    texts: 827
+    authors: 109
+    dehkhoda: true
+  بسامان:
+    count: 116
+    texts: 109
+    authors: 47
+    dehkhoda: true
+  بسزا:
+    count: 173
+    texts: 161
+    authors: 37
+    dehkhoda: true
+  به‌خوبی:
+    count: 6
+    texts: 6
+    authors: 6
+    dehkhoda: false
+  به‌زودی:
+    count: 8
+    texts: 7
+    authors: 5
+    dehkhoda: false
+  به‌راستی:
+    count: 13
+    texts: 13
+    authors: 7
+    dehkhoda: false
+  به‌تمامی:
+    count: 26
+    texts: 24
+    authors: 7
+    dehkhoda: false
+  به‌کلی:
+    count: 12
+    texts: 12
+    authors: 6
+    dehkhoda: false
+  بیکار:
+    count: 388
+    texts: 362
+    authors: 94
+    dehkhoda: false
+  بیگانه:
+    count: 3389
+    texts: 2976
+    authors: 198
+    dehkhoda: true
+  بی‌خبر:
+    count: 850
+    texts: 745
+    authors: 106
+    dehkhoda: true
+  بیخبر:
+    count: 730
+    texts: 648
+    authors: 89
+    dehkhoda: false
+  بیرنگ:
+    count: 151
+    texts: 143
+    authors: 52
+    dehkhoda: true
+  بیچاره:
+    count: 2765
+    texts: 2438
+    authors: 197
+    dehkhoda: true
+  درهم:
+    count: 1088
+    texts: 940
+    authors: 156
+    dehkhoda: false
+  دشنام:
+    count: 965
+    texts: 841
+    authors: 142
+    dehkhoda: true
+  دشخوار:
+    count: 104
+    texts: 95
+    authors: 22
+    dehkhoda: true
+  دشخواری:
+    count: 13
+    texts: 11
+    authors: 5
+    dehkhoda: true
+  دشوار:
+    count: 1253
+    texts: 1123
+    authors: 156
+    dehkhoda: true
+  دژخیم:
+    count: 153
+    texts: 123
+    authors: 24
+    dehkhoda: true
+  دژآگاه:
+    count: 25
+    texts: 23
+    authors: 6
+    dehkhoda: true
+  دژمنش:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: true
+  دژبان:
+    count: 9
+    texts: 6
+    authors: 5
+    dehkhoda: true
+  امروز:
+    count: 10079
+    texts: 7213
+    authors: 222
+    dehkhoda: true
+  امشب:
+    count: 4286
+    texts: 2591
+    authors: 186
+    dehkhoda: true
+  امسال:
+    count: 731
+    texts: 607
+    authors: 123
+    dehkhoda: true
+  امروزه:
+    count: 33
+    texts: 31
+    authors: 23
+    dehkhoda: true
+  فراهم:
+    count: 642
+    texts: 574
+    authors: 110
+    dehkhoda: true
+  فراخویش:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: true
+  فراخویشتن:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: false
+  فروتن:
+    count: 56
+    texts: 52
+    authors: 31
+    dehkhoda: true
+  فرومایه:
+    count: 192
+    texts: 177
+    authors: 71
+    dehkhoda: true
+  فرودست:
+    count: 11
+    texts: 11
+    authors: 9
+    dehkhoda: true
+  همکار:
+    count: 47
+    texts: 45
+    authors: 24
+    dehkhoda: true
+  هم‌کار:
+    count: 3
+    texts: 3
+    authors: 2
+    dehkhoda: false
+  همرنگ:
+    count: 307
+    texts: 283
+    authors: 102
+    dehkhoda: false
+  هم‌رنگ:
+    count: 19
+    texts: 18
+    authors: 11
+    dehkhoda: true
+  همخانه:
+    count: 166
+    texts: 159
+    authors: 63
+    dehkhoda: false
+  هم‌خانه:
+    count: 22
+    texts: 21
+    authors: 18
+    dehkhoda: true
+  همزبان:
+    count: 122
+    texts: 116
+    authors: 52
+    dehkhoda: false
+  هم‌زبان:
+    count: 17
+    texts: 17
+    authors: 14
+    dehkhoda: true
+  همنام:
+    count: 68
+    texts: 60
+    authors: 28
+    dehkhoda: false
+  هم‌نام:
+    count: 3
+    texts: 3
+    authors: 3
+    dehkhoda: true
+  همچنین:
+    count: 2348
+    texts: 1566
+    authors: 106
+    dehkhoda: true
+  هم‌اکنون:
+    count: 38
+    texts: 36
+    authors: 12
+    dehkhoda: false
+  هم‌اینجا:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: false
+  هم‌آنجا:
+    count: 5
+    texts: 5
+    authors: 4
+    dehkhoda: false
+  همچنان:
+    count: 2537
+    texts: 1999
+    authors: 166
+    dehkhoda: false
+  همین:
+    count: 6103
+    texts: 4861
+    authors: 214
+    dehkhoda: true
+  همان:
+    count: 9493
+    texts: 6241
+    authors: 220
+    dehkhoda: true
+  همآن:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: false
+  همدگر:
+    count: 157
+    texts: 144
+    authors: 24
+    dehkhoda: true
+  نسنجیده:
+    count: 30
+    texts: 29
+    authors: 12
+    dehkhoda: true
+  نگفته:
+    count: 290
+    texts: 266
+    authors: 109
+    dehkhoda: true
+  نکشته:
+    count: 44
+    texts: 44
+    authors: 36
+    dehkhoda: true
+  نخورده:
+    count: 297
+    texts: 274
+    authors: 106
+    dehkhoda: false
+  نادرست:
+    count: 131
+    texts: 121
+    authors: 54
+    dehkhoda: true
+  ناسزا:
+    count: 316
+    texts: 281
+    authors: 79
+    dehkhoda: true
+  ناپاک:
+    count: 403
+    texts: 351
+    authors: 97
+    dehkhoda: true
+  ناراست:
+    count: 66
+    texts: 60
+    authors: 33
+    dehkhoda: true
+  ناتمام:
+    count: 241
+    texts: 235
+    authors: 92
+    dehkhoda: true
+  ناکام:
+    count: 557
+    texts: 528
+    authors: 125
+    dehkhoda: true
+  ناسپاس:
+    count: 135
+    texts: 127
+    authors: 45
+    dehkhoda: true
+  ناتوان:
+    count: 1232
+    texts: 1142
+    authors: 167
+    dehkhoda: true
+  ناامید:
+    count: 410
+    texts: 378
+    authors: 100
+    dehkhoda: true
+  نابود:
+    count: 378
+    texts: 330
+    authors: 89
+    dehkhoda: true
+  پادزهر:
+    count: 5
+    texts: 5
+    authors: 4
+    dehkhoda: true
+  پادشاه:
+    count: 3612
+    texts: 2352
+    authors: 179
+    dehkhoda: true
+  پادبان:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  پیش‌آهنگ:
+    count: 10
+    texts: 9
+    authors: 7
+    dehkhoda: true
+  پیشآهنگ:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  پیشگاه:
+    count: 469
+    texts: 443
+    authors: 104
+    dehkhoda: true
+  پیشتاز:
+    count: 15
+    texts: 14
+    authors: 9
+    dehkhoda: false
+  پیشگام:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: false
+  پیشرفت:
+    count: 32
+    texts: 28
+    authors: 19
+    dehkhoda: true
+  پرخرد:
+    count: 39
+    texts: 37
+    authors: 6
+    dehkhoda: true
+  پردرد:
+    count: 141
+    texts: 136
+    authors: 48
+    dehkhoda: true
+  پرهنر:
+    count: 112
+    texts: 102
+    authors: 24
+    dehkhoda: true
+  پرنمک:
+    count: 8
+    texts: 8
+    authors: 7
+    dehkhoda: true
+  پرمایه:
+    count: 139
+    texts: 120
+    authors: 23
+    dehkhoda: true
+  سرور:
+    count: 1688
+    texts: 1474
+    authors: 174
+    dehkhoda: true
+  سرمایه:
+    count: 1398
+    texts: 1267
+    authors: 158
+    dehkhoda: true
+  سرلشکر:
+    count: 11
+    texts: 11
+    authors: 6
+    dehkhoda: true
+  سردفتر:
+    count: 31
+    texts: 31
+    authors: 22
+    dehkhoda: true
+  سرخیل:
+    count: 67
+    texts: 67
+    authors: 38
+    dehkhoda: true
+  سرانگشت:
+    count: 236
+    texts: 207
+    authors: 81
+    dehkhoda: true
+  سرپنجه:
+    count: 272
+    texts: 261
+    authors: 69
+    dehkhoda: true
+  سرچشمه:
+    count: 680
+    texts: 650
+    authors: 125
+    dehkhoda: true
+  سرنیزه:
+    count: 40
+    texts: 30
+    authors: 18
+    dehkhoda: true
+  وردست:
+    count: 5
+    texts: 5
+    authors: 5
+    dehkhoda: true
+  زبردست:
+    count: 93
+    texts: 90
+    authors: 46
+    dehkhoda: true
+  زبرپوش:
+    count: 3
+    texts: 3
+    authors: 3
+    dehkhoda: true
+  زیردست:
+    count: 172
+    texts: 160
+    authors: 48
+    dehkhoda: true
+  زیرپوش:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: true
+  زیرزمین:
+    count: 33
+    texts: 30
+    authors: 21
+    dehkhoda: true
+  زیرپوست:
+    count: 11
+    texts: 3
+    authors: 2
+    dehkhoda: true
+  زیرپا:
+    count: 12
+    texts: 12
+    authors: 7
+    dehkhoda: true
+  یارا:
+    count: 434
+    texts: 404
+    authors: 108
+    dehkhoda: true
+  مهربانا:
+    count: 17
+    texts: 16
+    authors: 7
+    dehkhoda: false
+  دردا:
+    count: 528
+    texts: 487
+    authors: 114
+    dehkhoda: true
+  خوشا:
+    count: 1472
+    texts: 1163
+    authors: 160
+    dehkhoda: true
+  دلا:
+    count: 1620
+    texts: 1426
+    authors: 144
+    dehkhoda: false
+  پهنا:
+    count: 141
+    texts: 126
+    authors: 44
+    dehkhoda: true
+  درازا:
+    count: 34
+    texts: 27
+    authors: 13
+    dehkhoda: true
+  گرما:
+    count: 338
+    texts: 268
+    authors: 87
+    dehkhoda: true
+  ژرفا:
+    count: 6
+    texts: 5
+    authors: 4
+    dehkhoda: true
+  فراخا:
+    count: 4
+    texts: 4
+    authors: 4
+    dehkhoda: true
+  برق‌آسا:
+    count: 4
+    texts: 4
+    authors: 3
+    dehkhoda: true
+  برقآسا:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  مهرآسا:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  سروآسا:
+    count: 6
+    texts: 6
+    authors: 6
+    dehkhoda: false
+  گردبادآسا:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: true
+  ابرآسا:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: false
+  زهرآگین:
+    count: 20
+    texts: 20
+    authors: 15
+    dehkhoda: true
+  خشم‌آگین:
+    count: 3
+    texts: 3
+    authors: 1
+    dehkhoda: false
+  خشمآگین:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  گوهرآگین:
+    count: 13
+    texts: 12
+    authors: 9
+    dehkhoda: true
+  زرآگین:
+    count: 4
+    texts: 4
+    authors: 3
+    dehkhoda: true
+  دردآگین:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: true
+  بامدادان:
+    count: 229
+    texts: 223
+    authors: 74
+    dehkhoda: true
+  بهاران:
+    count: 1009
+    texts: 930
+    authors: 138
+    dehkhoda: true
+  نیمروزان:
+    count: 9
+    texts: 9
+    authors: 6
+    dehkhoda: false
+  سحران:
+    count: 7
+    texts: 4
+    authors: 3
+    dehkhoda: false
+  بیابان:
+    count: 2530
+    texts: 2197
+    authors: 187
+    dehkhoda: true
+  گیلان:
+    count: 126
+    texts: 97
+    authors: 39
+    dehkhoda: false
+  مادراندر:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  پسراندر:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  خردمندانه:
+    count: 3
+    texts: 3
+    authors: 3
+    dehkhoda: true
+  دلیرانه:
+    count: 50
+    texts: 48
+    authors: 19
+    dehkhoda: true
+  عاقلانه:
+    count: 30
+    texts: 30
+    authors: 20
+    dehkhoda: true
+  جوانمردانه:
+    count: 3
+    texts: 3
+    authors: 3
+    dehkhoda: false
+  انگشتانه:
+    count: 3
+    texts: 3
+    authors: 2
+    dehkhoda: true
+  شکرانه:
+    count: 333
+    texts: 320
+    authors: 102
+    dehkhoda: true
+  جرمانه:
+    count: 5
+    texts: 5
+    authors: 2
+    dehkhoda: true
+  سرانه:
+    count: 3
+    texts: 3
+    authors: 3
+    dehkhoda: true
+  ماهانه:
+    count: 8
+    texts: 6
+    authors: 5
+    dehkhoda: true
+  روزانه:
+    count: 26
+    texts: 23
+    authors: 12
+    dehkhoda: true
+  سالانه:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: true
+  مردانه:
+    count: 776
+    texts: 739
+    authors: 128
+    dehkhoda: true
+  زنانه:
+    count: 21
+    texts: 21
+    authors: 12
+    dehkhoda: false
+  شاهانه:
+    count: 220
+    texts: 213
+    authors: 85
+    dehkhoda: true
+  پیرانه:
+    count: 230
+    texts: 227
+    authors: 71
+    dehkhoda: true
+  دیوانه:
+    count: 5099
+    texts: 4148
+    authors: 206
+    dehkhoda: true
+  رودبار:
+    count: 67
+    texts: 59
+    authors: 28
+    dehkhoda: true
+  جویبار:
+    count: 855
+    texts: 795
+    authors: 155
+    dehkhoda: true
+  دریابار:
+    count: 33
+    texts: 29
+    authors: 13
+    dehkhoda: true
+  دربان:
+    count: 539
+    texts: 494
+    authors: 122
+    dehkhoda: true
+  باغبان:
+    count: 1356
+    texts: 1217
+    authors: 148
+    dehkhoda: true
+  کشتیبان:
+    count: 61
+    texts: 40
+    authors: 22
+    dehkhoda: true
+  مرزبان:
+    count: 160
+    texts: 127
+    authors: 35
+    dehkhoda: true
+  شتربان:
+    count: 49
+    texts: 36
+    authors: 22
+    dehkhoda: true
+  خوبتر:
+    count: 377
+    texts: 354
+    authors: 106
+    dehkhoda: false
+  خوب‌تر:
+    count: 93
+    texts: 78
+    authors: 46
+    dehkhoda: false
+  خوبترین:
+    count: 8
+    texts: 8
+    authors: 8
+    dehkhoda: false
+  خوب‌ترین:
+    count: 4
+    texts: 3
+    authors: 3
+    dehkhoda: false
+  بدتر:
+    count: 387
+    texts: 353
+    authors: 98
+    dehkhoda: false
+  دورتر:
+    count: 275
+    texts: 244
+    authors: 81
+    dehkhoda: false
+  بلندتر:
+    count: 114
+    texts: 104
+    authors: 63
+    dehkhoda: false
+  کوچه:
+    count: 1437
+    texts: 1192
+    authors: 143
+    dehkhoda: false
+  آلوچه:
+    count: 10
+    texts: 6
+    authors: 6
+    dehkhoda: false
+  باغچه:
+    count: 146
+    texts: 119
+    authors: 60
+    dehkhoda: false
+  دریاچه:
+    count: 70
+    texts: 54
+    authors: 35
+    dehkhoda: false
+  صندوقچه:
+    count: 12
+    texts: 12
+    authors: 10
+    dehkhoda: false
+  تماشاچی:
+    count: 4
+    texts: 4
+    authors: 4
+    dehkhoda: true
+  شکارچی:
+    count: 8
+    texts: 7
+    authors: 3
+    dehkhoda: true
+  توپچی:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: false
+  چنگچی:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  ایلچی:
+    count: 55
+    texts: 29
+    authors: 6
+    dehkhoda: false
+  نمکدان:
+    count: 311
+    texts: 304
+    authors: 65
+    dehkhoda: true
+  قلمدان:
+    count: 38
+    texts: 30
+    authors: 23
+    dehkhoda: true
+  شمعدان:
+    count: 29
+    texts: 29
+    authors: 22
+    dehkhoda: true
+  گلدان:
+    count: 33
+    texts: 28
+    authors: 14
+    dehkhoda: true
+  آتشدان:
+    count: 29
+    texts: 29
+    authors: 21
+    dehkhoda: true
+  تندیس:
+    count: 20
+    texts: 15
+    authors: 11
+    dehkhoda: true
+  ناودیس:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: true
+  سردیس:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  چمنزار:
+    count: 32
+    texts: 28
+    authors: 18
+    dehkhoda: false
+  گلزار:
+    count: 2825
+    texts: 2494
+    authors: 181
+    dehkhoda: true
+  گل‌زار:
+    count: 28
+    texts: 26
+    authors: 7
+    dehkhoda: false
+  مرغزار:
+    count: 666
+    texts: 556
+    authors: 101
+    dehkhoda: true
+  مرغ‌زار:
+    count: 7
+    texts: 7
+    authors: 7
+    dehkhoda: false
+  نیزار:
+    count: 27
+    texts: 26
+    authors: 18
+    dehkhoda: true
+  شوره‌زار:
+    count: 27
+    texts: 26
+    authors: 11
+    dehkhoda: true
+  دیوسار:
+    count: 25
+    texts: 23
+    authors: 13
+    dehkhoda: true
+  خاکسار:
+    count: 433
+    texts: 414
+    authors: 121
+    dehkhoda: true
+  سگسار:
+    count: 37
+    texts: 21
+    authors: 8
+    dehkhoda: true
+  مارسار:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: true
+  کوهسار:
+    count: 740
+    texts: 642
+    authors: 111
+    dehkhoda: true
+  شاخسار:
+    count: 343
+    texts: 321
+    authors: 108
+    dehkhoda: true
+  چشمه‌سار:
+    count: 49
+    texts: 47
+    authors: 21
+    dehkhoda: true
+  نمکسار:
+    count: 21
+    texts: 16
+    authors: 9
+    dehkhoda: true
+  چاهسار:
+    count: 27
+    texts: 22
+    authors: 15
+    dehkhoda: true
+  رخسار:
+    count: 3787
+    texts: 3380
+    authors: 192
+    dehkhoda: true
+  شرمسار:
+    count: 651
+    texts: 591
+    authors: 120
+    dehkhoda: true
+  ننگسار:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: true
+  سبکسار:
+    count: 61
+    texts: 60
+    authors: 28
+    dehkhoda: true
+  نگونسار:
+    count: 315
+    texts: 299
+    authors: 85
+    dehkhoda: true
+  نگون‌سار:
+    count: 13
+    texts: 13
+    authors: 9
+    dehkhoda: false
+  سرنگونسار:
+    count: 18
+    texts: 17
+    authors: 6
+    dehkhoda: true
+  سرنگون‌سار:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  گلرخسار:
+    count: 10
+    texts: 10
+    authors: 9
+    dehkhoda: true
+  دیوسان:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: false
+  لاله‌سان:
+    count: 20
+    texts: 20
+    authors: 14
+    dehkhoda: true
+  مارسان:
+    count: 7
+    texts: 7
+    authors: 6
+    dehkhoda: true
+  خارسان:
+    count: 5
+    texts: 5
+    authors: 4
+    dehkhoda: true
+  گربه‌سان:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: true
+  گلستان:
+    count: 4027
+    texts: 3522
+    authors: 181
+    dehkhoda: true
+  بوستان:
+    count: 2748
+    texts: 2286
+    authors: 177
+    dehkhoda: false
+  کوهستان:
+    count: 63
+    texts: 60
+    authors: 29
+    dehkhoda: true
+  گورستان:
+    count: 192
+    texts: 155
+    authors: 46
+    dehkhoda: true
+  نخلستان:
+    count: 24
+    texts: 23
+    authors: 14
+    dehkhoda: true
+  گرمسیر:
+    count: 24
+    texts: 23
+    authors: 15
+    dehkhoda: true
+  گرم‌سیر:
+    count: 6
+    texts: 6
+    authors: 4
+    dehkhoda: false
+  سردسیر:
+    count: 17
+    texts: 17
+    authors: 10
+    dehkhoda: true
+  شاخک:
+    count: 26
+    texts: 25
+    authors: 14
+    dehkhoda: false
+  دخترک:
+    count: 47
+    texts: 38
+    authors: 21
+    dehkhoda: false
+  پسرک:
+    count: 26
+    texts: 16
+    authors: 13
+    dehkhoda: false
+  مرغک:
+    count: 86
+    texts: 76
+    authors: 37
+    dehkhoda: false
+  عروسک:
+    count: 27
+    texts: 19
+    authors: 12
+    dehkhoda: false
+  عینک:
+    count: 179
+    texts: 166
+    authors: 51
+    dehkhoda: true
+  میخک:
+    count: 11
+    texts: 11
+    authors: 4
+    dehkhoda: false
+  کفک:
+    count: 56
+    texts: 41
+    authors: 19
+    dehkhoda: true
+  سنگک:
+    count: 13
+    texts: 12
+    authors: 12
+    dehkhoda: false
+  سرخک:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: true
+  پشمک:
+    count: 5
+    texts: 5
+    authors: 5
+    dehkhoda: false
+  چشمک:
+    count: 135
+    texts: 122
+    authors: 46
+    dehkhoda: true
+  میکده:
+    count: 1588
+    texts: 1393
+    authors: 129
+    dehkhoda: true
+  آتشکده:
+    count: 303
+    texts: 273
+    authors: 94
+    dehkhoda: true
+  بتکده:
+    count: 311
+    texts: 282
+    authors: 80
+    dehkhoda: true
+  دانشکده:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: true
+  ماتمکده:
+    count: 24
+    texts: 23
+    authors: 15
+    dehkhoda: true
+  روزگار:
+    count: 10424
+    texts: 7288
+    authors: 223
+    dehkhoda: true
+  یادگار:
+    count: 1316
+    texts: 1171
+    authors: 165
+    dehkhoda: true
+  خداوندگار:
+    count: 185
+    texts: 163
+    authors: 57
+    dehkhoda: true
+  ستمگار:
+    count: 39
+    texts: 35
+    authors: 17
+    dehkhoda: true
+  مهرگان:
+    count: 349
+    texts: 256
+    authors: 69
+    dehkhoda: true
+  شاهگان:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  دهگان:
+    count: 3
+    texts: 2
+    authors: 2
+    dehkhoda: true
+  پنجگان:
+    count: 9
+    texts: 5
+    authors: 5
+    dehkhoda: true
+  چارگان:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: true
+  بیستگان:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: true
+  جداگانه:
+    count: 101
+    texts: 92
+    authors: 37
+    dehkhoda: true
+  بیچارگانه:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  خدایگانی:
+    count: 61
+    texts: 59
+    authors: 17
+    dehkhoda: true
+  زندگانی:
+    count: 3489
+    texts: 2676
+    authors: 201
+    dehkhoda: true
+  مهرگانی:
+    count: 42
+    texts: 39
+    authors: 21
+    dehkhoda: false
+  دوستگانی:
+    count: 32
+    texts: 29
+    authors: 19
+    dehkhoda: true
+  مژدگانی:
+    count: 67
+    texts: 60
+    authors: 35
+    dehkhoda: true
+  دانشگاه:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: true
+  کارگاه:
+    count: 439
+    texts: 396
+    authors: 110
+    dehkhoda: true
+  خوابگاه:
+    count: 273
+    texts: 260
+    authors: 88
+    dehkhoda: true
+  آتشگاه:
+    count: 55
+    texts: 49
+    authors: 26
+    dehkhoda: true
+  شکارگاه:
+    count: 47
+    texts: 46
+    authors: 36
+    dehkhoda: true
+  سحرگاه:
+    count: 444
+    texts: 424
+    authors: 131
+    dehkhoda: true
+  شامگاه:
+    count: 85
+    texts: 78
+    authors: 40
+    dehkhoda: true
+  شبانگاه:
+    count: 237
+    texts: 211
+    authors: 66
+    dehkhoda: true
+  بامگاه:
+    count: 2
+    texts: 2
+    authors: 1
+    dehkhoda: true
+  شرمگین:
+    count: 142
+    texts: 137
+    authors: 56
+    dehkhoda: true
+  خشمگین:
+    count: 235
+    texts: 188
+    authors: 58
+    dehkhoda: true
+  سهمگین:
+    count: 130
+    texts: 126
+    authors: 54
+    dehkhoda: true
+  اندوهگین:
+    count: 263
+    texts: 233
+    authors: 78
+    dehkhoda: true
+  دردگین:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: true
+  سنگلاخ:
+    count: 130
+    texts: 127
+    authors: 54
+    dehkhoda: true
+  دیولاخ:
+    count: 16
+    texts: 16
+    authors: 7
+    dehkhoda: true
+  دانشمند:
+    count: 155
+    texts: 137
+    authors: 45
+    dehkhoda: true
+  هنرمند:
+    count: 228
+    texts: 211
+    authors: 70
+    dehkhoda: true
+  خردمند:
+    count: 1419
+    texts: 1061
+    authors: 117
+    dehkhoda: true
+  دردمند:
+    count: 537
+    texts: 509
+    authors: 127
+    dehkhoda: true
+  سودمند:
+    count: 275
+    texts: 248
+    authors: 71
+    dehkhoda: true
+  درازنا:
+    count: 3
+    texts: 3
+    authors: 3
+    dehkhoda: true
+  تنگنا:
+    count: 95
+    texts: 89
+    authors: 39
+    dehkhoda: true
+  فراخنا:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: true
+  دردناک:
+    count: 267
+    texts: 255
+    authors: 76
+    dehkhoda: true
+  اندوهناک:
+    count: 51
+    texts: 48
+    authors: 24
+    dehkhoda: true
+  آبناک:
+    count: 5
+    texts: 5
+    authors: 4
+    dehkhoda: true
+  ترسناک:
+    count: 60
+    texts: 40
+    authors: 20
+    dehkhoda: true
+  نمناک:
+    count: 206
+    texts: 189
+    authors: 73
+    dehkhoda: true
+  امیدوار:
+    count: 570
+    texts: 540
+    authors: 130
+    dehkhoda: true
+  سوگوار:
+    count: 200
+    texts: 189
+    authors: 66
+    dehkhoda: true
+  سوکوار:
+    count: 45
+    texts: 39
+    authors: 20
+    dehkhoda: true
+  سزاوار:
+    count: 1191
+    texts: 1011
+    authors: 154
+    dehkhoda: true
+  شاهوار:
+    count: 537
+    texts: 493
+    authors: 106
+    dehkhoda: true
+  شاه‌وار:
+    count: 11
+    texts: 11
+    authors: 8
+    dehkhoda: false
+  مردوار:
+    count: 112
+    texts: 108
+    authors: 40
+    dehkhoda: true
+  پدروار:
+    count: 15
+    texts: 15
+    authors: 11
+    dehkhoda: true
+  دیوانه‌وار:
+    count: 34
+    texts: 33
+    authors: 20
+    dehkhoda: true
+  شیروار:
+    count: 8
+    texts: 8
+    authors: 6
+    dehkhoda: true
+  کوهوار:
+    count: 3
+    texts: 3
+    authors: 2
+    dehkhoda: false
+  پروانه‌وار:
+    count: 41
+    texts: 41
+    authors: 23
+    dehkhoda: false
+  بزرگوار:
+    count: 623
+    texts: 511
+    authors: 88
+    dehkhoda: true
+  بیگانه‌وار:
+    count: 16
+    texts: 16
+    authors: 11
+    dehkhoda: true
+  آزادوار:
+    count: 10
+    texts: 10
+    authors: 8
+    dehkhoda: true
+  دلیروار:
+    count: 10
+    texts: 10
+    authors: 5
+    dehkhoda: true
+  مردانه‌وار:
+    count: 14
+    texts: 14
+    authors: 8
+    dehkhoda: true
+  گاهواره:
+    count: 97
+    texts: 93
+    authors: 42
+    dehkhoda: true
+  گهواره:
+    count: 309
+    texts: 271
+    authors: 88
+    dehkhoda: true
+  ماهواره:
+    count: 5
+    texts: 5
+    authors: 2
+    dehkhoda: true
+  سنگواره:
+    count: 4
+    texts: 4
+    authors: 4
+    dehkhoda: true
+  جشنواره:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: false
+  گوشواره:
+    count: 75
+    texts: 73
+    authors: 35
+    dehkhoda: true
+  گوش‌واره:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  چراغ‌واره:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  چراغواره:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: true
+  دستواره:
+    count: 4
+    texts: 4
+    authors: 2
+    dehkhoda: false
+  راهواره:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: true
+  دانشور:
+    count: 82
+    texts: 77
+    authors: 30
+    dehkhoda: true
+  هنرور:
+    count: 67
+    texts: 65
+    authors: 37
+    dehkhoda: true
+  پیشه‌ور:
+    count: 25
+    texts: 20
+    authors: 11
+    dehkhoda: true
+  سخنور:
+    count: 190
+    texts: 178
+    authors: 61
+    dehkhoda: true
+  رنجور:
+    count: 1078
+    texts: 960
+    authors: 156
+    dehkhoda: true
+  مزدور:
+    count: 282
+    texts: 224
+    authors: 80
+    dehkhoda: true
+  آزور:
+    count: 8
+    texts: 8
+    authors: 5
+    dehkhoda: true
+  کینه‌ور:
+    count: 53
+    texts: 51
+    authors: 16
+    dehkhoda: true
+  تلخ‌وش:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: true
+  تلخوش:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  پریوش:
+    count: 160
+    texts: 136
+    authors: 47
+    dehkhoda: true
+  پری‌وش:
+    count: 21
+    texts: 19
+    authors: 9
+    dehkhoda: false
+  ماهوش:
+    count: 13
+    texts: 12
+    authors: 6
+    dehkhoda: false
+  مهوش:
+    count: 225
+    texts: 212
+    authors: 77
+    dehkhoda: true
+  گلوش:
+    count: 19
+    texts: 19
+    authors: 15
+    dehkhoda: false
+  تنومند:
+    count: 43
+    texts: 42
+    authors: 21
+    dehkhoda: true
+  خردومند:
+    count: 3
+    texts: 3
+    authors: 3
+    dehkhoda: true
+  دانشومند:
+    count: 5
+    texts: 5
+    authors: 2
+    dehkhoda: true
+  هشومند:
+    count: 4
+    texts: 3
+    authors: 1
+    dehkhoda: true
+  خداوند:
+    count: 7752
+    texts: 4222
+    authors: 184
+    dehkhoda: false
+  پیشوند:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: true
+  پولادوند:
+    count: 38
+    texts: 11
+    authors: 5
+    dehkhoda: false
+  هیچ‌کاره:
+    count: 3
+    texts: 3
+    authors: 3
+    dehkhoda: true
+  هیچکاره:
+    count: 12
+    texts: 12
+    authors: 9
+    dehkhoda: false
+  نبرده:
+    count: 391
+    texts: 366
+    authors: 118
+    dehkhoda: false
+  یکساله:
+    count: 61
+    texts: 54
+    authors: 36
+    dehkhoda: false
+  یکروزه:
+    count: 58
+    texts: 55
+    authors: 37
+    dehkhoda: false
+  دوساله:
+    count: 23
+    texts: 23
+    authors: 16
+    dehkhoda: false
+  چشمه:
+    count: 5885
+    texts: 4710
+    authors: 212
+    dehkhoda: true
+  گوشه:
+    count: 4933
+    texts: 4302
+    authors: 206
+    dehkhoda: true
+  دندانه:
+    count: 166
+    texts: 146
+    authors: 53
+    dehkhoda: true
+  پایه:
+    count: 2297
+    texts: 1906
+    authors: 172
+    dehkhoda: true
+  ریشه:
+    count: 1311
+    texts: 1156
+    authors: 124
+    dehkhoda: true
+  خودکامه:
+    count: 57
+    texts: 55
+    authors: 24
+    dehkhoda: true
+  آزاده:
+    count: 1235
+    texts: 1103
+    authors: 159
+    dehkhoda: true
+  زرده:
+    count: 71
+    texts: 60
+    authors: 38
+    dehkhoda: true
+  سده:
+    count: 199
+    texts: 169
+    authors: 59
+    dehkhoda: true
+  سبزه:
+    count: 3371
+    texts: 2715
+    authors: 196
+    dehkhoda: true
+  سفیده:
+    count: 54
+    texts: 47
+    authors: 25
+    dehkhoda: true
+  ویرانه:
+    count: 1733
+    texts: 1504
+    authors: 160
+    dehkhoda: true
+  روزه:
+    count: 2984
+    texts: 1865
+    authors: 184
+    dehkhoda: true
+  پشته:
+    count: 350
+    texts: 273
+    authors: 91
+    dehkhoda: true
+  کناره:
+    count: 711
+    texts: 632
+    authors: 141
+    dehkhoda: true
+  دیواره:
+    count: 5
+    texts: 5
+    authors: 5
+    dehkhoda: true
+  مایی:
+    count: 463
+    texts: 393
+    authors: 94
+    dehkhoda: true
+  ازی:
+    count: 9
+    texts: 8
+    authors: 7
+    dehkhoda: false
+  چندی:
+    count: 1241
+    texts: 1048
+    authors: 148
+    dehkhoda: true
+  زودی:
+    count: 230
+    texts: 221
+    authors: 83
+    dehkhoda: true
+  بسیاری:
+    count: 915
+    texts: 771
+    authors: 122
+    dehkhoda: true
+  خانگی:
+    count: 203
+    texts: 182
+    authors: 72
+    dehkhoda: false
+  هفتگی:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  خانوادگی:
+    count: 5
+    texts: 4
+    authors: 2
+    dehkhoda: false
+  ایرانی:
+    count: 180
+    texts: 111
+    authors: 41
+    dehkhoda: true
+  شهری:
+    count: 1099
+    texts: 915
+    authors: 160
+    dehkhoda: false
+  جنگی:
+    count: 1076
+    texts: 780
+    authors: 114
+    dehkhoda: false
+  امروزی:
+    count: 95
+    texts: 93
+    authors: 48
+    dehkhoda: false
+  هنری:
+    count: 373
+    texts: 339
+    authors: 107
+    dehkhoda: false
+  نامی:
+    count: 1419
+    texts: 1253
+    authors: 176
+    dehkhoda: true
+  مشتی:
+    count: 863
+    texts: 782
+    authors: 135
+    dehkhoda: true
+  چوبی:
+    count: 245
+    texts: 219
+    authors: 90
+    dehkhoda: false
+  آهنی:
+    count: 157
+    texts: 149
+    authors: 68
+    dehkhoda: false
+  سنگی:
+    count: 1187
+    texts: 1039
+    authors: 161
+    dehkhoda: false
+  طلایی:
+    count: 101
+    texts: 87
+    authors: 23
+    dehkhoda: false
+  پشمی:
+    count: 21
+    texts: 21
+    authors: 17
+    dehkhoda: false
+  آموزگاری:
+    count: 26
+    texts: 26
+    authors: 14
+    dehkhoda: true
+  راستی:
+    count: 2526
+    texts: 2064
+    authors: 187
+    dehkhoda: true
+  شادی:
+    count: 6326
+    texts: 5037
+    authors: 220
+    dehkhoda: true
+  شاگردی:
+    count: 169
+    texts: 158
+    authors: 68
+    dehkhoda: true
+  خوبی:
+    count: 2556
+    texts: 2226
+    authors: 195
+    dehkhoda: true
+  پنهانی:
+    count: 654
+    texts: 575
+    authors: 132
+    dehkhoda: true
+  نهانی:
+    count: 1640
+    texts: 1261
+    authors: 158
+    dehkhoda: true
+  خوردنی:
+    count: 337
+    texts: 276
+    authors: 67
+    dehkhoda: false
+  دیدنی:
+    count: 209
+    texts: 158
+    authors: 59
+    dehkhoda: true
+  شنیدنی:
+    count: 30
+    texts: 28
+    authors: 15
+    dehkhoda: false
+  گفتنی:
+    count: 181
+    texts: 162
+    authors: 70
+    dehkhoda: false
+  خواندنی:
+    count: 18
+    texts: 17
+    authors: 10
+    dehkhoda: false
+  سیمین:
+    count: 1951
+    texts: 1693
+    authors: 170
+    dehkhoda: false
+  زرین:
+    count: 2794
+    texts: 2043
+    authors: 167
+    dehkhoda: true
+  آهنین:
+    count: 702
+    texts: 643
+    authors: 130
+    dehkhoda: false
+  گلین:
+    count: 73
+    texts: 59
+    authors: 29
+    dehkhoda: true
+  پشمین:
+    count: 93
+    texts: 85
+    authors: 44
+    dehkhoda: false
+  راستین:
+    count: 344
+    texts: 286
+    authors: 71
+    dehkhoda: false
+  چرکین:
+    count: 54
+    texts: 50
+    authors: 30
+    dehkhoda: false
+  مهین:
+    count: 646
+    texts: 533
+    authors: 87
+    dehkhoda: true
+  کهین:
+    count: 160
+    texts: 122
+    authors: 41
+    dehkhoda: true
+  نخستین:
+    count: 1463
+    texts: 1145
+    authors: 159
+    dehkhoda: true
+  دیرین:
+    count: 296
+    texts: 278
+    authors: 89
+    dehkhoda: false
+  پیشین:
+    count: 681
+    texts: 550
+    authors: 92
+    dehkhoda: false
+  پسین:
+    count: 331
+    texts: 292
+    authors: 91
+    dehkhoda: false
+  دوشین:
+    count: 142
+    texts: 135
+    authors: 71
+    dehkhoda: false
+  زیرین:
+    count: 71
+    texts: 61
+    authors: 37
+    dehkhoda: false
+  سیمینه:
+    count: 46
+    texts: 44
+    authors: 23
+    dehkhoda: true
+  سفالینه:
+    count: 25
+    texts: 25
+    authors: 15
+    dehkhoda: true
+  ابریشمینه:
+    count: 4
+    texts: 4
+    authors: 4
+    dehkhoda: true
+  پشمینه:
+    count: 230
+    texts: 221
+    authors: 71
+    dehkhoda: false
+  پلنگینه:
+    count: 21
+    texts: 19
+    authors: 12
+    dehkhoda: true
+  دیرینه:
+    count: 716
+    texts: 647
+    authors: 141
+    dehkhoda: false
+  روزینه:
+    count: 4
+    texts: 4
+    authors: 4
+    dehkhoda: true
+  پسینه:
+    count: 12
+    texts: 11
+    authors: 4
+    dehkhoda: true
+  دماوند:
+    count: 98
+    texts: 85
+    authors: 41
+    dehkhoda: false
+  فولادوند:
+    count: 2
+    texts: 2
+    authors: 1
+    dehkhoda: false
+  شهروند:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: false
+  پسوند:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  کم‌زور:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  کم‌مایه:
+    count: 7
+    texts: 6
+    authors: 6
+    dehkhoda: false
+  کم‌بها:
+    count: 7
+    texts: 7
+    authors: 7
+    dehkhoda: false
+  کم‌رنگ:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  کمرنگ:
+    count: 5
+    texts: 5
+    authors: 5
+    dehkhoda: false
+  کم‌سخن:
+    count: 5
+    texts: 4
+    authors: 4
+    dehkhoda: false
+  کم‌خوان:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  کم‌آزار:
+    count: 9
+    texts: 9
+    authors: 6
+    dehkhoda: false
+  کم‌خور:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: false
+  بی‌گفت‌وشنید:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  بی‌درنگ:
+    count: 108
+    texts: 102
+    authors: 27
+    dehkhoda: false
+  بی‌گمان:
+    count: 288
+    texts: 258
+    authors: 48
+    dehkhoda: false
+  بی‌شک:
+    count: 180
+    texts: 150
+    authors: 38
+    dehkhoda: true
+  بی‌اندازه:
+    count: 107
+    texts: 101
+    authors: 34
+    dehkhoda: false
+  دگرروز:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  دگرگون:
+    count: 437
+    texts: 413
+    authors: 114
+    dehkhoda: true
+  دگربار:
+    count: 143
+    texts: 95
+    authors: 33
+    dehkhoda: false
+  دگرباره:
+    count: 234
+    texts: 204
+    authors: 52
+    dehkhoda: false
+  دگرسان:
+    count: 37
+    texts: 36
+    authors: 17
+    dehkhoda: false
+  دیگربار:
+    count: 22
+    texts: 20
+    authors: 11
+    dehkhoda: false
+  دیگرگون:
+    count: 144
+    texts: 129
+    authors: 60
+    dehkhoda: true
+  دیگرباره:
+    count: 32
+    texts: 28
+    authors: 13
+    dehkhoda: false
+  دیگرسان:
+    count: 21
+    texts: 19
+    authors: 11
+    dehkhoda: false
+  خرمگس:
+    count: 36
+    texts: 33
+    authors: 15
+    dehkhoda: true
+  خرگوش:
+    count: 199
+    texts: 169
+    authors: 61
+    dehkhoda: true
+  خربزه:
+    count: 105
+    texts: 76
+    authors: 38
+    dehkhoda: true
+  خرمهره:
+    count: 52
+    texts: 50
+    authors: 30
+    dehkhoda: true
+  خرسنگ:
+    count: 31
+    texts: 29
+    authors: 21
+    dehkhoda: true
+  واژگون:
+    count: 203
+    texts: 194
+    authors: 78
+    dehkhoda: true
+  واژونه:
+    count: 17
+    texts: 15
+    authors: 5
+    dehkhoda: true
+  زن‌باره:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  زنباره:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  عشق‌باره:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: true
+  شکمباره:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: false
+  سرخ‌فام:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: true
+  سرخفام:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  آیینه‌فام:
+    count: 3
+    texts: 3
+    authors: 3
+    dehkhoda: false
+  گلفام:
+    count: 108
+    texts: 103
+    authors: 35
+    dehkhoda: true
+  گل‌فام:
+    count: 5
+    texts: 5
+    authors: 5
+    dehkhoda: false
+  زردفام:
+    count: 13
+    texts: 13
+    authors: 8
+    dehkhoda: true
+  نیلفام:
+    count: 9
+    texts: 9
+    authors: 6
+    dehkhoda: false
+  نیل‌فام:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: true
+  شرمگن:
+    count: 5
+    texts: 5
+    authors: 3
+    dehkhoda: false
+  آزرمگن:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: true
+  خشمگن:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: true
+  سهمگن:
+    count: 15
+    texts: 14
+    authors: 4
+    dehkhoda: false
+  اندوهگن:
+    count: 110
+    texts: 91
+    authors: 7
+    dehkhoda: false
+  زردگون:
+    count: 10
+    texts: 10
+    authors: 6
+    dehkhoda: true
+  نیلگون:
+    count: 400
+    texts: 375
+    authors: 103
+    dehkhoda: true
+  گلگون:
+    count: 1428
+    texts: 1286
+    authors: 167
+    dehkhoda: true
+  آسمانگون:
+    count: 3
+    texts: 3
+    authors: 2
+    dehkhoda: true
+  پاکیزه:
+    count: 916
+    texts: 798
+    authors: 138
+    dehkhoda: true
+  دوشیزه:
+    count: 140
+    texts: 122
+    authors: 52
+    dehkhoda: true
+  ستارون:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  همایون:
+    count: 1147
+    texts: 970
+    authors: 132
+    dehkhoda: true
+  بارور:
+    count: 256
+    texts: 238
+    authors: 91
+    dehkhoda: true
+  پهناور:
+    count: 88
+    texts: 77
+    authors: 46
+    dehkhoda: true
+  جانور:
+    count: 517
+    texts: 412
+    authors: 95
+    dehkhoda: true
+  بهره‌ور:
+    count: 38
+    texts: 38
+    authors: 27
+    dehkhoda: true
+  ترسو:
+    count: 8
+    texts: 7
+    authors: 6
+    dehkhoda: false
+  شکمو:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  ریشو:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  خوابو:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  گنجور:
+    count: 306
+    texts: 257
+    authors: 81
+    dehkhoda: true
+  دستور:
+    count: 1258
+    texts: 971
+    authors: 117
+    dehkhoda: true
+  تاجور:
+    count: 258
+    texts: 236
+    authors: 44
+    dehkhoda: true
+  کمانور:
+    count: 4
+    texts: 4
+    authors: 4
+    dehkhoda: true
+  بسا:
+    count: 1861
+    texts: 1306
+    authors: 150
+    dehkhoda: true
+  شگفتا:
+    count: 53
+    texts: 50
+    authors: 20
+    dehkhoda: false
+  بدا:
+    count: 214
+    texts: 173
+    authors: 50
+    dehkhoda: true
+  آشکارا:
+    count: 1464
+    texts: 1241
+    authors: 148
+    dehkhoda: true
+  ستمکار:
+    count: 225
+    texts: 195
+    authors: 71
+    dehkhoda: true
+  تبهکار:
+    count: 49
+    texts: 22
+    authors: 11
+    dehkhoda: false
+  تبه‌کار:
+    count: 3
+    texts: 3
+    authors: 3
+    dehkhoda: true
+  تراشکار:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: true
+  کشتکار:
+    count: 3
+    texts: 3
+    authors: 3
+    dehkhoda: true
+  بدهکار:
+    count: 11
+    texts: 7
+    authors: 7
+    dehkhoda: true
+  چنگال:
+    count: 660
+    texts: 561
+    authors: 117
+    dehkhoda: true
+  گودال:
+    count: 58
+    texts: 26
+    authors: 14
+    dehkhoda: true
+  اشکان:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  بابکان:
+    count: 17
+    texts: 14
+    authors: 10
+    dehkhoda: false
+  قبادان:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  کیان:
+    count: 534
+    texts: 413
+    authors: 70
+    dehkhoda: true
+  سپهبد:
+    count: 1280
+    texts: 641
+    authors: 39
+    dehkhoda: false
+  اسپهبد:
+    count: 33
+    texts: 26
+    authors: 13
+    dehkhoda: true
+  باربد:
+    count: 95
+    texts: 72
+    authors: 28
+    dehkhoda: true
+  موبد:
+    count: 601
+    texts: 330
+    authors: 66
+    dehkhoda: true
+  پسره:
+    count: 5
+    texts: 5
+    authors: 5
+    dehkhoda: false
+  دختره:
+    count: 5
+    texts: 4
+    authors: 3
+    dehkhoda: false
+  خوشگله:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  زنه:
+    count: 65
+    texts: 55
+    authors: 27
+    dehkhoda: true
+  چاشتگاهان:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: true
+  گرمگاهان:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: true
+  سحرگاهان:
+    count: 128
+    texts: 122
+    authors: 59
+    dehkhoda: true
+  شامگاهان:
+    count: 34
+    texts: 32
+    authors: 15
+    dehkhoda: true
+  شبانگاهان:
+    count: 22
+    texts: 18
+    authors: 12
+    dehkhoda: false
+  آذرپاد:
+    count: 2
+    texts: 2
+    authors: 1
+    dehkhoda: false
+  فرپاد:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  گلشن:
+    count: 4660
+    texts: 3996
+    authors: 188
+    dehkhoda: true
+  نانوا:
+    count: 29
+    texts: 20
+    authors: 14
+    dehkhoda: true
+  پیشوا:
+    count: 234
+    texts: 208
+    authors: 67
+    dehkhoda: true
+  پشتیوان:
+    count: 13
+    texts: 13
+    authors: 8
+    dehkhoda: true
+  پلوان:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: true
+  ساروان:
+    count: 44
+    texts: 34
+    authors: 11
+    dehkhoda: true
+  دروان:
+    count: 8
+    texts: 8
+    authors: 7
+    dehkhoda: true
+  پشتوان:
+    count: 10
+    texts: 9
+    authors: 6
+    dehkhoda: true
+  سایه‌وان:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  سایهوان:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  رازوان:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  دشتوان:
+    count: 2
+    texts: 1
+    authors: 1
+    dehkhoda: true
+  پروانه:
+    count: 4411
+    texts: 3631
+    authors: 189
+    dehkhoda: true
+  دستوانه:
+    count: 9
+    texts: 9
+    authors: 4
+    dehkhoda: true
+  انگشتوانه:
+    count: 7
+    texts: 5
+    authors: 4
+    dehkhoda: true
+  پشتوانه:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: true
+  هوشیار:
+    count: 429
+    texts: 406
+    authors: 110
+    dehkhoda: true
+  هوش‌یار:
+    count: 3
+    texts: 3
+    authors: 2
+    dehkhoda: false
+  شهریار:
+    count: 3619
+    texts: 2204
+    authors: 147
+    dehkhoda: true
+  بختیار:
+    count: 135
+    texts: 122
+    authors: 53
+    dehkhoda: true
+  بخت‌یار:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  هشیار:
+    count: 1659
+    texts: 1528
+    authors: 176
+    dehkhoda: true
+  هش‌یار:
+    count: 3
+    texts: 3
+    authors: 2
+    dehkhoda: false
+  دانشیار:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: true
+  دادیار:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: true
+  دستیار:
+    count: 132
+    texts: 125
+    authors: 46
+    dehkhoda: true
+  بهیار:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: true
+  گدایانه:
+    count: 10
+    texts: 10
+    authors: 8
+    dehkhoda: false
+  شاگردانه:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: true
+  دوگانه:
+    count: 47
+    texts: 47
+    authors: 29
+    dehkhoda: true
+  پنجگانه:
+    count: 36
+    texts: 27
+    authors: 13
+    dehkhoda: true
+  پنج‌گانه:
+    count: 4
+    texts: 3
+    authors: 3
+    dehkhoda: false
+  سگانه:
+    count: 4
+    texts: 4
+    authors: 4
+    dehkhoda: true
+  چهارگانه:
+    count: 40
+    texts: 35
+    authors: 12
+    dehkhoda: false
+  هفتگانه:
+    count: 20
+    texts: 18
+    authors: 13
+    dehkhoda: false
+  هفت‌گانه:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  سوم:
+    count: 1057
+    texts: 806
+    authors: 91
+    dehkhoda: false
+  چهارم:
+    count: 1218
+    texts: 935
+    authors: 105
+    dehkhoda: false
+  صدم:
+    count: 17
+    texts: 17
+    authors: 13
+    dehkhoda: false
+  دهم:
+    count: 3134
+    texts: 2495
+    authors: 194
+    dehkhoda: true
+  هفتم:
+    count: 622
+    texts: 514
+    authors: 112
+    dehkhoda: false
+  دوتا:
+    count: 413
+    texts: 381
+    authors: 92
+    dehkhoda: true
+  دو‌تا:
+    count: 3
+    texts: 3
+    authors: 2
+    dehkhoda: false
+  سه‌تا:
+    count: 5
+    texts: 5
+    authors: 5
+    dehkhoda: true
+  یکتا:
+    count: 975
+    texts: 744
+    authors: 130
+    dehkhoda: true
+  یک‌تا:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  هزارتا:
+    count: 3
+    texts: 3
+    authors: 3
+    dehkhoda: false
+  نه‌تا:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: false
+  نهتا:
+    count: 0
+    texts: 0
+    authors: 0
+    dehkhoda: false
+  کتابخانه:
+    count: 30
+    texts: 28
+    authors: 22
+    dehkhoda: true
+  کارخانه:
+    count: 162
+    texts: 153
+    authors: 58
+    dehkhoda: true
+  داروخانه:
+    count: 24
+    texts: 23
+    authors: 22
+    dehkhoda: true
+  گلخانه:
+    count: 14
+    texts: 12
+    authors: 8
+    dehkhoda: false
+  گلاب:
+    count: 1273
+    texts: 1137
+    authors: 158
+    dehkhoda: true
+  گلشکر:
+    count: 72
+    texts: 67
+    authors: 28
+    dehkhoda: true
+  گلقند:
+    count: 8
+    texts: 8
+    authors: 7
+    dehkhoda: true
+  بیدمشک:
+    count: 9
+    texts: 9
+    authors: 6
+    dehkhoda: true
+  روزنامه:
+    count: 151
+    texts: 123
+    authors: 55
+    dehkhoda: true
+  شبنم:
+    count: 2740
+    texts: 2438
+    authors: 142
+    dehkhoda: true
+  سالنامه:
+    count: 2
+    texts: 2
+    authors: 2
+    dehkhoda: true
+  ماهنامه:
+    count: 1
+    texts: 1
+    authors: 1
+    dehkhoda: true

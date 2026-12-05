@@ -1,273 +1,4962 @@
-# Meaning sentences — our drafts, one for each meaning of each rule, for the
-# linguist to accept, correct or set aside. Loaded into the store by
-# tools/load_meaning_sentences.py (dry run by default).
+# Meaning sentences — our drafts, one for each meaning of each rule, each with
+# its examples, for the linguist to accept, correct or set aside. Loaded into
+# the store by tools/load_meaning_sentences.py (dry run by default).
 #
 # **Why** (his answers of 2026-12-05). L10: a meaning sentence belongs to the
 # rule, and a rule with several meanings may have several. L10b: we draft one
 # for each, he accepts, corrects or sets it aside, and only what he accepted
 # is shown to a reader. Until then a built word shows no meaning sentence.
 #
-# **How they are written.** Short, plain Persian, the kind a dictionary uses;
-# one sentence, no full stop. `{پایه}` is the base the rule was applied to, in
-# Persian: a noun or adjective for most rules (نمک → «ظرف یا جایی که نمک را در
-# آن نگه می‌دارند»), the verb for a verb prefix (گرفتن → «دوباره گرفتن»), and
-# a bare stem for a rule on a stem (رو → «کسی یا چیزی که کار «رو» را انجام
-# می‌دهد»), which is why stem sentences name the stem in quotation marks. A
-# slot rule's base is the word in front (سخن in سخنگو); a template's is its
-# first stem (گفت in گفت‌وگو). `{معنای پایه}` — the opening of the base's
-# definition in Dehkhoda (L10c) — is available but unused in the drafts: it
-# reads well only where he chooses to put it.
+# **Rewritten 2026-12-05** on the project lead's word («آره، همه را», after
+# eight samples he approved): each sentence precise to its rule — what kind of
+# word comes out and how its meaning stands to the base — and each with three
+# to five examples. A sentence he has decided on is never rewritten: the
+# loader leaves it, and its examples, exactly as he left them.
 #
-# Every active rule that builds a word has one; the nine stem rules (S-01…)
-# make a verb's stems, not words with a meaning of their own. A rule whose row
-# gives two meanings (its tags, or examples that mean two things) has two.
-# `note_en` says why where the draft is a guess. Numbers in the comments are
-# his numbers in version 4 (2026-12-02); `rule` is the permanent id.
+# **Placeholders.** `{پایه}` is the base in Persian: the noun or adjective for
+# most rules (نمک), the infinitive for a verb prefix (گرفتن), the word in
+# front for a slot rule (سخن in سخنگو), the first stem for a template.
+# `{کارواژه}` is the verb a stem belongs to (رفتن for رو; for a slot rule the
+# verb of the stem behind, گفتن in سخنگو) and `{می‌کند}` that verb in the
+# present (می‌رود); both are filled in code. `{معنای پایه}` is the opening of
+# the base's Dehkhoda definition (L10c). Nothing else in braces is allowed.
 #
-# Written 2026-12-05 against pack 0.3.0; N-145 (his rule 226, L28) added the
-# same evening with pack 0.3.1.
+# **Examples.** `fa`, `latin`, and `gloss_fa`, one short plain sentence on
+# what the word means. `table: true` marks one of his table's own examples
+# (2 December); every other example is a word the corpus attests. `fits:
+# false` marks a word the sentence does not fit, said in its gloss. `also`
+# lists other spellings of the same word; `count_note_fa` says what a count
+# also covers (a count is of a spelling, not a reading). The counts and
+# whether Dehkhoda has the word are measured, not written here:
+# tools/count_meaning_examples.py puts them in meaning_examples_corpus.yaml.
+# `examples_note_fa` says why a sentence has fewer than three attested
+# examples. Never an invented word presented as existing.
+#
+# Comments give his number in version 4 and the affix; `rule` is the
+# permanent id. `note_en` says why where a sentence is a guess.
 
-version: 1
+version: 2
 written: 2026-12-05
 pack_version: 0.3.1
 
 sentences:
-  # -- prefixes, on a noun (rows 1–23) --------------------------------------
-  - {rule: N-002, sense: main, draft_fa: "دارای {پایه}"}                                   # 1 bā- bāhonar
-  - {rule: N-003, sense: main, draft_fa: "آنچه بر {پایه} یا در {پایه} است"}                 # 2 bar- barkenār
-  - {rule: N-004, sense: main, draft_fa: "دارای {پایه}"}                                   # 3 be- bexrad
-  - {rule: N-008, sense: main, draft_fa: "آنکه {پایه} ندارد"}                               # 4 bi- bikār
-  - {rule: N-009, sense: main, draft_fa: "آنچه در {پایه} جای دارد", note_en: "darham; a guess"}  # 5 dar-
-  - {rule: N-014, sense: main, draft_fa: "آنکه در {پایه} فروتر است", note_en: "forutan; a guess"}  # 6 foru-
-  - {rule: N-015, sense: main, draft_fa: "آنکه با دیگری در {پایه} شریک است"}                # 7 ham- hamkār
-  - {rule: N-106, sense: main, draft_fa: "آنکه {پایه} کم دارد"}                             # 8 kam- kamzur
-  - {rule: N-021, sense: main, draft_fa: "وارونهٔ {پایه}"}                                  # 9 nā- nādorost
-  - {rule: N-022, sense: main, draft_fa: "آنکه به {پایه} نرسیده یا {پایه} ندارد"}            # 11 nā- nākām
-  - {rule: V-063, sense: main, draft_fa: "آنچه کار «{پایه}» را نمی‌پذیرد یا نمی‌کند"}         # 12 na- nasuz
-  - {rule: V-064, sense: main, draft_fa: "آنچه کار «{پایه}» بر آن نرفته است"}               # 13 na- nadid
-  - {rule: N-018, sense: main, draft_fa: "نه {پایه}"}                                       # 14 na- nasanjide
-  - {rule: V-067, sense: main, draft_fa: "آنچه به {پایه} درآمده است", note_en: "padid; a guess"}  # 15 pa-
-  - {rule: N-029, sense: main, draft_fa: "آنچه در کنار {پایه} است"}                         # 16 var- vardast
-  - {rule: N-030, sense: main, draft_fa: "آنکه در {پایه} برتر است"}                         # 17 zebar- zebardast
-  - {rule: N-027, sense: main, draft_fa: "آنکه {پایه} بسیار دارد"}                          # 18 por- pordard
-  - {rule: N-006, sense: main, draft_fa: "با {پایه}"}                                       # 19 be- bexubi
-  - {rule: N-107, sense: main, draft_fa: "بی {پایه}"}                                       # 20 bi- bigoftošenid
-  - {rule: N-013, sense: main, draft_fa: "به سوی {پایه}"}                                   # 21 farā- farāham
-  - {rule: N-016, sense: main, draft_fa: "به همان گونه که {پایه}", note_en: "hamčonin; a guess"}  # 22 ham-
-  - {rule: N-017, sense: main, draft_fa: "خود {پایه}، نه دیگری"}                            # 23 ham- hamin
 
-  # -- prefixes, on a verb (rows 24–51) --------------------------------------
-  - {rule: V-051, sense: main, draft_fa: "{پایه}، تا به پایان", note_en: "ākandan; a guess"}  # 24 ā-
-  - {rule: V-052, sense: main, draft_fa: "{پایه} به درون"}                                   # 25 andar-
-  - {rule: V-083, sense: main, draft_fa: "{پایه} به سوی پس"}                                 # 26 bā- (bāz, vā)
-  - {rule: V-084, sense: main, draft_fa: "دوباره {پایه}"}                                    # 27 bāz- (dobāregi)
-  - {rule: V-085, sense: main, draft_fa: "{پایه}، چنان‌که چیزی آشکار شود"}                    # 28 bāz- (āškāregi)
-  - {rule: V-086, sense: main, draft_fa: "{پایه}، تا کاری از پیش نرود"}                       # 29 bāz- (jologiri)
-  - {rule: V-054, sense: main, draft_fa: "{پایه} به سوی پس، به جای نخست"}                     # 30 bāz- (pasravi)
-  - {rule: V-055, sense: main, draft_fa: "{پایه} به وارونه"}                                 # 31 bāž-
-  - {rule: V-053, sense: main, draft_fa: "{پایه} به سوی بالا"}                               # 32 bar-
-  - {rule: V-087, sense: main, draft_fa: "{پایه}، با تأکید بر خود کار"}                       # 33 be- (barjastesāzi)
-  - {rule: V-088, sense: main, draft_fa: "{پایه} به بیرون"}                                  # 34 borun-
-  - {rule: V-056, sense: main, draft_fa: "{پایه} از درون به بیرون"}                          # 35 dar- darāmadan
-  - {rule: V-057, sense: main, draft_fa: "{پایه} تا فرسودن", note_en: "farsudan alone; a guess"}  # 36 far-
-  - {rule: V-058, sense: main, draft_fa: "{پایه} به سوی چیزی"}                               # 37 farā-
-  - {rule: V-059, sense: main, draft_fa: "{پایه} به سوی بالا"}                               # 38 farāz- (boland)
-  - {rule: V-060, sense: main, draft_fa: "{پایه} به سوی پیش"}                                # 39 farāz- (bepiš)
-  - {rule: V-061, sense: main, draft_fa: "{پایه} به سوی پایین"}                              # 40 foru-
-  - {rule: V-062, sense: main, draft_fa: "{پایه} با دیگری"}                                  # 41 ham- hamandišidan
-  - {rule: V-089, sense: main, draft_fa: "{پایه} به سوی پس"}                                 # 42 pas-
-  - {rule: V-068, sense: main, draft_fa: "{پایه} به سوی پیش"}                                # 43 piš-
-  - {rule: V-090, sense: main, draft_fa: "آغاز به {پایه}"}                                   # 44 sar- (āqāz)
-  - {rule: V-069, sense: main, draft_fa: "{پایه}، تا کسی یا چیزی از کاری بازماند"}            # 45 vā- (jelogiri)
-  - {rule: V-070, sense: main, draft_fa: "{پایه} به سوی پس"}                                 # 46 vā- (pasravi)
-  - {rule: V-071, sense: main, draft_fa: "دوباره {پایه}"}                                    # 47 vā- (dobāregi)
-  - {rule: V-072, sense: reveal, draft_fa: "{پایه}، چنان‌که چیزی آشکار شود", note_en: "his tags: Āškāregi"}  # 48 vā-
-  - {rule: V-072, sense: open, draft_fa: "{پایه}، چنان‌که چیزی باز شود", note_en: "his tags: bāz"}
-  - {rule: V-074, sense: main, draft_fa: "{پایه} به کنار"}                                   # 49 var- (kenār)
-  - {rule: V-075, sense: main, draft_fa: "{پایه} به سوی پایین"}                              # 50 var- (pāyin)
-  - {rule: V-076, sense: main, draft_fa: "{پایه} به زیر"}                                    # 51 zir-
+  # 153 -āndan  (کنون‌کاربن + -āndan)
+  - rule: V-001
+    sense: main
+    draft_fa: کسی یا چیزی را به {کارواژه} واداشتن
+    note_en: Causative. Program candidates like xāndan (خواندن) are not built here (khāndan has its own stem).
+    examples:
+    - fa: افتاندن
+      latin: oftāndan
+      gloss_fa: کسی یا چیزی را به افتادن واداشتن.
+      table: true
+    - fa: پراندن
+      latin: parāndan
+      gloss_fa: کسی یا چیزی را به پریدن واداشتن.
+      table: true
+    - fa: رساندن
+      latin: resāndan
+      gloss_fa: کسی یا چیزی را به رسیدن واداشتن.
+    - fa: ترساندن
+      latin: tarsāndan
+      gloss_fa: کسی را به ترسیدن واداشتن.
+    - fa: گرداندن
+      latin: gardāndan
+      gloss_fa: کسی یا چیزی را به گردیدن واداشتن.
 
-  # -- prefixes that make a noun (rows 52–64) --------------------------------
-  - {rule: N-001, sense: main, draft_fa: "بی‌بهره از {پایه}"}                                # 52 a- Anuš
-  - {rule: N-108, sense: main, draft_fa: "یک {پایه} دیگر"}                                   # 53 degar- Degarruz
-  - {rule: N-109, sense: main, draft_fa: "یک {پایه} دیگر"}                                   # 54 digar-
-  - {rule: N-010, sense: main, draft_fa: "{پایه} بد"}                                        # 55 doš- Došnām
-  - {rule: N-011, sense: main, draft_fa: "{پایه} بد"}                                        # 56 dož-
-  - {rule: N-012, sense: main, draft_fa: "همین {پایه}"}                                      # 57 em- Emšab
-  - {rule: N-110, sense: main, draft_fa: "{پایه} درشت و بزرگ"}                               # 58 xar- Xarmagas
-  - {rule: N-024, sense: main, draft_fa: "آنچه در برابر {پایه} می‌ایستد"}                     # 59 pād- Pādzahr
-  - {rule: N-025, sense: main, draft_fa: "نگهبان یا سرور {پایه}"}                            # 60 pād- Pādšāh
-  - {rule: N-111, sense: main, draft_fa: "{پایه} وارونه"}                                    # 61 vāž- Vāžgun
-  - {rule: N-031, sense: main, draft_fa: "آنچه زیر {پایه} است"}                              # 62 zir- Zirdast
-  - {rule: N-026, sense: main, draft_fa: "آنچه پیش از {پایه} می‌آید"}                         # 63 piš- Pišāhang
-  - {rule: N-028, sense: main, draft_fa: "سر و آغاز {پایه}"}                                 # 64 sar- Sarmāye
+  # 154 -āndan  (کنون‌کاربن + -āndan)
+  - rule: V-002
+    sense: main
+    draft_fa: کسی یا چیزی را به {کارواژه} واداشتن
+    note_en: Same affix and same words as V-001; the table words differ. His second word pazanānidan has no attested spelling and was left out.
+    examples:
+    - fa: پزاندن
+      latin: pazāndan
+      gloss_fa: کسی یا چیزی را به پختن واداشتن.
+      table: true
+    - fa: سوزاندن
+      latin: suzāndan
+      gloss_fa: کسی یا چیزی را به سوختن واداشتن.
+    - fa: رنجاندن
+      latin: ranjāndan
+      gloss_fa: کسی را به رنجیدن واداشتن.
+    - fa: جنباندن
+      latin: jonbāndan
+      gloss_fa: کسی یا چیزی را به جنبیدن واداشتن.
 
-  # -- suffixes that make a barnām (rows 65–107) ------------------------------
-  - {rule: N-098, sense: main, draft_fa: "آنچه شایستهٔ {پایه} است"}                           # 65 -i xordani
-  - {rule: N-141, sense: main, draft_fa: "شایستهٔ {پایه}"}                                   # 66 -āne šāhāne
-  - {rule: N-064, sense: main, draft_fa: "شایسته یا ویژهٔ {پایه}"}                            # 67 -gān Šāhgān
-  - {rule: N-075, sense: main, draft_fa: "شایستهٔ {پایه}"}                                   # 68 -vār šāhvār
-  - {rule: N-035, sense: main, draft_fa: "آکنده از {پایه}"}                                  # 69 -āgin zahrāgin
-  - {rule: N-034, sense: main, draft_fa: "مانند {پایه}"}                                     # 70 -āsā Barqāsā
-  - {rule: N-112, sense: main, draft_fa: "آنکه {پایه} را بسیار دوست دارد"}                    # 71 -bāre zanbāre
-  - {rule: N-047, sense: main, draft_fa: "کسی که با {پایه} سر و کار دارد"}                    # 72 -či tamāšāči
-  - {rule: N-085, sense: main, draft_fa: "آنچه با {پایه} پیوند دارد", note_en: "hičkāre, nabarde; a guess"}  # 73 -e
-  - {rule: N-087, sense: main, draft_fa: "بسیار {پایه}"}                                     # 74 -e xodkāme
-  - {rule: N-113, sense: main, draft_fa: "به رنگ {پایه}"}                                    # 75 -fām Sorxfām
-  - {rule: N-065, sense: main, draft_fa: "دسته‌ای از {پایه} تا"}                             # 76 -gān dahgān
-  - {rule: N-066, sense: main, draft_fa: "به گونهٔ {پایه}"}                                  # 77 -gāne jodāgāne
-  - {rule: N-114, sense: main, draft_fa: "دارای {پایه}"}                                     # 78 -gen šarmgen
-  - {rule: N-092, sense: main, draft_fa: "وابسته به {پایه}"}                                 # 79 -gi xānegi
-  - {rule: N-069, sense: main, draft_fa: "آکنده از {پایه}"}                                  # 80 -gin xašmgin
-  - {rule: N-115, sense: main, draft_fa: "به رنگ یا گونهٔ {پایه}"}                            # 81 -gun nilgun
-  - {rule: N-093, sense: main, draft_fa: "وابسته به {پایه}"}                                 # 82 -i irāni
-  - {rule: N-100, sense: main, draft_fa: "ساخته از {پایه}"}                                  # 83 -in simin
-  - {rule: N-101, sense: main, draft_fa: "آنچه به‌راستی {پایه} است"}                          # 84 -in rāstin
-  - {rule: N-102, sense: main, draft_fa: "وابسته به {پایه}"}                                 # 85 -in dirin
-  - {rule: N-103, sense: main, draft_fa: "ساخته از {پایه} یا وابسته به آن"}                   # 86 -ine simine
-  - {rule: N-116, sense: main, draft_fa: "بسیار {پایه}"}                                     # 87 -ize Pākize
-  - {rule: N-071, sense: main, draft_fa: "دارای {پایه}"}                                     # 88 -mand dānešmand
-  - {rule: V-041, sense: main, draft_fa: "آکنده از «{پایه}»"}                                 # 89 -nāk xašmnāk
-  - {rule: N-073, sense: main, draft_fa: "آکنده از {پایه}"}                                  # 90 -nāk dardnāk
-  - {rule: N-056, sense: main, draft_fa: "مانند {پایه}"}                                     # 91 -sān divsān
-  - {rule: N-051, sense: main, draft_fa: "مانند {پایه}"}                                     # 92 -sār divsār
-  - {rule: N-054, sense: main, draft_fa: "آکنده از {پایه}"}                                  # 93 -sār šarmsār
-  - {rule: N-055, sense: main, draft_fa: "{پایه} در سر و رفتار"}                              # 94 -sār saboksār
-  - {rule: N-045, sense: main, draft_fa: "{پایه}، بیش از دیگری"}                              # 95 -tar xubtar
-  - {rule: N-083, sense: main, draft_fa: "دارای {پایه}"}                                     # 96 -umand tanumand
-  - {rule: N-081, sense: main, draft_fa: "دارای {پایه}"}                                     # 97 -ur ranjur
-  - {rule: N-080, sense: main, draft_fa: "دارای {پایه}"}                                     # 98 -var dānešvar
-  - {rule: N-074, sense: main, draft_fa: "دارای {پایه}"}                                     # 99 -vār omidvār
-  - {rule: N-076, sense: main, draft_fa: "مانند {پایه}"}                                     # 100 -vār širvār
-  - {rule: N-077, sense: main, draft_fa: "آنکه در رفتار {پایه} است"}                          # 101 -vār bozorgvār
-  - {rule: N-117, sense: main, draft_fa: "مانند {پایه}"}                                     # 102 -van
-  - {rule: N-082, sense: main, draft_fa: "مانند {پایه}"}                                     # 103 -vaš parivaš
-  - {rule: V-042, sense: main, draft_fa: "آنکه کار «{پایه}» از او برمی‌آید"}                   # 104 -var sāzvar
-  - {rule: N-118, sense: main, draft_fa: "دارای {پایه}"}                                     # 105 -var Bārvar
-  - {rule: N-119, sense: main, draft_fa: "آنکه {پایه} بسیار دارد"}                            # 106 -u tarsu
-  - {rule: N-120, sense: main, draft_fa: "دارای {پایه}"}                                     # 107 -ur ganjur
+  # 156 -idan  (نام / برنام + -idan)
+  - rule: V-003
+    sense: main
+    draft_fa: به {پایه} دچار شدن
+    examples:
+    - fa: ترسیدن
+      latin: tarsidan
+      gloss_fa: به ترس دچار شدن.
+      table: true
+    - fa: خشمیدن
+      latin: xašmidan
+      gloss_fa: به خشم دچار شدن.
+      table: true
+    examples_note_fa: «خشمیدن» در پیکره به این املا دیده نشد، و برای این معنا نمونهٔ دیگری نیاوردیم.
+  - rule: V-003
+    sense: do
+    draft_fa: '{پایه} کردن'
+    examples:
+    - fa: رقصیدن
+      latin: raqsidan
+      gloss_fa: رقص کردن.
+    - fa: جنگیدن
+      latin: jangidan
+      gloss_fa: جنگ کردن.
+    examples_note_fa: برای این معنا تنها همین دو نمونه را آوردیم.
+  - rule: V-003
+    sense: become
+    draft_fa: '{پایه} شدن'
+    examples:
+    - fa: خمیدن
+      latin: xamidan
+      gloss_fa: خم شدن.
+    examples_note_fa: برای این معنا تنها همین یک نمونه را آوردیم.
 
-  # -- suffixes that make a čonvāže or both (rows 108–118) -------------------
-  - {rule: N-121, sense: main, draft_fa: "چه {پایه}!"}                                        # 108 -ā xošā
-  - {rule: N-042, sense: each, draft_fa: "هر {پایه} یک بار", note_en: "māhāne, ruzāne"}       # 109 -āne
-  - {rule: N-042, sense: like, draft_fa: "به شیوهٔ {پایه}", note_en: "mardāne"}
-  - {rule: N-096, sense: main, draft_fa: "به گونهٔ {پایه}"}                                  # 110 -i penhāni
-  - {rule: V-028, sense: main, draft_fa: "کسی یا چیزی که کار «{پایه}» را انجام می‌دهد"}        # 111 -gār āmuzgār
-  - {rule: N-032, sense: main, draft_fa: "ای {پایه}!"}                                        # 112 -ā Yārā
-  - {rule: N-036, sense: main, draft_fa: "هنگام {پایه}"}                                     # 115 -ān bāmdādān
-  - {rule: N-040, sense: main, draft_fa: "به شیوهٔ کسی که {پایه} است"}                        # 116 -āne delirāne
-  - {rule: V-027, sense: main, draft_fa: "چنان‌که گویی «{پایه}»", note_en: "Pendāri; a guess"}  # 118 -i
+  # 155 -ānidan  (نام / برنام + -ānidan)
+  - rule: V-004
+    sense: main
+    draft_fa: کسی یا چیزی را دچار {پایه} کردن، یا به {پایه} واداشتن
+    note_en: Takes a noun (tars, ranj), so the sentence names the noun. Causatives of a present stem (resānidan, gardānidan) are rules V-001 and V-002.
+    examples:
+    - fa: ترسانیدن
+      latin: tarsānidan
+      gloss_fa: کسی را دچار ترس کردن.
+      table: true
+    - fa: ترساندن
+      latin: tarsāndan
+      gloss_fa: همان ترسانیدن با پسوند کوتاه‌تر؛ کسی را دچار ترس کردن.
+      table: true
+    - fa: رنجانیدن
+      latin: ranjānidan
+      gloss_fa: کسی را دچار رنج کردن.
+    - fa: خوابانیدن
+      latin: xābānidan
+      gloss_fa: کسی را به خواب واداشتن.
 
-  # -- participles (rows 119–134) ---------------------------------------------
-  - {rule: V-024, sense: main, draft_fa: "کسی یا چیزی که از کار «{پایه}» ویژگی‌ای یافته است"}   # 119 -ā dānā
-  - {rule: V-029, sense: main, draft_fa: "کسی یا چیزی که از کار «{پایه}» ویژگی‌ای یافته است"}   # 120 -ān ravān
-  - {rule: V-091, sense: main, draft_fa: "کسی یا چیزی که از کار «{پایه}» ویژگی‌ای یافته است"}   # 121 -u zāu
-  - {rule: V-039, sense: main, draft_fa: "آنچه کار «{پایه}» بر آن می‌رود"}                    # 123 -āk Xorāk
-  - {rule: V-093, sense: main, draft_fa: "آنچه کار «{پایه}» را انجام می‌دهد"}                 # 124 -āk Rostāk
-  - {rule: V-011, sense: main, draft_fa: "کسی که کار «{پایه}» را انجام می‌دهد"}               # 125 -ār xaridār
-  - {rule: V-048, sense: main, draft_fa: "کسی که کار «{پایه}» را انجام می‌دهد"}               # 126 -ār parastār
-  - {rule: V-022, sense: main, draft_fa: "کسی یا چیزی که کار «{پایه}» را انجام می‌دهد"}        # 127 -ande ravande
-  - {rule: V-013, sense: main, draft_fa: "کسی که کار «{پایه}» را انجام می‌دهد"}               # 128 -gār āfaridgār
-  - {rule: V-032, sense: main, draft_fa: "کسی که کارش «{پایه}» است"}                         # 129 -gar dādgar
-  - {rule: N-125, sense: main, draft_fa: "کسی که کارش «{پایه}» است"}                         # 130 -kār setamkār
-  - {rule: V-040, sense: main, draft_fa: "آنچه کار «{پایه}» بر آن انجام شده است"}             # 131 -āk Kāvāk
-  - {rule: V-012, sense: main, draft_fa: "آنچه کار «{پایه}» بر آن انجام شده است"}             # 132 -ār goftār
-  - {rule: V-008, sense: main, draft_fa: "آنچه کار «{پایه}» بر آن انجام شده است"}             # 133 -e zade
-  - {rule: V-036, sense: main, draft_fa: "آنچه کار «{پایه}» بر آن انجام شده است"}             # 134 -e ranje
+  # 152 -an  (پیشین‌کاربن + -an)
+  - rule: V-005
+    sense: main
+    draft_fa: کاری که «{می‌کند}» می‌رساند
+    note_en: The output of this rule is the infinitive itself, so {کارواژه} would be circular; I describe the action through the present form instead. Shared by all verbs.
+    examples:
+    - fa: رفتن
+      latin: raftan
+      gloss_fa: کاری که «می‌رود» می‌رساند.
+      table: true
+    - fa: کردن
+      latin: kardan
+      gloss_fa: کاری که «می‌کند» می‌رساند.
+    - fa: دیدن
+      latin: didan
+      gloss_fa: کاری که «می‌بیند» می‌رساند.
+    - fa: گفتن
+      latin: goftan
+      gloss_fa: کاری که «می‌گوید» می‌رساند.
+    - fa: خوردن
+      latin: xordan
+      gloss_fa: کاری که «می‌خورد» می‌رساند.
 
-  # -- suffixes that make a kārnām (rows 136–150) -----------------------------
-  - {rule: N-033, sense: main, draft_fa: "{پایه} بودن، و اندازهٔ آن"}                         # 136 -ā Pahnā
-  - {rule: V-010, sense: main, draft_fa: "کار «{پایه}»، چونان یک نام"}                       # 137 -ār Goftār
-  - {rule: V-035, sense: main, draft_fa: "کار «{پایه}»، چونان یک نام"}                       # 138 -e Xande
-  - {rule: V-033, sense: main, draft_fa: "کار «{پایه}»، چونان یک نام"}                       # 139 -eš Pazireš
-  - {rule: V-050, sense: main, draft_fa: "کار «{پایه}»، چونان یک نام"}                       # 140 -ešt Konešt
-  - {rule: N-067, sense: main, draft_fa: "{پایه} بودن"}                                      # 141 -gāni Dustgāni
-  - {rule: V-082, sense: main, draft_fa: "{پایه} بودن"}                                      # 142 -gi Zadegi
-  - {rule: V-023, sense: main, draft_fa: "{پایه} بودن"}                                      # 143 -gi Ravandegi
-  - {rule: V-025, sense: main, draft_fa: "{پایه} بودن"}                                      # 144 -i Dānāyi
-  - {rule: V-030, sense: main, draft_fa: "{پایه} بودن"}                                      # 146 -i Ravāni
-  - {rule: N-091, sense: main, draft_fa: "{پایه} بودن"}                                      # 147 -i Čandi
-  - {rule: N-095, sense: main, draft_fa: "{پایه} بودن، یا کار {پایه}"}                        # 148 -i Āmuzgāri
-  - {rule: V-014, sense: main, draft_fa: "کار «{پایه}»، یا آنچه از آن برمی‌آید"}             # 149 -mān Goftmān
-  - {rule: V-037, sense: main, draft_fa: "کار «{پایه}»، یا آنچه از آن برمی‌آید"}             # 150 -mān Sāzmān
+  # 208 ‒  (پیشین‌کاربن)
+  - rule: V-007
+    sense: main
+    draft_fa: یک بار انجام {کارواژه}
+    note_en: 'V-007 (208) and V-020 (212) are the same pattern in his table: past stem alone is an action noun. I told them apart by a guess: here the single completed event (شکست, نشست, خرید), in V-020 what results from the action (بافت, دوخت). The linguist should say whether he means two different meanings.'
+    examples:
+    - fa: درخواست
+      latin: Darxāst
+      gloss_fa: یک بار خواستن از کسی؛ خواهشی که به او می‌رسانند.
+      table: true
+    - fa: شکست
+      latin: Šekast
+      gloss_fa: یک بار شکستن؛ و از آنجا باخت یا ناکامی.
+      count_note_fa: که فعل «شکست» را هم در بر می‌گیرد
+    - fa: نشست
+      latin: Nešast
+      gloss_fa: یک بار نشستن؛ و از آنجا گردهمایی.
+      count_note_fa: که فعل «نشست» را هم در بر می‌گیرد
+    - fa: خرید
+      latin: Xarid
+      gloss_fa: یک بار خریدن؛ و آنچه خریده شده است.
+      count_note_fa: که فعل «خرید» را هم در بر می‌گیرد
 
-  # -- suffixes that make a verb (rows 152–156) -------------------------------
-  - {rule: V-005, sense: main, draft_fa: "خود کار «{پایه}»"}                                 # 152 -an raftan
-  - {rule: V-001, sense: main, draft_fa: "کسی یا چیزی را به کار «{پایه}» واداشتن"}             # 153 -āndan oftāndan
-  - {rule: V-002, sense: main, draft_fa: "کسی یا چیزی را به کار «{پایه}» واداشتن"}             # 154 -āndan pazāndan
-  - {rule: V-004, sense: main, draft_fa: "کسی را به {پایه} انداختن"}                          # 155 -ānidan tarsānidan
-  - {rule: V-003, sense: main, draft_fa: "{پایه} داشتن یا به {پایه} افتادن"}                   # 156 -idan tarsidan
+  # 133 -e  (پیشین‌کاربن + -e)
+  - rule: V-008
+    sense: main
+    draft_fa: کسی یا چیزی که {کارواژه} بر او یا بر آن انجام شده است
+    note_en: The ordinary past participle. Intransitive verbs (āmade) do not fit the passive wording.
+    examples:
+    - fa: زده
+      latin: zade
+      gloss_fa: کسی یا چیزی که زدن بر او انجام شده است.
+      table: true
+    - fa: خورده
+      latin: xorde
+      gloss_fa: آنچه خوردن بر آن انجام شده است؛ آنچه خورده شده است.
+      table: true
+    - fa: آمده
+      latin: āmade
+      gloss_fa: کسی که آمده است. جمله بر این نمونه درست نمی‌نشیند، چون آمدن کاری نیست که بر کسی انجام شود.
+      table: true
+      fits: false
+    - fa: شکسته
+      latin: šekaste
+      gloss_fa: آنچه شکستن بر آن انجام شده است؛ آنچه شکسته شده است.
+    - fa: پخته
+      latin: poxte
+      gloss_fa: آنچه پختن بر آن انجام شده است؛ آنچه پخته شده است.
 
-  # -- suffixes that make a noun (rows 157–204) -------------------------------
-  - {rule: N-126, sense: main, draft_fa: "آنچه مانند {پایه} است"}                            # 157 -āl Čangāl
-  - {rule: N-037, sense: main, draft_fa: "سرزمین یا جای {پایه}"}                             # 158 -ān Gilān
-  - {rule: N-128, sense: main, draft_fa: "فرزندان یا خاندان {پایه}"}                          # 160 -ān Bābakān
-  - {rule: N-041, sense: main, draft_fa: "آنچه برای {پایه} است"}                              # 161 -āne Angoštāne
-  - {rule: N-060, sense: main, draft_fa: "چیزی مانند {پایه}"}                                # 162 -ak Arusak
-  - {rule: N-061, sense: main, draft_fa: "چیزی که با {پایه} شناخته می‌شود"}                   # 163 -ak Sangak
-  - {rule: N-059, sense: main, draft_fa: "{پایه} کوچک"}                                      # 164 -ak Šāxak
-  - {rule: N-038, sense: main, draft_fa: "{پایه} ناتنی"}                                     # 165 -andar Mādarandar
-  - {rule: N-044, sense: main, draft_fa: "نگهبان {پایه}"}                                    # 166 -bān Darbān
-  - {rule: N-043, sense: main, draft_fa: "کنارهٔ {پایه}"}                                    # 167 -bār Rudbār
-  - {rule: N-129, sense: main, draft_fa: "سرپرست {پایه}"}                                    # 168 -bad Sepahbod
-  - {rule: N-046, sense: main, draft_fa: "{پایه} کوچک"}                                      # 169 -če Āluče
-  - {rule: N-048, sense: main, draft_fa: "ظرف یا جایی که {پایه} را در آن نگه می‌دارند"}        # 170 -dān Namakdān
-  - {rule: N-049, sense: main, draft_fa: "آنچه مانند {پایه} است"}                            # 171 -dis Tandis
-  - {rule: V-009, sense: main, draft_fa: "آنچه با کار «{پایه}» پیوند دارد", note_en: "Dide; a guess"}  # 172 -e
-  - {rule: V-034, sense: main, draft_fa: "ابزار یا چیزی که با آن کار «{پایه}» را انجام می‌دهند"}  # 173 -e Rande
-  - {rule: N-086, sense: main, draft_fa: "چیزی مانند {پایه}"}                                # 174 -e Češme
-  - {rule: N-088, sense: main, draft_fa: "چیزی که {پایه} است"}                               # 175 -e Zarde
-  - {rule: N-130, sense: main, draft_fa: "{پایه}، به زبانی خودمانی"}                          # 176 -e Pesare
-  - {rule: N-089, sense: main, draft_fa: "آنچه با {پایه} پیوند دارد", note_en: "Ruze, Pošte; a guess"}  # 177 -e
-  - {rule: N-068, sense: place, draft_fa: "جایی که {پایه} در آن است", note_en: "his tags: Jā"}   # 179 -gāh Dānešgāh
-  - {rule: N-068, sense: time, draft_fa: "هنگام {پایه}", note_en: "his tags: Zamān (Sahargāh)"}
-  - {rule: N-131, sense: main, draft_fa: "هنگام {پایه}"}                                     # 180 -gāhān Sahargāhān
-  - {rule: N-063, sense: main, draft_fa: "آنچه با {پایه} پیوند دارد", note_en: "Ruzgār, Yādgār; a guess"}  # 181 -gār
-  - {rule: N-062, sense: main, draft_fa: "خانه یا جایی که {پایه} در آن است"}                  # 185 -kade Meykade
-  - {rule: N-070, sense: main, draft_fa: "جایی که {پایه} بسیار دارد"}                        # 186 -lāx Sanglāx
-  - {rule: V-038, sense: main, draft_fa: "چیزی که با آن کار «{پایه}» را انجام می‌دهند"}        # 187 -mān Rismān
-  - {rule: N-072, sense: main, draft_fa: "جایی که {پایه} است"}                               # 188 -nā Tangnā
-  - {rule: N-134, sense: main, draft_fa: "نگهبان {پایه}"}                                    # 189 -pād Āzarpād
-  - {rule: N-135, sense: main, draft_fa: "جایی که {پایه} بسیار دارد"}                        # 190 -šan Golšan
-  - {rule: N-052, sense: main, draft_fa: "جایی که {پایه} بسیار دارد"}                        # 191 -sār Kuhsār
-  - {rule: N-053, sense: main, draft_fa: "پیرامون {پایه}"}                                   # 192 -sār Roxsār
-  - {rule: N-058, sense: main, draft_fa: "سرزمینی که {پایه} است"}                            # 193 -sir Garmsir
-  - {rule: N-057, sense: main, draft_fa: "جایی که {پایه} در آن بسیار است"}                   # 194 -stān Golestān
-  - {rule: N-136, sense: main, draft_fa: "کسی که کارش با {پایه} است"}                        # 195 -vā Nānvā
-  - {rule: N-137, sense: main, draft_fa: "آنکه مانند {پایه} است"}                            # 196 -vān Polvān
-  - {rule: N-138, sense: main, draft_fa: "نگهدارندهٔ {پایه}"}                                 # 197 -vān Sāyevān
-  - {rule: N-139, sense: main, draft_fa: "آنچه برای {پایه} است"}                              # 198 -vāne Dastvāne
-  - {rule: N-078, sense: main, draft_fa: "چیزی مانند {پایه}"}                                # 199 -vāre Gāhvāre
-  - {rule: N-079, sense: main, draft_fa: "آنچه به {پایه} آویخته یا وابسته است"}               # 200 -vāre Gošvāre
-  - {rule: N-084, sense: main, draft_fa: "دارنده یا خداوند {پایه}"}                          # 201 -vand Xodāvand
-  - {rule: N-105, sense: main, draft_fa: "وابسته به {پایه}"}                                 # 202 -vand Fulādvand
-  - {rule: N-050, sense: main, draft_fa: "جایی که {پایه} در آن بسیار است"}                   # 203 -zār Čamanzār
-  - {rule: N-140, sense: main, draft_fa: "دارای {پایه}"}                                     # 204 -yār Hušyār
+  # 172 -e  (پیشین‌کاربن + -e)
+  - rule: V-009
+    sense: main
+    draft_fa: کسی یا چیزی که از {کارواژه} پدید آمده است
+    note_en: A guess, as the current draft says. The words are of several kinds (seen thing, done deed, born person); the sentence keeps only what they share.
+    examples:
+    - fa: دیده
+      latin: Dide
+      gloss_fa: آنچه دیده شده؛ و در زبان شعر، چشم.
+      table: true
+    - fa: گفته
+      latin: Gofte
+      gloss_fa: آنچه گفته شده است.
+    - fa: خواسته
+      latin: Xāste
+      gloss_fa: آنچه خواسته شده؛ و از آنجا مال و دارایی.
+    - fa: بسته
+      latin: Baste
+      gloss_fa: آنچه بسته شده است، مانند بستهٔ پستی.
+    - fa: زاده
+      latin: Zāde
+      gloss_fa: کسی که زاده شده است.
+    count_note_fa: که دیده و گفته و بسته و خواسته را در همهٔ کاربردهایشان، از جمله کاریده‌کاربهر، می‌شمارد
 
-  # -- numerals (rows 205–207) ------------------------------------------------
-  - {rule: N-142, sense: main, draft_fa: "آنچه {پایه} بخش یا {پایه} گونه دارد"}              # 205 -gāne dogāne
-  - {rule: N-143, sense: main, draft_fa: "آنکه در شمارش جای {پایه} را دارد"}                 # 206 -om sevom
-  - {rule: N-144, sense: main, draft_fa: "{پایه} عدد از چیزی"}                               # 207 -tā dotā
+  # 137 -ār  (پیشین‌کاربن + -ār)
+  - rule: V-010
+    sense: main
+    draft_fa: خودِ {کارواژه}، یا آنچه از آن برمی‌آید
+    note_en: Same words as V-012 (his rule 132); his table puts them here as action nouns. Gotfār is read as the typo of goftār.
+    examples:
+    - fa: گفتار
+      latin: Goftār
+      gloss_fa: 'خودِ گفتن، یا آنچه گفته می‌شود: سخن.'
+      table: true
+    - fa: جستار
+      latin: Jostār
+      gloss_fa: 'آنچه از جستن برمی‌آید: نوشته‌ای که در آن موضوعی را می‌جویند و می‌کاوند.'
+      table: true
+    - fa: کشتار
+      latin: Koštār
+      gloss_fa: خودِ کشتن، به‌ویژه کشتنِ بسیار.
+      table: true
+    - fa: دیدار
+      latin: Didār
+      gloss_fa: خودِ دیدن، و از آنجا دیدنِ یکدیگر.
+    - fa: کردار
+      latin: Kardār
+      gloss_fa: 'آنچه از کردن برمی‌آید: کار و رفتار.'
 
-  # -- without an affix (rows 208–225) ----------------------------------------
-  - {rule: V-007, sense: main, draft_fa: "خود کار «{پایه}»، چونان یک نام"}                   # 208 Darxāst
-  - {rule: V-017, sense: main, draft_fa: "کار «{پایه}» و کاری دیگر، با هم یا در پی هم"}       # 209 Goftošenid
-  - {rule: V-018, sense: main, draft_fa: "کار «{پایه}»، پیوسته و از دو سو"}                  # 210 Goftogu
-  - {rule: V-019, sense: main, draft_fa: "کار «{پایه}» و کاری دیگر، با هم"}                  # 211 Xordoxāb
-  - {rule: V-020, sense: main, draft_fa: "خود کار «{پایه}»، یا آنچه از آن برمی‌آید"}          # 212 Sāxt
-  - {rule: V-021, sense: main, draft_fa: "«{پایه}» و وارونهٔ آن، با هم؛ همه چیز", note_en: "Budonabud; a guess"}  # 213
-  - {rule: V-043, sense: main, draft_fa: "کار «{پایه}» و کاری دیگر، با هم"}                  # 214 Suzogodāz
-  - {rule: V-044, sense: main, draft_fa: "کار «{پایه}»، پیوسته و از دو سو"}                  # 215 Kešākeš
-  - {rule: V-045, sense: main, draft_fa: "کار «{پایه}» و کاری دیگر، پیوسته و با شتاب"}       # 216 Takāpu
-  - {rule: V-046, sense: main, draft_fa: "کار «{پایه}»، پیوسته و بارها"}                     # 217 Šostošow
-  - {rule: V-047, sense: main, draft_fa: "کار «{پایه}» و کاری دیگر، با هم"}                  # 218 Rixtopāš
-  - {rule: V-049, sense: main, draft_fa: "خود کار «{پایه}»، چونان یک نام"}                   # 219 Parhiz
-  - {rule: V-079, sense: main, draft_fa: "آنچه {پایه} کاری بر آن انجام داده است"}            # 220 delpazir
-  - {rule: V-078, sense: main, draft_fa: "کسی یا چیزی که کاری را با {پایه} یا بر {پایه} انجام می‌دهد"}  # 221 soxanguy
-  - {rule: V-080, sense: main, draft_fa: "کسی که کاری را {پایه} انجام می‌دهد"}               # 222 xošnevis
-  - {rule: V-081, sense: main, draft_fa: "آنچه کاری بر آن {پایه} انجام می‌شود"}              # 223 diryāb
-  - {rule: V-016, sense: main, draft_fa: "کاری که با {پایه} انجام می‌شود، چونان یک نام"}      # 224 Čašmdāšt
-  - {rule: V-031, sense: main, draft_fa: "رویدادی که در آن کاری با {پایه} انجام می‌شود", note_en: "Širinoxorān; a guess"}  # 225
+  # 125 -ār  (پیشین‌کاربن + -ār)
+  - rule: V-011
+    sense: main
+    draft_fa: کسی که {می‌کند}، یا خواهان {کارواژه} است
+    note_en: Rule 125 (-ār on a past stem). Many corpus words (گفتار, رفتار, کردار, دیدار) are action nouns, not agents; I left them out.
+    examples:
+    - fa: خریدار
+      latin: xaridār
+      gloss_fa: کسی که می‌خرد، یا خواهان خریدن است.
+      table: true
+    - fa: دادار
+      latin: dādār
+      gloss_fa: کسی که می‌دهد؛ از همین‌جا نام آفریدگار.
+      table: true
+    - fa: خواستار
+      latin: xāstār
+      gloss_fa: کسی که می‌خواهد.
+      table: true
+    - fa: برخوردار
+      latin: barxordār
+      gloss_fa: کسی که از چیزی بهره دارد. جمله بر این نمونه درست نمی‌نشیند، چون معنایش از «برخوردن» دور شده است.
+      table: true
+      fits: false
+    - fa: فرمانبردار
+      latin: farmānbordār
+      gloss_fa: کسی که فرمان می‌برد.
+      also:
+      - فرمان‌بردار
+      table: true
 
-  # -- by his ruling (L28, 2026-12-05): «این دستور را به عنوان دستور ۲۲۶ ثبت کنید»
-  - {rule: N-145, sense: main, draft_fa: "نامی تازه از {پایه} و نامی دیگر، که چیزی یا جایی را می‌نامد که به هر دو بسته است", note_en: "Ketābxāne, Ruznāme; a guess: the relation between the two nouns differs word by word"}  # 226 Ketābxāne
+  # 132 -ār  (پیشین‌کاربن + -ār)
+  - rule: V-012
+    sense: main
+    draft_fa: کسی یا چیزی که {کارواژه} بر او یا بر آن رفته است
+    note_en: His table words are mostly action nouns (raftār, koštār, goftār), the same words as rule 137; only a few (gereftār, mordār, nemudār) are patient forms. I marked the others as not fitting.
+    examples:
+    - fa: گرفتار
+      latin: gereftār
+      gloss_fa: کسی که گرفته شده و در بند یا در گرفتاری است.
+      table: true
+    - fa: رفتار
+      latin: Raftār
+      gloss_fa: شیوهٔ رفتن و کار کردن. جمله بر این نمونه درست نمی‌نشیند، چون رفتار کارنام است و کسی نیست که رفتن بر او رفته باشد.
+      table: true
+      fits: false
+    - fa: کشتار
+      latin: Koštār
+      gloss_fa: خودِ کشتن، به‌ویژه کشتنِ بسیار. جمله بر این نمونه درست نمی‌نشیند، چون کارنام است.
+      table: true
+      fits: false
+    - fa: گفتار
+      latin: Goftār
+      gloss_fa: خودِ گفتن و آنچه گفته می‌شود. جمله بر این نمونه درست نمی‌نشیند، چون کارنام است.
+      table: true
+      fits: false
+    - fa: مردار
+      latin: Mordār
+      gloss_fa: جانوری که مردن بر او رفته است.
+
+  # 128 -gār  (پیشین‌کاربن + -gār)
+  - rule: V-013
+    sense: main
+    draft_fa: کسی یا چیزی که کارش یا ویژگی‌اش {کارواژه} است
+    note_en: Same shape as -ande (127) but on the past stem and with a lasting-trait feel (creator, lasting). His table word raftgār has no attested spelling (raftegār is in Dehkhoda but not the corpus) and its meaning is unclear to me, so I left it out; parvadgār is read as the typo of parvardgār.
+    examples:
+    - fa: پروردگار
+      latin: parvardgār
+      gloss_fa: کسی که می‌پروراند؛ و از آنجا خداوند.
+      table: true
+    - fa: خواستگار
+      latin: xāstgār
+      gloss_fa: کسی که می‌خواهد؛ به‌ویژه کسی که زنی را برای همسری می‌خواهد.
+      table: true
+    - fa: آفریدگار
+      latin: āfaridgār
+      gloss_fa: کسی که می‌آفریند؛ آفرینندهٔ جهان.
+      table: true
+    - fa: ماندگار
+      latin: māndgār
+      gloss_fa: چیزی که می‌ماند و پایدار است.
+      table: true
+    - fa: کردگار
+      latin: kardgār
+      gloss_fa: کسی که می‌کند و پدید می‌آورد؛ خداوند.
+
+  # 149 -mān  (پیشین‌کاربن + -mān)
+  - rule: V-014
+    sense: main
+    draft_fa: آنچه از {کارواژه} پدید آمده است، یا ساختار و چگونگی آن
+    note_en: Only sāxtmān is a real word built this way. Most program candidates (mordmān, dādmān, budmān...) are the verb stem plus the pronoun -mān ('our'), not this rule. Goftmān (گفتمان) is his table word, not seen in the corpus.
+    examples:
+    - fa: ساختمان
+      latin: Sāxtmān
+      gloss_fa: آنچه از ساختن پدید آمده است، و چگونگی ساخته شدن آن؛ بنا.
+      table: true
+    - fa: گفتمان
+      latin: Goftmān
+      gloss_fa: آنچه از گفتن پدید می‌آید؛ سخن دربارهٔ یک موضوع، در یک چارچوب.
+      table: true
+    examples_note_fa: جز ساختمان، واژه‌ای که از پیشین‌کاربن و «مان» ساخته شده باشد در پیکره نیافتیم؛ گفتمان را جدول او آورده ولی در پیکره دیده نشد. بیشتر واژه‌های فهرست برنامه (مانند دادمان و بودمان) کاربن و ضمیر «مان»اند.
+
+  # 224 Nām-  (نام + پیشین‌کاربن)
+  - rule: V-016
+    sense: main
+    draft_fa: '{کارواژه} با {پایه} یا بر {پایه}، یا آنچه از آن پدید می‌آید'
+    note_en: 'The noun relates to the verb in different ways: place (sar-nevešt, written on the head), instrument, or object. The sentence says ''with or on''. His Čašmdāšt is چشم‌داشت.'
+    examples:
+    - fa: چشم‌داشت
+      latin: Čašmdāšt
+      gloss_fa: داشتن با چشم، یعنی چشم داشتن به چیزی و انتظار از کسی.
+      table: true
+    - fa: سرنوشت
+      latin: Sarnevešt
+      gloss_fa: آنچه بر سر کسی نوشته شده است.
+    - fa: سرگذشت
+      latin: Sargozašt
+      gloss_fa: آنچه بر سر کسی گذشته است.
+    - fa: دستاورد
+      latin: Dastāvard
+      gloss_fa: آنچه کسی با دست و کوشش خود به دست آورده است.
+      also:
+      - دست‌آورد
+
+  # 209 ‒  (پیشین‌کاربن)
+  - rule: V-017
+    sense: main
+    draft_fa: '{کارواژه} و کاری دیگر که همراه آن یا در پی آن می‌آید'
+    note_en: Two past stems joined by و. His two table words are not in the corpus as one word; the attested ones are آمدورفت, آمدوشد, دادوستد, رفت‌وآمد. I wrote his table words with spaces, as in his table.
+    examples:
+    - fa: زد و خورد
+      latin: Zadoxord
+      gloss_fa: زدن و خوردن با هم، یعنی دعوا و درگیری.
+      table: true
+      also:
+      - زدوخورد
+    - fa: گفت و شنید
+      latin: Goftošenid
+      gloss_fa: گفتن و شنیدن با هم، یعنی گفت‌وگوی دوسویه.
+      table: true
+      also:
+      - گفت‌وشنید
+    - fa: آمدورفت
+      latin: Āmadoroft
+      gloss_fa: آمدن و رفتن، پی‌درپی و با هم.
+    - fa: آمدوشد
+      latin: Āmadošod
+      gloss_fa: آمدن و شدن (رفتن)، پی‌درپی و با هم.
+    - fa: دادوستد
+      latin: Dādosetad
+      gloss_fa: دادن و ستدن با هم، یعنی خرید و فروش.
+
+  # 210 ‒  (پیشین‌کاربن + کنون‌کاربن)
+  - rule: V-018
+    sense: main
+    draft_fa: '{کارواژه}، بارها و پی‌درپی، چونان یک نام؛ گاه از دو سو'
+    note_en: Copied from the approved sample (rule 210).
+    examples:
+    - fa: گفتگو
+      latin: Goftogu
+      gloss_fa: گفتنِ پی‌درپی و از دو سو، سخنی که میان دو کس می‌رود.
+      table: true
+      also:
+      - گفت‌وگو
+    - fa: جستجو
+      latin: Jostoju
+      gloss_fa: جستنِ بارها و پی‌درپی.
+      also:
+      - جست‌وجو
+    examples_note_fa: نمونهٔ دیگری برای این دستور در پیکره نیافتیم. ساخت‌وساز، پخت‌وپز، رفت‌وروب و تاخت‌وتاز، چه پیوسته نوشته شوند و چه با نیم‌فاصله، در پیکره یک بار هم به‌صورت یک واژه نیامده‌اند. پس آن‌ها را نمونه نیاورده‌ایم.
+
+  # 211 ‒  (پیشین‌کاربن + کنون‌کاربن)
+  - rule: V-019
+    sense: main
+    draft_fa: '{کارواژه} و کاری دیگر که با آن همراه است'
+    note_en: V-019 (211), V-046 (217) and V-047 (218) all join a past stem and a present stem; the table gives no visible difference apart from the output type (کارنام vs نام). I tried to give each a slightly different sentence, but this is a guess for the linguist to settle. Only Xordoxāb is his word here and it is not in the corpus; its spelling is mine.
+    examples:
+    - fa: خورد و خواب
+      latin: Xordoxāb
+      gloss_fa: خوردن و خوابیدن با هم، یعنی زندگی روزمره.
+      table: true
+      also:
+      - خوردوخواب
+    - fa: شست‌وشو
+      latin: Šostošow
+      gloss_fa: شستن و شستشو دادن با هم، یعنی پاک کردن با آب.
+    - fa: جست‌وخیز
+      latin: Jastoxiz
+      gloss_fa: جستن و خیزیدن با هم، یعنی پریدن و جنبیدن.
+    examples_note_fa: غیر از واژهٔ جدول (که در پیکره دیده نشد) تنها دو نمونه یافتم. ساخت‌وساز، سوخت‌وساز، پخت‌وپز، ریخت‌وپاش، رفت‌وروب و گشت‌وگذار را جستم و هیچ‌یک در پیکره نبود.
+
+  # 212 ‒  (پیشین‌کاربن)
+  - rule: V-020
+    sense: main
+    draft_fa: '{کارواژه}، یا آنچه از آن به دست می‌آید یا بر جای می‌ماند'
+    note_en: Same input and output as V-007; see the note there.
+    examples:
+    - fa: ساخت
+      latin: Sāxt
+      gloss_fa: 'ساختن، و آنچه از آن به دست می‌آید: ساختار و شکل چیزی.'
+      table: true
+      count_note_fa: که فعل «ساخت» را هم در بر می‌گیرد
+    - fa: بافت
+      latin: Bāft
+      gloss_fa: آنچه از بافتن به دست می‌آید، مانند پارچه یا ساختار آن.
+      count_note_fa: که فعل «بافت» را هم در بر می‌گیرد
+    - fa: دوخت
+      latin: Duxt
+      gloss_fa: آنچه از دوختن به دست می‌آید، یا خودِ دوختن.
+      count_note_fa: که فعل «دوخت» را هم در بر می‌گیرد
+    - fa: پخت
+      latin: Poxt
+      gloss_fa: آنچه از پختن به دست می‌آید، یا خودِ پختن.
+      count_note_fa: که فعل «پخت» را هم در بر می‌گیرد
+
+  # 213 ‒  (پیشین‌کاربن)
+  - rule: V-021
+    sense: main
+    draft_fa: '{کارواژه} و وارونهٔ آن، با هم؛ و از آنجا همه چیز'
+    note_en: No candidates found. I tried بودونبود, بودونابود, آمدونیامد, گفت‌ونگفت, هست‌ونیست and others; none is in the corpus as one word. Budonabud is his only example; its spelling is mine (بود + و + نبود).
+    examples:
+    - fa: بود و نبود
+      latin: Budonabud
+      gloss_fa: بودن و نبودن با هم، یعنی همهٔ آنچه کسی دارد و ندارد.
+      table: true
+      also:
+      - بودونبود
+    examples_note_fa: این دستور جز واژهٔ جدول نمونه‌ای ندارد و آن هم در پیکره دیده نشد. بودونبود، بودونابود، آمدونیامد، گفت‌ونگفت، دانستونادانست، شدونشد، کردونکرد و هست‌ونیست را جستم، با نیم‌فاصله و بی‌آن؛ هیچ‌کدام در پیکره نبود (هست‌ونیست یک بار آمده ولی از دو کاربن کنون است).
+
+  # 127 -ande  (کنون‌کاربن + -ande)
+  - rule: V-022
+    sense: main
+    draft_fa: کسی یا چیزی که {می‌کند}، یا این کار پیشهٔ اوست
+    examples:
+    - fa: رونده
+      latin: ravande
+      gloss_fa: کسی یا چیزی که می‌رود.
+      table: true
+    - fa: نویسنده
+      latin: nevisande
+      gloss_fa: کسی که می‌نویسد، یا نوشتن پیشهٔ اوست.
+    - fa: خواننده
+      latin: xānande
+      gloss_fa: کسی که می‌خواند؛ هم کسی که کتاب می‌خواند و هم کسی که آواز.
+    - fa: گوینده
+      latin: guyande
+      gloss_fa: کسی که می‌گوید.
+    - fa: پرنده
+      latin: parande
+      gloss_fa: چیزی که می‌پرد. چون پریدن کار همیشگی اوست، نام جانور شده است.
+      count_note_fa: که porande را هم در بر می‌گیرد
+
+  # 143 -gi  (کارنده‌کاربهر + -gi)
+  - rule: V-023
+    sense: main
+    draft_fa: حالت یا کارِ {پایه} بودن
+    examples:
+    - fa: روندگی
+      latin: Ravandegi
+      gloss_fa: حالت یا کارِ رونده بودن.
+      table: true
+    - fa: پایندگی
+      latin: Pāyandegi
+      gloss_fa: حالتِ پاینده بودن؛ پایداری.
+    - fa: بخشندگی
+      latin: Baxšandegi
+      gloss_fa: حالتِ بخشنده بودن.
+    - fa: برندگی
+      latin: Barandegi
+      gloss_fa: حالتِ برنده بودن؛ تیزی.
+    - fa: خوانندگی
+      latin: Xānandegi
+      gloss_fa: کارِ خواننده بودن.
+
+  # 119 -ā  (کنون‌کاربن + -ā)
+  - rule: V-024
+    sense: main
+    draft_fa: کسی یا چیزی که حالت یا توان {کارواژه} دارد
+    examples:
+    - fa: دانا
+      latin: dānā
+      gloss_fa: کسی که حالت دانستن دارد، یعنی می‌داند.
+      table: true
+    - fa: دارا
+      latin: dārā
+      gloss_fa: کسی که حالت داشتن دارد، یعنی دارد.
+      table: true
+    - fa: خوانا
+      latin: xānā
+      gloss_fa: چیزی که آسان خوانده می‌شود. جمله بر این نمونه درست نمی‌نشیند، چون معنایش منفعل است.
+      table: true
+      fits: false
+    - fa: رها
+      latin: rahā
+      gloss_fa: کسی یا چیزی که رها شده است. جمله بر این نمونه درست نمی‌نشیند، چون معنایش منفعل است.
+      table: true
+      fits: false
+    - fa: بینا
+      latin: binā
+      gloss_fa: کسی که توان دیدن دارد.
+
+  # 144 -i  (چونیده‌کاربهر + -i)
+  - rule: V-025
+    sense: main
+    draft_fa: ویژگی یا توانِ {پایه} بودن
+    examples:
+    - fa: دانایی
+      latin: Dānāyi
+      gloss_fa: ویژگیِ دانا بودن.
+      table: true
+    - fa: پارسایی
+      latin: Pārsāyi
+      gloss_fa: ویژگیِ پارسا بودن.
+      table: true
+      also:
+      - پارسائی
+    - fa: توانایی
+      latin: Tavānāyi
+      gloss_fa: توانِ توانا بودن.
+      table: true
+    - fa: بینایی
+      latin: Bināyi
+      gloss_fa: توانِ بینا بودن؛ دیدن.
+    - fa: زیبایی
+      latin: Zibāyi
+      gloss_fa: ویژگیِ زیبا بودن.
+
+  # 118 -i  (کنون‌کاربن + -i)
+  - rule: V-027
+    sense: main
+    draft_fa: چنان‌که گویی کسی {می‌کند}
+    note_en: 'Rule 118 (-i on a present stem, adverb). Read as the old ''one could say/think'' form: پنداری = one could think, گویی = one could say. A guess.'
+    examples:
+    - fa: پنداری
+      latin: pendāri
+      gloss_fa: چنان‌که گویی کسی می‌پندارد.
+      table: true
+    - fa: گویی
+      latin: guyi
+      gloss_fa: چنان‌که گویی کسی می‌گوید.
+      count_note_fa: که «گوی» به معنای توپ را هم در بر می‌گیرد
+    - fa: انگاری
+      latin: angāri
+      gloss_fa: چنان‌که گویی کسی می‌انگارد.
+    examples_note_fa: نمونهٔ دیگری از کنون‌کاربن + ی که چون‌واژهٔ «گویی» بسازد جز این سه در پیکره نیافتیم.
+
+  # 111 -gār  (کنون‌کاربن / پیشین‌کاربن + -gār)
+  - rule: V-028
+    sense: main
+    draft_fa: کسی یا چیزی که {می‌کند}، و این کار خوی یا پیشهٔ اوست
+    examples:
+    - fa: آموزگار
+      latin: āmuzgār
+      gloss_fa: کسی که می‌آموزاند و آموزش پیشهٔ اوست.
+      table: true
+    - fa: آمرزگار
+      latin: āmorzgār
+      gloss_fa: کسی که می‌آمرزد و آمرزیدن خوی اوست.
+      table: true
+    - fa: سازگار
+      latin: sāzgār
+      gloss_fa: کسی یا چیزی که با دیگری می‌سازد.
+      table: true
+    - fa: پرهیزگار
+      latin: parhizgār
+      gloss_fa: کسی که پرهیز می‌کند و پرهیز خوی اوست.
+      table: true
+    - fa: کامگار
+      latin: kāmgār
+      gloss_fa: کسی که به کام خود رسیده است. جمله بر این نمونه درست نمی‌نشیند، چون «کام» نام است، نه کاربن.
+      table: true
+      fits: false
+    - fa: آفریدگار
+      latin: āfaridgār
+      gloss_fa: کسی که می‌آفریند و آفریدن کار اوست.
+      table: true
+    - fa: خواستگار
+      latin: xāstgār
+      gloss_fa: کسی که می‌خواهد، یعنی برای ازدواج می‌خواهد.
+      table: true
+
+  # 120 -ān  (کنون‌کاربن + -ān)
+  - rule: V-029
+    sense: main
+    draft_fa: کسی یا چیزی که در حال {کارواژه} است
+    examples:
+    - fa: روان
+      latin: ravān
+      gloss_fa: کسی یا چیزی که در حال رفتن است.
+      table: true
+      count_note_fa: که «روان» به معنای جان را هم در بر می‌گیرد
+    - fa: هستان
+      latin: hastān
+      gloss_fa: کسی یا چیزی که در حال بودن است.
+      table: true
+    - fa: پویان
+      latin: puyān
+      gloss_fa: کسی که در حال دویدن یا جستن است.
+      table: true
+    - fa: خندان
+      latin: xandān
+      gloss_fa: کسی که در حال خندیدن است.
+    - fa: گریان
+      latin: geryān
+      gloss_fa: کسی که در حال گریستن است.
+
+  # 146 -i  (چونیده‌کاربهر + -i)
+  - rule: V-030
+    sense: main
+    draft_fa: حالت یا ویژگیِ {پایه} بودن
+    examples:
+    - fa: روانی
+      latin: Ravāni
+      gloss_fa: ویژگیِ روان بودن؛ بی‌گسستگی.
+      table: true
+    - fa: جنبانی
+      latin: Jonbāni
+      gloss_fa: حالتِ جنبان بودن؛ جنبش.
+      table: true
+    - fa: نگرانی
+      latin: Negarāni
+      gloss_fa: حالتِ نگران بودن.
+    - fa: پریشانی
+      latin: Parišāni
+      gloss_fa: حالتِ پریشان بودن.
+    - fa: گرانی
+      latin: Gerāni
+      gloss_fa: حالتِ گران بودن.
+
+  # 225 Nām-  (نام + چونیده‌کاربهر)
+  - rule: V-031
+    sense: main
+    draft_fa: آیین یا رویدادی که کار اصلی در آن {کارواژه}ِ {پایه} است
+    note_en: 'A guess: his stated condition (Kārandekārbahr-ān) and the table word شیرینی‌خوران suggest events named after what people do in them. The corpus has very few such words.'
+    examples:
+    - fa: شیرینی‌خوران
+      latin: Širinixorān
+      gloss_fa: جشنی که در آن شیرینی می‌خورند، مانند جشن نامزدی.
+      table: true
+    - fa: آب‌پاشان
+      latin: Ābpāšān
+      gloss_fa: آیینی که در آن آب می‌پاشند.
+    - fa: گلریزان
+      latin: Golrizān
+      gloss_fa: گردهمایی برای گردآوردن پول به کار خیر؛ این معنا از «ریختن گل» برنمی‌آید. جمله بر این نمونه تنها به‌گونه‌ای دور می‌نشیند.
+      fits: false
+    examples_note_fa: شیرینی‌خوران واژهٔ جدول است و در پیکره دیده نشد. گلاب‌گیران، قالی‌شویان، شمع‌افروزان، آتش‌افروزان، گل‌ریزان و چند نام آیین دیگر را جستم و جز آب‌پاشان و گلریزان چیزی نبود.
+
+  # 129 -gar  (کنون‌کاربن / پیشین‌کاربن / برنام / کارنام + -gar)
+  - rule: V-032
+    sense: main
+    draft_fa: کسی که کارش پرداختن به {پایه} یا انجام دادن آن است
+    note_en: 'The rule also takes stems (roftgar, rowšangar), but most words are built on nouns, so the sentence uses only {پایه}. Mixed meanings: trade (āhangar), doer (setamgar), possessor (tavāngar). Chance splits such as digar and magar were left out.'
+    examples:
+    - fa: دروگر
+      latin: derowgar
+      gloss_fa: کسی که درو می‌کند؛ کارش درو کردن است.
+      table: true
+    - fa: توانگر
+      latin: tavāngar
+      gloss_fa: کسی که دارایی و توان دارد. جمله بر این نمونه درست نمی‌نشیند، چون معنایش از «پرداختن به توان» به «دارا» رفته است.
+      table: true
+      fits: false
+    - fa: آهنگر
+      latin: āhangar
+      gloss_fa: کسی که با آهن کار می‌کند.
+      table: true
+    - fa: بازیگر
+      latin: bāzigar
+      gloss_fa: کسی که کارش بازی کردن است.
+      table: true
+    - fa: خنیاگر
+      latin: xonyāgar
+      gloss_fa: کسی که کارش خنیا، یعنی نواختن و خواندن، است.
+      table: true
+
+  # 139 -eš  (کنون‌کاربن + -eš)
+  - rule: V-033
+    sense: main
+    draft_fa: خودِ {کارواژه}، یا آنچه از آن به دست می‌آید، یا شیوهٔ آن
+    examples:
+    - fa: پذیرش
+      latin: Pazireš
+      gloss_fa: خودِ پذیرفتن.
+      table: true
+    - fa: کوشش
+      latin: Kušeš
+      gloss_fa: خودِ کوشیدن.
+    - fa: دانش
+      latin: Dāneš
+      gloss_fa: آنچه از دانستن به دست می‌آید.
+    - fa: روش
+      latin: Raveš
+      gloss_fa: شیوهٔ رفتن، و از آنجا شیوهٔ هر کاری.
+    - fa: پرورش
+      latin: Parvareš
+      gloss_fa: خودِ پروردن.
+
+  # 173 -e  (کنون‌کاربن + -e)
+  - rule: V-034
+    sense: main
+    draft_fa: ابزار یا وسیله‌ای برای {کارواژه}
+    examples:
+    - fa: آویزه
+      latin: Āvize
+      gloss_fa: چیزی که آویزان می‌کنند، مانند گوشواره.
+      table: true
+    - fa: ماله
+      latin: Māle
+      gloss_fa: ابزاری که با آن گچ یا ملات را می‌مالند.
+      table: true
+    - fa: رنده
+      latin: Rande
+      gloss_fa: ابزاری که با آن چوب را صاف می‌کنند یا خوراک را ریز می‌کنند.
+      table: true
+    - fa: تابه
+      latin: Tābe
+      gloss_fa: ظرفی که خوراک را در آن روی آتش می‌پزند.
+      table: true
+    - fa: گیره
+      latin: Gire
+      gloss_fa: ابزاری که چیزی را با آن می‌گیرند و نگه می‌دارند.
+      table: true
+
+  # 138 -e  (کنون‌کاربن + -e)
+  - rule: V-035
+    sense: main
+    draft_fa: خودِ {کارواژه}، یا آنچه از آن پدید می‌آید
+    note_en: Most program candidates (tāze, kuh, sāye, ...) are chance splits and were not used. ranje mostly means 'pained' in the corpus, so it does not fit.
+    examples:
+    - fa: خنده
+      latin: Xande
+      gloss_fa: خودِ خندیدن.
+      table: true
+    - fa: گریه
+      latin: Gerye
+      gloss_fa: خودِ گریستن.
+      table: true
+    - fa: رنجه
+      latin: Ranje
+      gloss_fa: کسی که رنج بر او رفته و آزرده است. جمله بر این نمونه درست نمی‌نشیند، چون رنجه بیشتر صفت است و نام کار نیست.
+      table: true
+      fits: false
+    - fa: پذیره
+      latin: Pazire
+      gloss_fa: خودِ پذیرفتن، و از آنجا پیشواز و پذیرایی.
+      table: true
+    - fa: مویه
+      latin: Muye
+      gloss_fa: زاری و شیونی که از مویستن برمی‌خیزد.
+      table: true
+
+  # 134 -e  (کنون‌کاربن + -e)
+  - rule: V-036
+    sense: main
+    draft_fa: آنچه {کارواژه} بر آن انجام می‌شود، یا از آن پدید می‌آید
+    note_en: Very unclear rule. The same -e on the present stem makes action nouns (rule 138); only ranje, rize and šomāre read as patient-like to me. Almost all program candidates (tāze, kuh, sāye, šāh...) are chance splits.
+    examples:
+    - fa: رنجه
+      latin: ranje
+      gloss_fa: کسی که رنج بر او رفته و آزرده است.
+      table: true
+    - fa: ریزه
+      latin: rize
+      gloss_fa: آنچه ریخته و خرد شده است؛ خرده و پارهٔ کوچک.
+    - fa: شماره
+      latin: šomāre
+      gloss_fa: آنچه شمرده می‌شود؛ عددی که چیزی را با آن می‌شمارند.
+    examples_note_fa: نمونه‌های دیگری که بی‌گمان از کنون‌کاربن ساخته شده و معنای «برجا» داشته باشند نیافتیم؛ بیشتر واژه‌هایی که برنامه با این دستور می‌سازد تکه‌های تصادفی‌اند یا کارنام‌اند.
+
+  # 150 -mān  (کنون‌کاربن + -mān)
+  - rule: V-037
+    sense: main
+    draft_fa: خودِ {کارواژه}، یا آنچه از آن پدید می‌آید
+    note_en: Only zāymān and sāzmān are clear. Others like darmān, sāmān, ārmān may be built on a stem but their base is uncertain.
+    examples:
+    - fa: زایمان
+      latin: Zāymān
+      gloss_fa: خودِ زاییدن.
+      table: true
+    - fa: سازمان
+      latin: Sāzmān
+      gloss_fa: آنچه از ساختن و سامان دادن اجزا پدید می‌آید؛ نهاد.
+      table: true
+    examples_note_fa: جز این دو نمونهٔ جدول، واژهٔ روشنی که از کنون‌کاربن و «مان» ساخته شده باشد نیافتیم. درمان و سامان و آرمان را آوردیم و کنار گذاشتیم، چون ساخت آن‌ها روشن نیست.
+
+  # 187 -mān  (کنون‌کاربن + -mān)
+  - rule: V-038
+    sense: main
+    draft_fa: ابزار یا حاصل {کارواژه}
+    note_en: Guess. His only table word (rismān) is both what is spun and the tool for tying. Most listed words (ترکمان، بهمان) are chance splits.
+    examples:
+    - fa: ریسمان
+      latin: Rismān
+      gloss_fa: آنچه از ریسیدن به دست می‌آید؛ طناب.
+      table: true
+    examples_note_fa: نمونهٔ دیگری که پایهٔ آن کاربن روشن باشد در پیکره نیافتیم. درمان، فرمان و پیمان را هم دیدیم، ولی پیوند کاربنشان با معنا روشن نبود و نیاوردیمشان. «سازمان» را جدول او در دستور ۱۵۰ آورده است.
+
+  # 123 -āk  (کنون‌کاربن + -āk)
+  - rule: V-039
+    sense: main
+    draft_fa: آنچه برای {کارواژه} است
+    examples:
+    - fa: خوراک
+      latin: Xorāk
+      gloss_fa: آنچه برای خوردن است.
+      table: true
+    - fa: پوشاک
+      latin: Pušāk
+      gloss_fa: آنچه برای پوشیدن است.
+      table: true
+    - fa: کاراک
+      latin: Kārāk
+      gloss_fa: در پیکره نیامده و معنایش از جدول روشن نیست.
+      table: true
+      fits: false
+    examples_note_fa: از این دستور در پیکره جز خوراک و پوشاک نمونهٔ روشنی نیافتیم. بیشتر واژه‌های فهرست (فتراک، زخاک، هلاک) تکه‌شدنی تصادفی‌اند.
+
+  # 131 -āk  (کنون‌کاربن + -āk)
+  - rule: V-040
+    sense: main
+    draft_fa: آنچه کسی آن را {می‌کند}
+    note_en: xorāk and pušāk are his table words of rule 123 (V-039). Most program candidates (helāk, baxāk) are chance splits.
+    examples:
+    - fa: کاواک
+      latin: kāvāk
+      gloss_fa: آنچه کسی آن را می‌کاود؛ چیزی که درونش کاویده و تهی شده است.
+      table: true
+    examples_note_fa: جز «کاواک» واژه‌ای نیافتیم که از کنون‌کاربن و «اک» ساخته شده و آنچه را کاری بر آن رفته بنامد. «خوراک» و «پوشاک» را جدول او در دستور ۱۲۳ آورده است.
+
+  # 89 -nāk  (کنون‌کاربن + -nāk)
+  - rule: V-041
+    sense: main
+    draft_fa: پر از آنچه از {کارواژه} پدید می‌آید، یا برانگیزندهٔ آن
+    examples:
+    - fa: خشمناک
+      latin: xašmnāk
+      gloss_fa: پر از خشم.
+      table: true
+    - fa: اندیشناک
+      latin: andišnāk
+      gloss_fa: پر از اندیشه، و از آنجا نگران.
+      table: true
+    - fa: تابناک
+      latin: tābnāk
+      gloss_fa: پر از تابش، یعنی درخشان.
+    - fa: سوزناک
+      latin: suznāk
+      gloss_fa: پر از سوز، سوزی که دل را می‌گیرد.
+
+  # 104 -var  (کنون‌کاربن + -var)
+  - rule: V-042
+    sense: main
+    draft_fa: کسی یا چیزی که {می‌کند}، یا کار {کارواژه} از او برمی‌آید
+    note_en: Rule 104 (-var on a present stem). Only the table word سازور is attested, and only by one author; the other candidates are nouns or chance splits (کشور, سرور, رنجور). The meaning of سازور is a guess.
+    examples:
+    - fa: سازور
+      latin: sāzvar
+      gloss_fa: کسی که می‌سازد، یا ساختن از او برمی‌آید.
+      table: true
+    examples_note_fa: نمونهٔ دیگری از کنون‌کاربن + ور که معنایش از کارواژه برآید در پیکره نیافتیم. واژه‌هایی مانند کشور، سرور و رنجور از نام ساخته شده‌اند.
+
+  # 214 ‒  (کنون‌کاربن)
+  - rule: V-043
+    sense: main
+    draft_fa: حالتی که از {کارواژه} و کاری دیگر با هم پدید می‌آید
+    note_en: Two present stems joined by و, making a noun (سوز و گداز). The candidate list is chance splits (مور, کشور, کبوتر...), so I chose the examples myself.
+    examples:
+    - fa: سوز و گداز
+      latin: Suzogodāz
+      gloss_fa: سوختن و گداختن با هم، یعنی سوز دل و اندوه.
+      table: true
+      also:
+      - سوزوگداز
+    - fa: گیرودار
+      latin: Girodār
+      gloss_fa: گرفتن و داشتن با هم، و از آنجا آشفتگی و کشمکش.
+    - fa: پیچ‌وتاب
+      latin: Pičotāb
+      gloss_fa: پیچیدن و تابیدن با هم، یعنی حال کسی که از درد یا بی‌قراری به خود می‌پیچد.
+    examples_note_fa: غیر از واژهٔ جدول (در پیکره نبود) تنها گیرودار و پیچ‌وتاب را یافتم. جوش‌وخروش، پرس‌وجو، افت‌وخیز، پیچ‌وخم و جنب‌وجوش را جستم و در پیکره نبودند.
+
+  # 215 ‒  (کنون‌کاربن)
+  - rule: V-044
+    sense: main
+    draft_fa: '{کارواژه}، پیاپی و بی‌وقفه'
+    note_en: Reduplication stem + ā + stem. Words from nouns such as رنگارنگ and دمادم, and chance splits (برابر, سراسر, لال), are left out.
+    examples:
+    - fa: کشاکش
+      latin: Kešākeš
+      gloss_fa: کشیدنِ پیاپی از دو سو؛ و از آنجا کشمکش.
+      table: true
+    - fa: نوشانوش
+      latin: Nušānuš
+      gloss_fa: نوشیدنِ پیاپی، مانند نوشیدن و نوش گفتن.
+    - fa: پیچاپیچ
+      latin: Pičāpič
+      gloss_fa: پیچیدنِ پیاپی، یعنی پر از پیچ و تاب.
+    - fa: خنداخند
+      latin: Xandāxand
+      gloss_fa: خندیدنِ پیاپی.
+    - fa: گیراگیر
+      latin: Girāgir
+      gloss_fa: گرفتنِ پیاپی؛ حال آشفتگی و گرفتاری.
+
+  # 216 ‒  (کنون‌کاربن)
+  - rule: V-045
+    sense: main
+    draft_fa: '{کارواژه} و کاری دیگر، پیاپی و با شتاب'
+    note_en: 'Takāpu (تکاپو) is his only example. I am not sure its first part is a verb stem of the dictionary. Low confidence in the sentence: the pattern is stem + ā + a different stem.'
+    examples:
+    - fa: تکاپو
+      latin: Takāpu
+      gloss_fa: تاختن و پویدن، پیاپی و با شتاب؛ و از آنجا کوشش بسیار.
+      table: true
+    examples_note_fa: جز تکاپو واژه‌ای که از دو کاربن ناهمسان با «ا» ساخته شده باشد در پیکره نیافتم. پویاپو، جنباجنب، زنازن، تازاتاز و رفتاروب را جستم و دیده نشدند؛ آنچه با دو کاربن همسان آمده (کشاکش، پیچاپیچ…) به دستور ۲۱۵ می‌رود.
+
+  # 217 ‒  (پیشین‌کاربن + کنون‌کاربن)
+  - rule: V-046
+    sense: main
+    draft_fa: چیزی که از {کارواژه} و کاری دیگر با هم پدید می‌آید یا انجام می‌شود
+    note_en: Same input as V-019 and V-047 but the output is نام. I used the neutral wording 'چیزی که … پدید می‌آید' because I see no difference in meaning from the table.
+    examples:
+    - fa: شست‌وشو
+      latin: Šostošow
+      gloss_fa: شستن و شستشو دادن با هم، یعنی پاک کردن با آب.
+      table: true
+    - fa: سوخت‌وساز
+      latin: Soxtosāz
+      gloss_fa: سوختن و ساختن با هم، یعنی دگرگونی مواد در تن جاندار.
+      table: true
+      also:
+      - سوختوساز
+    - fa: جست‌وخیز
+      latin: Jastoxiz
+      gloss_fa: جستن و خیزیدن با هم، یعنی پریدن و جنبیدن.
+    examples_note_fa: سوخت‌وساز واژهٔ جدول است و در پیکره دیده نشد. ساخت‌وساز و پخت‌وپز را هم جستم و نبودند.
+
+  # 218 ‒  (پیشین‌کاربن + کنون‌کاربن)
+  - rule: V-047
+    sense: main
+    draft_fa: '{کارواژه} و کاری دیگر که پی‌درپی یا با هم انجام می‌شود'
+    note_en: See V-019. Jastoxiz is attested joined with a half-space (جست‌وخیز); his table spelling has spaces.
+    examples:
+    - fa: ریخت‌وپاش
+      latin: Rixtopāš
+      gloss_fa: ریختن و پاشیدن با هم، یعنی خرج و اسراف بی‌حساب.
+      table: true
+      also:
+      - ریخت و پاش
+    - fa: جست‌وخیز
+      latin: Jastoxiz
+      gloss_fa: جستن و خیزیدن با هم، یعنی پریدن و جنبیدن.
+      table: true
+      also:
+      - جست و خیز
+    - fa: شست‌وشو
+      latin: Šostošow
+      gloss_fa: شستن و شستشو دادن با هم، یعنی پاک کردن با آب.
+    examples_note_fa: ریخت‌وپاش (واژهٔ جدول) در پیکره دیده نشد. ساخت‌وساز، سوخت‌وساز و پخت‌وپز را هم جستم و نبودند.
+
+  # 126 -ār  (کنون‌کاربن + -ār)
+  - rule: V-048
+    sense: main
+    draft_fa: کسی که {می‌کند} و کارش همین است
+    note_en: Rule 126 (-ār on a present stem). The corpus list is mostly chance splits (هزار, بهار, چهار); only a few words are clearly built this way.
+    examples:
+    - fa: پرستار
+      latin: parastār
+      gloss_fa: کسی که می‌پرستد، یعنی از بیمار یا دیگری پرستاری می‌کند.
+      table: true
+    - fa: دوستدار
+      latin: dustdār
+      gloss_fa: کسی که دوست دارد.
+      table: true
+    - fa: پاسدار
+      latin: pāsdār
+      gloss_fa: کسی که پاس می‌دارد، یعنی نگه‌بانی می‌کند.
+    - fa: نگهدار
+      latin: negahdār
+      gloss_fa: کسی یا چیزی که نگه می‌دارد.
+
+  # 219 ‒  (کنون‌کاربن)
+  - rule: V-049
+    sense: main
+    draft_fa: خودِ {کارواژه}، یا آنچه از آن برمی‌آید
+    note_en: The candidate list is mostly particles (به، از، در، تو) and verb forms, none built by this rule; I picked clear present-stem nouns myself.
+    examples:
+    - fa: پرهیز
+      latin: Parhiz
+      gloss_fa: خودِ پرهیزیدن، یعنی دوری کردن از چیزی.
+      table: true
+    - fa: تراش
+      latin: Tarāš
+      gloss_fa: خودِ تراشیدن، و آنچه از آن برمی‌آید.
+      table: true
+    - fa: گریز
+      latin: Goriz
+      gloss_fa: خودِ گریختن.
+    - fa: ستیز
+      latin: Setiz
+      gloss_fa: خودِ ستیزیدن، یعنی کشمکش و دشمنی.
+
+  # 140 -ešt  (کنون‌کاربن + -ešt)
+  - rule: V-050
+    sense: main
+    draft_fa: آنچه از {کارواژه} پدید می‌آید یا برای آن به کار می‌رود
+    note_en: 'Probably unproductive: nearly all program candidates (bahešt, navešt, sorešt, daršt...) are chance splits or plain past stems. Only xorešt looks built from a present stem. The sentence is a guess; the linguist should rule.'
+    examples:
+    - fa: کنشت
+      latin: Konešt
+      gloss_fa: پرستشگاه. جمله بر این نمونه درست نمی‌نشیند، چون معنایش از «کردن» به دست نمی‌آید.
+      table: true
+      fits: false
+    - fa: خورشت
+      latin: Xorešt
+      gloss_fa: آنچه با نان می‌خورند؛ خورش.
+    examples_note_fa: جز کنشت، تنها خورشت را دیدیم که از کنون‌کاربن ساخته شده باشد. بهشت و نوشت و سرشت و چرخشت و بالشت را آوردیم و کنار گذاشتیم، چون ساخت آن‌ها روشن نیست.
+
+  # 24 ā-  (ā- + نابسودکارواژه)
+  - rule: V-051
+    sense: main
+    draft_fa: '{پایه}، به سوی چیزی یا بر آن'
+    note_en: 'ā- on infinitives is opaque: ākandan (to stuff) is not ''dig'', āramidan (to rest) is not ''flee'', āmixtan has no free base. The sentence is a guess; none of the examples fits it transparently. The linguist should rule on it.'
+    examples:
+    - fa: آکندن
+      latin: ākandan
+      gloss_fa: پر کردن و انباشتن. پایه «کندن» به معنای کندن زمین است و جمله درست بر آن نمی‌نشیند.
+      table: true
+      fits: false
+    - fa: آرمیدن
+      latin: āramidan
+      gloss_fa: آرام گرفتن. پایه «رمیدن» یعنی گریختن و معنا از آن جدا شده است.
+      table: true
+      fits: false
+    - fa: آسودن
+      latin: āsudan
+      gloss_fa: آسوده شدن و آرام گرفتن. پایه «سودن» به معنای مالیدن است و معنا از آن جدا شده.
+      fits: false
+    - fa: آمیختن
+      latin: āmixtan
+      gloss_fa: چیزی را با چیز دیگر درآمیختن. پایهٔ جداگانه‌ای ندارد.
+      fits: false
+    - fa: آویختن
+      latin: āvixtan
+      gloss_fa: چیزی را از جایی آویزان کردن. پایهٔ جداگانه‌ای ندارد.
+      fits: false
+
+  # 25 andar-  (andar- + نابسودکارواژه)
+  - rule: V-052
+    sense: main
+    draft_fa: '{پایه}، به درون چیزی یا در آن'
+    note_en: andar- = in. All forms are archaic; his three table words are not in the corpus. Sentence kept close to the old draft.
+    examples:
+    - fa: اندررسیدن
+      latin: andarresidan
+      gloss_fa: رسیدن به درون چیزی.
+      table: true
+    - fa: اندرخوردن
+      latin: andarxordan
+      gloss_fa: خوردن به درون، یعنی فرو بردن.
+      table: true
+    - fa: اندربایستن
+      latin: andarbāyestan
+      gloss_fa: بایستن در درون چیزی.
+      table: true
+    - fa: اندریافتن
+      latin: andaryāftan
+      gloss_fa: یافتن در درون چیزی، یعنی دریافتن.
+    - fa: اندرسوختن
+      latin: andarsuxtan
+      gloss_fa: سوختن در درون.
+    examples_note_fa: هیچ‌یک از سه نمونهٔ جدول او در پیکره به این املا نیامده، و در پیکره تنها «اندریافتن» و «اندرسوختن» دیده شدند، هر یک تنها یک بار.
+
+  # 32 bar-  (bar- + نابسودکارواژه)
+  - rule: V-053
+    sense: main
+    draft_fa: '{پایه}، به سوی بالا یا بر چیزی'
+    note_en: 'bar- on infinitives: ''up, on''. The old draft ''به سوی بالا'' misses برنشاندن, ''to set on'', so ''or onto something'' was added.'
+    examples:
+    - fa: برانگیختن
+      latin: barangixtan
+      gloss_fa: انگیختن به سوی بالا، یعنی برانگیختن.
+      table: true
+    - fa: برنشاندن
+      latin: barnešāndan
+      gloss_fa: نشاندن بر چیزی.
+      table: true
+    - fa: برداشتن
+      latin: bardāštan
+      gloss_fa: داشتن به سوی بالا، یعنی از جا بالا گرفتن.
+    - fa: برخاستن
+      latin: barxāstan
+      gloss_fa: خاستن به سوی بالا.
+    - fa: برکشیدن
+      latin: barkešidan
+      gloss_fa: کشیدن به سوی بالا.
+
+  # 30 bāz-  (bāz- + نابسودکارواژه)
+  - rule: V-054
+    sense: main
+    draft_fa: '{پایه}، به سوی پس و به جای نخست'
+    note_en: bāz- as 'back to the starting place'. Close to rule 27 (again); the difference is direction, not repetition.
+    examples:
+    - fa: بازگرفتن
+      latin: bāzgereftan
+      gloss_fa: گرفتن، به سوی پس، یعنی پس گرفتن.
+      table: true
+    - fa: بازآمدن
+      latin: bāzāmadan
+      gloss_fa: آمدن به جای نخست.
+      table: true
+    - fa: بازگشتن
+      latin: bāzgaštan
+      gloss_fa: گشتن به سوی پس، یعنی برگشتن.
+      table: true
+    - fa: بازآوردن
+      latin: bāzāvardan
+      gloss_fa: آوردن به جای نخست.
+    - fa: بازگردانیدن
+      latin: bāzgardānidan
+      gloss_fa: گرداندن به جای نخست.
+
+  # 31 bāž-  (bāž- + نابسودکارواژه)
+  - rule: V-055
+    sense: main
+    draft_fa: '{پایه}، اما وارونه یا سرنگون'
+    note_en: bāž- = upside-down. The program found no word at all; his two table words are bāžgunidan (not in the corpus) and bāžgune (an adjective, which does not take an infinitive).
+    examples:
+    - fa: باژگونیدن
+      latin: bāžgunidan
+      gloss_fa: وارونه کردن.
+      table: true
+    - fa: باژگونه
+      latin: bāžgune
+      gloss_fa: وارونه و سرنگون. این واژه صفت است نه کارواژه و جمله درست بر آن نمی‌نشیند.
+      table: true
+      fits: false
+    examples_note_fa: در پیکره نمونه‌ای از این دستور نیافتیم، جز باژگونه که صفت است و کارواژه نیست.
+
+  # 35 dar-  (dar- + نابسودکارواژه)
+  - rule: V-056
+    sense: main
+    draft_fa: '{پایه} به درون یا در درون چیزی'
+    note_en: The old draft said 'from inside to outside', but darāmadan, dar-oftādan, dar-kešidan point inward. Many dar- verbs have moved far from the sum (daryāftan, dargozaštan); two are shown as not fitting. darāvardan can mean 'take out', so the direction is not uniform.
+    examples:
+    - fa: درآمدن
+      latin: darāmadan
+      gloss_fa: آمدن به درون. این کارواژه گاه به معنای بیرون آمدن هم می‌آید.
+      table: true
+    - fa: درافتادن
+      latin: daroftādan
+      gloss_fa: افتادن به درون چیزی یا بر سر کسی.
+    - fa: درکشیدن
+      latin: darkešidan
+      gloss_fa: کشیدن به درون، مانند نفس یا جام.
+    - fa: درآمیختن
+      latin: darāmixtan
+      gloss_fa: آمیختن، چنان‌که چیزی به درون چیز دیگر برود.
+    - fa: دریافتن
+      latin: daryāftan
+      gloss_fa: فهمیدن یا به دست آوردن. معنایش از «یافتن در چیزی» دور شده است.
+      fits: false
+
+  # 36 far-  (far- + نابسودکارواژه)
+  - rule: V-057
+    sense: main
+    draft_fa: '{پایه} به پیش، یا تا به آخر'
+    note_en: 'Weak evidence: far- + sudan (farsudan = rub away completely) is the only clear case. farestādan is the commonest word but its second half is not a verb today. The linguist should confirm what far- means.'
+    examples:
+    - fa: فرسودن
+      latin: farsudan
+      gloss_fa: سودن تا به آخر، یعنی ساییدن تا چیزی کهنه و پوسیده شود.
+      table: true
+    - fa: فرستادن
+      latin: farestādan
+      gloss_fa: به جایی روانه کردن. «ستادن» امروز کارواژهٔ جداگانه نیست، پس معنا از ساخت خوانده نمی‌شود.
+      fits: false
+    examples_note_fa: جز فرسودن، نمونهٔ روشنی در پیکره نیافتیم. فرچیدن، فرشدن، فرتاختن و فرویدن یک یا دو بار آمده‌اند، ولی نتوانستیم معنایشان را با این پیشوند بسنجیم، پس نمونه نیاوردیم.
+
+  # 37 farā-  (farā- + نابسودکارواژه)
+  - rule: V-058
+    sense: main
+    draft_fa: '{پایه} به سوی خود یا به پیش'
+    note_en: The old draft 'to something' was vague. farāgereftan (take to oneself = learn), farāxāndan (call to oneself) and farāraftan (go forward) suggest 'toward oneself or forward'.
+    examples:
+    - fa: فراگرفتن
+      latin: farāgereftan
+      gloss_fa: 'گرفتن به سوی خود، و از آن: یاد گرفتن.'
+      table: true
+    - fa: فراخواندن
+      latin: farāxāndan
+      gloss_fa: خواندن به سوی خود، یعنی کسی را فرا خواندن.
+    - fa: فرارفتن
+      latin: farāraftan
+      gloss_fa: رفتن به پیش یا به بالا.
+    - fa: فراسپردن
+      latin: farāsepordan
+      gloss_fa: سپردن به دست کسی، یعنی چیزی را به سوی او رساندن.
+    - fa: فرانمودن
+      latin: farānemudan
+      gloss_fa: نمودن به پیش، یعنی نشان دادن.
+
+  # 38 farāz-  (farāz- + نابسودکارواژه)
+  - rule: V-059
+    sense: main
+    draft_fa: '{پایه} به سوی بالا'
+    examples:
+    - fa: فرازآمدن
+      latin: farāzāmadan
+      gloss_fa: آمدن به سوی بالا.
+      table: true
+    - fa: فرازکردن
+      latin: farāzkardan
+      gloss_fa: بستن، مثلاً در را. معنایش با «بالا» نمی‌خواند.
+      fits: false
+    examples_note_fa: «فرازآمدن» در پیکره دیده نشد. تنها نمونهٔ پیکره فرازکردن است که یک بار آمده و به نظر ما به معنای بستن است، نه رفتن به بالا.
+
+  # 39 farāz-  (farāz- + نابسودکارواژه)
+  - rule: V-060
+    sense: main
+    draft_fa: '{پایه} به سوی پیش'
+    note_en: Same affix as V-059 with a different direction in his table (farāz- up vs. forward); the two cannot be told apart from the spelling alone.
+    examples:
+    - fa: فرازآوردن
+      latin: farāzāvordan
+      gloss_fa: آوردن به سوی پیش یا به نزدیک.
+      table: true
+    - fa: فرازکردن
+      latin: farāzkardan
+      gloss_fa: بستن، مثلاً در را. معنایش با «پیش» نمی‌خواند.
+      fits: false
+    examples_note_fa: «فرازآوردن» در پیکره دیده نشد. تنها نمونهٔ پیکره فرازکردن است که یک بار آمده و به معنای بستن است.
+
+  # 40 foru-  (foru- + نابسودکارواژه)
+  - rule: V-061
+    sense: main
+    draft_fa: '{پایه} به سوی پایین'
+    examples:
+    - fa: فرورفتن
+      latin: foruraftan
+      gloss_fa: رفتن به سوی پایین، مانند فرو رفتن در گل.
+      table: true
+    - fa: فروآمدن
+      latin: foruāmadan
+      gloss_fa: آمدن به پایین.
+    - fa: فروهشتن
+      latin: foruheštan
+      gloss_fa: هشتن، یعنی گذاشتن، چنان‌که چیزی به پایین بیاویزد.
+    - fa: فروریختن
+      latin: forurixtan
+      gloss_fa: ریختن به پایین، یا از هم پاشیدن و فرو افتادن.
+    - fa: فرونشستن
+      latin: forunešastan
+      gloss_fa: نشستن به پایین، مثلاً فرو نشستنِ گرد یا خشم.
+
+  # 41 ham-  (ham- + نابسودکارواژه)
+  - rule: V-062
+    sense: main
+    draft_fa: '{پایه} با دیگری یا دیگران'
+    note_en: Old draft 'with another'. Only hamgeristan fits cleanly; hamzadan (stir) has moved away.
+    examples:
+    - fa: هم‌اندیشیدن
+      latin: hamandišidan
+      gloss_fa: اندیشیدن با دیگری یا دیگران.
+      table: true
+    - fa: هم‌گریستن
+      latin: hamgeristan
+      gloss_fa: گریستن با دیگری یا دیگران.
+    - fa: همزدن
+      latin: hamzadan
+      gloss_fa: به هم زدن و آمیختن، مثلاً غذا را. با «با دیگری» نمی‌خواند.
+      fits: false
+    examples_note_fa: «هم‌اندیشیدن» در پیکره دیده نشد. هم‌گریستن یک بار آمده است. همخوابیدن، همنشستن، همزیستن، هم‌خواندن و چند کارواژهٔ دیگر را با و بی نیم‌فاصله جستیم و نیافتیم. «هم‌کشیدن» هم یک بار آمده، ولی معنایش روشن نبود.
+
+  # 12 na-  (na- + کنون‌کاربن)
+  - rule: V-063
+    sense: main
+    draft_fa: کسی یا چیزی که {کارواژه} را نمی‌پذیرد یا انجام نمی‌دهد
+    note_en: 'na- + present stem: nasuz ''does not burn'', natars ''does not fear''. Two of his table words (nastuh, nāšenās) do not fit the sentence, and are marked.'
+    examples:
+    - fa: نسوز
+      latin: nasuz
+      gloss_fa: چیزی که سوختن را نمی‌پذیرد، یعنی نمی‌سوزد.
+      table: true
+    - fa: نستوه
+      latin: nastuh
+      gloss_fa: کسی که خسته نمی‌شود. «ستوه» امروز کارواژه‌ای ندارد و جمله بر این نمونه درست نمی‌نشیند.
+      table: true
+      fits: false
+    - fa: ناشناس
+      latin: nāšenās
+      gloss_fa: کسی که شناخته نیست. در این واژه کار بر او رفته است نه از او، و جمله درست بر آن نمی‌نشیند.
+      table: true
+      fits: false
+    - fa: نترس
+      latin: natars
+      gloss_fa: کسی که ترسیدن را انجام نمی‌دهد، یعنی نمی‌ترسد.
+
+  # 13 na-  (na- + پیشین‌کاربن)
+  - rule: V-064
+    sense: main
+    draft_fa: کسی یا چیزی که {کارواژه} را انجام نداده یا بر او انجام نشده است
+    note_en: na- + past stem. The corpus is flooded by finite verb forms (نرفت، نگفت), which are not built words. Only nadid ('one who has not seen', in ندید و بدید) and nabud ('absence') behave as nouns/adjectives. A weak rule; the sentence is a guess.
+    examples:
+    - fa: ندید
+      latin: nadid
+      gloss_fa: کسی که چیزی ندیده است، یعنی ناآزموده؛ بیشتر در «ندید و بدید» می‌آید.
+      table: true
+      count_note_fa: که صورت کارواژهٔ «ندید» را هم در بر می‌گیرد
+    - fa: نبود
+      latin: nabud
+      gloss_fa: نبودن چیزی، مانند «نبود آب». جمله برای کسی است، ولی این واژه نام است و جمله درست بر آن نمی‌نشیند.
+      count_note_fa: که کارواژهٔ «نبود» را هم در بر می‌گیرد
+      fits: false
+    examples_note_fa: 'جز این دو نمونهٔ دیگری نیافتیم: بیشتر آنچه برنامه از پیکره می‌آورد صورت‌های کارواژه است (نرفت، نگفت، نکرد)، و «نبرد» و «نخست» و «نشست» از ریشه‌ای دیگرند و «ن» در آن‌ها پیشوند نیست.'
+
+  # 15 pa-  (pa- + نابسودکارواژه)
+  - rule: V-067
+    sense: main
+    draft_fa: آنچه به {پایه} درآمده است
+    note_en: 'pa- + infinitive: only padid (pa + didan) is a real word; the program''s other hits (paridan, paresidan...) are not built from pa-. Sentence is a guess, kept from the old draft.'
+    examples:
+    - fa: پدید
+      latin: padid
+      gloss_fa: آنچه به دیدن درآمده است، یعنی دیده می‌شود و آشکار است.
+      table: true
+    examples_note_fa: جز پدید نمونه‌ای نیافتیم. «پریدن» و «پرسیدن» که برنامه می‌آورد، با پ- از «ریدن» و «رسیدن» ساخته نشده‌اند و تنها شکل نوشتاری‌شان با دستور یکی است.
+
+  # 43 piš-  (piš- + نابسودکارواژه)
+  - rule: V-068
+    sense: main
+    draft_fa: '{پایه} به سوی پیش'
+    examples:
+    - fa: پیش‌آمدن
+      latin: pišāmadan
+      gloss_fa: آمدن به پیش، یا رخ دادن.
+      table: true
+    - fa: پیش‌رفتن
+      latin: pišraftan
+      gloss_fa: رفتن به پیش.
+    - fa: پیش‌فکندن
+      latin: pišfekandan
+      gloss_fa: افکندن به پیش، یعنی چیزی را پیش انداختن.
+    examples_note_fa: «پیش‌آمدن» در پیکره دیده نشد. پیش‌رفتن و پیش‌فکندن را یافتیم، هر کدام یکی دو بار. پیش‌افتادن، پیش‌بردن، پیش‌گرفتن و چند کارواژهٔ دیگر را با و بی نیم‌فاصله جستیم و نیافتیم.
+
+  # 45 vā-  (vā- + نابسودکارواژه)
+  - rule: V-069
+    sense: main
+    draft_fa: '{پایه}، چنان‌که کسی یا چیزی از کاری بازماند'
+    note_en: Prevention sense (his tag Jelogiri). vādāštan today often means 'compel', which is the opposite; marked as not fitting.
+    examples:
+    - fa: واماندن
+      latin: vāmāndan
+      gloss_fa: ماندن، چنان‌که کسی یا چیزی از رفتن بازماند.
+      table: true
+    - fa: وایستادن
+      latin: vāistādan
+      gloss_fa: ایستادن، چنان‌که کسی یا چیزی از رفتن بازماند.
+      table: true
+    - fa: واداشتن
+      latin: vādāštan
+      gloss_fa: امروز بیشتر یعنی کسی را به کاری وادار کردن. معنایش با جمله نمی‌خواند.
+      table: true
+      fits: false
+    examples_note_fa: «واراندن» را در پیکره نیافتیم. واگرفتن هم یک بار آمده، ولی معنایش با این جمله نمی‌خواند. جز واماندن، وایستادن و واداشتن نمونهٔ دیگری نیافتیم.
+
+  # 46 vā-  (vā- + نابسودکارواژه)
+  - rule: V-070
+    sense: main
+    draft_fa: '{پایه} به عقب، یا به جای پیشین'
+    examples:
+    - fa: واگرداندن
+      latin: vāgardāndan
+      gloss_fa: گرداندن به عقب یا به جای پیشین.
+      table: true
+    - fa: واگردیدن
+      latin: vāgardidan
+      gloss_fa: گردیدن به عقب یا به جای پیشین.
+      table: true
+    - fa: وازدن
+      latin: vāzadan
+      gloss_fa: زدن و به عقب راندن، یعنی رد کردن.
+      table: true
+    - fa: واگرفتن
+      latin: vāgereftan
+      gloss_fa: گرفتن به جای پیشین، یعنی چیزی را پس گرفتن.
+      table: true
+    - fa: واخواستن
+      latin: vāxāstan
+      gloss_fa: خواستن چیزی به جای پیشین، یعنی پس خواستن.
+      table: true
+    - fa: واگشتن
+      latin: vāgaštan
+      gloss_fa: گشتن به جای پیشین، یعنی بازگشتن.
+
+  # 47 vā-  (vā- + نابسودکارواژه)
+  - rule: V-071
+    sense: main
+    draft_fa: دوباره {پایه}
+    note_en: His table word vāgofta is a participle, not an infinitive, so it is left out.
+    examples:
+    - fa: واشورانیدن
+      latin: vāšurānidan
+      gloss_fa: دوباره شورانیدن.
+      table: true
+    - fa: واپرسیدن
+      latin: vāporsidan
+      gloss_fa: دوباره پرسیدن.
+      table: true
+    - fa: واگرفتن
+      latin: vāgereftan
+      gloss_fa: دوباره گرفتن.
+      table: true
+    - fa: واگفتن
+      latin: vāgoftan
+      gloss_fa: دوباره گفتن، یعنی نقل کردن.
+      table: true
+    - fa: وایافتن
+      latin: vāyāftan
+      gloss_fa: دوباره یافتن.
+    examples_note_fa: «واشورانیدن» و «واپرسیدن» در پیکره دیده نشدند و املای آن‌ها را خودمان نوشته‌ایم. واگرفتن، واگفتن و وایافتن هر کدام یک یا چند بار آمده‌اند.
+
+  # 48 vā-  (vā- + نابسودکارواژه)
+  - rule: V-072
+    sense: reveal
+    draft_fa: '{پایه}، چنان‌که چیزی آشکار شود'
+    examples:
+    - fa: واگفتن
+      latin: vāgoftan
+      gloss_fa: گفتن، چنان‌که چیزی آشکار شود.
+      table: true
+    - fa: واشناختن
+      latin: vāšenāxtan
+      gloss_fa: شناختن، چنان‌که چیزی از چیز دیگر جدا و آشکار شود.
+      table: true
+    - fa: وانمودن
+      latin: vānemudan
+      gloss_fa: نمودن، چنان‌که چیزی در نظر آشکار شود. امروز بیشتر به معنای وانمود کردن است.
+    - fa: واشکافتن
+      latin: vāšekāftan
+      gloss_fa: شکافتن و روشن کردن، مثلاً واشکافتنِ یک مسئله.
+    examples_note_fa: «واشناختن» در پیکره دیده نشد و املای آن را خودمان نوشته‌ایم.
+  - rule: V-072
+    sense: open
+    draft_fa: '{پایه}، چنان‌که چیزی باز شود'
+    examples:
+    - fa: واکردن
+      latin: vākardan
+      gloss_fa: کردن، چنان‌که چیزی باز شود، مانند در را وا کردن.
+      table: true
+    - fa: واشدن
+      latin: vāšodan
+      gloss_fa: شدن، چنان‌که چیزی باز شود.
+      table: true
+    - fa: وارفتن
+      latin: vāraftan
+      gloss_fa: رفتن، چنان‌که چیزی شل و باز شود.
+      table: true
+    - fa: وارهیدن
+      latin: vārahidan
+      gloss_fa: رها شدن. معنایش از «باز شدن» دورتر است.
+      table: true
+      fits: false
+    - fa: واگشادن
+      latin: vāgošādan
+      gloss_fa: گشادن، چنان‌که چیزی باز شود.
+    examples_note_fa: «وارفتن» و «وارهیدن» در پیکره دیده نشدند و املای آن‌ها را خودمان نوشته‌ایم.
+
+  # 49 var-  (var- + نابسودکارواژه)
+  - rule: V-074
+    sense: main
+    draft_fa: '{پایه} به کنار یا به یک سو'
+    note_en: Very uncertain. Following his tag kenār ('aside'), but none of his table words clearly means that (varčidan, varraftan, varparidan); var- looks closer to 'up, on'. Corpus holds only vargaštan and varxāndan, once each.
+    examples:
+    - fa: ورچیدن
+      latin: varčidan
+      gloss_fa: چیدن و جمع کردن، مانند لب ورچیدن. با «به کنار» نمی‌خواند.
+      table: true
+      fits: false
+    - fa: ورآمدن
+      latin: vārāmadan
+      gloss_fa: آمدن و بالا آمدن، مانند خمیر. با «به کنار» نمی‌خواند.
+      table: true
+      fits: false
+    - fa: ورفتن
+      latin: varraftan
+      gloss_fa: ور رفتن با چیزی، یعنی با آن سرگرم شدن. با «به کنار» نمی‌خواند.
+      table: true
+      fits: false
+    - fa: ورپریدن
+      latin: varparidan
+      gloss_fa: پریدن به سوی کسی یا به میان سخن او. با «به کنار» نمی‌خواند.
+      table: true
+      fits: false
+    - fa: ورگشتن
+      latin: vargaštan
+      gloss_fa: گشتن، چنان‌که از راه پیشین بازگردد؛ همان برگشتن.
+    examples_note_fa: از نمونه‌های جدول تنها ورفتن در پیکره آمده است. «ورچیدن»، «ورآمدن»، «وردادن» و «ورپریدن» دیده نشدند. نمونه‌ای که روشن بر «به کنار» بنشیند نیافتیم.
+
+  # 50 var-  (var- + نابسودکارواژه)
+  - rule: V-075
+    sense: main
+    draft_fa: '{پایه} به سوی پایین'
+    note_en: Little evidence; ورشکستن (bankrupt) has moved far from the sum.
+    examples:
+    - fa: ورافتادن
+      latin: varoftādan
+      gloss_fa: افتادن به سوی پایین.
+      table: true
+    - fa: ورشکستن
+      latin: varšekastan
+      gloss_fa: ورشکسته شدن و از کار افتادن. معنایش از «شکستن به پایین» دور شده است.
+      table: true
+      fits: false
+    examples_note_fa: هیچ‌یک از دو نمونهٔ جدول در پیکره دیده نشد. در پیکره تنها ورگشتن و ورخواندن با «ور» آمده‌اند و معنایشان به «پایین» نمی‌خورد، پس نمونه نیاوردیم.
+
+  # 51 zir-  (zir- + نابسودکارواژه)
+  - rule: V-076
+    sense: main
+    draft_fa: '{پایه} به زیر یا در زیر چیزی'
+    examples:
+    - fa: زیرشدن
+      latin: ziršodan
+      gloss_fa: شدن به زیر چیزی.
+      table: true
+    - fa: زیرانداختن
+      latin: zirandāxtan
+      gloss_fa: انداختن به زیر چیزی.
+      table: true
+    - fa: زیرکردن
+      latin: zirkardan
+      gloss_fa: کردن به زیر، مثلاً زیر پا یا زیر ماشین انداختن.
+    examples_note_fa: «زیرشدن» و «زیرانداختن» در پیکره دیده نشدند و املای آن‌ها را خودمان نوشته‌ایم. زیرکردن را یک بار یافتیم.
+
+  # 221 Nām-  (نام + کنون‌کاربن)
+  - rule: V-078
+    sense: main
+    draft_fa: کسی یا چیزی که کارش {کارواژه}ِ {پایه} است
+    note_en: Copied from the approved sample (rule 221).
+    examples:
+    - fa: سخنگو
+      latin: soxanguy
+      gloss_fa: کسی که کارش گفتنِ سخن است.
+      table: true
+    - fa: خداپرست
+      latin: xodāparast
+      gloss_fa: کسی که کارش پرستیدنِ خداست.
+      table: true
+    - fa: دلگیر
+      latin: delgir
+      gloss_fa: 'چیزی که دل را می‌گیرد، و از همین معنا: اندوه‌آور. جمله تنها معنای واژه به واژه را می‌دهد. این نمونه‌ای است که او باید ببیند.'
+      table: true
+      fits: false
+    - fa: جنگجو
+      latin: jangju
+      gloss_fa: کسی که کارش جستنِ جنگ است.
+    - fa: دادخواه
+      latin: dādxāh
+      gloss_fa: کسی که کارش خواستنِ داد است.
+
+  # 220 Nām-  (نام + کنون‌کاربن)
+  - rule: V-079
+    sense: main
+    draft_fa: چیزی که {پایه} آن را {می‌کند}
+    note_en: 'Here the front noun does the verb (heart accepts: delpazir; hand sews: dastduz); in rule 221 the noun is the object. The candidate list (17567 items) is junk, so the examples come from my own search.'
+    examples:
+    - fa: دلپذیر
+      latin: delpazir
+      gloss_fa: چیزی که دل آن را می‌پذیرد.
+      table: true
+      also:
+      - دل‌پذیر
+    - fa: دست‌دوز
+      latin: dastduz
+      gloss_fa: چیزی که دست آن را می‌دوزد.
+      table: true
+    - fa: انگشت‌نما
+      latin: angošnamā
+      gloss_fa: کسی یا چیزی که انگشت آن را نشان می‌دهد، یعنی همه با انگشت نشانش می‌دهند.
+      table: true
+    - fa: دلپسند
+      latin: delpasand
+      gloss_fa: چیزی که دل آن را می‌پسندد.
+      also:
+      - دل‌پسند
+    - fa: دست‌باف
+      latin: dastbāf
+      gloss_fa: چیزی که دست آن را می‌بافد.
+    examples_note_fa: دست‌دوز واژهٔ جدول است و در پیکره دیده نشد.
+
+  # 222 Čonvāže-  (چون‌واژه + کنون‌کاربن)
+  - rule: V-080
+    sense: main
+    draft_fa: کسی یا چیزی که {پایه} {می‌کند}
+    note_en: The front word is an adverb (xoš, tond, dur, zud, piš) and the stem behind is the verb, so 'xošnevis' is 'who writes well'. Candidate list (5090) is junk; examples chosen by me. کمرو is left out because its meaning moved.
+    examples:
+    - fa: خوشنویس
+      latin: xošnevis
+      gloss_fa: کسی که خوش می‌نویسد.
+      table: true
+    - fa: تندرو
+      latin: tondrow
+      gloss_fa: کسی یا چیزی که تند می‌رود.
+      table: true
+    - fa: دوراندیش
+      latin: durandiš
+      gloss_fa: کسی که دور می‌اندیشد.
+    - fa: پیشرو
+      latin: pišrow
+      gloss_fa: کسی که پیش می‌رود.
+    - fa: زودرس
+      latin: zudras
+      gloss_fa: چیزی که زود می‌رسد.
+
+  # 223 Čonvāže-  (چون‌واژه + کنون‌کاربن)
+  - rule: V-081
+    sense: main
+    draft_fa: چیزی که کسی آن را {پایه} {می‌کند}
+    note_en: 'Here the thing is the object of the verb, with an adverb in front (diryāb: found late). Intransitive verbs do not fit, hence dirjuš marked.'
+    examples:
+    - fa: دیریاب
+      latin: diryāb
+      gloss_fa: چیزی که کسی آن را دیر می‌یابد، یعنی دشوار به دست می‌آید.
+      table: true
+    - fa: دیرجوش
+      latin: dirjuš
+      gloss_fa: کسی یا چیزی که دیر گرم می‌گیرد یا دیر می‌جوشد. جمله بر این نمونه درست نمی‌نشیند، چون «جوشیدن» کاری نیست که بر چیزی انجام شود.
+      table: true
+      fits: false
+    - fa: کمیاب
+      latin: kamyāb
+      gloss_fa: چیزی که کسی آن را کم می‌یابد، یعنی کم پیدا می‌شود.
+      also:
+      - کم‌یاب
+    - fa: زودیاب
+      latin: zudyāb
+      gloss_fa: چیزی که کسی آن را زود می‌یابد.
+    - fa: نوساز
+      latin: nowsāz
+      gloss_fa: چیزی که کسی آن را نو ساخته است.
+
+  # 142 -gi  (برجاکاربهر + -gi)
+  - rule: V-082
+    sense: main
+    draft_fa: حالت یا ویژگیِ {پایه} بودن
+    note_en: Many program candidates are nouns in -e plus -gi (bandegi, tangi); only real participle bases were kept.
+    examples:
+    - fa: زدگی
+      latin: Zadegi
+      gloss_fa: حالتِ زده بودن، مانند سرمازدگی.
+      table: true
+    - fa: خستگی
+      latin: Xastegi
+      gloss_fa: حالتِ خسته بودن.
+    - fa: شکستگی
+      latin: Šekastegi
+      gloss_fa: حالتِ شکسته بودن.
+    - fa: آلودگی
+      latin: Āludegi
+      gloss_fa: حالتِ آلوده بودن.
+    - fa: پختگی
+      latin: Poxtegi
+      gloss_fa: حالتِ پخته بودن؛ در آدم، رسیدگی و تجربه.
+
+  # 26 bā-  (bā- + نابسودکارواژه)
+  - rule: V-083
+    sense: main
+    draft_fa: '{پایه}، رو به پس'
+    note_en: bā- on infinitives, tags 'bāz, vā' (back). Very rare; the program's hit baridan is 'to rain', a chance split, left out. Sentence is a guess.
+    examples:
+    - fa: بافتادن
+      latin: bāoftādan
+      gloss_fa: افتادن به پس.
+      table: true
+    - fa: بازدن
+      latin: bāzadan
+      gloss_fa: زدن به پس.
+      table: true
+    - fa: بافکندن
+      latin: bāfekandan
+      gloss_fa: افکندن به پس.
+    examples_note_fa: تنها بافکندن را در پیکره (دو بار) دیدیم. «باریدن» و «باشیدن» که برنامه می‌آورد با با- ساخته نشده‌اند. دو واژهٔ جدول او هم در پیکره نیامده‌اند.
+
+  # 27 bāz-  (bāz- + نابسودکارواژه)
+  - rule: V-084
+    sense: main
+    draft_fa: دوباره {پایه}
+    note_en: Kept the sample's form. Several of his table words (bāzgaštan, bāzšodan) mean 'back' or 'open' rather than 'again', and are marked; the 'back' sense is rule 30, 'open' is rule 28.
+    examples:
+    - fa: بازگشتن
+      latin: bāzgaštan
+      gloss_fa: به همان‌جا برگشتن. بیشتر «به پس» است تا «دوباره گشتن».
+      table: true
+      fits: false
+    - fa: بازگرفتن
+      latin: bāzgereftan
+      gloss_fa: دوباره گرفتن، یعنی پس گرفتن.
+      table: true
+    - fa: بازآمدن
+      latin: bāzāmadan
+      gloss_fa: دوباره آمدن.
+      table: true
+    - fa: بازشدن
+      latin: bāzšodan
+      gloss_fa: گشوده شدن. «باز» در اینجا صفت است نه «دوباره»، و جمله درست بر آن نمی‌نشیند.
+      table: true
+      fits: false
+    - fa: بازدیدن
+      latin: bāzdidan
+      gloss_fa: دوباره دیدن، یعنی دیدار کردن.
+      table: true
+
+  # 28 bāz-  (bāz- + نابسودکارواژه)
+  - rule: V-085
+    sense: main
+    draft_fa: '{پایه}، چنان‌که چیزی آشکار یا گشوده شود'
+    note_en: bāz- as 'uncover/reveal'. Two of his table words (bāzšenāxtan, bāzporsidan) are not in the corpus; for the others the 'reveal' sense is clear in some uses and not in others.
+    examples:
+    - fa: بازشناختن
+      latin: bāzšenāxtan
+      gloss_fa: شناختن، چنان‌که آنچه ناپیدا بود آشکار شود.
+      table: true
+    - fa: بازدیدن
+      latin: bāzdidan
+      gloss_fa: دیدن برای آگاه شدن از چیزی.
+      table: true
+    - fa: بازگفتن
+      latin: bāzgoftan
+      gloss_fa: گفتن، چنان‌که آنچه گذشته آشکار شود، یعنی نقل کردن.
+      table: true
+    - fa: بازپرسیدن
+      latin: bāzporsidan
+      gloss_fa: پرسیدن، چنان‌که حقیقت آشکار شود.
+      table: true
+    - fa: بازشدن
+      latin: bāzšodan
+      gloss_fa: گشوده شدن.
+      table: true
+    - fa: بازجستن
+      latin: bāzjostan
+      gloss_fa: جستن، چنان‌که چیزی آشکار شود، یعنی پژوهیدن.
+      table: true
+    - fa: بازخواستن
+      latin: bāzxāstan
+      gloss_fa: خواستن، چنان‌که کسی پاسخ دهد و کارش آشکار شود.
+      table: true
+
+  # 29 bāz-  (bāz- + نابسودکارواژه)
+  - rule: V-086
+    sense: main
+    draft_fa: '{پایه}، چنان‌که کسی یا کاری از رفتن بازماند'
+    note_en: bāz- as 'hold back'. Old draft 'تا کاری از پیش نرود' was close; the new one also covers 'stay behind'.
+    examples:
+    - fa: بازایستادن
+      latin: bāzistādan
+      gloss_fa: ایستادن، چنان‌که کار از رفتن بازماند.
+      table: true
+    - fa: بازداشتن
+      latin: bāzdāštan
+      gloss_fa: داشتن، چنان‌که کسی یا کاری از رفتن بازماند.
+      table: true
+    - fa: بازماندن
+      latin: bāzmāndan
+      gloss_fa: ماندن، چنان‌که از رفتن بازماند.
+
+  # 33 be-  (be- + نابسودکارواژه)
+  - rule: V-087
+    sense: main
+    draft_fa: '{پایه}، با تأکید بر انجام کار'
+    note_en: Archaic perfective be- on an infinitive (bexordan, beraftan). It adds emphasis, not a new meaning; kept close to the linguist's own tag (Barjastesazi). The corpus also holds many spurious words (beridan is not be- + ridan).
+    examples:
+    - fa: برفتن
+      latin: beraftan
+      gloss_fa: همان رفتن است، با تأکید بر انجام کار.
+      table: true
+    - fa: بشدن
+      latin: bešodan
+      gloss_fa: همان شدن است، با تأکید بر انجام کار.
+      table: true
+    - fa: بخوردن
+      latin: bexordan
+      gloss_fa: همان خوردن است، با تأکید بر انجام کار.
+      table: true
+    - fa: بیفکندن
+      latin: beyafkandan
+      gloss_fa: همان افکندن است، با تأکید بر انجام کار.
+      table: true
+    - fa: بیانداختن
+      latin: beyandāxtan
+      gloss_fa: همان انداختن است، با تأکید بر انجام کار.
+      table: true
+
+  # 34 borun-  (borun- + نابسودکارواژه)
+  - rule: V-088
+    sense: main
+    draft_fa: '{پایه} به سوی بیرون'
+    examples:
+    - fa: برون‌آمدن
+      latin: borunāmadan
+      gloss_fa: آمدن به سوی بیرون.
+      table: true
+    - fa: بیرون‌آمدن
+      latin: birunāmadan
+      gloss_fa: آمدن به سوی بیرون.
+      table: true
+    examples_note_fa: در پیکره هیچ کارواژه‌ای با «برون» ساخته نشده بود. «برون‌آمدن» و «بیرون‌آمدن» را هم با نیم‌فاصله و هم پیوسته جستیم و نیافتیم. هر دو نمونه از جدول او هستند و املای آن‌ها را خودمان نوشته‌ایم.
+
+  # 42 pas-  (pas- + نابسودکارواژه)
+  - rule: V-089
+    sense: main
+    draft_fa: '{پایه} به عقب، یا به جای پیشین'
+    examples:
+    - fa: پس‌آوردن
+      latin: pasāvardan
+      gloss_fa: آوردن به عقب، یعنی چیزی را برگرداندن.
+      table: true
+    - fa: پس‌زدن
+      latin: paszadan
+      gloss_fa: زدن و به عقب راندن، یعنی رد کردن.
+      table: true
+    examples_note_fa: هیچ کارواژه‌ای با «پس» در پیکره نیامده بود. پس‌آوردن، پس‌زدن، پس‌دادن، پس‌گرفتن، پس‌رفتن و چند کارواژهٔ دیگر را با نیم‌فاصله و پیوسته جستیم و نیافتیم. دو نمونه از جدول او هستند و املای آن‌ها را خودمان نوشته‌ایم.
+
+  # 44 sar-  (sar- + نابسودکارواژه)
+  - rule: V-090
+    sense: main
+    draft_fa: '{پایه}، چنان‌که کاری آغاز شود یا چیزی پدیدار گردد'
+    note_en: His tag Āqāz (beginning). sarāmadan, his table word, means 'to end' and does not fit. sardādan, sargereftan are my reading of rare corpus words.
+    examples:
+    - fa: سرزدن
+      latin: sarzadan
+      gloss_fa: زدن، چنان‌که چیزی پدیدار شود، مانند سر زدنِ آفتاب.
+      table: true
+    - fa: سردادن
+      latin: sardādan
+      gloss_fa: دادن، چنان‌که کاری آغاز شود، مانند سر دادنِ آواز.
+    - fa: سرگرفتن
+      latin: sargereftan
+      gloss_fa: گرفتن، چنان‌که کاری آغاز شود یا پیش گرفته شود.
+    - fa: سرآمدن
+      latin: sarāmadan
+      gloss_fa: به پایان رسیدن. جمله بر این نمونه نمی‌نشیند، چون معنای آن پایان است نه آغاز.
+      table: true
+      fits: false
+  - rule: V-090
+    sense: head
+    draft_fa: '{پایه} سرِ کسی یا چیزی'
+    note_en: 'Second sense: sar as the head the verb acts on (saršekastan, his table word).'
+    examples:
+    - fa: سرشکستن
+      latin: saršekastan
+      gloss_fa: شکستنِ سرِ کسی یا چیزی.
+      table: true
+    - fa: سربریدن
+      latin: sarboridan
+      gloss_fa: بریدنِ سرِ کسی یا چیزی.
+    - fa: سرفکندن
+      latin: sarfekandan
+      gloss_fa: افکندنِ سر، یعنی سر را پایین انداختن.
+    - fa: سرجنبانیدن
+      latin: sarjonbānidan
+      gloss_fa: جنبانیدنِ سر.
+    - fa: سرافراشتن
+      latin: sarafrāštan
+      gloss_fa: افراشتنِ سر، یعنی سر را بالا گرفتن.
+
+  # 121 -u  (کنون‌کاربن + -u)
+  - rule: V-091
+    sense: main
+    draft_fa: کسی یا چیزی که {می‌کند}، و این ویژگی اوست
+    note_en: Rule 121 (-u on a present stem). Only the table word زاو is attested and I cannot be sure of its meaning; the candidates (سرو, برو, شنو) are chance splits or imperatives. The sentence is a guess.
+    examples:
+    - fa: زاو
+      latin: zāu
+      gloss_fa: کسی یا چیزی که می‌زاید.
+      table: true
+    examples_note_fa: نمونهٔ دیگری از کنون‌کاربن + و در پیکره نیافتیم که معنایش از کارواژه برآید. شنو و خستو دو واژهٔ دیگرند و معنایشان با این دستور نمی‌خواند.
+
+  # 124 -āk  (کنون‌کاربن + -āk)
+  - rule: V-093
+    sense: main
+    draft_fa: چیزی که {می‌کند}، یا کارش {کارواژه} است
+    note_en: Rule 124 (-āk agent). The table word رستاک is not in the corpus and I do not know its meaning for certain; سوزاک may also be a patient or disease name. A guess.
+    examples:
+    - fa: رستاک
+      latin: rostāk
+      gloss_fa: چیزی که می‌روید.
+      table: true
+    - fa: سوزاک
+      latin: suzāk
+      gloss_fa: چیزی که می‌سوزد یا می‌سوزاند؛ نام بیماری‌ای سوزش‌آور.
+    examples_note_fa: از این دستور در پیکره جز سوزاک نمونه‌ای نیافتیم که کنشگر باشد. رستاک را هم در پیکره نیافتیم. خوراک و پوشاک آنچه را کار بر آن می‌رود می‌رسانند و در دستور ۱۲۳ جای می‌گیرند.
+
+  # 52 a-  (a- + نام)
+  - rule: N-001
+    sense: main
+    draft_fa: نبودِ {پایه}، یا آنچه {پایه} نیست
+    note_en: 'The a- candidate list is almost all noise (anything starting with alef). Real traces of the old negative a-/an- are few: Amordād, Anirān, Anuše. The linguist''s tag is Nāyi (negation).'
+    examples:
+    - fa: امرداد
+      latin: Amordād
+      gloss_fa: بی‌مرگی، یعنی نبودِ مرگ.
+      table: true
+    - fa: انوش
+      latin: Anuš
+      gloss_fa: بی‌مرگ و جاودان. «نوش» در فارسی امروز یعنی شیرین و نوشیدنی، نه مرگ، پس جمله نمی‌نشیند.
+      table: true
+      fits: false
+    - fa: اکار
+      latin: Akār
+      gloss_fa: نمونهٔ جدول او. معنای روشنی از «نبودِ کار» برای آن نیافتیم.
+      table: true
+      fits: false
+    - fa: انیران
+      latin: Anirān
+      gloss_fa: آنچه ایران نیست، یعنی سرزمین یا مردم غیرایرانی.
+    - fa: انوشه
+      latin: Anuše
+      gloss_fa: بی‌مرگ و جاودان. «نوشه» امروز واژهٔ جداگانه‌ای به معنای مرگ نیست، پس جمله نمی‌نشیند.
+      fits: false
+
+  # 1 bā-  (bā- + نام)
+  - rule: N-002
+    sense: main
+    draft_fa: کسی یا چیزی که {پایه} را با خود دارد
+    note_en: bā- means 'with, accompanied by'. The old sentence 'دارای {پایه}' is shared with be- (3) and -mand/-var, so the new one stresses 'carries it with itself'. Fairly sure.
+    examples:
+    - fa: باهنر
+      latin: bāhonar
+      gloss_fa: کسی که هنر را با خود دارد.
+      table: true
+    - fa: باهوش
+      latin: bāhuš
+      gloss_fa: کسی که هوش را با خود دارد.
+      table: true
+    - fa: بانمک
+      latin: bānamak
+      gloss_fa: کسی که نمک دارد، یعنی گفتار و رفتارش دلنشین است.
+    - fa: بامزه
+      latin: bāmazze
+      gloss_fa: کسی یا چیزی که مزه دارد؛ خوش‌طعم یا شیرین‌رفتار.
+    - fa: باشتاب
+      latin: bāšetāb
+      gloss_fa: کاری یا چیزی که شتاب با اوست، یعنی تند است.
+
+  # 2 bar-  (bar- + نام)
+  - rule: N-003
+    sense: main
+    draft_fa: کسی یا چیزی که بر {پایه} است یا بر آن ایستاده
+    note_en: bar- on a noun means 'on, upon'. The old draft added 'or in', which none of the examples show. Many words are idiomatic (barbād), so some examples are marked as not fitting.
+    examples:
+    - fa: برکنار
+      latin: barkanār
+      gloss_fa: کسی که بر کنار است، یعنی در گوشه و دور از کار.
+      table: true
+    - fa: برپای
+      latin: barpāy
+      gloss_fa: چیزی که بر پای ایستاده است.
+    - fa: برجا
+      latin: barjā
+      gloss_fa: چیزی که بر جای خود است.
+    - fa: برحق
+      latin: barhaq
+      gloss_fa: کسی یا چیزی که بر حق است، یعنی حق با اوست.
+    - fa: برباد
+      latin: barbād
+      gloss_fa: چیزی که بر باد رفته و نابود شده است. معنا از «بر روی باد» دور شده و جمله درست بر آن نمی‌نشیند.
+      fits: false
+
+  # 3 be-  (be- + نام)
+  - rule: N-004
+    sense: main
+    draft_fa: کسی یا چیزی که به {پایه} آراسته است
+    note_en: be- is the older, literary twin of bā-; the sentence must differ from 1 and 88. 'adorned with' fits bexrad, besāmān, besezā, benām. A guess about the nuance.
+    examples:
+    - fa: بخرد
+      latin: bexrad
+      gloss_fa: کسی که به خرد آراسته است.
+      table: true
+    - fa: بهنام
+      latin: benām
+      gloss_fa: کسی که به نام آراسته است، یعنی نامدار.
+      table: true
+      also:
+      - به‌نام
+      - بنام
+    - fa: بسامان
+      latin: besāmān
+      gloss_fa: کاری یا چیزی که به سامان آراسته است، یعنی نظم دارد.
+    - fa: بسزا
+      latin: besezā
+      gloss_fa: کسی یا چیزی که به سزا آراسته است، یعنی درخور و شایسته.
+
+  # 19 be-  (be- + کارنام)
+  - rule: N-006
+    sense: main
+    draft_fa: به شیوه یا حالتی که {پایه} دارد
+    note_en: be- + action noun makes an adverb (به‌خوبی, به‌زودی). The old 'با {پایه}' is close; the new one also reads for به‌زودی.
+    examples:
+    - fa: به‌خوبی
+      latin: bexubi
+      gloss_fa: با شیوه‌ای که خوبی دارد، یعنی درست و نیکو.
+      table: true
+    - fa: به‌زودی
+      latin: bezudi
+      gloss_fa: در حالتی که زودی دارد، یعنی در زمانی نزدیک.
+      table: true
+    - fa: به‌راستی
+      latin: berāsti
+      gloss_fa: با حالتی که راستی دارد، یعنی براستی و درست.
+    - fa: به‌تمامی
+      latin: betamāmi
+      gloss_fa: با حالتی که تمامی دارد، یعنی یکسره.
+    - fa: به‌کلی
+      latin: bekoli
+      gloss_fa: با حالتی که کلی دارد، یعنی یکسره و بی‌کم‌وکاست.
+
+  # 4 bi-  (bi- + نام)
+  - rule: N-008
+    sense: main
+    draft_fa: کسی یا چیزی که {پایه} ندارد
+    note_en: Copied exactly from the approved sample.
+    examples:
+    - fa: بیکار
+      latin: bikār
+      gloss_fa: کسی که کار ندارد.
+      table: true
+    - fa: بیگانه
+      latin: bigāne
+      gloss_fa: کسی که از ما نیست. جمله بر این نمونه درست نمی‌نشیند، چون «گانه» امروز واژه‌ای جداگانه نیست.
+      table: true
+      fits: false
+    - fa: بی‌خبر
+      latin: bixabar
+      gloss_fa: کسی که خبر ندارد.
+      also:
+      - بیخبر
+    - fa: بیرنگ
+      latin: birang
+      gloss_fa: چیزی که رنگ ندارد.
+    - fa: بیچاره
+      latin: bičāre
+      gloss_fa: کسی که چاره‌ای ندارد.
+
+  # 5 dar-  (dar- + جانام)
+  - rule: N-009
+    sense: main
+    draft_fa: آنچه در {پایه} جای گرفته است
+    note_en: 'Unclear rule: the base is a pronoun (hamin, xod). Only darham is a real word. The program''s other hits (dar-in, dar-xod, dar-hame) are prepositional phrases written together, not built words. The sentence is a guess based on darham.'
+    examples:
+    - fa: درهم
+      latin: darham
+      gloss_fa: چیزهایی که در هم جای گرفته‌اند و به هم آمیخته‌اند.
+      table: true
+    examples_note_fa: جز درهم نمونهٔ دیگری نیافتیم. «دراین» و «درخود» و مانند آن‌ها که برنامه پیدا می‌کند، حرف اضافه‌اند که پیوسته نوشته شده‌اند، نه واژهٔ ساخته‌شده.
+
+  # 55 doš-  (doš- + نام)
+  - rule: N-010
+    sense: main
+    draft_fa: '{پایه} بد یا دشوار'
+    examples:
+    - fa: دشنام
+      latin: Došnām
+      gloss_fa: نامِ بد، یعنی سخنی زشت که به کسی می‌گویند.
+      table: true
+    - fa: دشخوار
+      latin: Došxār
+      gloss_fa: دشوار و سخت.
+      table: true
+    - fa: دشخواری
+      latin: Došxāri
+      gloss_fa: دشوار بودن، سختی.
+    - fa: دشوار
+      latin: Došvār
+      gloss_fa: سخت. «وار» امروز واژهٔ جداگانه نیست، پس معنا از ساخت خوانده نمی‌شود.
+      fits: false
+
+  # 56 dož-  (dož- + نام)
+  - rule: N-011
+    sense: main
+    draft_fa: '{پایه} بد'
+    note_en: Doš- and dož- are the same sense (bad); dež- (fortress) in dožbān is a different word and is shown as not fitting.
+    examples:
+    - fa: دژخیم
+      latin: Dožxim
+      gloss_fa: کسی که خیم، یعنی سرشت، بد دارد؛ از آن‌جا جلاد.
+      table: true
+    - fa: دژآگاه
+      latin: Dožāgāh
+      gloss_fa: کسی که آگاهی یا اندیشه‌اش بد است، بداندیش.
+      table: true
+    - fa: دژمنش
+      latin: Dožmaneš
+      gloss_fa: کسی که منش بد دارد.
+    - fa: دژبان
+      latin: Dožbān
+      gloss_fa: نگهبان دژ. «دژ» در این‌جا قلعه است، نه بد، پس جمله نمی‌نشیند.
+      fits: false
+
+  # 57 em-  (em- + نام)
+  - rule: N-012
+    sense: main
+    draft_fa: '{پایه}ِ کنونی، یعنی همین که اکنون در آن هستیم'
+    examples:
+    - fa: امروز
+      latin: Emruz
+      gloss_fa: روزِ کنونی، یعنی همین روز.
+      table: true
+    - fa: امشب
+      latin: Emšab
+      gloss_fa: شبِ کنونی، یعنی همین شب.
+      table: true
+    - fa: امسال
+      latin: Emsāl
+      gloss_fa: سالِ کنونی، یعنی همین سال.
+    - fa: امروزه
+      latin: Emruze
+      gloss_fa: در این روزها، در زمانِ کنونی.
+
+  # 21 farā-  (farā- + جانام)
+  - rule: N-013
+    sense: main
+    draft_fa: به سوی {پایه} و نزد آن
+    note_en: farā- = toward, to. Only three words exist; all are on a pronoun (ham, xiš, xištan).
+    examples:
+    - fa: فراهم
+      latin: farāham
+      gloss_fa: به سوی هم، یعنی گرد آمده و آماده.
+      table: true
+    - fa: فراخویش
+      latin: farāxiš
+      gloss_fa: به سوی خویش.
+    - fa: فراخویشتن
+      latin: farāxištan
+      gloss_fa: به سوی خویشتن.
+
+  # 6 foru-  (foru- + نام)
+  - rule: N-014
+    sense: main
+    draft_fa: کسی یا چیزی که از نظر {پایه} پایین‌تر یا فروتر است
+    note_en: foru- means 'down'. forutan = low in body (humble), forumāye = low in stock/capital (base), forudast = low in hand (subordinate). Old draft 'آنکه در پایه فروتر است' was close; this one also covers things. Hits like foruzān/foruzande are foruz- (to light up) plus an ending, not this rule.
+    examples:
+    - fa: فروتن
+      latin: forutan
+      gloss_fa: کسی که تنش فرو است، یعنی افتاده و بی‌تکبر. معنا از «پایین بودن تن» به «فروتنی» رفته و جمله درست بر آن نمی‌نشیند.
+      table: true
+      fits: false
+    - fa: فرومایه
+      latin: forumāye
+      gloss_fa: کسی که مایه‌اش پایین است، یعنی پست و کم‌ارزش.
+      table: true
+    - fa: فرودست
+      latin: forudast
+      gloss_fa: کسی که دستش پایین است، یعنی زیردست.
+
+  # 7 ham-  (ham- + نام)
+  - rule: N-015
+    sense: main
+    draft_fa: کسی یا چیزی که با دیگری در {پایه} شریک یا یکسان است
+    note_en: ham- = 'the same, together'. Old draft only said 'shares'; hamrang and hamnām are 'identical', not just 'shared', so 'or the same' was added.
+    examples:
+    - fa: همکار
+      latin: hamkār
+      gloss_fa: کسی که با دیگری در کار شریک است.
+      table: true
+      also:
+      - هم‌کار
+    - fa: همرنگ
+      latin: hamrang
+      gloss_fa: چیزی که رنگش با دیگری یکی است.
+      table: true
+      also:
+      - هم‌رنگ
+    - fa: همخانه
+      latin: hamxāne
+      gloss_fa: کسی که با دیگری در یک خانه می‌ماند.
+      also:
+      - هم‌خانه
+    - fa: همزبان
+      latin: hamzabān
+      gloss_fa: کسی که زبانش با دیگری یکی است.
+      also:
+      - هم‌زبان
+    - fa: همنام
+      latin: hamnām
+      gloss_fa: کسی که نامش با دیگری یکی است.
+      also:
+      - هم‌نام
+
+  # 22 ham-  (ham- + چون‌واژه)
+  - rule: N-016
+    sense: main
+    draft_fa: درست همان {پایه}، به همان حال یا جا یا گونه
+    note_en: ham- + adverb = 'that very one, in just that way'. Fits ham-ākun 'right now' best; hamčonin 'likewise' is looser. Several corpus words (hamdamān, hamduš...) are noun/adjective compounds and were left out.
+    examples:
+    - fa: همچنین
+      latin: hamčonin
+      gloss_fa: درست همان‌گونه که چنین، یعنی نیز.
+      table: true
+    - fa: هم‌اکنون
+      latin: hamaknun
+      gloss_fa: درست در همین اکنون.
+    - fa: هم‌اینجا
+      latin: haminjā
+      gloss_fa: درست در همین‌جا.
+    - fa: هم‌آنجا
+      latin: hamānjā
+      gloss_fa: درست در همان‌جا.
+    - fa: همچنان
+      latin: hamčonān
+      gloss_fa: همان‌گونه که چنان؛ در ادامهٔ همان حال.
+
+  # 23 ham-  (ham- + جانام)
+  - rule: N-017
+    sense: main
+    draft_fa: خودِ {پایه}، نه چیز یا کس دیگر
+    note_en: 'ham- + pronoun: hamin ''this very one''. Few words.'
+    examples:
+    - fa: همین
+      latin: hamin
+      gloss_fa: خودِ این، نه چیز دیگر.
+      table: true
+    - fa: همان
+      latin: hamān
+      gloss_fa: خودِ آن، نه چیز دیگر.
+      table: true
+      also:
+      - همآن
+    - fa: همدگر
+      latin: hamdegar
+      gloss_fa: یکدیگر. معنا از «خودِ دیگری» دور شده و جمله درست بر آن نمی‌نشیند.
+      fits: false
+    examples_note_fa: جز همین و همان و همدگر نمونه‌ای نیافتیم. «همتان» و «همشان» و مانند آن در پیکره پسوندهای ضمیرند، نه ساختهٔ این دستور.
+
+  # 14 na-  (na- + برنام)
+  - rule: N-018
+    sense: main
+    draft_fa: کسی یا چیزی که {پایه} نیست یا نشده است
+    note_en: 'na- on a participle or adjective: nasanjide ''not weighed'', nagofte ''not said''. The program also lists many words with an ن that is not a prefix (nashast, navašt, nakond...); only participles were kept.'
+    examples:
+    - fa: نسنجیده
+      latin: nasanjide
+      gloss_fa: چیزی که سنجیده نشده است.
+      table: true
+    - fa: نگفته
+      latin: nagofte
+      gloss_fa: چیزی که گفته نشده است.
+      count_note_fa: که «نگفته است» را هم در بر می‌گیرد
+    - fa: نکشته
+      latin: nakašte
+      gloss_fa: کسی یا چیزی که کشته نشده است.
+      count_note_fa: که «نکشته است» را هم در بر می‌گیرد
+    - fa: نخورده
+      latin: naxorde
+      gloss_fa: چیزی که خورده نشده است.
+      count_note_fa: که «نخورده است» را هم در بر می‌گیرد
+
+  # 9 nā-  (nā- + برنام)
+  - rule: N-021
+    sense: main
+    draft_fa: کسی یا چیزی که {پایه} نیست و برخلاف آن است
+    note_en: nā- on an adjective gives its opposite. Compare 11 (nā- on a noun = lacking).
+    examples:
+    - fa: نادرست
+      latin: nādorost
+      gloss_fa: چیزی که درست نیست.
+      table: true
+    - fa: ناسزا
+      latin: nāsezā
+      gloss_fa: چیزی که سزا نیست. امروز بیشتر «دشنام» یا «ناشایست» معنا می‌دهد و جمله درست بر آن نمی‌نشیند.
+      table: true
+      fits: false
+    - fa: ناپاک
+      latin: nāpāk
+      gloss_fa: کسی یا چیزی که پاک نیست.
+    - fa: ناراست
+      latin: nārāst
+      gloss_fa: کسی که راست نیست، یعنی دروغگو یا کج‌رفتار.
+    - fa: ناتمام
+      latin: nātamām
+      gloss_fa: چیزی که تمام نیست.
+
+  # 11 nā-  (nā- + نام)
+  - rule: N-022
+    sense: main
+    draft_fa: کسی یا چیزی که از {پایه} بی‌بهره است
+    note_en: 'nā- on a noun: ''lacking it, without share in it''. Old draft ''به پایه نرسیده یا پایه ندارد'' fits nākām but is long; bi- (4) already means ''without'', so ''بی‌بهره'' keeps the sense of missing out.'
+    examples:
+    - fa: ناکام
+      latin: nākām
+      gloss_fa: کسی که از کام خود بی‌بهره است، یعنی به آرزویش نرسیده است.
+      table: true
+    - fa: ناسپاس
+      latin: nāsepās
+      gloss_fa: کسی که از سپاس بی‌بهره است، یعنی قدرنشناس.
+      table: true
+    - fa: ناتوان
+      latin: nātavān
+      gloss_fa: کسی که از توان بی‌بهره است.
+    - fa: ناامید
+      latin: nāomid
+      gloss_fa: کسی که از امید بی‌بهره است.
+    - fa: نابود
+      latin: nābud
+      gloss_fa: چیزی که از بود بی‌بهره است، یعنی دیگر نیست.
+
+  # 59 pād-  (pād- + نام)
+  - rule: N-024
+    sense: main
+    draft_fa: آنچه در برابر {پایه} می‌ایستد و اثرش را از میان می‌برد
+    examples:
+    - fa: پادزهر
+      latin: Pādzahr
+      gloss_fa: آنچه در برابر زهر می‌ایستد و اثرش را از میان می‌برد.
+      table: true
+    examples_note_fa: پادزهر تنها نمونهٔ روشنی است که در پیکره یافتیم. پادتن و پادماده را با و بی نیم‌فاصله جستیم و نیافتیم. پادافراه هشت بار آمده، ولی «افراه» واژهٔ جداگانه نیست و پاداش از این دستور ساخته نشده است.
+
+  # 60 pād-  (pād- + نام)
+  - rule: N-025
+    sense: main
+    draft_fa: نگهبان یا سرورِ {پایه}
+    note_en: 'Weak: this sense of pād- (lord, guard) is old and most words are fused (pādšāh). Sentence follows his tag Bāni.'
+    examples:
+    - fa: پادشاه
+      latin: Pādšāh
+      gloss_fa: فرمانروای یک کشور. «شاه» خودش همین معنا را دارد و «پاد» چیزی به آن نمی‌افزاید، پس جمله نمی‌نشیند.
+      table: true
+      fits: false
+    - fa: پادبان
+      latin: Pādbān
+      gloss_fa: نگهبان. «بان» خودش نگهبان است، پس جمله چیزی بر آن نمی‌افزاید.
+      table: true
+      fits: false
+    examples_note_fa: «پادبان» در پیکره دیده نشد و املای آن را خودمان نوشته‌ایم. جز پادشاه نمونهٔ دیگری نیافتیم که روشن از این دستور باشد. پادگان و پادوان هم آمده‌اند، ولی معنایشان از این ساخت خوانده نمی‌شود.
+
+  # 63 piš-  (piš- + نام)
+  - rule: N-026
+    sense: main
+    draft_fa: آنچه یا کسی که در پیش {پایه} است یا پیش از آن می‌آید
+    note_en: Guess. The linguist gives no meaning, only the prefix piš-. The corpus words mix 'in front of' (pišgāh), 'going forward' (pišraft, pištāz) and drifted senses, so the sentence is a loose common core.
+    examples:
+    - fa: پیش‌آهنگ
+      latin: Pišāhang
+      gloss_fa: کسی که پیش از دیگران راه می‌افتد و راه را نشان می‌دهد. جمله بر این نمونه درست نمی‌نشیند، چون «آهنگ» در آن به معنای قصد رفتن است.
+      table: true
+      fits: false
+      also:
+      - پیشآهنگ
+    - fa: پیشگاه
+      latin: Pišgāh
+      gloss_fa: جایگاهی که پیش روی بزرگی است، و از آنجا حضور او.
+    - fa: پیشتاز
+      latin: Pištāz
+      gloss_fa: کسی که پیش از دیگران می‌تازد.
+    - fa: پیشگام
+      latin: Pišgām
+      gloss_fa: کسی که پیش از دیگران گام برمی‌دارد.
+    - fa: پیشرفت
+      latin: Pišraft
+      gloss_fa: رفتن به پیش. جمله بر این نمونه درست نمی‌نشیند، چون «پیش» اینجا جهت رفتن است، نه آنچه پیش از رفت می‌آید.
+      fits: false
+
+  # 18 por-  (por- + نام)
+  - rule: N-027
+    sense: main
+    draft_fa: کسی یا چیزی که پر از {پایه} است
+    note_en: por- = full of. The old sentence 'بسیار دارد' is about the same, but 'full of' is more exact and also reads for things (pormāye).
+    examples:
+    - fa: پرخرد
+      latin: porxerad
+      gloss_fa: کسی که پر از خرد است.
+      table: true
+    - fa: پردرد
+      latin: pordard
+      gloss_fa: کسی یا چیزی که پر از درد است.
+      table: true
+    - fa: پرهنر
+      latin: porhonar
+      gloss_fa: کسی که پر از هنر است.
+    - fa: پرنمک
+      latin: pornamak
+      gloss_fa: چیزی که پر از نمک است.
+    - fa: پرمایه
+      latin: pormāye
+      gloss_fa: کسی یا چیزی که پر از مایه است، یعنی غنی و پرارزش.
+
+  # 64 sar-  (sar- + نام)
+  - rule: N-028
+    sense: main
+    draft_fa: کسی یا چیزی که در {پایه} سر و برتر از همه است
+    note_en: 'Split in two: ''chief of X'' (this entry) and ''tip or head of X'' (tip). The linguist''s tag is ''beginning''; the corpus shows chief and tip as the clear groups.'
+    examples:
+    - fa: سرور
+      latin: Sarvar
+      gloss_fa: کسی که سر و پیشوای دیگران است. جمله بر این نمونه درست نمی‌نشیند، چون «ور» امروز واژه‌ای جداگانه نیست.
+      table: true
+      fits: false
+    - fa: سرمایه
+      latin: Sarmāye
+      gloss_fa: مایهٔ اصلی و برتر، چیزی که کار بر آن بنا می‌شود.
+      table: true
+    - fa: سرلشکر
+      latin: Sarlaškar
+      gloss_fa: فرمانده‌ای که در لشکر از همه برتر است.
+    - fa: سردفتر
+      latin: Sardaftar
+      gloss_fa: کسی که بر دفتر سر است و دفترخانه را می‌گرداند.
+    - fa: سرخیل
+      latin: Sarxil
+      gloss_fa: کسی که در میان خیل سر است و پیشاپیش آن می‌رود.
+  - rule: N-028
+    sense: tip
+    draft_fa: سر یا نوک {پایه}، یا جایی که آن از آنجا آغاز می‌شود
+    examples:
+    - fa: سرانگشت
+      latin: Sarangošt
+      gloss_fa: نوک انگشت.
+    - fa: سرپنجه
+      latin: Sarpanje
+      gloss_fa: نوک پنجه یا انگشتان.
+    - fa: سرچشمه
+      latin: Sarčešme
+      gloss_fa: جایی که چشمه از آن آغاز می‌شود.
+    - fa: سرنیزه
+      latin: Sarneyze
+      gloss_fa: نوک نیزه.
+
+  # 16 var-  (var- + نام)
+  - rule: N-029
+    sense: main
+    draft_fa: کسی یا چیزی که در کنار {پایه} است
+    note_en: var- is a variant of bar-. vardast = the one at hand (assistant). Very few words; the sentence follows his tag 'kenār'.
+    examples:
+    - fa: وردست
+      latin: vardast
+      gloss_fa: کسی که در کنار دست است، یعنی دستیار.
+      table: true
+    examples_note_fa: جز وردست نمونهٔ روشنی نیافتیم. بیشتر آنچه برنامه می‌آورد (ورزان، ورزند، وراست) پسوند یا واژه‌ای دیگر دارد. «ورشکسته» هم هست، ولی معنایش (از کار افتاده) از «در کنار» دور است.
+
+  # 17 zebar-  (zebar- + نام)
+  - rule: N-030
+    sense: main
+    draft_fa: کسی یا چیزی که از نظر {پایه} بالاتر از دیگران است
+    note_en: zebar- = above. zebardast = on top in skill. The sentence generalises; very few examples.
+    examples:
+    - fa: زبردست
+      latin: zebardast
+      gloss_fa: کسی که در دست‌ورزی از دیگران بالاتر است، یعنی چیره‌دست یا بالادست.
+      table: true
+    - fa: زبرپوش
+      latin: zebarpuš
+      gloss_fa: چیزی که روی چیز دیگر پوشیده می‌شود. پایه در این واژه کنون‌کاربن است و جمله درست بر آن نمی‌نشیند.
+      fits: false
+    examples_note_fa: جز این دو نمونه‌ای نیافتیم. «زبردستی» و «زبردستان» از همین زبردست‌اند و واژهٔ جداگانه‌ای از این دستور نیستند.
+
+  # 62 zir-  (zir- + نام)
+  - rule: N-031
+    sense: main
+    draft_fa: کسی یا چیزی که زیر {پایه} است
+    examples:
+    - fa: زیردست
+      latin: Zirdast
+      gloss_fa: کسی که زیر دستِ دیگری است و فرمان او را می‌برد.
+      table: true
+    - fa: زیرپوش
+      latin: Zirpuš
+      gloss_fa: جامه‌ای که زیر لباس‌های دیگر می‌پوشند.
+      table: true
+    - fa: زیرزمین
+      latin: Zirzamin
+      gloss_fa: جایی که زیر زمین است.
+    - fa: زیرپوست
+      latin: Zirpust
+      gloss_fa: آنچه زیر پوست است.
+    - fa: زیرپا
+      latin: Zirpā
+      gloss_fa: آنچه زیر پا است.
+
+  # 112 -ā  (نام / برنام + -ā)
+  - rule: N-032
+    sense: main
+    draft_fa: ای {پایه}، در ندا و خطاب
+    examples:
+    - fa: یارا
+      latin: yārā
+      gloss_fa: ای یار.
+      table: true
+    - fa: مهربانا
+      latin: mehrbānā
+      gloss_fa: ای مهربان.
+      table: true
+    - fa: دردا
+      latin: dardā
+      gloss_fa: ای درد؛ در آه و افسوس.
+      table: true
+    - fa: خوشا
+      latin: xošā
+      gloss_fa: چه خوش. جمله بر این نمونه درست نمی‌نشیند، چون ندا نیست، بلکه شگفتی است.
+      table: true
+      fits: false
+    - fa: دلا
+      latin: dalā
+      gloss_fa: ای دل.
+
+  # 136 -ā  (برنام + -ā)
+  - rule: N-033
+    sense: main
+    draft_fa: '{پایه} بودن، و اندازهٔ آن'
+    note_en: His fourth table word Rošāna has no attested spelling; the corpus has روشنا (Rowšanā) but I could not tell if it is the same word, so it is left out.
+    examples:
+    - fa: پهنا
+      latin: Pahnā
+      gloss_fa: پهن بودن، و اندازهٔ آن؛ فاصلهٔ دو کناره.
+      table: true
+    - fa: درازا
+      latin: Derāzā
+      gloss_fa: دراز بودن، و اندازهٔ آن؛ فاصلهٔ دو سر.
+      table: true
+    - fa: گرما
+      latin: Garmā
+      gloss_fa: گرم بودن، و اندازهٔ آن؛ شدت گرم بودن هوا یا چیزی.
+      table: true
+    - fa: ژرفا
+      latin: Žarfā
+      gloss_fa: ژرف بودن، و اندازهٔ آن؛ فاصلهٔ سطح تا ته.
+    - fa: فراخا
+      latin: Farāxā
+      gloss_fa: فراخ بودن، و اندازهٔ آن؛ گشادگی.
+
+  # 70 -āsā  (نام + -āsā)
+  - rule: N-034
+    sense: main
+    draft_fa: مانند {پایه}
+    note_en: Shares its core with -sān, -sār (likeness) and -vār; the linguist's tag is only 'like'. Kept simple.
+    examples:
+    - fa: برق‌آسا
+      latin: barqāsā
+      gloss_fa: مانند برق.
+      table: true
+      also:
+      - برقآسا
+    - fa: مهرآسا
+      latin: mehrāsā
+      gloss_fa: مانند مهر.
+      table: true
+    - fa: سروآسا
+      latin: sarvāsā
+      gloss_fa: مانند سرو.
+    - fa: گردبادآسا
+      latin: gerdbādāsā
+      gloss_fa: مانند گردباد.
+    - fa: ابرآسا
+      latin: abrāsā
+      gloss_fa: مانند ابر.
+
+  # 69 -āgin  (نام + -āgin)
+  - rule: N-035
+    sense: main
+    draft_fa: آغشته یا آکنده از {پایه}
+    examples:
+    - fa: زهرآگین
+      latin: zahrāgin
+      gloss_fa: آغشته به زهر، پر از زهر.
+      table: true
+    - fa: خشم‌آگین
+      latin: xašmāgin
+      gloss_fa: پر از خشم.
+      table: true
+      also:
+      - خشمآگین
+    - fa: گوهرآگین
+      latin: gowharāgin
+      gloss_fa: آکنده از گوهر.
+    - fa: زرآگین
+      latin: zarāgin
+      gloss_fa: آغشته به زر.
+    - fa: دردآگین
+      latin: dardāgin
+      gloss_fa: پر از درد.
+
+  # 115 -ān  (نام + -ān)
+  - rule: N-036
+    sense: main
+    draft_fa: در هنگام {پایه}
+    examples:
+    - fa: بامدادان
+      latin: bāmdādān
+      gloss_fa: در هنگام بامداد.
+      table: true
+    - fa: بهاران
+      latin: bahārān
+      gloss_fa: در هنگام بهار.
+    - fa: نیمروزان
+      latin: nimruzān
+      gloss_fa: در هنگام نیمروز.
+    - fa: سحران
+      latin: saharān
+      gloss_fa: در هنگام سحر.
+    note_en: Words in -gāhān (sahargāhān, šāmgāhān) are rule 180 (N-131), whose table names them.
+
+  # 158 -ān  (نام + -ān)
+  - rule: N-037
+    sense: main
+    draft_fa: جایی یا سرزمینی که از آنِ {پایه} است یا با آن نام گرفته است
+    note_en: The program's candidate list is mostly plurals in -ān (mardān, dustān) or chance splits. Only two place words found; Abadān, Badaxšān not used since their base is unclear.
+    examples:
+    - fa: بیابان
+      latin: Biyābān
+      gloss_fa: جایی که آب ندارد. جمله بر این نمونه درست نمی‌نشیند، چون پایهٔ آن «بی‌آب» است و جایی را می‌نامد که آب ندارد، نه جایی که از آنِ کسی است.
+      table: true
+      fits: false
+    - fa: گیلان
+      latin: Gilān
+      gloss_fa: سرزمین گیل‌ها.
+      table: true
+    examples_note_fa: جز این دو نمونهٔ جدول، نام جایی که روشن از «نام + ان» ساخته شده باشد نیافتیم؛ بیشتر واژه‌های فهرست برنامه جمع‌اند، مانند مردان و دوستان.
+
+  # 165 -andar  (نام + -andar)
+  - rule: N-038
+    sense: main
+    draft_fa: '{پایه} ناتنی، از راه ازدواج پدر یا مادر'
+    examples:
+    - fa: مادراندر
+      latin: Mādarandar
+      gloss_fa: مادری ناتنی؛ همسر پدر که مادر آدم نیست.
+      table: true
+    - fa: پسراندر
+      latin: Pesarandar
+      gloss_fa: پسری ناتنی؛ پسر همسر پدر یا مادر.
+      table: true
+    examples_note_fa: پدراندر، دختراندر، برادراندر و خواهراندر را هم آزمودیم و هیچ‌کدام در پیکره نیامده بودند. واژه‌های دیگر فهرست برنامه (سراندر، تواندر و مانند آن‌ها) برش‌های تصادفی‌اند، نه ساخته با این دستور.
+
+  # 116 -āne  (برنام + -āne)
+  - rule: N-040
+    sense: main
+    draft_fa: به شیوهٔ کسی که {پایه} است
+    examples:
+    - fa: خردمندانه
+      latin: xeradmandāne
+      gloss_fa: به شیوهٔ کسی که خردمند است.
+      table: true
+    - fa: دلیرانه
+      latin: delirāne
+      gloss_fa: به شیوهٔ کسی که دلیر است.
+      table: true
+    - fa: عاقلانه
+      latin: āqelāne
+      gloss_fa: به شیوهٔ کسی که عاقل است.
+    - fa: جوانمردانه
+      latin: javānmardāne
+      gloss_fa: به شیوهٔ کسی که جوانمرد است.
+
+  # 161 -āne  (نام + -āne)
+  - rule: N-041
+    sense: main
+    draft_fa: چیزی که برای {پایه} است یا به پاس آن می‌دهند
+    note_en: A thing for or given for the base (angoštāne, šokrāne). The adjective 'like' is rules 116 and 109.
+    examples:
+    - fa: انگشتانه
+      latin: Angoštāne
+      gloss_fa: چیزی که برای انگشت است و آن را می‌پوشاند.
+      table: true
+    - fa: شکرانه
+      latin: Šokrāne
+      gloss_fa: آنچه به پاس شکر می‌دهند یا می‌کنند.
+    - fa: جرمانه
+      latin: Jormāne
+      gloss_fa: آنچه به‌خاطر جرم می‌پردازند؛ جریمه.
+    - fa: سرانه
+      latin: Sarāne
+      gloss_fa: آنچه برای هر سر، یعنی هر نفر، پرداخت می‌شود.
+
+  # 109 -āne  (نام + -āne)
+  - rule: N-042
+    sense: each
+    draft_fa: در هر {پایه}، یا برای هر {پایه}
+    examples:
+    - fa: ماهانه
+      latin: māhāne
+      gloss_fa: در هر ماه، یا برای هر ماه.
+      table: true
+    - fa: روزانه
+      latin: ruzāne
+      gloss_fa: در هر روز، یا برای هر روز.
+      table: true
+    - fa: سالانه
+      latin: sālāne
+      gloss_fa: در هر سال، یا برای هر سال.
+    examples_note_fa: در پیکره جز ماهانه، روزانه و سالانه (یک بار) نمونهٔ روشنی از این معنا نیافتیم.
+  - rule: N-042
+    sense: like
+    draft_fa: به شیوهٔ {پایه}، یا ویژهٔ {پایه}
+    examples:
+    - fa: مردانه
+      latin: mardāne
+      gloss_fa: به شیوهٔ مرد، یا ویژهٔ مردان.
+      table: true
+    - fa: زنانه
+      latin: zanāne
+      gloss_fa: به شیوهٔ زن، یا ویژهٔ زنان.
+      table: true
+    - fa: شاهانه
+      latin: šāhāne
+      gloss_fa: به شیوهٔ شاه.
+      table: true
+    - fa: پیرانه
+      latin: pirāne
+      gloss_fa: به شیوهٔ پیر، یا در سن پیری.
+      table: true
+    - fa: دیوانه
+      latin: divāne
+      gloss_fa: کسی که عقلش را از دست داده. جمله بر این نمونه درست نمی‌نشیند، چون معنای «به شیوهٔ دیو» از آن دور شده است.
+      table: true
+      fits: false
+
+  # 167 -bār  (نام + -bār)
+  - rule: N-043
+    sense: main
+    draft_fa: جایی در کنار {پایه}، یا پر از {پایه}
+    note_en: Words like aškbār, xunbār are built on the stem of bāridan, not on this suffix.
+    examples:
+    - fa: رودبار
+      latin: Rudbār
+      gloss_fa: جایی در کنار رود، یا پر از رود.
+      table: true
+    - fa: جویبار
+      latin: Juybār
+      gloss_fa: جایی پر از جوی، و از آنجا خودِ جوی.
+      table: true
+    - fa: دریابار
+      latin: Daryābār
+      gloss_fa: جایی در کنار دریا.
+    examples_note_fa: نمونهٔ دیگری با پایهٔ روشن برای این معنا در پیکره نیافتیم. واژه‌هایی چون «اشکبار» و «خونبار» از «باریدن» ساخته شده‌اند، نه از این دستور.
+
+  # 166 -bān  (نام + -bān)
+  - rule: N-044
+    sense: main
+    draft_fa: کسی که نگهبان {پایه} است یا از آن نگهداری می‌کند
+    examples:
+    - fa: دربان
+      latin: Darbān
+      gloss_fa: کسی که نگهبان در است.
+      table: true
+    - fa: باغبان
+      latin: Bāqbān
+      gloss_fa: کسی که از باغ نگهداری می‌کند.
+    - fa: کشتیبان
+      latin: Kaštibān
+      gloss_fa: کسی که کشتی را می‌راند و نگه می‌دارد.
+    - fa: مرزبان
+      latin: Marzbān
+      gloss_fa: کسی که مرز را نگه می‌دارد.
+    - fa: شتربان
+      latin: Šotorbān
+      gloss_fa: کسی که از شتر نگهداری می‌کند.
+
+  # 95 -tar  (برنام + -tar)
+  - rule: N-045
+    sense: main
+    draft_fa: بیش از دیگری {پایه}
+    note_en: Rule 95 (comparative -tar). The candidate list is mostly chance splits (بستر, دختر, اختر); only forms on real adjectives were used.
+    examples:
+    - fa: خوبتر
+      latin: xubtar
+      gloss_fa: بیش از دیگری خوب.
+      also:
+      - خوب‌تر
+      table: true
+    - fa: خوبترین
+      latin: xubtarin
+      gloss_fa: از همه خوب‌تر. جمله بر این نمونه درست نمی‌نشیند، چون «ین» در آن بیش از «تر» می‌گوید و با همه سنجیده می‌شود.
+      also:
+      - خوب‌ترین
+      table: true
+      fits: false
+    - fa: بدتر
+      latin: badtar
+      gloss_fa: بیش از دیگری بد.
+    - fa: دورتر
+      latin: durtar
+      gloss_fa: بیش از دیگری دور.
+    - fa: بلندتر
+      latin: bolandtar
+      gloss_fa: بیش از دیگری بلند.
+
+  # 169 -če  (نام + -če)
+  - rule: N-046
+    sense: main
+    draft_fa: '{پایه} کوچک'
+    examples:
+    - fa: کوچه
+      latin: Kuče
+      gloss_fa: راهی کوچک میان خانه‌ها. جمله بر این نمونه درست نمی‌نشیند، چون «کو» امروز واژه‌ای جداگانه نیست.
+      table: true
+      fits: false
+    - fa: آلوچه
+      latin: Āluče
+      gloss_fa: آلویی کوچک؛ نوعی آلوی ترش.
+      table: true
+    - fa: باغچه
+      latin: Bāqče
+      gloss_fa: باغی کوچک.
+    - fa: دریاچه
+      latin: Daryāče
+      gloss_fa: دریایی کوچک که در خشکی است.
+    - fa: صندوقچه
+      latin: Sandoqče
+      gloss_fa: صندوقی کوچک.
+
+  # 72 -či  (نام + -či)
+  - rule: N-047
+    sense: main
+    draft_fa: کسی که کارش با {پایه} است یا به {پایه} می‌پردازد
+    examples:
+    - fa: تماشاچی
+      latin: tamāšāči
+      gloss_fa: کسی که به تماشا می‌پردازد.
+      table: true
+    - fa: شکارچی
+      latin: šekārči
+      gloss_fa: کسی که کارش شکار است.
+    - fa: توپچی
+      latin: tupči
+      gloss_fa: کسی که کارش با توپ است.
+    - fa: چنگچی
+      latin: čangči
+      gloss_fa: کسی که چنگ می‌نوازد.
+    - fa: ایلچی
+      latin: ilči
+      gloss_fa: فرستادهٔ ایل یا دولت. معنایش از جمع ساده دور شده و جمله بر آن درست نمی‌نشیند.
+      fits: false
+
+  # 170 -dān  (نام + -dān)
+  - rule: N-048
+    sense: main
+    draft_fa: ظرف یا جایگاهی که {پایه} را در آن یا بر آن می‌گذارند و نگه می‌دارند
+    examples:
+    - fa: نمکدان
+      latin: Namakdān
+      gloss_fa: ظرفی که نمک را در آن نگه می‌دارند.
+      table: true
+    - fa: قلمدان
+      latin: Qalamdān
+      gloss_fa: جعبه‌ای که قلم را در آن می‌گذارند.
+    - fa: شمعدان
+      latin: Šamdān
+      gloss_fa: جایگاهی که شمع را بر آن می‌گذارند.
+    - fa: گلدان
+      latin: Goldān
+      gloss_fa: ظرفی که گل را در آن می‌گذارند.
+    - fa: آتشدان
+      latin: Ātašdān
+      gloss_fa: جایی که آتش را در آن نگه می‌دارند.
+
+  # 171 -dis  (نام + -dis)
+  - rule: N-049
+    sense: main
+    draft_fa: چیزی که شکل {پایه} را دارد
+    examples:
+    - fa: تندیس
+      latin: Tandis
+      gloss_fa: پیکره‌ای به شکل تن؛ مجسمه.
+      table: true
+    - fa: ناودیس
+      latin: Nāvdis
+      gloss_fa: چیزی که شکل ناو دارد.
+      table: true
+    - fa: سردیس
+      latin: Sardis
+      gloss_fa: پیکره‌ای به شکل سر، تا شانه.
+    examples_note_fa: در پیکره تنها تندیس چند بار آمده است. سردیس یک بار آمده و ناودیس، نمونهٔ جدول او، یک بار هم نیامده. گلدیس هم یک بار آمده، ولی معنایش را از متن نتوانستیم بسنجیم، پس نیاوردیمش. پردیس و فرادیس برش‌های تصادفی یا واژه‌های کهن‌اند.
+
+  # 203 -zār  (نام + -zār)
+  - rule: N-050
+    sense: main
+    draft_fa: جایی که {پایه} در آن فراوان است
+    note_en: Clear rule (Anbuhi, abundance). The sentence kept its meaning; only the wording was smoothed.
+    examples:
+    - fa: چمنزار
+      latin: Čamanzār
+      gloss_fa: جایی که چمن در آن فراوان است.
+      table: true
+    - fa: گلزار
+      latin: Golzār
+      gloss_fa: جایی که گل در آن فراوان است.
+      also:
+      - گل‌زار
+    - fa: مرغزار
+      latin: Marqzār
+      gloss_fa: جایی که مرغ (چمن و علف) در آن فراوان است.
+      also:
+      - مرغ‌زار
+    - fa: نیزار
+      latin: Neyzār
+      gloss_fa: جایی که نی در آن فراوان است.
+    - fa: شوره‌زار
+      latin: Šurezār
+      gloss_fa: زمینی که شوره در آن فراوان است.
+
+  # 92 -sār  (نام + -sār)
+  - rule: N-051
+    sense: main
+    draft_fa: همچون {پایه} در خوی و رفتار
+    examples:
+    - fa: دیوسار
+      latin: divsār
+      gloss_fa: همچون دیو.
+      table: true
+    - fa: خاکسار
+      latin: xāksār
+      gloss_fa: فروتن، همچون خاک.
+    - fa: سگسار
+      latin: sagsār
+      gloss_fa: همچون سگ.
+    - fa: مارسار
+      latin: mārsār
+      gloss_fa: همچون مار.
+
+  # 191 -sār  (نام + -sār)
+  - rule: N-052
+    sense: main
+    draft_fa: جایی که {پایه} در آن بسیار است
+    examples:
+    - fa: کوهسار
+      latin: Kuhsār
+      gloss_fa: جایی که کوه در آن بسیار است.
+      table: true
+    - fa: شاخسار
+      latin: Šāxsār
+      gloss_fa: جایی که شاخه در آن بسیار است.
+    - fa: چشمه‌سار
+      latin: Češmesār
+      gloss_fa: جایی که چشمه در آن بسیار است.
+    - fa: نمکسار
+      latin: Namaksār
+      gloss_fa: جایی که نمک در آن بسیار است.
+    - fa: چاهسار
+      latin: Čāhsār
+      gloss_fa: جایی که چاه در آن بسیار است.
+
+  # 192 -sār  (نام + -sār)
+  - rule: N-053
+    sense: main
+    draft_fa: پیرامون و گسترهٔ {پایه}
+    note_en: His tag Pirāmun (around); the rule makes a noun. šarmsār and xāksār are adjectives of rules 93 (N-054) and 92 (N-051).
+    examples:
+    - fa: رخسار
+      latin: Roxsār
+      gloss_fa: چهره، یعنی رخ و پیرامون آن.
+      table: true
+    examples_note_fa: جز «رخسار» نامی نیافتیم که «سار» را به این معنا داشته باشد. «شرمسار» و «خاکسار» برنام‌اند و از دستورهای ۹۳ و ۹۲ ساخته می‌شوند.
+
+  # 93 -sār  (نام + -sār)
+  - rule: N-054
+    sense: main
+    draft_fa: آکنده از {پایه}
+    note_en: A place full of X (kuhsār) is rule 191 (N-052); 'like X' (divsār) is rule 92 (N-051).
+    examples:
+    - fa: شرمسار
+      latin: šarmsār
+      gloss_fa: پر از شرم.
+      table: true
+    - fa: ننگسار
+      latin: nangsār
+      gloss_fa: پر از ننگ.
+    examples_note_fa: جز «شرمسار» در پیکره تنها «ننگسار» (یک بار) به این معنا آمده. «کوهسار» و «شاخسار» جای‌اند و دستور ۱۹۱ آن‌ها را می‌سازد.
+
+  # 94 -sār  (برنام + -sār)
+  - rule: N-055
+    sense: main
+    draft_fa: کسی یا چیزی که حالت یا رفتارش {پایه} است
+    note_en: Rule 94 (-sār on adjectives). The corpus shows few clean cases; the sentence is a guess from سبکسار, نگونسار. Many -sār words in the list are place nouns (کهسار, نمکسار), which belong to another rule.
+    examples:
+    - fa: سبکسار
+      latin: saboksār
+      gloss_fa: کسی که حال و رفتارش سبک است.
+      table: true
+    - fa: نگونسار
+      latin: negunsār
+      gloss_fa: چیزی که حالتش نگون است، یعنی وارونه یا سرازیر.
+      also:
+      - نگون‌سار
+    - fa: سرنگونسار
+      latin: sarnegunsār
+      gloss_fa: کسی یا چیزی که سرش نگون است، یعنی سر به زیر یا افتاده.
+      also:
+      - سرنگون‌سار
+    - fa: گلرخسار
+      latin: golroxsār
+      gloss_fa: کسی که رخسارش گلرخ است. جمله بر این نمونه درست نمی‌نشیند، چون «سار» در آن همان «رخسار» است.
+      fits: false
+    examples_note_fa: در پیکره جز سبکسار و نگونسار و سرنگونسار واژهٔ روشنی از برنام + سار نیافتیم. کهسار و نمکسار جای‌اند، نه حالت، و گلرخسار از «رخسار» ساخته شده است.
+
+  # 91 -sān  (نام + -sān)
+  - rule: N-056
+    sense: main
+    draft_fa: به‌سان {پایه}
+    examples:
+    - fa: دیوسان
+      latin: divsān
+      gloss_fa: به‌سان دیو.
+      table: true
+    - fa: لاله‌سان
+      latin: lālesān
+      gloss_fa: به‌سان لاله.
+    - fa: مارسان
+      latin: mārsān
+      gloss_fa: به‌سان مار.
+    - fa: خارسان
+      latin: xārsān
+      gloss_fa: به‌سان خار.
+    - fa: گربه‌سان
+      latin: gorbesān
+      gloss_fa: به‌سان گربه.
+
+  # 194 -stān  (نام + -stān)
+  - rule: N-057
+    sense: main
+    draft_fa: جایی که {پایه} در آن بسیار است
+    examples:
+    - fa: گلستان
+      latin: Golestān
+      gloss_fa: جایی که گل در آن بسیار است.
+      table: true
+    - fa: بوستان
+      latin: Bustān
+      gloss_fa: باغی که بوی خوش در آن بسیار است.
+      table: true
+    - fa: کوهستان
+      latin: Kuhestān
+      gloss_fa: جایی که کوه در آن بسیار است.
+    - fa: گورستان
+      latin: Gurestān
+      gloss_fa: جایی که گور در آن بسیار است.
+    - fa: نخلستان
+      latin: Naxlestān
+      gloss_fa: جایی که نخل در آن بسیار است.
+
+  # 193 -sir  (برنام + -sir)
+  - rule: N-058
+    sense: main
+    draft_fa: سرزمینی که آب‌وهوایش {پایه} است
+    examples:
+    - fa: گرمسیر
+      latin: Garmsir
+      gloss_fa: سرزمینی که آب‌وهوایش گرم است.
+      table: true
+      also:
+      - گرم‌سیر
+    - fa: سردسیر
+      latin: Sardsir
+      gloss_fa: سرزمینی که آب‌وهوایش سرد است.
+    examples_note_fa: نمونهٔ دیگری که سرزمین بنامد در پیکره نیافتیم. بدسیر، نیکوسیر و سبک‌سیر هم آمده‌اند، ولی «سیر» در آن‌ها به معنای خوی و روش است، نه سرزمین.
+
+  # 164 -ak  (نام + -ak)
+  - rule: N-059
+    sense: main
+    draft_fa: '{پایه} کوچک، یا چیزی کوچک مانند {پایه}'
+    examples:
+    - fa: شاخک
+      latin: Šāxak
+      gloss_fa: شاخی کوچک؛ در حشره، اندامی شاخ‌مانند بر سر.
+      table: true
+    - fa: دخترک
+      latin: Doxtarak
+      gloss_fa: دختری کوچک.
+    - fa: پسرک
+      latin: Pesarak
+      gloss_fa: پسری کوچک.
+    - fa: مرغک
+      latin: Morqak
+      gloss_fa: مرغی کوچک، یا پرنده‌ای کوچک.
+
+  # 162 -ak  (نام + -ak)
+  - rule: N-060
+    sense: main
+    draft_fa: چیزی که به {پایه} می‌ماند
+    note_en: His tag Mānand (likeness). The diminutive (doxtarak, pesarak) is rule 164 (N-059).
+    examples:
+    - fa: عروسک
+      latin: Arusak
+      gloss_fa: چیزی که به عروس می‌ماند؛ پیکره‌ای کوچک برای بازی.
+      table: true
+    - fa: عینک
+      latin: Eynak
+      gloss_fa: چیزی که به عین، یعنی چشم، می‌ماند؛ ابزاری برای بهتر دیدن.
+    - fa: میخک
+      latin: Mixak
+      gloss_fa: گیاهی که گلِ خشکش به میخ می‌ماند.
+    - fa: کفک
+      latin: Kafak
+      gloss_fa: چیزی که به کف می‌ماند و روی چیزی می‌نشیند.
+
+  # 163 -ak  (نام + -ak)
+  - rule: N-061
+    sense: main
+    draft_fa: چیزی که نامش از {پایه} گرفته شده است
+    note_en: Guess. His two table words (sangak, sorxak) are things named after a stone and a colour; the rule's other meaning, the diminutive, is his rule 164 (N-059). Many -ak words in the lists are chance splits.
+    examples:
+    - fa: سنگک
+      latin: Sangak
+      gloss_fa: نانی که روی سنگ‌ریزه می‌پزند.
+      table: true
+    - fa: سرخک
+      latin: Sorxak
+      gloss_fa: بیماری‌ای که با سرخی پوست شناخته می‌شود.
+      table: true
+    - fa: پشمک
+      latin: Pašmak
+      gloss_fa: شیرینی‌ای رشته‌رشته که به پشم می‌ماند.
+    - fa: چشمک
+      latin: Češmak
+      gloss_fa: اشاره‌ای که با چشم می‌کنند.
+
+  # 185 -kade  (نام + -kade)
+  - rule: N-062
+    sense: main
+    draft_fa: جایی که {پایه} در آن است یا برای {پایه} ساخته شده
+    examples:
+    - fa: میکده
+      latin: Meykade
+      gloss_fa: جایی که می در آن می‌نوشند.
+      table: true
+    - fa: آتشکده
+      latin: Ātaškade
+      gloss_fa: جایی که آتش را در آن نگه می‌دارند.
+    - fa: بتکده
+      latin: Botkade
+      gloss_fa: جایی که بت‌ها را در آن می‌پرستند.
+    - fa: دانشکده
+      latin: Dāneškade
+      gloss_fa: بخشی از دانشگاه که دانشی ویژه در آن آموخته می‌شود.
+    - fa: ماتمکده
+      latin: Mātamkade
+      gloss_fa: جایی که ماتم در آن است.
+
+  # 181 -gār  (نام + -gār)
+  - rule: N-063
+    sense: main
+    draft_fa: کسی یا چیزی که کارش یا ویژگی‌اش {پایه} است
+    note_en: Guess. The -gār words are of several kinds (doer, bearer, thing of time); the sentence is the common core. Needs the linguist.
+    examples:
+    - fa: روزگار
+      latin: Ruzgār
+      gloss_fa: زمان و گذر آن. معنایش از «روز» دور شده و جمله بر آن درست نمی‌نشیند.
+      table: true
+      fits: false
+    - fa: یادگار
+      latin: Yādgār
+      gloss_fa: چیزی که یاد کسی یا چیزی را نگه می‌دارد.
+      table: true
+    - fa: خداوندگار
+      latin: Xodāvandgār
+      gloss_fa: کسی که کارش خداوندی است؛ سرور.
+      table: true
+    - fa: ستمگار
+      latin: Setamgār
+      gloss_fa: کسی که کارش ستم است.
+    - fa: کامگار
+      latin: Kāmgār
+      gloss_fa: کسی که کام دارد، یعنی به آرزوی خود رسیده است.
+
+  # 67 -gān  (نام + -gān)
+  - rule: N-064
+    sense: main
+    draft_fa: ویژهٔ {پایه}، یا درخور {پایه}
+    note_en: His tag Šāyestan. The corpus -gān words are plurals (bandegān, āzādegān), which are inflection, not this rule.
+    examples:
+    - fa: مهرگان
+      latin: mehrgān
+      gloss_fa: جشنی که ویژهٔ مهر است.
+      table: true
+    - fa: شاهگان
+      latin: šāhgān
+      gloss_fa: ویژهٔ شاه، یا از آنِ شاه.
+      table: true
+    examples_note_fa: در پیکره واژهٔ دیگری نیافتیم که «گان» را به این معنا به نامی بچسباند؛ «مهرگان» در پیکره هست و «شاهگان» نه. واژه‌هایی چون «بندگان» و «آزادگان» جمع‌اند و ساختهٔ این دستور نیستند.
+
+  # 76 -gān  (برنام + -gān)
+  - rule: N-065
+    sense: main
+    draft_fa: دسته‌ای {پایه}‌تایی
+    note_en: The numeral sense of his table (dahgān, a set of ten). Plurals such as āzādegān are inflection.
+    examples:
+    - fa: دهگان
+      latin: dahgān
+      gloss_fa: دسته‌ای ده‌تایی.
+      table: true
+    - fa: پنجگان
+      latin: panjgān
+      gloss_fa: دسته‌ای پنج‌تایی.
+    - fa: چارگان
+      latin: čārgān
+      gloss_fa: دسته‌ای چهارتایی.
+    - fa: بیستگان
+      latin: bistgān
+      gloss_fa: دسته‌ای بیست‌تایی.
+
+  # 77 -gāne  (برنام + -gāne)
+  - rule: N-066
+    sense: main
+    draft_fa: به گونه‌ای {پایه}
+    note_en: The numeral meaning (dogāne, panjgāne) is rule 205 (N-142).
+    examples:
+    - fa: جداگانه
+      latin: jodāgāne
+      gloss_fa: به گونه‌ای جدا، هر یک جدا از دیگری.
+      table: true
+    - fa: بیچارگانه
+      latin: bičāregāne
+      gloss_fa: به گونه‌ای بیچاره.
+    examples_note_fa: در پیکره جز «جداگانه» تنها «بیچارگانه» (یک بار) به این معنا آمده. واژه‌های شمارشی چون «دوگانه» و «پنجگانه» را دستور ۲۰۵ می‌سازد.
+
+  # 141 -gāni  (نام + -gāni)
+  - rule: N-067
+    sense: main
+    draft_fa: حالت یا شأنِ {پایه} بودن
+    note_en: 'Two meanings visible: state (xodāygāni, zendegāni) and gift or toast (moždgāni, dustgāni); split into main and gift. Mehrgāni is unclear to me. Most program candidates are plurals in -gān plus -i (bandegāni, parandgāni) or chance splits.'
+    examples:
+    - fa: خدایگانی
+      latin: Xodāygāni
+      gloss_fa: حالت و شأنِ خدایگان بودن؛ فرمانروایی.
+      table: true
+    - fa: زندگانی
+      latin: Zendegāni
+      gloss_fa: حالتِ زنده بودن؛ زندگی.
+    - fa: مهرگانی
+      latin: Mehrgāni
+      gloss_fa: چیزی که به مهر یا جشن مهرگان وابسته است. جمله بر این نمونه درست نمی‌نشیند.
+      table: true
+      fits: false
+  - rule: N-067
+    sense: gift
+    draft_fa: آنچه به پاس یا به یاد {پایه} می‌دهند یا می‌نوشند
+    note_en: 'A guess from two words: moždgāni (reward for good news) and dustgāni (cup drunk for a friend). Needs the linguist.'
+    examples:
+    - fa: دوستگانی
+      latin: Dustgāni
+      gloss_fa: جامی که به یاد دوست می‌نوشند.
+      table: true
+    - fa: مژدگانی
+      latin: Moždgāni
+      gloss_fa: آنچه به پاس مژده می‌دهند.
+    examples_note_fa: جز این دو نمونه، واژهٔ دیگری که از نام ساخته شده و چنین معنایی داشته باشد در پیکره نیافتیم.
+
+  # 179 -gāh  (نام + -gāh)
+  - rule: N-068
+    sense: place
+    draft_fa: جایی که {پایه} در آن است یا انجام می‌شود
+    examples:
+    - fa: دانشگاه
+      latin: Dānešgāh
+      gloss_fa: جایی که دانش در آن آموخته می‌شود.
+      table: true
+    - fa: کارگاه
+      latin: Kārgāh
+      gloss_fa: جایی که کار در آن انجام می‌شود.
+    - fa: خوابگاه
+      latin: Xābgāh
+      gloss_fa: جایی که در آن می‌خوابند.
+    - fa: آتشگاه
+      latin: Ātašgāh
+      gloss_fa: جایی که آتش در آن است.
+    - fa: شکارگاه
+      latin: Šekārgāh
+      gloss_fa: جایی که شکار در آن می‌کنند.
+  - rule: N-068
+    sense: time
+    draft_fa: هنگام {پایه}
+    examples:
+    - fa: سحرگاه
+      latin: Sahargāh
+      gloss_fa: هنگام سحر.
+      table: true
+    - fa: شامگاه
+      latin: Šāmgāh
+      gloss_fa: هنگام شام.
+    - fa: شبانگاه
+      latin: Šabāngāh
+      gloss_fa: هنگام شب.
+    - fa: بامگاه
+      latin: Bāmgāh
+      gloss_fa: هنگام بام، یعنی بامداد.
+
+  # 80 -gin  (نام / برنام + -gin)
+  - rule: N-069
+    sense: main
+    draft_fa: آکنده از {پایه}
+    examples:
+    - fa: شرمگین
+      latin: šarmgin
+      gloss_fa: پر از شرم.
+      table: true
+    - fa: خشمگین
+      latin: xašmgin
+      gloss_fa: پر از خشم.
+      table: true
+    - fa: سهمگین
+      latin: sahmgin
+      gloss_fa: پر از سهم، یعنی هولناک.
+      table: true
+    - fa: اندوهگین
+      latin: anduhgin
+      gloss_fa: پر از اندوه.
+    - fa: دردگین
+      latin: dardgin
+      gloss_fa: پر از درد.
+
+  # 186 -lāx  (نام + -lāx)
+  - rule: N-070
+    sense: main
+    draft_fa: جایی که {پایه} بسیار دارد
+    examples:
+    - fa: سنگلاخ
+      latin: Sanglāx
+      gloss_fa: جایی پر از سنگ.
+      table: true
+    - fa: دیولاخ
+      latin: Divlāx
+      gloss_fa: جایی پر از دیو.
+    examples_note_fa: ریگلاخ، کوه‌لاخ و علف‌لاخ را هم آزمودیم و در پیکره نیامدند. واژه‌های دیگر فهرست (سولاخ، بالاخ، بولاخ) برش‌های تصادفی‌اند.
+
+  # 88 -mand  (نام + -mand)
+  - rule: N-071
+    sense: main
+    draft_fa: کسی یا چیزی که {پایه} دارد و {پایه} ویژگیِ نمایانش است
+    examples:
+    - fa: دانشمند
+      latin: dānešmand
+      gloss_fa: کسی که دانش دارد و دانش ویژگیِ نمایان اوست.
+      table: true
+    - fa: هنرمند
+      latin: honarmand
+      gloss_fa: کسی که هنر دارد و به هنرش شناخته می‌شود.
+    - fa: خردمند
+      latin: xeradmand
+      gloss_fa: کسی که خرد دارد و خرد در کارش پیداست.
+    - fa: دردمند
+      latin: dardmand
+      gloss_fa: کسی که درد دارد، و در شعر بیشتر دردِ دل و اندوه.
+    - fa: سودمند
+      latin: sudmand
+      gloss_fa: چیزی که سود دارد و سودش آشکار است.
+
+  # 188 -nā  (برنام + -nā)
+  - rule: N-072
+    sense: main
+    draft_fa: '{پایه} بودن، یا جایی که {پایه} است'
+    examples:
+    - fa: درازنا
+      latin: Derāznā
+      gloss_fa: دراز بودن؛ اندازهٔ درازی.
+      table: true
+    - fa: تنگنا
+      latin: Tangnā
+      gloss_fa: جایی که تنگ است؛ و از آنجا دشواری.
+      table: true
+    - fa: فراخنا
+      latin: Farāxnā
+      gloss_fa: فراخ بودن؛ جایی فراخ.
+      table: true
+
+  # 90 -nāk  (نام + -nāk)
+  - rule: N-073
+    sense: main
+    draft_fa: آکنده از {پایه}، یا برانگیزندهٔ آن
+    examples:
+    - fa: دردناک
+      latin: dardnāk
+      gloss_fa: پر از درد، یا آنچه درد می‌آورد.
+      table: true
+    - fa: اندوهناک
+      latin: anduhnāk
+      gloss_fa: پر از اندوه، یا آنچه اندوه می‌آورد.
+      table: true
+    - fa: آبناک
+      latin: ābnāk
+      gloss_fa: پر از آب.
+      table: true
+    - fa: ترسناک
+      latin: tarsnāk
+      gloss_fa: آنچه ترس می‌آورد، یا پر از ترس.
+      table: true
+    - fa: نمناک
+      latin: namnāk
+      gloss_fa: پر از نم.
+
+  # 99 -vār  (نام + -vār)
+  - rule: N-074
+    sense: main
+    draft_fa: کسی یا چیزی که {پایه} دارد و در حال و روز آن است
+    note_en: Rule 99 (-vār, 'having'). The list is mostly chance splits (دیوار, گوشوار); real cases are امیدوار, سوگوار, سزاوار.
+    examples:
+    - fa: امیدوار
+      latin: omidvār
+      gloss_fa: کسی که امید دارد و در حال امید است.
+      table: true
+    - fa: دشوار
+      latin: došvār
+      gloss_fa: چیزی که سخت است. جمله بر این نمونه درست نمی‌نشیند، چون «دش» امروز واژه‌ای جداگانه نیست.
+      table: true
+      fits: false
+    - fa: سوگوار
+      latin: sugvār
+      gloss_fa: کسی که سوگ دارد و در سوگ است.
+    - fa: سوکوار
+      latin: sukvār
+      gloss_fa: کسی که سوک دارد و در سوک است.
+    - fa: سزاوار
+      latin: sezāvār
+      gloss_fa: کسی یا چیزی که سزا دارد، یعنی شایستهٔ آن است.
+
+  # 68 -vār  (نام + -vār)
+  - rule: N-075
+    sense: main
+    draft_fa: درخور و شایستهٔ {پایه}
+    note_en: His tag Šayest. 'Like' (divānevār) is rule 100 (N-076); 'having' (omidvār) is rule 99 (N-074).
+    examples:
+    - fa: شاهوار
+      latin: šāhvār
+      gloss_fa: درخور شاه.
+      table: true
+      also:
+      - شاه‌وار
+    - fa: مردوار
+      latin: mardvār
+      gloss_fa: چنان‌که درخور مرد است.
+    - fa: پدروار
+      latin: pedarvār
+      gloss_fa: چنان‌که درخور پدر است، با مهر پدرانه.
+
+  # 100 -vār  (نام + -vār)
+  - rule: N-076
+    sense: main
+    draft_fa: کسی یا چیزی که در شکل یا شیوه مانند {پایه} است
+    examples:
+    - fa: دیوانه‌وار
+      latin: divānevār
+      gloss_fa: به شیوهٔ دیوانه.
+      table: true
+    - fa: شیروار
+      latin: širvār
+      gloss_fa: مانند شیر.
+      table: true
+    - fa: کوهوار
+      latin: kuhvār
+      gloss_fa: مانند کوه.
+      table: true
+    - fa: پروانه‌وار
+      latin: parvānevār
+      gloss_fa: مانند پروانه.
+
+  # 101 -vār  (برنام + -vār)
+  - rule: N-077
+    sense: main
+    draft_fa: کسی که رفتار یا منشش {پایه} است
+    note_en: Rule 101 (-vār on adjectives). The list is partly noise (دشوار, شلوار).
+    examples:
+    - fa: بزرگوار
+      latin: bozorgvār
+      gloss_fa: کسی که منشش بزرگ است.
+      table: true
+    - fa: بیگانه‌وار
+      latin: bigānevār
+      gloss_fa: که رفتارش بیگانه است.
+    - fa: آزادوار
+      latin: āzādvār
+      gloss_fa: که رفتارش آزاد است.
+    - fa: دلیروار
+      latin: delirvār
+      gloss_fa: که رفتارش دلیر است.
+    - fa: مردانه‌وار
+      latin: mardānevār
+      gloss_fa: که رفتارش مردانه است.
+
+  # 199 -vāre  (نام + -vāre)
+  - rule: N-078
+    sense: main
+    draft_fa: چیزی که به {پایه} می‌ماند
+    note_en: Tag Mānand (resembling). Rules 199 and 200 share the suffix -vāre; here I took the 'looks like / works like' sense (māhvāre, sangvāre, jašnvāre), there the 'hung on, belonging to' sense. Gāhvāre (cradle) fits only loosely.
+    examples:
+    - fa: گاهواره
+      latin: Gāhvāre
+      gloss_fa: تخت یا بستر کوچکی مانند گاه (تخت)، برای خواباندن کودک.
+      table: true
+      also:
+      - گهواره
+    - fa: ماهواره
+      latin: Māhvāre
+      gloss_fa: چیزی که مانند ماه به گرد زمین می‌گردد.
+    - fa: سنگواره
+      latin: Sangvāre
+      gloss_fa: چیزی که مانند سنگ شده است، مانند بازماندهٔ جانداران کهن.
+    - fa: جشنواره
+      latin: Jašanvāre
+      gloss_fa: رویدادی که مانند یک جشن است و برای نشان دادن کارها برگزار می‌شود.
+
+  # 200 -vāre  (نام + -vāre)
+  - rule: N-079
+    sense: main
+    draft_fa: آنچه به {پایه} آویخته یا وابسته است
+    note_en: His table lists six words; Māhvāre and Sangvāre mean 'like the moon / like stone' and belong to rule 199, so I marked them as not fitting. Čerāqvāre and Rāhvāre are table words without corpus counts; I could not check their meaning, so their glosses only repeat the sentence.
+    examples:
+    - fa: ماهواره
+      latin: Māhvāre
+      gloss_fa: چیزی که مانند ماه به گرد زمین می‌گردد. جمله بر این نمونه درست نمی‌نشیند، چون ماهواره به ماه آویخته نیست و تنها به آن می‌ماند.
+      table: true
+      fits: false
+    - fa: سنگواره
+      latin: Sangvāre
+      gloss_fa: بازماندهٔ جانداران کهن که مانند سنگ شده است. جمله بر این نمونه درست نمی‌نشیند، چون به سنگ می‌ماند و به آن آویخته نیست.
+      table: true
+      fits: false
+    - fa: گوشواره
+      latin: Gušvāre
+      gloss_fa: آنچه به گوش آویخته می‌شود.
+      table: true
+      also:
+      - گوش‌واره
+    - fa: چراغ‌واره
+      latin: Čerāqvāre
+      gloss_fa: آنچه به چراغ آویخته یا وابسته است.
+      table: true
+      also:
+      - چراغواره
+    - fa: دستواره
+      latin: Dastvāre
+      gloss_fa: آنچه به دست آویخته یا بسته می‌شود.
+      table: true
+    - fa: راهواره
+      latin: Rāhvāre
+      gloss_fa: آنچه به راه وابسته است.
+      table: true
+
+  # 98 -var  (نام + -var)
+  - rule: N-080
+    sense: main
+    draft_fa: کسی که {پایه} دارد و کار یا شناسه‌اش با آن است
+    note_en: Rule 98 (-var on nouns). See the note on rule 97.
+    examples:
+    - fa: دانشور
+      latin: dānešvar
+      gloss_fa: کسی که دانش دارد و کارش با دانش است.
+      table: true
+    - fa: هنرور
+      latin: honarvar
+      gloss_fa: کسی که هنر دارد و با هنرش شناخته می‌شود.
+    - fa: پیشه‌ور
+      latin: piševar
+      gloss_fa: کسی که پیشه‌ای دارد و کارش با آن است.
+    - fa: سخنور
+      latin: soxanvar
+      gloss_fa: کسی که سخن دارد و کارش با سخن است، مانند شاعر یا سخنران.
+
+  # 97 -ur  (نام / برنام + -ur)
+  - rule: N-081
+    sense: main
+    draft_fa: کسی یا چیزی که {پایه} دارد و گرفتار یا وابستهٔ آن است
+    note_en: Rules 97, 98, 105 and 107 are all the suffix -var/-ur (ور) with 'having'. Their sentences are my guesses at how a linguist might tell the four apart (97 burdened by, 98 known by, 105 much of, 107 holds). They share one candidate list; the linguist should say whether they are really four rules.
+    examples:
+    - fa: رنجور
+      latin: ranjur
+      gloss_fa: کسی که رنج دارد و گرفتار آن است.
+      table: true
+    - fa: مزدور
+      latin: mozdur
+      gloss_fa: کسی که برای مزد کار می‌کند و به مزد وابسته است.
+      table: true
+    - fa: آزور
+      latin: āzur
+      gloss_fa: کسی که آز دارد و گرفتار آن است.
+    - fa: کینه‌ور
+      latin: kineur
+      gloss_fa: کسی که کینه دارد و گرفتار آن است.
+
+  # 103 -vaš  (نام / برنام + -vaš)
+  - rule: N-082
+    sense: main
+    draft_fa: کسی یا چیزی که در سیما یا حالت مانند {پایه} است
+    examples:
+    - fa: تلخ‌وش
+      latin: talxvaš
+      gloss_fa: که حالتش مانند تلخ است.
+      table: true
+      also:
+      - تلخوش
+    - fa: پریوش
+      latin: parivaš
+      gloss_fa: کسی که سیمایش مانند پری است.
+      table: true
+      also:
+      - پری‌وش
+    - fa: ماهوش
+      latin: māhvaš
+      gloss_fa: کسی که سیمایش مانند ماه است.
+      table: true
+    - fa: مهوش
+      latin: mehvaš
+      gloss_fa: کسی که سیمایش مانند مه، یعنی ماه، است.
+    - fa: گلوش
+      latin: golvaš
+      gloss_fa: کسی یا چیزی که مانند گل است.
+
+  # 96 -umand  (نام + -umand)
+  - rule: N-083
+    sense: main
+    draft_fa: کسی یا چیزی که {پایه} دارد و {پایه} در او نمایان است
+    note_en: Rule 96 (-umand) is the older, literary form of -mand (rule 88); the sentence therefore follows sample 88. The linguist may want one sentence for both.
+    examples:
+    - fa: تنومند
+      latin: tanumand
+      gloss_fa: کسی که تن درشت و نیرومند دارد و تنش نمایان است.
+      table: true
+    - fa: خردومند
+      latin: xardumand
+      gloss_fa: کسی که خرد دارد و خرد در او نمایان است.
+    - fa: دانشومند
+      latin: dānešumand
+      gloss_fa: کسی که دانش دارد و دانش در او نمایان است.
+    - fa: هشومند
+      latin: hašumand
+      gloss_fa: کسی که هش دارد، یعنی هوشیار است.
+
+  # 201 -vand  (نام / پیش‌واژه + -vand)
+  - rule: N-084
+    sense: main
+    draft_fa: صاحب و دارندهٔ {پایه}
+    note_en: Tag Dāštan (owning). I read -vand here as 'owner, master of' (xodāvand, pulādvand) and left 'attached to' (šahrvand, pasvand) to rule 202. Pišvand is his own table word but means 'what is attached in front', so it fits 202 better.
+    examples:
+    - fa: خداوند
+      latin: Xodāvand
+      gloss_fa: سرور و صاحب. امروز واژه‌ای یگانه است و معنایش (سرور، آفریدگار) از «دارندهٔ خدا» برنمی‌آید، پس جمله بر آن تنها به‌گونه‌ای دور می‌نشیند.
+      table: true
+      fits: false
+    - fa: پیشوند
+      latin: Pišvand
+      gloss_fa: آنچه پیش از واژه می‌آید و به آن می‌پیوندد. این واژه «پیش» را ندارد و به آن بسته است؛ جمله بر آن نمی‌نشیند.
+      table: true
+      fits: false
+    - fa: پولادوند
+      latin: Pulādvand
+      gloss_fa: کسی که پولاد دارد؛ در پیکره بیشتر نام کسان و خانواده‌هاست.
+    examples_note_fa: در پیکره جز پولادوند نمونهٔ روشنی از «دارندهٔ پایه» نیافتم. خداوند و پیشوند واژه‌های جدول‌اند و هیچ‌کدام به‌روشنی بر جمله نمی‌نشینند. شهروند و پسوند را برای دستور ۲۰۲ آوردم. بیشتر فهرست نامزد (پیوند، بروند، میشوند…) جدا شدن‌های اتفاقی یا شکل‌های فعل‌اند.
+
+  # 73 -e  (نام + -e)
+  - rule: N-085
+    sense: main
+    draft_fa: کسی یا چیزی که {پایه} دارد، یا به اندازهٔ {پایه} است
+    note_en: A guess. The rule makes adjectives; its clearest corpus group is a number and a noun with -e (yeksāle). Nouns such as češme, šāxe are rules 174 and 177. His two table words fit no common reading.
+    examples:
+    - fa: هیچ‌کاره
+      latin: hičkāre
+      gloss_fa: کسی که هیچ کاره‌ای نیست. جمله بر این نمونه درست نمی‌نشیند.
+      table: true
+      fits: false
+      also:
+      - هیچکاره
+    - fa: نبرده
+      latin: nabarde
+      gloss_fa: نبرده‌شده یا نگرفته. شکل منفیِ صفت «برده» است و از نام ساخته نشده است.
+      table: true
+      fits: false
+    - fa: یکساله
+      latin: yeksāle
+      gloss_fa: کسی یا چیزی که یک سال دارد، یا یک سال به درازا می‌کشد.
+    - fa: یکروزه
+      latin: yekruze
+      gloss_fa: چیزی که یک روز به درازا می‌کشد.
+    - fa: دوساله
+      latin: dosāle
+      gloss_fa: کسی یا چیزی که دو سال دارد.
+
+  # 174 -e  (نام + -e)
+  - rule: N-086
+    sense: main
+    draft_fa: چیزی که از جهتی به {پایه} می‌ماند
+    examples:
+    - fa: چشمه
+      latin: Češme
+      gloss_fa: آبی که از زمین بیرون می‌جوشد، چون چشمی که از آن آب می‌آید.
+      table: true
+    - fa: گوشه
+      latin: Guše
+      gloss_fa: کنج یا کنارهٔ جایی، چون گوشِ یک چیز که در کنار آن است.
+      table: true
+    - fa: دندانه
+      latin: Dandāne
+      gloss_fa: برآمدگی‌ای که مانند دندان است.
+      table: true
+    - fa: پایه
+      latin: Pāye
+      gloss_fa: چیزی که چیز دیگر بر آن می‌ایستد، چون پا.
+      table: true
+    - fa: ریشه
+      latin: Riše
+      gloss_fa: بخشی از گیاه که در خاک است. پیوندش با «ریش» امروز روشن نیست و جمله بر آن درست نمی‌نشیند.
+      table: true
+      fits: false
+
+  # 74 -e  (برنام + -e)
+  - rule: N-087
+    sense: main
+    draft_fa: کسی که سخت {پایه} است و به همین شناخته می‌شود
+    examples:
+    - fa: خودکامه
+      latin: xodkāme
+      gloss_fa: کسی که سخت خودکام است و به همین شناخته می‌شود.
+      table: true
+    - fa: آزاده
+      latin: āzāde
+      gloss_fa: کسی که سخت آزاد است و به آزادگی شناخته می‌شود.
+    note_en: His tag Afzāyeš (more of it). sabze, virāne, sepide are nouns of rule 175 (N-088).
+    examples_note_fa: جز «آزاده» برنامی نیافتیم که از برنامی دیگر با «ه» ساخته شده باشد و همان را بیشتر برساند. «سبزه»، «ویرانه» و «سپیده» نام‌اند و از دستور ۱۷۵ ساخته می‌شوند.
+
+  # 175 -e  (برنام + -e)
+  - rule: N-088
+    sense: main
+    draft_fa: کسی یا چیزی که {پایه} است و با همین ویژگی شناخته می‌شود
+    examples:
+    - fa: زرده
+      latin: Zarde
+      gloss_fa: بخش زرد تخم‌مرغ.
+      table: true
+    - fa: سده
+      latin: Sade
+      gloss_fa: دوره‌ای صدساله.
+      table: true
+    - fa: سبزه
+      latin: Sabze
+      gloss_fa: گیاهی تازه و سبز.
+      table: true
+    - fa: سفیده
+      latin: Sefide
+      gloss_fa: بخش سفید تخم‌مرغ.
+    - fa: ویرانه
+      latin: Virāne
+      gloss_fa: جایی که ویران است.
+
+  # 177 -e  (نام + -e)
+  - rule: N-089
+    sense: main
+    draft_fa: چیزی که با {پایه} پیوند دارد یا از آن برآمده است
+    note_en: 'A guess: his two table words (ruze, pošte) share no visible meaning beyond a loose tie to the base. Needs the linguist.'
+    examples:
+    - fa: روزه
+      latin: Ruze
+      gloss_fa: پرهیز از خوردن و نوشیدن در طول روز.
+      table: true
+    - fa: پشته
+      latin: Pošte
+      gloss_fa: تپه‌ای که مانند پشت بالا آمده.
+      table: true
+    - fa: کناره
+      latin: Kanāre
+      gloss_fa: آنچه در کنار چیزی است.
+    - fa: دیواره
+      latin: Divāre
+      gloss_fa: کناره‌ای چون دیوار، مانند دیوارهٔ ظرف.
+
+  # 147 -i  (جانام / پیش‌واژه / چون‌واژه / برنام + -i)
+  - rule: N-091
+    sense: main
+    draft_fa: حالت یا ویژگیِ {پایه} بودن، یا اندازهٔ آن
+    note_en: Takes pronouns, prepositions and adverbs besides adjectives; the table words are odd. Overlaps with N-095 on adjectives.
+    examples:
+    - fa: مایی
+      latin: Māyi
+      gloss_fa: حالتِ «ما» بودن.
+      table: true
+    - fa: ازی
+      latin: Azi
+      gloss_fa: نمونهٔ جدول او؛ بسیار کم در پیکره آمده و معنای روشنی ندارد.
+      table: true
+      fits: false
+    - fa: چندی
+      latin: Čandi
+      gloss_fa: چند بودن، و اندازهٔ آن؛ اندکی یا مدتی.
+      table: true
+    - fa: زودی
+      latin: Zudi
+      gloss_fa: زود بودن؛ شتاب.
+      table: true
+    - fa: بسیاری
+      latin: Besyāri
+      gloss_fa: بسیار بودن، و اندازهٔ آن؛ فراوانی.
+      table: true
+
+  # 79 -gi  (نام + -gi)
+  - rule: N-092
+    sense: main
+    draft_fa: وابسته به {پایه}، یا از آن
+    note_en: Abstract nouns in -gi (zendegi, bandegi) are not this rule, which makes adjectives.
+    examples:
+    - fa: خانگی
+      latin: xānegi
+      gloss_fa: وابسته به خانه، آنچه در خانه ساخته یا نگه داشته می‌شود.
+      table: true
+    - fa: هفتگی
+      latin: haftegi
+      gloss_fa: وابسته به هفته، آنچه هر هفته می‌آید.
+      table: true
+    - fa: خانوادگی
+      latin: xānevādegi
+      gloss_fa: وابسته به خانواده.
+    examples_note_fa: در پیکره جز «خانوادگی» واژهٔ دیگری نیافتیم که «گی» را به معنای «وابسته به» به نامی با «ه» بچسباند، و «هفتگی» تنها یک بار آمده. واژه‌هایی چون «زندگی» و «بندگی» نام حالت‌اند و ساختهٔ دستور دیگری.
+
+  # 82 -i  (نام + -i)
+  - rule: N-093
+    sense: main
+    draft_fa: وابسته به {پایه}، یا از {پایه}
+    note_en: 'Split: a relation sense, and ''made of'' (material). Words like mošti and nāmi have moved away from the plain sum.'
+    examples:
+    - fa: ایرانی
+      latin: irāni
+      gloss_fa: وابسته به ایران، یا کسی از ایران.
+      table: true
+    - fa: شهری
+      latin: šahri
+      gloss_fa: وابسته به شهر.
+      table: true
+    - fa: جنگی
+      latin: jangi
+      gloss_fa: وابسته به جنگ.
+      table: true
+    - fa: امروزی
+      latin: emruzi
+      gloss_fa: وابسته به امروز.
+      table: true
+    - fa: هنری
+      latin: honari
+      gloss_fa: وابسته به هنر.
+      table: true
+    - fa: نامی
+      latin: nāmi
+      gloss_fa: نامدار. معنایش از «وابسته به نام» دور شده و جمله بر آن درست نمی‌نشیند.
+      table: true
+      fits: false
+    - fa: مشتی
+      latin: mošti
+      gloss_fa: به اندازهٔ یک مشت. جمله این معنا را نمی‌دهد.
+      table: true
+      fits: false
+  - rule: N-093
+    sense: material
+    draft_fa: ساخته‌شده از {پایه}
+    examples:
+    - fa: چوبی
+      latin: čubi
+      gloss_fa: ساخته‌شده از چوب.
+      table: true
+    - fa: آهنی
+      latin: āhani
+      gloss_fa: ساخته‌شده از آهن.
+      table: true
+    - fa: سنگی
+      latin: sangi
+      gloss_fa: ساخته‌شده از سنگ.
+    - fa: طلایی
+      latin: talāyi
+      gloss_fa: ساخته‌شده از طلا، یا به رنگ آن.
+    - fa: پشمی
+      latin: pašmi
+      gloss_fa: ساخته‌شده از پشم.
+
+  # 148 -i  (نام / برنام + -i)
+  - rule: N-095
+    sense: main
+    draft_fa: حالت یا کارِ {پایه} بودن
+    examples:
+    - fa: آموزگاری
+      latin: Āmuzgāri
+      gloss_fa: کار و شغلِ آموزگار بودن.
+      table: true
+    - fa: راستی
+      latin: Rāsti
+      gloss_fa: حالتِ راست بودن.
+      table: true
+    - fa: شادی
+      latin: Šādi
+      gloss_fa: حالتِ شاد بودن.
+      table: true
+    - fa: شاگردی
+      latin: Šāgerdi
+      gloss_fa: حالت و کارِ شاگرد بودن.
+      table: true
+    - fa: خوبی
+      latin: Xubi
+      gloss_fa: ویژگیِ خوب بودن.
+      table: true
+
+  # 110 -i  (برنام + -i)
+  - rule: N-096
+    sense: main
+    draft_fa: به گونه یا شیوهٔ {پایه}
+    note_en: Rule 110 (-i on adjectives, adverb or adjective). The list is dominated by abstract nouns (خوبی, پیری) and chance splits, which look like a different rule. The sentence is a guess from the two table words.
+    examples:
+    - fa: پنهانی
+      latin: penhāni
+      gloss_fa: به شیوهٔ پنهان، بی‌آنکه دیگران بدانند.
+      table: true
+    - fa: نهانی
+      latin: nahāni
+      gloss_fa: به گونهٔ نهان، یا آنچه نهان است.
+      table: true
+    examples_note_fa: از برنام + ی که چون‌واژه بسازد، جز این دو نمونهٔ جدول نمونهٔ روشنی در پیکره نیافتیم. بیشتر واژه‌های فهرست نام‌اند (خوبی، دوستی) یا تکه‌شدنی تصادفی (یکی، بسی).
+
+  # 65 -i  (نابسودکارواژه + -i)
+  - rule: N-098
+    sense: main
+    draft_fa: آنچه شایستهٔ {پایه} است
+    examples:
+    - fa: خوردنی
+      latin: xordani
+      gloss_fa: آنچه می‌توان خورد و شایستهٔ خوردن است.
+      table: true
+    - fa: دیدنی
+      latin: didani
+      gloss_fa: آنچه ارزش دیدن دارد.
+      table: true
+    - fa: شنیدنی
+      latin: šenidani
+      gloss_fa: آنچه ارزش شنیدن دارد.
+      table: true
+    - fa: گفتنی
+      latin: goftani
+      gloss_fa: آنچه سزاوار گفتن است.
+    - fa: خواندنی
+      latin: xāndani
+      gloss_fa: آنچه ارزش خواندن دارد.
+
+  # 83 -in  (نام + -in)
+  - rule: N-100
+    sense: main
+    draft_fa: ساخته از {پایه}
+    examples:
+    - fa: سیمین
+      latin: simin
+      gloss_fa: ساخته از سیم، یعنی نقره.
+      table: true
+    - fa: زرین
+      latin: zarrin
+      gloss_fa: ساخته از زر، یعنی طلا.
+      table: true
+    - fa: آهنین
+      latin: āhanin
+      gloss_fa: ساخته از آهن.
+    - fa: گلین
+      latin: golin
+      gloss_fa: ساخته از گل.
+    - fa: پشمین
+      latin: pašmin
+      gloss_fa: ساخته از پشم.
+
+  # 84 -in  (برنام + -in)
+  - rule: N-101
+    sense: main
+    draft_fa: به‌راستی {پایه}، یا از همه {پایه}‌تر
+    note_en: 'Sense from the linguist''s explanation draft (''truly X'') plus the superlative words (mehin, kehin). Weak: only rāstin fits the draft cleanly; needs the linguist''s ruling.'
+    examples:
+    - fa: راستین
+      latin: rāstin
+      gloss_fa: به‌راستی راست، یعنی درست و واقعی.
+      table: true
+    - fa: چرکین
+      latin: čerkin
+      gloss_fa: آلوده به چرک. جمله بر این نمونه درست نمی‌نشیند، چون «چرک» نام است و برنام نیست.
+      table: true
+      fits: false
+    - fa: مهین
+      latin: mehin
+      gloss_fa: از همه مه‌تر، یعنی بزرگ‌ترین.
+    - fa: کهین
+      latin: kehin
+      gloss_fa: از همه که‌تر، یعنی کوچک‌ترین.
+    - fa: نخستین
+      latin: noxostin
+      gloss_fa: به‌راستی نخست، یعنی اول از همه.
+
+  # 85 -in  (چون‌واژه + -in)
+  - rule: N-102
+    sense: main
+    draft_fa: آنچه در زمان یا جای {پایه} است
+    examples:
+    - fa: دیرین
+      latin: dirin
+      gloss_fa: آنچه از زمانی دور است.
+      table: true
+    - fa: پیشین
+      latin: pišin
+      gloss_fa: آنچه پیش‌تر بود یا در پیش است.
+    - fa: پسین
+      latin: pasin
+      gloss_fa: آنچه پس از دیگران می‌آید.
+    - fa: دوشین
+      latin: dušin
+      gloss_fa: آنچه از دیشب یا دوش است.
+    - fa: زیرین
+      latin: zirin
+      gloss_fa: آنچه در جای زیر است.
+
+  # 86 -ine  (نام / چون‌واژه + -ine)
+  - rule: N-103
+    sense: main
+    draft_fa: ساخته از {پایه}
+    note_en: 'Split: ''made of'' and a ''time'' sense (dirine, ruzine, pasine). The linguist''s wording (''made of X or related to it'') covered both.'
+    examples:
+    - fa: سیمینه
+      latin: simine
+      gloss_fa: ساخته از سیم، یعنی نقره.
+      table: true
+    - fa: سفالینه
+      latin: sofāline
+      gloss_fa: ساخته از سفال.
+    - fa: ابریشمینه
+      latin: abrišamine
+      gloss_fa: ساخته از ابریشم.
+    - fa: پشمینه
+      latin: pašmine
+      gloss_fa: ساخته از پشم.
+    - fa: پلنگینه
+      latin: palangine
+      gloss_fa: ساخته از پوست پلنگ.
+  - rule: N-103
+    sense: time
+    draft_fa: از زمان یا هنگام {پایه}
+    examples:
+    - fa: دیرینه
+      latin: dirine
+      gloss_fa: آنچه از دیر باز است.
+      table: true
+    - fa: روزینه
+      latin: ruzine
+      gloss_fa: آنچه برای هر روز است.
+    - fa: پسینه
+      latin: pasine
+      gloss_fa: آنچه از هنگام پسین است.
+
+  # 202 -vand  (نام + -vand)
+  - rule: N-105
+    sense: main
+    draft_fa: کسی یا چیزی که به {پایه} پیوسته یا وابسته است
+    note_en: Tag Vābast (attached/belonging). Table Damāvand is a mountain name and does not mean 'attached to dam'. I spelled his Fulādvand as فولادوند.
+    examples:
+    - fa: دماوند
+      latin: Demāvand
+      gloss_fa: نام کوه است و معنایش از «دما» برنمی‌آید. جمله بر این نمونه درست نمی‌نشیند.
+      table: true
+      fits: false
+    - fa: فولادوند
+      latin: Fulādvand
+      gloss_fa: کسی یا چیزی که به فولاد وابسته است؛ در پیکره نام کسان است.
+      table: true
+    - fa: شهروند
+      latin: Šahrvand
+      gloss_fa: کسی که به شهر وابسته است و در آن جا و حقی دارد.
+    - fa: پسوند
+      latin: Pasvand
+      gloss_fa: آنچه به پس (پایان) واژه بسته است.
+
+  # 8 kam-  (kam- + نام / کنون‌کاربن)
+  - rule: N-106
+    sense: main
+    draft_fa: کسی یا چیزی که {پایه} کم دارد
+    note_en: 'The rule takes both nouns and present stems. Split in two: nouns (kamzur, kammāye) and stems (kam-āzār ''harms little''). The noun sentence is the old one with ''آنکه'' replaced.'
+    examples:
+    - fa: کم‌زور
+      latin: kamzur
+      gloss_fa: کسی که زور کم دارد.
+      table: true
+    - fa: کم‌مایه
+      latin: kammāye
+      gloss_fa: کسی یا چیزی که مایه کم دارد، یعنی سرمایه یا ارزش کمی دارد.
+    - fa: کم‌بها
+      latin: kambahā
+      gloss_fa: چیزی که بها کم دارد، یعنی ارزان یا کم‌ارزش است.
+    - fa: کم‌رنگ
+      latin: kamrang
+      gloss_fa: چیزی که رنگ کم دارد.
+      also:
+      - کمرنگ
+    - fa: کم‌سخن
+      latin: kamsoxan
+      gloss_fa: کسی که سخن کم دارد، یعنی کم‌حرف است.
+  - rule: N-106
+    sense: verb
+    draft_fa: کسی یا چیزی که کم {می‌کند}
+    note_en: 'Second sense: kam- + present stem. kamxān is his table word; I could not find a spelling in the corpus, and its meaning (reads little?) is a guess.'
+    examples:
+    - fa: کم‌خوان
+      latin: kamxān
+      gloss_fa: کسی که کم می‌خواند. معنای این واژه را حدس زده‌ایم.
+      table: true
+    - fa: کم‌آزار
+      latin: kamāzār
+      gloss_fa: کسی که کم می‌آزارد.
+    - fa: کم‌خور
+      latin: kamxor
+      gloss_fa: کسی که کم می‌خورد.
+    - fa: کم‌یاب
+      latin: kamyāb
+      gloss_fa: چیزی که کم یافت می‌شود. کارواژه در اینجا به‌صورت «یافته‌شدن» است و جمله درست بر آن نمی‌نشیند.
+      also:
+      - کمیاب
+      fits: false
+
+  # 20 bi-  (bi- + نام)
+  - rule: N-107
+    sense: main
+    draft_fa: بدون {پایه}، یعنی بی آنکه {پایه} در کار باشد
+    note_en: bi- + noun makes an adverb. The program's list for this rule is the same as for rule 4 (adjectives), so the examples were chosen by hand from the corpus.
+    examples:
+    - fa: بی‌گفت‌وشنید
+      latin: bigoftošenid
+      gloss_fa: بدون گفت‌وشنید، یعنی بی آنکه گفتگویی در کار باشد.
+      table: true
+    - fa: بی‌درنگ
+      latin: bidarang
+      gloss_fa: بدون درنگ، یعنی فوری.
+    - fa: بی‌گمان
+      latin: bigomān
+      gloss_fa: بدون گمان، یعنی به‌یقین.
+    - fa: بی‌شک
+      latin: bišak
+      gloss_fa: بدون شک، یعنی بی‌گمان.
+    - fa: بی‌اندازه
+      latin: biandāze
+      gloss_fa: بدون اندازه، یعنی بسیار.
+
+  # 53 degar-  (degar- + نام)
+  - rule: N-108
+    sense: main
+    draft_fa: یک {پایه} دیگر
+    note_en: 'Degar- is the older form of digar- (N-109); the meaning is the same: ''another''.'
+    examples:
+    - fa: دگرروز
+      latin: Degarruz
+      gloss_fa: یک روز دیگر.
+      table: true
+    - fa: دگرگون
+      latin: Degargun
+      gloss_fa: یک گونِ دیگر، یعنی به گونه‌ای دیگر و دگرگون‌شده.
+      table: true
+    - fa: دگربار
+      latin: Degarbār
+      gloss_fa: یک بار دیگر.
+    - fa: دگرباره
+      latin: Degarbāre
+      gloss_fa: یک باره دیگر، یعنی دوباره.
+    - fa: دگرسان
+      latin: Degarsān
+      gloss_fa: یک سان دیگر، یعنی به شیوه‌ای دیگر.
+
+  # 54 digar-  (digar- + نام)
+  - rule: N-109
+    sense: main
+    draft_fa: یک {پایه} دیگر
+    note_en: Same meaning as degar- (N-108); digar- is the modern form.
+    examples:
+    - fa: دیگربار
+      latin: Digarbār
+      gloss_fa: یک بار دیگر.
+      table: true
+    - fa: دیگرگون
+      latin: Digargun
+      gloss_fa: یک گونِ دیگر، یعنی به گونه‌ای دیگر و دگرگون‌شده.
+      table: true
+    - fa: دیگرباره
+      latin: Digarbāre
+      gloss_fa: یک باره دیگر، یعنی دوباره.
+    - fa: دیگرسان
+      latin: Digarsān
+      gloss_fa: یک سان دیگر، یعنی به شیوه‌ای دیگر.
+
+  # 58 xar-  (xar- + نام)
+  - rule: N-110
+    sense: main
+    draft_fa: '{پایه} درشت و بزرگ'
+    note_en: His tag bozorg. Words like xarbande, xarsavār are compounds with the noun xar (donkey), not this prefix.
+    examples:
+    - fa: خرمگس
+      latin: Xarmagas
+      gloss_fa: مگسِ درشت.
+      table: true
+    - fa: خرگوش
+      latin: Xarguš
+      gloss_fa: جانوری با گوش‌های بلند. نام او گوش نیست بلکه خودِ جانور است، پس جمله درست نمی‌نشیند.
+      table: true
+      fits: false
+    - fa: خربزه
+      latin: Xarbezeh
+      gloss_fa: بزهٔ درشت، یعنی میوه‌ای بزرگ از خانوادهٔ خیار و هندوانه.
+    - fa: خرمهره
+      latin: Xarmohre
+      gloss_fa: مهرهٔ درشت و کم‌ارزش.
+    - fa: خرسنگ
+      latin: Xarsang
+      gloss_fa: سنگِ درشت.
+
+  # 61 vāž-  (vāž- + نام)
+  - rule: N-111
+    sense: main
+    draft_fa: '{پایه}ِ وارونه'
+    examples:
+    - fa: واژگون
+      latin: Vāžgun
+      gloss_fa: گونِ وارونه، یعنی برگشته و سرنگون.
+      table: true
+    - fa: واژونه
+      latin: Vāžvane
+      gloss_fa: وارونه. «ونه» واژهٔ جداگانه نیست، پس جمله نمی‌نشیند.
+      fits: false
+    examples_note_fa: جز واژگون و واژونه نمونه‌ای نیافتیم. واژگانی و واژگاه از واژه و واژگان می‌آیند و به این دستور ربطی ندارند.
+
+  # 71 -bāre  (نام + -bāre)
+  - rule: N-112
+    sense: main
+    draft_fa: کسی که {پایه} را بسیار دوست دارد و دنبال آن است
+    note_en: 'Sense from the linguist''s tag (very fond of). Two other meanings of -bāre appear in the corpus: a numeral count (dobāre, yekbāre), listed as ''time''. Words like darbāre, sarbāre, juybāre are not built by this rule.'
+    examples:
+    - fa: زن‌باره
+      latin: zanbāre
+      gloss_fa: کسی که زن را بسیار دوست دارد و دنبال زنان است.
+      table: true
+      also:
+      - زنباره
+    - fa: عشق‌باره
+      latin: ešqbāre
+      gloss_fa: کسی که عشق را بسیار دوست دارد و دنبال آن است.
+      table: true
+    - fa: شکمباره
+      latin: šekambāre
+      gloss_fa: کسی که شکم را بسیار دوست دارد و دنبال خوردن است.
+    examples_note_fa: از واژه‌های جدول او تنها «زن‌باره» با نیم‌فاصله یک بار در پیکره آمده و «عشق‌باره» نیامده. در پیکره جز «شکمباره» واژهٔ دیگری نیافتیم که به این معنا ساخته شده باشد.
+
+  # 75 -fām  (نام / برنام + -fām)
+  - rule: N-113
+    sense: main
+    draft_fa: به رنگ {پایه}
+    examples:
+    - fa: سرخ‌فام
+      latin: sorxfām
+      gloss_fa: به رنگ سرخ.
+      table: true
+      also:
+      - سرخفام
+    - fa: آیینه‌فام
+      latin: āyinefām
+      gloss_fa: به رنگ آیینه.
+      table: true
+    - fa: گلفام
+      latin: golfām
+      gloss_fa: به رنگ گل.
+      also:
+      - گل‌فام
+    - fa: زردفام
+      latin: zardfām
+      gloss_fa: به رنگ زرد.
+    - fa: نیلفام
+      latin: nilfām
+      gloss_fa: به رنگ نیل.
+      also:
+      - نیل‌فام
+
+  # 78 -gen  (نام + -gen)
+  - rule: N-114
+    sense: main
+    draft_fa: دچار {پایه} و پر از آن
+    note_en: -gen is the same suffix as -gin in an older or poetic form; the sentence mirrors N-069.
+    examples:
+    - fa: شرمگن
+      latin: šarmgen
+      gloss_fa: پر از شرم.
+      table: true
+    - fa: آزرمگن
+      latin: āzarmgen
+      gloss_fa: پر از آزرم.
+      table: true
+    - fa: خشمگن
+      latin: xašmgen
+      gloss_fa: پر از خشم.
+    - fa: سهمگن
+      latin: sahmgen
+      gloss_fa: پر از سهم، یعنی هولناک.
+    - fa: اندوهگن
+      latin: anduhgen
+      gloss_fa: پر از اندوه.
+    examples_note_fa: «آزرمگن» از جدول او در پیکره دیده نشد؛ «شرمگن» و سه واژهٔ دیگر آمده‌اند.
+
+  # 81 -gun  (نام / برنام + -gun)
+  - rule: N-115
+    sense: main
+    draft_fa: به رنگ یا گونهٔ {پایه}
+    examples:
+    - fa: زردگون
+      latin: zardgun
+      gloss_fa: به رنگ زرد.
+      table: true
+    - fa: نیلگون
+      latin: nilgun
+      gloss_fa: به رنگ نیل.
+      table: true
+    - fa: گلگون
+      latin: golgun
+      gloss_fa: به رنگ گل.
+    - fa: آسمانگون
+      latin: āsemāngun
+      gloss_fa: به رنگ آسمان.
+
+  # 87 -ize  (برنام + -ize)
+  - rule: N-116
+    sense: main
+    draft_fa: بسیار {پایه}
+    note_en: Very few words (pākize, dušize); the others the program finds (setize, qarize, gašanize) are chance splits. Meaning of the suffix is an intensifier, a guess from pākize.
+    examples:
+    - fa: پاکیزه
+      latin: pākize
+      gloss_fa: بسیار پاک و آراسته.
+      table: true
+    - fa: دوشیزه
+      latin: dušize
+      gloss_fa: دختر جوان و نازدانه. جمله بر این نمونه درست نمی‌نشیند، چون «دوش» امروز در این معنا نیست.
+      table: true
+      fits: false
+    examples_note_fa: جز دو واژهٔ جدول او، در پیکره واژهٔ دیگری نیافتیم که با این پسوند از برنام ساخته شده باشد. «ستیزه»، «غریزه» و «گشنیزه» تقسیم تصادفی‌اند.
+
+  # 102 -van  (نام + -van)
+  - rule: N-117
+    sense: main
+    draft_fa: چیزی که همانند {پایه} است
+    note_en: 'Rule 102 (-van, ''like''). I found no clean case: the candidates are chance splits (ستون, گردون, کنون). The sentence is a guess kept from the old draft; همایون is the only attested word that might be built this way, and its meaning has moved on.'
+    examples:
+    - fa: ستارون
+      latin: setarvan
+      gloss_fa: در پیکره نیامده و معنایش از جدول روشن نیست؛ شاید «مانند ستار».
+      table: true
+      fits: false
+    - fa: همایون
+      latin: homāyun
+      gloss_fa: فرخنده و شاهانه، چنان که همای. معنا از «مانند همای» دور شده است.
+      fits: false
+    examples_note_fa: نمونهٔ روشنی از نام + ون به معنای «مانند» در پیکره نیافتیم. بیشتر واژه‌های فهرست تکه‌شدنی تصادفی‌اند (ستون، کنون، گردون).
+
+  # 105 -var  (نام / برنام + -var)
+  - rule: N-118
+    sense: main
+    draft_fa: کسی یا چیزی که {پایه} فراوان یا آشکار دارد
+    note_en: Rule 105 (-var on nouns and adjectives). See the note on rule 97.
+    examples:
+    - fa: بارور
+      latin: bārvar
+      gloss_fa: چیزی که بار فراوان دارد.
+      table: true
+    - fa: پهناور
+      latin: pahnāvar
+      gloss_fa: چیزی که پهنای فراوان دارد.
+      table: true
+    - fa: جانور
+      latin: jānvar
+      gloss_fa: آنچه جان دارد. معنای امروزش نام جانداران است و از «جان فراوان» دور شده.
+      table: true
+      fits: false
+    - fa: سخنور
+      latin: soxanvar
+      gloss_fa: شاعر یا سخنران. جمله بر این نمونه درست نمی‌نشیند، چون «سخن فراوان» نمی‌گوید.
+      table: true
+      fits: false
+    - fa: بهره‌ور
+      latin: bahrevar
+      gloss_fa: کسی یا چیزی که بهرهٔ فراوان دارد.
+
+  # 106 -u  (نام + -u)
+  - rule: N-119
+    sense: main
+    draft_fa: کسی که {پایه} بسیار یا درشت دارد
+    note_en: Rule 106 (-u). Colloquial, informal formation; very few attestations.
+    examples:
+    - fa: ترسو
+      latin: tarsu
+      gloss_fa: کسی که ترس بسیار دارد.
+      table: true
+    - fa: شکمو
+      latin: šekamu
+      gloss_fa: کسی که شکم درشت دارد، یا خوردن را بسیار دوست دارد.
+      table: true
+    - fa: ریشو
+      latin: rišu
+      gloss_fa: کسی که ریش درشت دارد.
+      table: true
+    - fa: خوابو
+      latin: xābu
+      gloss_fa: کسی که خواب بسیار دارد.
+    examples_note_fa: از این دستور در پیکره فقط ترسو (۸ بار)، ریشو و خوابو (هر یک یک بار) آمده‌اند. شکمو را در پیکره نیافتیم. بیشتر واژه‌های فهرست، مانند ابرو و بازو و زانو، تکه‌شدنی تصادفی‌اند.
+
+  # 107 -ur  (نام + -ur)
+  - rule: N-120
+    sense: main
+    draft_fa: کسی که {پایه} را با خود دارد یا نگه می‌دارد
+    note_en: Rule 107 (-ur on nouns). See the note on rule 97. His table spells 'rānjur' with a long ā; I took it for رنجور.
+    examples:
+    - fa: گنجور
+      latin: ganjur
+      gloss_fa: کسی که گنج را نگه می‌دارد.
+      table: true
+    - fa: رنجور
+      latin: ranjur
+      gloss_fa: کسی که رنج دارد. جمله بر این نمونه درست نمی‌نشیند، چون رنج را نگه نمی‌دارد، بلکه گرفتار آن است.
+      table: true
+      fits: false
+    - fa: دستور
+      latin: dastur
+      gloss_fa: فرمان یا قاعده. معنا از «کسی که دست را نگه می‌دارد» بسیار دور شده است.
+      table: true
+      fits: false
+    - fa: تاجور
+      latin: tājur
+      gloss_fa: کسی که تاج بر سر دارد.
+    - fa: کمانور
+      latin: kamānur
+      gloss_fa: کسی که کمان با خود دارد.
+
+  # 108 -ā  (برنام + -ā)
+  - rule: N-121
+    sense: main
+    draft_fa: چه {پایه}!
+    note_en: Rule 108 (-ā as exclamation on adjectives). The adverbs آشکارا and همانا are a different formation; I show them as non-fits.
+    examples:
+    - fa: خوشا
+      latin: xošā
+      gloss_fa: چه خوش!
+      table: true
+    - fa: بسا
+      latin: basā
+      gloss_fa: به معنای «چه بسا» به کار می‌رود، نه «چه بس». جمله بر این نمونه درست نمی‌نشیند.
+      table: true
+      fits: false
+    - fa: شگفتا
+      latin: šegeftā
+      gloss_fa: چه شگفت!
+      table: true
+    - fa: بدا
+      latin: badā
+      gloss_fa: چه بد!
+    - fa: آشکارا
+      latin: āškārā
+      gloss_fa: به‌روشنی و بی‌پرده. معنایش قید است، نه شگفتی.
+      fits: false
+
+  # 130 -kār  (نام / برنام / کنون‌کاربن / پیشین‌کاربن + -kār)
+  - rule: N-125
+    sense: main
+    draft_fa: کسی که {پایه} می‌کند، یا با {پایه} کار می‌کند
+    note_en: Doer or craftsman. The rule also takes stems; the sentence uses {پایه} only. Chance splits such as āškār (آشکار) and peykār were left out. bestānkār (his table) is in Dehkhoda but not in the corpus and was dropped for room.
+    examples:
+    - fa: ستمکار
+      latin: setamkār
+      gloss_fa: کسی که ستم می‌کند.
+      table: true
+    - fa: تبهکار
+      latin: tabahkār
+      gloss_fa: کسی که تباهی می‌کند؛ بزهکار.
+      table: true
+      also:
+      - تبه‌کار
+    - fa: تراشکار
+      latin: tarāškār
+      gloss_fa: کسی که کارش تراشیدن است و چیزها، به‌ویژه فلز، را شکل می‌دهد.
+      table: true
+    - fa: کشتکار
+      latin: keštkār
+      gloss_fa: کسی که کشت می‌کند؛ کشاورز.
+      table: true
+    - fa: بدهکار
+      latin: bedehkār
+      gloss_fa: کسی که باید پولی را بدهد. جمله بر این نمونه درست نمی‌نشیند، چون «بده» فرمان است و کسی با آن کار نمی‌کند.
+      table: true
+      fits: false
+
+  # 157 -āl  (نام + -āl)
+  - rule: N-126
+    sense: main
+    draft_fa: چیزی که از نظر شکل یا کار مانند {پایه} است
+    note_en: 'Few real words: chengāl and perhaps others. Most program candidates are chance splits. Gowdāl is a place word, not a likeness.'
+    examples:
+    - fa: چنگال
+      latin: Čangāl
+      gloss_fa: 'چیزی مانند چنگ: ابزاری که شاخه‌هایش مانند انگشتان چنگ‌اند.'
+      table: true
+    - fa: گودال
+      latin: Gowdāl
+      gloss_fa: جایی گود. جمله بر این نمونه درست نمی‌نشیند، چون گودال خودِ جای گود است و مانند گود نیست.
+      fits: false
+    examples_note_fa: نمونهٔ دیگری که روشن از نام ساخته شده و معنای «مانند» داشته باشد نیافتیم. کوپال و توپال و پوشال را دیدیم و کنار گذاشتیم، چون ساخت و معنای آن‌ها روشن نیست.
+
+  # 160 -ān  (نام + -ān)
+  - rule: N-128
+    sense: main
+    draft_fa: فرزندان یا خاندان {پایه}
+    note_en: Only bābakān and kiyān were seen in the corpus; the other table words (Aškān, Qobādān) are not there. Program candidates are plurals and chance splits.
+    examples:
+    - fa: اشکان
+      latin: Aškān
+      gloss_fa: خاندان و فرزندان اشک، بنیان‌گذار اشکانیان.
+      table: true
+    - fa: بابکان
+      latin: Bābakān
+      gloss_fa: خاندان و فرزندان بابک.
+      table: true
+    - fa: قبادان
+      latin: Qobādān
+      gloss_fa: خاندان و فرزندان قباد.
+      table: true
+    - fa: کیان
+      latin: Kiyān
+      gloss_fa: خاندان و فرزندان کی؛ شاهان کیانی.
+    examples_note_fa: از سه نمونهٔ جدول، تنها بابکان در پیکره دیده شد؛ اشکان و قبادان نیامده‌اند. جز کیان، نام خاندان دیگری که روشن از «نام + ان» ساخته شده باشد نیافتیم.
+
+  # 168 -bad  (نام + -bad)
+  - rule: N-129
+    sense: main
+    draft_fa: فرمانده یا سرور {پایه}
+    note_en: Guess for the older words (mowbad, bārbad); sepahbod is the clearest case. Only his three table words are firm.
+    examples:
+    - fa: سپهبد
+      latin: Sepahbod
+      gloss_fa: فرمانده سپاه.
+      table: true
+      also:
+      - اسپهبد
+    - fa: باربد
+      latin: Bārbad
+      gloss_fa: سرور یا نگهبان بار، یعنی بارگاه؛ و نام نوازندهٔ دربار خسروپرویز.
+      table: true
+    - fa: موبد
+      latin: Mowbad
+      gloss_fa: سرور مغان؛ روحانی بزرگ زرتشتی.
+      table: true
+
+  # 176 -e  (نام + -e)
+  - rule: N-130
+    sense: main
+    draft_fa: همان {پایه} که گوینده و شنونده می‌شناسند، در گفتار خودمانی
+    examples:
+    - fa: پسره
+      latin: Pesare
+      gloss_fa: همان پسر که از او سخن می‌گویند.
+      table: true
+    - fa: دختره
+      latin: Doxtare
+      gloss_fa: همان دختر که از او سخن می‌گویند.
+      table: true
+    - fa: خوشگله
+      latin: Xošgele
+      gloss_fa: همان خوشگل که از او سخن می‌گویند.
+      table: true
+    - fa: زنه
+      latin: Zane
+      gloss_fa: همان زن که از او سخن می‌گویند.
+
+  # 180 -gāhān  (نام + -gāhān)
+  - rule: N-131
+    sense: main
+    draft_fa: در هنگام {پایه}
+    examples:
+    - fa: چاشتگاهان
+      latin: Čāštgāhān
+      gloss_fa: در هنگام چاشت.
+      table: true
+    - fa: گرمگاهان
+      latin: Garmgāhān
+      gloss_fa: در هنگام گرما، یعنی نیمروز.
+      table: true
+    - fa: سحرگاهان
+      latin: Sahargāhān
+      gloss_fa: در هنگام سحر.
+      table: true
+    - fa: شامگاهان
+      latin: Šāmgāhān
+      gloss_fa: در هنگام شام.
+    - fa: شبانگاهان
+      latin: Šabāngāhān
+      gloss_fa: در هنگام شب.
+
+  # 189 -pād  (نام + -pād)
+  - rule: N-134
+    sense: main
+    draft_fa: نگهبان {پایه}
+    examples:
+    - fa: آذرپاد
+      latin: Āzarpād
+      gloss_fa: نگهبان آذر، یعنی آتش.
+      table: true
+    - fa: فرپاد
+      latin: Farpād
+      gloss_fa: نگهبان فر.
+    examples_note_fa: در پیکره تنها همین دو واژه آمده‌اند (آذرپاد دو بار، فرپاد یک بار). نمونهٔ دیگری نیافتیم.
+
+  # 190 -šan  (نام + -šan)
+  - rule: N-135
+    sense: main
+    draft_fa: جایی که {پایه} در آن بسیار است
+    examples:
+    - fa: گلشن
+      latin: Golšan
+      gloss_fa: جایی که گل در آن بسیار است؛ گلزار.
+      table: true
+    examples_note_fa: نمونهٔ دیگری در پیکره نیافتیم. روشن، جوشن و خویشن به این دستور برنمی‌گردند و بقیهٔ فهرست برش‌های تصادفی‌اند.
+
+  # 195 -vā  (نام + -vā)
+  - rule: N-136
+    sense: main
+    draft_fa: کسی که کارش با {پایه} است
+    examples:
+    - fa: نانوا
+      latin: Nānvā
+      gloss_fa: کسی که کارش نان است؛ نان می‌پزد.
+      table: true
+    - fa: پیشوا
+      latin: Pišvā
+      gloss_fa: رهبر؛ کسی که پیش می‌رود. جمله بر این نمونه درست نمی‌نشیند، چون معنایش از «پیش» بیش از کاری ساده است.
+      table: true
+      fits: false
+    examples_note_fa: نمونهٔ دیگری که کسی را به پیشه‌اش بنامد در پیکره نیافتیم. شنوا، رسوا و پروا از ریشهٔ کارواژه‌اند، نه از نام، و بقیهٔ فهرست برش‌های تصادفی‌اند.
+
+  # 196 -vān  (نام + -vān)
+  - rule: N-137
+    sense: main
+    draft_fa: نگهبان یا پشتیبان {پایه}
+    note_en: His tag says 'like the base' and his word polvān matches nothing I can read; the corpus words (poštivān, sārvān, darvān) all mean a keeper, so the sentence follows them. Needs the linguist.
+    examples:
+    - fa: پشتیوان
+      latin: Poštivān
+      gloss_fa: کسی که پشتیبان است؛ پشتیبان.
+      table: true
+    - fa: پلوان
+      latin: Polvān
+      gloss_fa: در پیکره یک بار آمده و معنایش از پایه روشن نیست.
+      table: true
+      fits: false
+    - fa: ساروان
+      latin: Sārvān
+      gloss_fa: نگهبان شتر؛ شتربان.
+    - fa: دروان
+      latin: Darvān
+      gloss_fa: نگهبان در؛ دربان.
+    - fa: پشتوان
+      latin: Poštvān
+      gloss_fa: کسی که پشتیبان است.
+
+  # 197 -vān  (نام + -vān)
+  - rule: N-138
+    sense: main
+    draft_fa: کسی یا چیزی که نگهبان {پایه} است
+    note_en: -vān is the guard suffix as in darvān (doorkeeper). The table word Razvan has no attested Persian spelling; I spelled it رازوان. The candidate list is nearly all chance splits (دیوان, کاروان, حیوان...), so the examples come from my own search.
+    examples:
+    - fa: سایه‌وان
+      latin: Sāyevān
+      gloss_fa: سایبانی که نگهبان سایه است و بر سر کسی سایه می‌اندازد.
+      table: true
+      also:
+      - سایهوان
+    - fa: رازوان
+      latin: Rāzvān
+      gloss_fa: کسی که نگهبان راز است.
+      table: true
+    - fa: دروان
+      latin: Darvān
+      gloss_fa: کسی که نگهبان در است، همان دربان.
+    - fa: دشتوان
+      latin: Daštvān
+      gloss_fa: کسی که نگهبان دشت است.
+    examples_note_fa: از واژه‌های فهرست نامزد تنها دروان و دشتوان درست از همین دستورند و در پیکره آمده‌اند؛ سایه‌وان و رازوان واژه‌های جدول‌اند و رازوان در پیکره دیده نشد. «پشتیوان» را جدول او در دستور ۱۹۶ آورده است.
+
+  # 198 -vāne  (نام + -vāne)
+  - rule: N-139
+    sense: main
+    draft_fa: آنچه برای نگهداری یا پوشاندن {پایه} است
+    note_en: The table word Angaštarāne has no attested Persian spelling (انگشترانه is not in the corpus), so I left it out and used انگشتوانه, which the corpus has. Parvāne (butterfly, licence) does not fit the sentence.
+    examples:
+    - fa: پروانه
+      latin: Parvāne
+      gloss_fa: امروز یعنی حشره یا جواز و کارت اجازه؛ از «پر» به معنای نگهداری برنمی‌آید. جمله بر این نمونه درست نمی‌نشیند.
+      table: true
+      fits: false
+    - fa: دستوانه
+      latin: Dastvāne
+      gloss_fa: آنچه برای نگهداری یا پوشاندن دست است، مانند دستکش یا دست‌پوش.
+      table: true
+    - fa: انگشتوانه
+      latin: Angoštvāne
+      gloss_fa: آنچه برای نگهداری یا پوشاندن انگشت است.
+    - fa: پشتوانه
+      latin: Poštvāne
+      gloss_fa: آنچه پشت کسی یا چیزی را نگه می‌دارد و پشتیبان اوست.
+    examples_note_fa: در پیکره جز دستوانه، انگشتوانه و پشتوانه واژهٔ روشنی از این دستور نیافتم. بیشتر فهرست (دیوانه، خسروانه، هندوانه…) واژه‌هایی‌اند که تنها به «وانه» پایان می‌یابند.
+
+  # 204 -yār  (نام + -yār)
+  - rule: N-140
+    sense: main
+    draft_fa: کسی که {پایه} دارد، یا {پایه} با اوست
+    note_en: 'The table examples show two different senses of -yār: ''possessor'' (hušyār, šahryār, baxtyār) and ''helper'' (dānešyār, dastyār, dādyār). I split them into `main` and `help`.'
+    examples:
+    - fa: هوشیار
+      latin: Hušyār
+      gloss_fa: کسی که هوش دارد و هوش با اوست.
+      table: true
+      also:
+      - هوش‌یار
+    - fa: شهریار
+      latin: Šahryār
+      gloss_fa: کسی که شهر دارد و بر آن فرمان می‌راند.
+      table: true
+    - fa: بختیار
+      latin: Baxtyār
+      gloss_fa: کسی که بخت با اوست، یعنی خوش‌بخت.
+      also:
+      - بخت‌یار
+    - fa: هشیار
+      latin: Hašyār
+      gloss_fa: کسی که هش (هوش و آگاهی) دارد.
+      also:
+      - هش‌یار
+  - rule: N-140
+    sense: help
+    draft_fa: کسی که در کار {پایه} یاور است
+    examples:
+    - fa: دانشیار
+      latin: Dānešyār
+      gloss_fa: کسی که در کار دانش یاور و همکار استاد است.
+      table: true
+    - fa: دادیار
+      latin: Dādyār
+      gloss_fa: کسی که در کار داد (دادرسی) یاور دیگری است.
+    - fa: دستیار
+      latin: Dastyār
+      gloss_fa: کسی که در کار کسی یاور است و مانند دست او کار می‌کند. جمله بر این نمونه تنها به‌گونه‌ای گشاده می‌نشیند، چون «دست» اینجا کمک است.
+      fits: false
+    - fa: بهیار
+      latin: Behyār
+      gloss_fa: کسی که در کار به (درمان و بهداشت) یاور پزشک است.
+    examples_note_fa: دانشیار واژهٔ جدول است و در پیکره دیده نشد. بهیار و دادیار هر کدام تنها یکی دو بار در پیکره آمده‌اند؛ دستیار پرکاربرد است ولی «دست» در آن معنای عادی ندارد.
+
+  # 66 -āne  (نام + -āne)
+  - rule: N-141
+    sense: main
+    draft_fa: درخور و شایستهٔ {پایه}
+    note_en: His tag Šāyestan. 'Each day' (ruzāne) is rule 109 (N-042); 'like' is rule 116 (N-040).
+    examples:
+    - fa: شاهانه
+      latin: šāhāne
+      gloss_fa: درخور شاه.
+      table: true
+    - fa: گدایانه
+      latin: gedāyāne
+      gloss_fa: چنان‌که درخور گداست.
+      table: true
+    - fa: شاگردانه
+      latin: šāgerdāne
+      gloss_fa: چنان‌که درخور شاگرد است.
+      table: true
+
+  # 205 -gāne  (شمار + -gāne)
+  - rule: N-142
+    sense: main
+    draft_fa: آنچه از {پایه} بخش یا {پایه} گونه ساخته شده است
+    note_en: Same meaning as the old sentence, worded so that the numeral reads naturally (دو بخش، پنج گونه).
+    examples:
+    - fa: دوگانه
+      latin: dogāne
+      gloss_fa: آنچه از دو بخش یا دو گونه ساخته شده است.
+      table: true
+    - fa: پنجگانه
+      latin: panjgāne
+      gloss_fa: آنچه از پنج بخش یا پنج گونه ساخته شده است.
+      table: true
+      also:
+      - پنج‌گانه
+    - fa: سگانه
+      latin: segāne
+      gloss_fa: آنچه از سه بخش یا سه گونه ساخته شده است.
+    - fa: چهارگانه
+      latin: čahārgāne
+      gloss_fa: آنچه از چهار بخش یا چهار گونه ساخته شده است.
+    - fa: هفتگانه
+      latin: haftgāne
+      gloss_fa: آنچه از هفت بخش یا هفت گونه ساخته شده است.
+      also:
+      - هفت‌گانه
+
+  # 206 -om  (شمار + -om)
+  - rule: N-143
+    sense: main
+    draft_fa: آنچه در شمارش یا ردیف، جای {پایه} را دارد
+    note_en: The candidate list holds chance splits such as سیم and سهم (not ordinals) which I avoided. His table words have no spelling; I spelled them سوم, چهارم, صدم.
+    examples:
+    - fa: سوم
+      latin: sevom
+      gloss_fa: آنچه در شمارش جای سه را دارد.
+      table: true
+    - fa: چهارم
+      latin: čahārom
+      gloss_fa: آنچه در شمارش جای چهار را دارد.
+      table: true
+    - fa: صدم
+      latin: sadom
+      gloss_fa: آنچه در شمارش جای صد را دارد.
+      table: true
+    - fa: دهم
+      latin: dahom
+      gloss_fa: آنچه در شمارش جای ده را دارد.
+    - fa: هفتم
+      latin: haftom
+      gloss_fa: آنچه در شمارش جای هفت را دارد.
+
+  # 207 -tā  (شمار + -tā)
+  - rule: N-144
+    sense: main
+    draft_fa: '{پایه} عدد از چیزی'
+    note_en: 'His eyktā is probably a typo for یکتا; I used یکتا as his table word. It does not fit: today it means unique.'
+    examples:
+    - fa: دوتا
+      latin: dotā
+      gloss_fa: دو عدد از چیزی.
+      table: true
+      also:
+      - دو‌تا
+    - fa: سه‌تا
+      latin: setā
+      gloss_fa: سه عدد از چیزی.
+      table: true
+    - fa: یکتا
+      latin: yektā
+      gloss_fa: امروز یعنی بی‌همتا و یگانه، نه «یک عدد از چیزی». جمله بر این نمونه درست نمی‌نشیند.
+      table: true
+      fits: false
+      also:
+      - یک‌تا
+    - fa: هزارتا
+      latin: hezārtā
+      gloss_fa: هزار عدد از چیزی.
+    - fa: نه‌تا
+      latin: nohtā
+      gloss_fa: نه عدد از چیزی.
+      also:
+      - نهتا
+
+  # 226 ‒  (نام)
+  - rule: N-145
+    sense: main
+    draft_fa: جایی ویژهٔ {پایه}، که {پایه} در آن نگه داشته یا فراهم می‌شود
+    note_en: The relation between the two nouns varies, as his four table words show. I split into place (ketābxāne), made-from (golāb) and time (ruznāme, šabnam). The second noun is not available as a placeholder, so each sentence speaks only of the first.
+    examples:
+    - fa: کتابخانه
+      latin: Ketābxāne
+      gloss_fa: جایی که کتاب در آن نگه داشته می‌شود.
+      table: true
+    - fa: کارخانه
+      latin: Kārxāne
+      gloss_fa: جایی که کار در آن انجام می‌شود.
+    - fa: داروخانه
+      latin: Dāruxāne
+      gloss_fa: جایی که دارو در آن فراهم و فروخته می‌شود.
+    - fa: گلخانه
+      latin: Golxāne
+      gloss_fa: جایی که گل در آن پرورش داده می‌شود.
+  - rule: N-145
+    sense: made
+    draft_fa: چیزی که از {پایه} گرفته یا ساخته می‌شود
+    examples:
+    - fa: گلاب
+      latin: Golāb
+      gloss_fa: آبی که از گل گرفته می‌شود.
+      table: true
+    - fa: گلشکر
+      latin: Golšekar
+      gloss_fa: شیرینی‌ای که از گل و شکر ساخته می‌شود.
+    - fa: گلقند
+      latin: Golqand
+      gloss_fa: شیرینی‌ای که از گل و قند ساخته می‌شود.
+    - fa: بیدمشک
+      latin: Bidmešk
+      gloss_fa: عرق خوشبویی که از شکوفهٔ بید گرفته می‌شود.
+  - rule: N-145
+    sense: time
+    draft_fa: چیزی که هر {پایه} پدید می‌آید یا بیرون می‌آید
+    examples:
+    - fa: روزنامه
+      latin: Ruznāme
+      gloss_fa: نامه‌ای که هر روز بیرون می‌آید.
+      table: true
+    - fa: شبنم
+      latin: Šabnam
+      gloss_fa: نمی که هر شب بر گل و گیاه پدید می‌آید.
+      table: true
+    - fa: سالنامه
+      latin: Sālnāme
+      gloss_fa: نوشته‌ای که هر سال بیرون می‌آید.
+    - fa: ماهنامه
+      latin: Māhnāme
+      gloss_fa: نشریه‌ای که هر ماه بیرون می‌آید.
+    examples_note_fa: سالنامه و ماهنامه در پیکره تنها یک تا دو بار آمده‌اند. هفته‌نامه و ماه‌نامه را هم جستم و در پیکره نبودند.

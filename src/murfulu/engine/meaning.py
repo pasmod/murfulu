@@ -20,6 +20,14 @@ made-up one: returning nothing is the honest answer.
 ``{معنای پایه}`` is the opening of the base's definition in Dehkhoda (L10c),
 which only a word built in one step from a dictionary word has. A sentence
 that needs it and cannot have it is left out rather than shown half-filled.
+
+``{کارواژه}`` and ``{می‌کند}`` name the verb a stem belongs to — رفتن and
+می‌رود for the stem رو — so a sentence on a stem reads as a dictionary does,
+«کسی که می‌رود», instead of quoting a bare stem (the samples the project lead
+approved on 2026-12-05). The engine does not know which verb a stem is from;
+the caller does (:mod:`murfulu.generation` reads it off the lexicon) and
+passes it in as a :class:`VerbSaid`. A sentence that needs it and has none is
+left out, as with the base meaning.
 """
 
 from __future__ import annotations
@@ -36,12 +44,50 @@ from murfulu.rules.pack import RulePack
 #: engine does not import the database layer.
 BASE = "{پایه}"
 BASE_MEANING = "{معنای پایه}"
+#: The verb of the stem, as an infinitive and in the present.
+VERB = "{کارواژه}"
+DOES = "{می\u200cکند}"
+
+#: The half-space after the present prefix می.
+_ZWNJ = "\u200c"
+#: The vowels a Latin present stem can end in; after one, the ending -ad
+#: takes the glide ی: گو → می‌گوید, زا → می‌زاید, but رو (*rav*) → می‌رود.
+_VOWELS = frozenset("aeiouāAEIOUĀ")
 
 #: Where a definition's first sense ends.
 _SENSE_END = re.compile(r"[.؛;]")
 #: The grammatical tags and etymology a Dehkhoda definition opens with:
 #: «(اِ)»، «(ص مرکب)»، «[ اَ ]».
 _LEADING_NOTES = re.compile(r"^(\s*[(\[][^)\]]*[)\]])+")
+
+
+def present(stem_fa: str, stem_latin: str) -> str:
+    """A present stem as the third person present: کن → می‌کند, گو → می‌گوید.
+
+    می, a half-space, the stem, and -ad, which is written د after a consonant
+    and ید after a vowel. Whether the stem ends in a vowel is read off its
+    Latin, since the Persian letter can be either: رو is *rav*, گو is *gu*.
+    A stem already written with its ی takes د alone, whatever its Latin
+    says: روی (*ru*) → می‌روید, زی (*zi*) → می‌زید, never می‌رویید.
+    """
+    vowel = stem_latin[-1:] in _VOWELS and not stem_fa.endswith("ی")
+    ending = "ید" if vowel else "د"
+    return f"می{_ZWNJ}{stem_fa}{ending}"
+
+
+@dataclass(frozen=True)
+class VerbSaid:
+    """The verb a stem belongs to, as a sentence names it."""
+
+    #: The infinitive: رفتن.
+    infinitive_fa: str
+    #: The present, third person: می‌رود.
+    present_fa: str
+
+    @classmethod
+    def of(cls, infinitive_fa: str, stem_fa: str, stem_latin: str) -> VerbSaid:
+        """From the infinitive and the present stem, both as the lexicon holds them."""
+        return cls(infinitive_fa=infinitive_fa, present_fa=present(stem_fa, stem_latin))
 
 
 @dataclass(frozen=True)
@@ -79,12 +125,22 @@ def opening(definition: str | None, cut: bool = False) -> str | None:
     return f"{text}…" if cut else text
 
 
-def fill(template: str, base_fa: str, base_meaning: str | None = None) -> str | None:
+def fill(
+    template: str,
+    base_fa: str,
+    base_meaning: str | None = None,
+    verb: VerbSaid | None = None,
+) -> str | None:
     """One sentence with its placeholders filled, or None if it cannot be."""
     if BASE_MEANING in template:
         if not base_meaning:
             return None
         template = template.replace(BASE_MEANING, base_meaning)
+    if VERB in template or DOES in template:
+        if verb is None:
+            return None
+        template = template.replace(VERB, verb.infinitive_fa)
+        template = template.replace(DOES, verb.present_fa)
     return template.replace(BASE, base_fa)
 
 
@@ -93,13 +149,15 @@ def compose(
     form: DerivedForm,
     sentences: Mapping[str, Sequence[str]] | None = None,
     base_meaning: str | None = None,
+    verb: VerbSaid | None = None,
 ) -> Meaning:
     """The meaning of one derived form: its last rule's accepted sentences.
 
     *sentences* maps a rule id to the sentences the linguist accepted for it;
     none passed means none accepted, and the form gets no meaning. The base
     the sentence talks about is what the last step was applied to, in
-    Persian: the reader reads Persian, not the Latin working form.
+    Persian: the reader reads Persian, not the Latin working form. *verb* is
+    the verb that base is a stem of, where the caller knows it.
     """
     del pack  # the rules no longer carry sentences of their own (L10)
     if not form.path or not sentences:
@@ -108,6 +166,6 @@ def compose(
     filled = tuple(
         text
         for template in sentences.get(rule_id, ())
-        if (text := fill(template, form.base_fa, base_meaning))
+        if (text := fill(template, form.base_fa, base_meaning, verb))
     )
     return Meaning(texts_fa=filled, rule_id=rule_id if filled else None)

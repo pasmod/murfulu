@@ -216,3 +216,93 @@
   text-decoration: underline;
   cursor: pointer;
 }
+
+/* The examples under a sentence: a short list he reads with it. Each word
+   on its own line, its explanation under it, the source in small type. */
+.exampleBox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.exampleList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.example {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-2);
+  padding-inline-start: var(--space-3);
+  border-inline-start: 2px solid var(--line);
+  line-height: 1.8;
+}
+
+/* A word the sentence does not fit: marked, not hidden. */
+.example[data-fits="no"] {
+  border-inline-start-color: var(--accent);
+}
+
+.word {
+  font-weight: 600;
+}
+
+.latin {
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+}
+
+.misfit {
+  font-size: var(--text-sm);
+  color: var(--accent-strong);
+}
+
+.gloss {
+  flex-basis: 100%;
+}
+
+.source {
+  flex-basis: 100%;
+  font-size: var(--text-sm);
+  color: var(--ink-faint);
+}
+
+.exampleNote {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+  line-height: 1.8;
+}
+
+.exampleEdit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+}
+
+.exampleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+}
+
+.exampleRow .area {
+  flex-basis: 100%;
+}
+
+.exampleRow[data-dropped="yes"] .word {
+  text-decoration: line-through;
+  color: var(--ink-faint);
+}

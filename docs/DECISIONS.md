@@ -2,6 +2,61 @@
 
 Settled choices, with the reason. Append; do not rewrite history.
 
+## 2026-12-05 (late night) — every undecided meaning sentence rewritten, each with its examples
+
+The project lead's word in HQ, 2026-12-05, after eight rewritten samples:
+«آره، همه را» (answering «همهٔ جمله‌های معنا را به همین شکل بازنویسی کنم؟»).
+Before that: «توضیح معنی‌ها را دقیق‌تر کن و مثال‌ها را بهتر توضیح بده، با
+مثال‌های بیشتر». Nothing on «معناها» is hidden.
+
+- **A sentence says what kind of word comes out and how its meaning stands to
+  the base**, and is precise to its rule: «دارای {پایه}», which seven rules
+  shared word for word, said nothing about any of them. Where a rule's own
+  examples mean different things, it gets one sentence per meaning (his
+  answer to L10), under a new sense key; the first meaning keeps its key, so
+  the loader rewords it instead of withdrawing it. **A meaning that belongs to
+  another rule with the same affix is not added to this one**, nor a word
+  another process builds (a plural, a compound with a noun): every split is
+  checked against the rule's semantic tag and its siblings, and where the
+  tag and the corpus disagree, the tag's meaning comes first (rule 44, sar-
+  on a verb: "beginning" before "the head").
+- **Two new placeholders, filled in code**: «{کارواژه}», the verb a stem
+  belongs to (رفتن for رو), and «{می‌کند}», that verb in the present, third
+  person (می‌رود): می, a half-space, the stem, and د, or ید after a stem
+  ending in a vowel, read off its Latin (گو → می‌گوید, رو *rav* → می‌رود).
+  They are filled only when the last step was applied to the verb's own stem
+  or infinitive; a prefixed verb's stem (هم‌اندیش) leaves its sentence out
+  rather than guessing its present. **Unconfirmed, ours**: whether a slot
+  rule's «{کارواژه}» (the verb of the stem behind, گفتن in سخنگو) is what he
+  wants, and the present of a verb like داشتن (می‌دارد).
+- **Each sentence carries three to five examples**: the word, its Latin, one
+  short plain explanation, and where it comes from — his table of 2 December
+  first, then words the corpus attests, with how often, in how many texts
+  and by how many authors, and whether Dehkhoda has the spelling. **Never an
+  invented word presented as existing**: an example is in his table or the
+  corpus has it, or the store refuses it; the `table` mark is checked against
+  his table, not trusted. A word the sentence does not fit is
+  kept and marked (`fits: false`, as بیگانه in the samples), not hidden.
+  Under three attested examples a sentence must say why (`examples_note_fa`).
+  Five at most of ours, but **every word of his table is shown**: where his
+  table names six or seven (rules 111, 28, 82, 200), the sentence has them
+  all; the store allows eight.
+- **The counts are measured, not typed**: the examples file holds words and
+  explanations; `tools/count_meaning_examples.py` writes the corpus (v22's
+  `word_types`) and lexicon figures into `rules/meaning_examples_corpus.yaml`,
+  and the loader joins them and refuses a word nobody counted. A count is of
+  a spelling, not a reading; an example says so where it matters.
+- **He decides on the sentence and its examples together** (migration
+  0012). Accepting accepts both; correcting may reword the sentence and each
+  explanation or drop an example, but not add one, since a word needs its
+  source and counts; setting aside sets both aside. A decision records the
+  examples it was made on, and is refused (409) when the examples or their
+  note changed after the screen showed them, or when a screen names the draft
+  but not the examples. The build screen still shows only accepted
+  sentences; the examples are for his review and stay off it for now.
+- **Decided sentences are untouched**: the loader leaves an accepted,
+  corrected or rejected sentence and its examples exactly as he left them.
+
 ## 2026-12-05 (night) — his four answers of the evening are built: rule 226, and his examples corrected by his rulings
 
 The project lead's word in HQ, 2026-12-05: «آره، پیاده کن و ببر», for L28,

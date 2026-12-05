@@ -15,6 +15,13 @@
  * waiting ones and the filter would drop it at once, taking the decision just
  * made off the screen before it could be read back — the same thing the
  * questions screen guards against.
+ *
+ * **Each sentence shows its examples** (the project lead, 2026-12-05, after
+ * eight samples: «آره، همه را»): the words, one line each on what they mean,
+ * and where they come from — his table, the corpus with its counts, Dehkhoda
+ * — so he judges the sentence with the words it describes. He decides on
+ * both together: «درست کردن» lets him reword each explanation or drop an
+ * example. Nothing on this screen is hidden.
  */
 
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -24,6 +31,8 @@ import {
   decide,
   meanings as fetchMeanings,
   type Action,
+  type Counts,
+  type Example,
   type Sentence,
   type SentenceState,
   type Sentences,
@@ -49,6 +58,8 @@ const TALLIES: { state: SentenceState; label: string }[] = [
 const PLACEHOLDER_SAYS: Record<string, string> = {
   "{پایه}": "پایه",
   "{معنای پایه}": "معنای پایه",
+  "{کارواژه}": "کارواژه",
+  "{می\u200cکند}": "می\u200cکند",
 };
 
 /**
@@ -80,9 +91,95 @@ function trouble(failed: unknown): string {
     return "با این حساب نمی‌توانید تصمیم بگیرید.";
   }
   if (failed instanceof ApiError && failed.status === 409) {
-    return "این جمله پس از باز شدن صفحه تغییر کرده است. صفحه را دوباره باز کنید تا نوشتهٔ تازه را ببینید، سپس تصمیم بگیرید.";
+    return "این جمله یا نمونه‌هایش پس از باز شدن صفحه تغییر کرده است. صفحه را دوباره باز کنید تا نوشتهٔ تازه را ببینید، سپس تصمیم بگیرید.";
   }
   return failed instanceof Error ? failed.message : String(failed);
+}
+
+/** How often the corpus has a spelling, said as the samples say it. */
+function counted(counts: Counts): React.ReactElement {
+  return (
+    <>
+      <Num value={counts.count} /> بار در <Num value={counts.texts} /> متن از{" "}
+      <Num value={counts.authors} /> پدیدآورنده
+    </>
+  );
+}
+
+/** Where an example comes from: his table, the corpus, Dehkhoda. */
+export function Source({ example }: { example: Example }): React.ReactElement {
+  const parts: React.ReactNode[] = [];
+  if (example.table) parts.push("جدول ۲ دسامبر");
+  const others = (example.also ?? []).filter((other) => other.corpus);
+  parts.push(
+    <>
+      {example.corpus ? (
+        <>
+          پیکره: {counted(example.corpus)}
+          {example.count_note_fa ? <>، {example.count_note_fa}</> : null}
+        </>
+      ) : (
+        "در پیکره به این املا دیده نشد"
+      )}
+      {others.map((other) => (
+        <span key={other.fa}>
+          {" "}
+          (و «{other.fa}» <Num value={other.corpus!.count} /> بار)
+        </span>
+      ))}
+    </>,
+  );
+  if (example.dehkhoda !== null) {
+    parts.push(example.dehkhoda ? "دهخدا دارد" : "دهخدا این املا را ندارد");
+  }
+  return (
+    <span className={styles.source}>
+      {parts.map((part, at) => (
+        // A fixed list built once per render; the index is its identity.
+        <span key={at}>
+          {at ? " · " : null}
+          {part}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** A sentence's examples: each word, what it means, and its source. */
+export function Examples({
+  examples,
+  note,
+}: {
+  examples: Example[];
+  note: string | null;
+}): React.ReactElement | null {
+  if (!examples.length && !note) return null;
+  return (
+    <div className={styles.exampleBox}>
+      {examples.length ? (
+        <ul className={styles.exampleList}>
+          {examples.map((one) => (
+            <li
+              key={`${one.fa}|${one.latin}`}
+              className={styles.example}
+              data-fits={one.fits ? undefined : "no"}
+            >
+              <span className={styles.word}>{one.fa}</span>{" "}
+              <Latin className={styles.latin}>{one.latin}</Latin>
+              {one.fits ? null : (
+                <span className={styles.misfit}>
+                  جمله بر این نمونه نمی‌نشیند
+                </span>
+              )}
+              <span className={styles.gloss}>{one.gloss_fa}</span>
+              <Source example={one} />
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {note ? <p className={styles.exampleNote}>{note}</p> : null}
+    </div>
+  );
 }
 
 /** The latest decision, said in a line. */
@@ -107,6 +204,11 @@ function Decided({
           <Template text={sentence.text_fa} />
         </p>
       ) : null}
+      {/* His version of the examples belongs with his wording; the draft's
+          stay under the draft, so «پذیرفتن» accepts exactly what it shows. */}
+      {last.action === "correct" && sentence.accepted_examples ? (
+        <Examples examples={sentence.accepted_examples} note={null} />
+      ) : null}
       {last.note_fa ? (
         <p className={styles.note}>یادداشت: {last.note_fa}</p>
       ) : null}
@@ -125,6 +227,16 @@ export function Card({
 }): React.ReactElement {
   const [writing, setWriting] = useState(false);
   const [text, setText] = useState(sentence.text_fa ?? sentence.draft_fa);
+  // His version of each example while he corrects: the explanation he
+  // writes, or null for one he drops. Starts from what stands now.
+  const standing = sentence.accepted_examples ?? sentence.examples;
+  const [glosses, setGlosses] = useState<(string | null)[]>(() =>
+    sentence.examples.map(
+      (one) =>
+        standing.find((kept) => kept.fa === one.fa && kept.latin === one.latin)
+          ?.gloss_fa ?? null,
+    ),
+  );
   const [note, setNote] = useState("");
   const [noting, setNoting] = useState(false);
   const [sending, setSending] = useState(false);
@@ -132,8 +244,11 @@ export function Card({
   const rule = sentence.rule;
   // A decision already standing is not offered again: accepting the draft
   // twice, or setting aside what is already set aside, would only add a row.
+  // A correction may keep the wording and change only the examples, so what
+  // counts is how he decided, not whether the text equals the draft.
   const acceptedAsDrafted =
-    sentence.state === "accepted" && sentence.text_fa === sentence.draft_fa;
+    sentence.state === "accepted" &&
+    sentence.decisions.at(-1)?.action === "accept";
   const setAside = sentence.state === "rejected";
 
   async function send(action: Action): Promise<void> {
@@ -142,13 +257,33 @@ export function Card({
       setFailed("نوشتهٔ تازه خالی است.");
       return;
     }
+    if (
+      action === "correct" &&
+      glosses.some((gloss) => gloss !== null && !gloss.trim())
+    ) {
+      setFailed(
+        "توضیح یکی از نمونه‌ها خالی است. آن را بنویسید یا نمونه را بردارید.",
+      );
+      return;
+    }
     setSending(true);
     setFailed(null);
     try {
       const changed = await decide(sentence.id, {
         action,
         draft_fa: sentence.draft_fa,
+        draft_examples: sentence.examples,
+        draft_examples_note_fa: sentence.examples_note_fa,
         text_fa: action === "correct" ? text.trim() : null,
+        examples:
+          action === "correct"
+            ? sentence.examples.flatMap((one, at) => {
+                const gloss = glosses[at];
+                return gloss === null || gloss === undefined
+                  ? []
+                  : [{ fa: one.fa, latin: one.latin, gloss_fa: gloss.trim() }];
+              })
+            : null,
         note_fa: note.trim() || null,
       });
       setWriting(false);
@@ -177,7 +312,7 @@ export function Card({
             <Mixed>{rule.label_fa}</Mixed>
           </span>
         ) : null}
-        {rule && rule.examples.length ? (
+        {rule && rule.examples.length && !sentence.examples.length ? (
           <span className={styles.examples}>
             نمونه:{" "}
             {rule.examples.slice(0, 3).map((one, at) => (
@@ -194,6 +329,13 @@ export function Card({
         <Template text={sentence.draft_fa} />
       </p>
 
+      {writing ? null : (
+        <Examples
+          examples={sentence.examples}
+          note={sentence.examples_note_fa}
+        />
+      )}
+
       {sentence.state !== "draft" ? <Decided sentence={sentence} /> : null}
 
       {mayDecide && sentence.state !== "withdrawn" ? (
@@ -202,8 +344,10 @@ export function Card({
             <label className={styles.field}>
               نوشتهٔ درست
               <span className={styles.hint}>
-                «{"{پایه}"}» جای واژهٔ پایه است و «{"{معنای پایه}"}» جای آغاز
-                تعریف آن در دهخدا.
+                «{"{پایه}"}» جای واژهٔ پایه است، «{"{معنای پایه}"}» جای آغاز
+                تعریف آن در دهخدا، «{"{کارواژه}"}» جای کارواژه‌ای که کاربن از آن
+                است (رفتن) و «{"{می\u200cکند}"}» همان کارواژه در زمان کنون
+                (می‌رود).
               </span>
               <textarea
                 className={styles.area}
@@ -212,6 +356,57 @@ export function Card({
                 onChange={(e) => setText(e.currentTarget.value)}
               />
             </label>
+          ) : null}
+          {writing && sentence.examples.length ? (
+            <fieldset className={styles.exampleEdit}>
+              <legend>نمونه‌ها</legend>
+              {sentence.examples.map((one, at) => {
+                const gloss = glosses[at];
+                const dropped = gloss === null || gloss === undefined;
+                const put = (value: string | null): void =>
+                  setGlosses((was) =>
+                    was.map((old, index) => (index === at ? value : old)),
+                  );
+                return (
+                  <div
+                    key={`${one.fa}|${one.latin}`}
+                    className={styles.exampleRow}
+                    data-dropped={dropped ? "yes" : undefined}
+                  >
+                    <span className={styles.word}>{one.fa}</span>{" "}
+                    <Latin className={styles.latin}>{one.latin}</Latin>
+                    {dropped ? (
+                      <span className={styles.hint}>برداشته شد</span>
+                    ) : (
+                      <textarea
+                        className={styles.area}
+                        aria-label={`توضیح ${one.fa}`}
+                        value={gloss}
+                        rows={2}
+                        onChange={(e) => put(e.currentTarget.value)}
+                      />
+                    )}
+                    <button
+                      type="button"
+                      className={styles.quiet}
+                      onClick={() =>
+                        put(
+                          dropped
+                            ? (standing.find(
+                                (kept) =>
+                                  kept.fa === one.fa &&
+                                  kept.latin === one.latin,
+                              )?.gloss_fa ?? one.gloss_fa)
+                            : null,
+                        )
+                      }
+                    >
+                      {dropped ? "بازگرداندن" : "برداشتن این نمونه"}
+                    </button>
+                  </div>
+                );
+              })}
+            </fieldset>
           ) : null}
           {/* The note is asked for only when he wants to give one: an empty
               box on each of 215 cards made the list three times as long. */}
@@ -254,7 +449,11 @@ export function Card({
                     disabled={sending}
                     onClick={() => void send("accept")}
                   >
-                    پذیرفتن
+                    {/* Only a corrected sentence is accepted and still offers
+                        this: it then takes the draft above, not his wording. */}
+                    {sentence.state === "accepted"
+                      ? "پذیرفتن پیش‌نویس"
+                      : "پذیرفتن"}
                   </button>
                 )}
                 <button
@@ -307,6 +506,7 @@ function matches(sentence: Sentence, typed: string): boolean {
     sentence.draft_fa,
     sentence.text_fa,
     ...(rule?.examples ?? []),
+    ...sentence.examples.flatMap((one) => [one.fa, one.latin]),
   ].some((one) => one?.toLowerCase().includes(wanted));
 }
 
@@ -377,7 +577,11 @@ export function Meanings(): React.ReactElement {
           <p className={styles.summary}>
             از <Num value={total} /> جمله، دربارهٔ <Num value={decided} /> جمله
             تصمیم گرفته‌اید. «پایه» در هر جمله جای واژه‌ای است که دستور روی آن
-            کار می‌کند؛ «معنای پایه» جای آغاز تعریف آن واژه در دهخدا.
+            کار می‌کند؛ «معنای پایه» جای آغاز تعریف آن واژه در دهخدا؛ «کارواژه»
+            جای کارواژه‌ای که کاربن از آن است (رفتن) و «می‌کند» همان کارواژه در
+            زمان کنون (می‌رود). زیر هر جمله نمونه‌هایش آمده است، با توضیحی کوتاه
+            و منبع هر یک. پذیرفتن، جمله و نمونه‌ها را با هم می‌پذیرد؛ با «درست
+            کردن» می‌توانید توضیح هر نمونه را هم بنویسید یا نمونه‌ای را بردارید.
           </p>
 
           <ul className={styles.tallies}>
