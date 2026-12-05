@@ -828,8 +828,8 @@ comes from Dehkhoda. Ours carries `definition_preview`, which karbon cuts at
 200 characters, and the flag `definition_truncated`.
 
 Measured in `lexicon-20261111` (karbon 1.3.2): **19,311 of the 57,211
-definitions (33.8%) are cut**, and 17,659 of those (91.4%) stop in the middle
-of a word. The flag and the length agree on every row (all cut rows are 199
+definitions (33.8%) are cut**, and 17,659 of those (91.4%) end on a letter,
+not a space or a stop, so most break off inside a word. The flag and the length agree on every row (all cut rows are 199
 or 200 characters long, no uncut row is). What it costs us so far is small,
 because the meaning sentences use only a definition's first sense
 («{معنای پایه}», `engine/meaning.py`): in 18,960 of the cut definitions that
@@ -844,7 +844,8 @@ That is the honest mark L10c asks for, not a fix.
 >
 > `definition_preview` holds the first 200 characters of the Dehkhoda
 > definition. In `lexicon-20261111` that cuts 19,311 of 57,211 definitions
-> (33.8%), 91.4% of them mid-word. murfulu now builds meaning sentences from
+> (33.8%); 91.4% of those end on a letter, not a space or a stop, so most
+> break off inside a word. murfulu now builds meaning sentences from
 > the base word's definition, at the linguist's request, and shows the
 > definition on five screens, so the cut is visible to readers.
 >

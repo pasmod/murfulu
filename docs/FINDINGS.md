@@ -5,6 +5,67 @@ Each entry: what we looked at, what we found, what it means for Murfulu.
 
 ---
 
+## 2026-12-05 — the linguist's version 4 is the rule pack; his answers L2, L3, L10, L10b, L10c and L17d are built; his own documents settle seven questions
+
+**Version 4 of 2026-12-02 is the source** (pack 0.3.0). A rule keeps its
+fixed version-3 row as its key, and our permanent id (V-/N-) never moves;
+the number version 4 writes is `source.number`, and every screen shows that
+number instead of our id. 20 rules changed, six were dropped (fixed 115,
+148–152), one is new (his 151, V-099). His 151 and 117 are inflection by
+his own book (writing rule 18) and build nothing. One step over
+`lexicon-20261111`: 2,576,916 → 2,535,716 forms.
+
+**His answers.** L2: the two -andan rules take any present stem. L3: a
+stated ending refuses a base that does not end so (six rules). L17d: the
+participle group is split into his four kinds by ending, first match wins
+(nde; gār/gar/kār; ār, both kinds; āk, both kinds; ān/ā/u; e; ani); a bare
+verb stem gets none. L10 and L10b: a meaning sentence belongs to a rule,
+a rule may have several, we draft, he accepts, corrects or sets aside, and
+only accepted sentences are shown. L10c: the base meaning comes from
+Dehkhoda, and a cut definition is marked as cut.
+
+**His documents settle seven questions, so they were withdrawn, not asked
+again** (the project lead, 2026-12-05: "no pointless questions"). L25: be-
+before a verb starting with ā, a, u or o takes the glide y (book rules 2
+and 5). L26 with L18 and L35: the book's «نام و کارنام» makes a kārnām a
+kind of nām, so `karnam_counts_as_nam` is on. L43–L46: version 4 and the
+book answer each. L47: the book names the numeral as a kind; we list the
+numerals ourselves (`rules/numerals.yaml`, 28, class somar) until the bank
+has the group. The questions file holds 19 asked, 23 withdrawn; L28 is
+reworded onto version 4 (rows 208–225, book rule 16) and stays open.
+
+**What L26 costs.** With kārnām counted as nām, one step builds 2,535,716 →
+3,452,886 forms, and the depth-2 build pool grows from 3.9 to 51.2 million.
+The numerals add 87 more one-step forms (dogāne, dotā, haftom), 3,452,973
+in all. Two of them show a gap: *doom* and *seom*, where his examples write
+*dovom* and *sevom*; -om after a vowel needs a glide we do not have
+(OPEN_QUESTIONS).
+
+**Meaning sentences.** 215 drafts cover all 212 rules that build a word;
+three rules have two meanings each (V-072 reveal/open, N-042 each/like,
+N-068 place/time). A sentence names the base with «{پایه}», which is the
+base's Persian: the front word of a slot rule (سخن in سخنگو), the first past
+stem of a template (گفت), the bare stem of a stem rule (رو). «{معنای پایه}»
+is the first sense of the base's Dehkhoda definition and fills only for a
+word built in one step from a dictionary word. Proofread on real words they
+read naturally (ravande «کسی یا چیزی که کار «رو» را انجام می‌دهد»,
+Namakdān «ظرف یا جایی که نمک را در آن نگه می‌دارند»). One oddity: raftār
+is built by V-010, V-011 and V-012 alike, and the shortest path's rule
+speaks, which gave «آنچه کار «رفت» بر آن انجام شده است» from V-011.
+An independent review found that a grouped form named the base of its
+first-found derivation, not its shortest one, so a sentence could be filled
+with the wrong word. Rare: for بلند read two ways (barnām and nām, two steps)
+4 of 4,531 forms were affected (*Bolandvāre* named بلندوار its base). Fixed;
+a form now names the base of the path shown first.
+
+**Cut definitions.** In `lexicon-20261111` 19,311 of 57,211 Dehkhoda
+definitions (33.8%) are cut at 200 characters, and 91.4% of those end on a
+letter rather than a space or a stop, so most break off inside a word;
+karbon's `definition_truncated` flag and the length agree on every row.
+For the meaning sentences it matters little: only 351 cut definitions
+(1.8%) are cut inside their first sense. The full text is a karbon request
+(UPSTREAM B17).
+
 ## 2026-12-04 (evening) — the vowel marks read karbon's stand-in for ع as the ع's own vowel; with rule 3's ˈ first, 395 of 411 words in Hafez move
 
 **What was wrong.** karbon writes ع as a vowel letter: its own vowel, or a

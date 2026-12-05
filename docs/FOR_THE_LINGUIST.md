@@ -15,6 +15,37 @@ changes if he rules the other way.
 
 ---
 
+## Where the questions stand (2026-12-05, after version 4 and his answers)
+
+The project lead's word of 2026-12-05: we follow his documents and ask
+nothing they already answer. The app's questions screen holds 19 questions;
+23 are withdrawn, each with the document that settles it.
+
+| | state | what we did |
+|---|---|---|
+| L2 | **answered, built** | the two -andan rules take any present stem |
+| L3 | **answered, built** | a stated ending refuses a base that does not end so (six rules) |
+| L17d | **answered, built** | the participle group split into his four kinds by ending |
+| L10, L10b | **answered, built** | a meaning sentence per rule and meaning; 215 drafts wait for him on the new screen «معناها» (not deployed yet) |
+| L10c | **answered, built** | the base meaning from Dehkhoda; a cut definition is marked; the full text asked of karbon |
+| L25 | **withdrawn, settled by the book** (rules 2 and 5) | be- takes y before ā, a, u, o |
+| L26, L18, L35 | **withdrawn, settled by the book** («نام و کارنام») | a kārnām counts as a nām |
+| L43, L44, L45, L46 | **withdrawn, settled by version 4 and the book** | as his documents say |
+| L47 | **withdrawn, settled by the book** | the numeral is a kind; our list stands in for the bank's group |
+| L28 | **open, reworded onto version 4** | rows 208–225 and book rule 16; the only rule question still asked |
+
+**Built by us, unconfirmed** — to show him in one go rather than ask one
+at a time, under the working rule (build what we believe now, mark it):
+
+- the be- glide applies only to be- on a verb class;
+- the 28 numerals in `rules/numerals.yaml`, and the class name somar;
+- a participle-group word ending in -ār or -āk gets both kinds its rows
+  build; a bare verb stem gets no participle kind;
+- the wording of every meaning sentence (his to accept, correct or set
+  aside on the screen);
+- *doom*, *seom* where his examples write *dovom*, *sevom* (OPEN_QUESTIONS
+  S58).
+
 ## Where the questions stand (2026-11-19, after the corrected rules)
 
 The linguist's corrected rules arrived on 2026-11-19 and replace the August

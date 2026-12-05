@@ -2,6 +2,58 @@
 
 Settled choices, with the reason. Append; do not rewrite history.
 
+## 2026-12-05 — version 4 imported; what his own documents settle is done, not asked; meaning sentences are his to accept
+
+The project lead, 2026-12-05: we follow the linguist, and ask him nothing his
+own documents already answer. Settled here:
+
+- **Ids and numbers.** Our V-/N- id is permanent and keyed to his fixed
+  version-3 row; the number his latest version writes (`source.number`) is
+  what every screen shows. A Persian text that cites a rule writes
+  `{{rule:V-024}}`, filled with his current number at pack build, so it
+  cannot go stale with his next version.
+- **Withdrawn because his documents settle them**: L25, L26 (with L18 and
+  L35), L43, L44, L45, L46, L47. Each withdrawal names the document
+  («بهنویسی فارسی», the table of 2 December) and the program follows it.
+- **The be- glide** (L25): be- takes y before ā, a, u or o, **only on a verb
+  class** (nābesudkārvāže, kārbon-e yek, kārbon-e do), since the book's
+  rules 2 and 5 speak of verbs. The decomposer removes it again. The scope is
+  ours, unconfirmed (FOR_THE_LINGUIST).
+- **kārnām counts as nām** (L26): `karnam_counts_as_nam` is on, at the cost
+  measured in FINDINGS (one step +36%, the depth-2 pool ×13).
+- **Numerals** (L47): a class `somar` with 28 words in `rules/numerals.yaml`,
+  ours, unconfirmed, until the word bank has the group. صد, شصت and the
+  hundreds stay loanwords as his bank files them.
+- **-ār and -āk words in the participle group** get both kinds their rows
+  build, since their ending alone does not say which; ours, unconfirmed.
+- **A rule's base condition is read from the pack it was loaded with**, so
+  two packs in one process do not share one table.
+- **Meaning sentences** (L10, L10b, L10c): two tables, the sentences and an
+  append-only record of his decisions (migration 0011). A sentence belongs to
+  a rule and a meaning (`sense`); several per rule are allowed. States:
+  draft, accepted, rejected, withdrawn. **Only accepted sentences reach a
+  reader**; a word whose rule has none shows no meaning, as before. The
+  drafts live in git (`rules/meaning_sentences_fa.yaml`) and the loader
+  (`tools/load_meaning_sentences.py`, dry run unless `--apply`) never
+  rewords or withdraws a sentence he has decided on. A sentence may use only
+  «{پایه}» and «{معنای پایه}»; anything else in braces is refused, so no
+  raw placeholder reaches a reader. The semantic tags' shared templates
+  (`gloss_template_fa`) are no longer used.
+- **A decision is on the wording he saw.** The screen sends the draft it
+  showed; if the loader reworded it meanwhile the decision is refused (409)
+  and he is told to reload. The loader and a decision lock the rows they
+  change, so neither overwrites the other.
+- **A meaning belongs to a word and its word class**, the key forms are
+  grouped by: *raftār* built by V-011 and by V-012 are two words, and a
+  sentence accepted for one says nothing about the other.
+- **«{معنای پایه}» is the first sense of the base's Dehkhoda definition**,
+  filled only for a word built in one step from a dictionary word; a sentence
+  that needs it and cannot have it is left out rather than half-filled.
+- **A cut definition says so** on every screen that shows one: «…» and a
+  line that the rest is in Dehkhoda and karbon holds the first 200
+  characters. The full definition is asked of karbon (UPSTREAM B17), not
+  sent.
+
 ## 2026-12-04 (evening) — the vowel marks take rule 3's ˈ before they line up a reading
 
 The project lead approved the fix the same day («Ja, beheben»).
