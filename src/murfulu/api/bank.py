@@ -214,7 +214,7 @@ def groups() -> dict[str, Any]:
                 "key": key,
                 "label_fa": mapping.group(key).label_fa,
                 "words": count,
-                "word_classes": list(mapping.group(key).word_classes),
+                "word_classes": list(mapping.group(key).feeds),
                 "in_word_formation": mapping.group(key).in_word_formation,
             }
             for key, count in shelf.counts.items()

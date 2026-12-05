@@ -48,11 +48,13 @@ KARBON_1_3_2 = {
 }
 
 
-def _reading(*groups: str, category: str | None = None, **more: object) -> Reading:
+def _reading(
+    *groups: str, category: str | None = None, latin: str = "Huš", **more: object
+) -> Reading:
     return Reading(
         spelling_fa="هوش",
         spelling_normalized="هوش",
-        latin="Huš",
+        latin=latin,
         lexicon_categories=(category,),
         bank_groups=groups,
         **more,  # type: ignore[arg-type]
@@ -72,7 +74,66 @@ def test_the_linguists_names_are_the_labels() -> None:
 def test_a_reading_feeds_the_union_of_its_groups() -> None:
     mapping = bank.load(RULES)
     assert bank.word_classes_of(_reading("نام", "کارنام"), mapping) == ("nam", "karnam")
-    assert bank.word_classes_of(_reading("کاربهر"), mapping) == ("karandekarbahr",)
+    assert bank.word_classes_of(
+        _reading("نام", "کاربهر", latin="ravande"), mapping
+    ) == ("nam", "karandekarbahr")
+
+
+@pytest.mark.parametrize(
+    ("latin", "classes"),
+    [
+        ("ravande", ("karandekarbahr",)),  # -ande on the present stem
+        ("afšorānde", ("karandekarbahr",)),  # the dictionary's -ānde
+        ("āmuzgār", ("karandekarbahr",)),
+        ("xaridār", ("karandekarbahr", "karidekarbahr")),  # -ār: both, by his book
+        ("ravān", ("jonidekarbahr",)),
+        ("dānā", ("jonidekarbahr",)),
+        ("afruzān", ("jonidekarbahr",)),  # a stem too, but afruz + -ān first
+        ("kešte", ("karidekarbahr",)),
+        ("xordani", ("ayakarbahr",)),
+    ],
+)
+def test_the_participle_group_splits_by_ending(
+    latin: str, classes: tuple[str, ...]
+) -> None:
+    """L17d: his four participle kinds, by the ending that builds them."""
+    mapping = bank.load(RULES)
+    assert bank.word_classes_of(_reading("کاربهر", latin=latin), mapping) == classes
+
+
+@pytest.mark.parametrize("latin", ["gozār", "negār", "xā", "Huš", "golriz"])
+def test_a_bare_stem_or_no_ending_is_no_participle(latin: str) -> None:
+    """A bare stem, or a word with none of the endings, is no participle.
+
+    A stem written alone (gozār, negār) gets no participle kind, and alone in
+    the group it feeds no rule; its other groups still feed.
+    """
+    mapping = bank.load(RULES)
+    with pytest.raises(UnmappableCategoryError):
+        bank.word_classes_of(_reading("کاربهر", latin=latin), mapping)
+    assert bank.word_classes_of(_reading("نام", "کاربهر", latin=latin), mapping) == (
+        "nam",
+    )
+
+
+def test_the_bare_stem_list_is_generated_from_the_lexicon() -> None:
+    """The list says which snapshot it was read from and agrees with its count."""
+    document = yaml.safe_load(
+        (RULES / "participle_bare_stems.yaml").read_text(encoding="utf-8")
+    )
+    assert document["measured_against"].startswith("lexicon-20261111")
+    assert document["count"] == len(document["bare_stems"]) > 0
+    assert {"latin", "fa", "stem_of", "stem"} <= set(document["bare_stems"][0])
+
+
+def test_a_group_with_a_split_lists_every_class_it_can_feed() -> None:
+    group = bank.load(RULES).group("کاربهر")
+    assert set(group.feeds) == {
+        "karandekarbahr",
+        "karidekarbahr",
+        "jonidekarbahr",
+        "ayakarbahr",
+    }
 
 
 def test_a_loanword_builds_nothing_whatever_else_it_is() -> None:

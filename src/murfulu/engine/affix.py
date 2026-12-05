@@ -131,13 +131,20 @@ def working_form(pack: RulePack, latin: str) -> tuple[str, str | None]:
 
 
 def can_apply(rule: Rule, word: Word) -> bool:
-    """True when this rule is active, supported here, and fits this word."""
-    return (
+    """True when this rule is active, supported here, and fits this word.
+
+    Fitting includes a stated ending: a rule that names its base by the ending
+    that formed it does not fit a base without it (L3, 2026-12-05).
+    """
+    if not (
         rule.active
         and rule.kind in SUPPORTED
         and word.word_class in rule.input_types
         and bool(rule.output_types)
-    )
+    ):
+        return False
+    condition, _ = check_condition(rule.id, word.latin)
+    return condition is None or not condition.refuses(word.latin)
 
 
 def apply(pack: RulePack, rule: Rule, word: Word) -> DerivedForm:
@@ -157,10 +164,16 @@ def apply(pack: RulePack, rule: Rule, word: Word) -> DerivedForm:
             f"{rule.id} takes {list(rule.input_types)}, not {word.word_class!r}"
         )
 
-    # What the source says about the base, beyond its class. This never stops
-    # the rule running — see murfulu/rules/conditions.py for why — it is
-    # recorded so the result can be weighed.
+    # What the source says about the base, beyond its class. A tendency never
+    # stops the rule running — it is recorded so the result can be weighed —
+    # but a stated ending does (the linguist's answer to L3, 2026-12-05; see
+    # murfulu/rules/conditions.py).
     condition, met = check_condition(rule.id, word.latin)
+    if condition is not None and condition.refuses(word.latin):
+        raise CannotApplyError(
+            f"{rule.id} takes only a base ending in "
+            f"{', '.join(condition.values)}, not {word.latin!r}"
+        )
 
     output_type = rule.output_types[0]
     affix = _bare(rule.affix or "")

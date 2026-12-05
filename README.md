@@ -151,12 +151,12 @@ stems = [
     Word(latin="angixt", fa="انگیخت", word_class="karbon_yek"),  # past stem
 ]
 words = deduplicate([form for stem in stems for form in apply_all(pack, stem)])
-print(len(words))  # 36
+print(len(words))  # 37
 for word in words[:5]:
     print(word.shortest_path[-1].rule_id, word.latin, word.fa)
 ```
 
-The two stems of انگیختن *angixtan*, "to stir, to rouse", give 36 words in
+The two stems of انگیختن *angixtan*, "to stir, to rouse", give 37 words in
 one step. Four of them:
 
 | Built from | Rule | Word |

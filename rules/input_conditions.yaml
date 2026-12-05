@@ -13,7 +13,8 @@
 #
 # **A tendency is not a rule.** V-010 says *bištar* — "mostly". The source is
 # describing what usually happens, not forbidding the rest, so `strictness`
-# records which it is and nothing here ever refuses to run a rule.
+# records which it is. A tendency never refuses to run a rule; since the
+# linguist's answer to L3 (2026-12-05) a stated ending does.
 #
 # Ends-with tests are on the **Latin** form. Behnevis is phonemic, which is the
 # whole reason this project works in it: a condition about a final sound is a
@@ -21,10 +22,7 @@
 
 version: 0.1.0
 
-# Quotes updated 2026-11-19 to the linguist's corrected rules, which say the
-# same twelve things in his new wording (Pišinkārbon for Kārboné yek, "bā -e"
-# for "-e"). V-025 now names its base Čonyāftekārbahr, which the pack reads as
-# Kārandekārbahr (DECISIONS 2026-11-19); the ending it states is unchanged.
+# Quotes updated 2026-12-05 to the linguist's rules of 2026-12-02 (version 4).
 
 conditions:
   # -- a final letter on the base ------------------------------------------
@@ -52,86 +50,68 @@ conditions:
 
   # -- a subclass named by the ending that formed it ------------------------
   #
-  # These name their input by how it was itself built: "the kārandekārbahr in
+  # These name their input by how it was itself built: "the Kārandekārbahr in
   # -ande". That is a narrower class than `karandekarbahr` alone, and it is
-  # stated flatly rather than hedged.
+  # stated flatly rather than hedged. **They refuse** (the linguist's answer to
+  # L3, 2026-12-05: «اگر پایانهٔ پایه با شرط جدول نخواند، قاعده هیچ واژه‌ای
+  # نسازد»): a base without the ending builds nothing. The quotes are the
+  # rules of 2026-12-02; the number in brackets is his number there.
+  # V-027 (Rahāyi) left the set: row 118 of 2026-12-02 (fixed 142) takes a
+  # Konunkārbon and states no ending (Pendāri).
 
   - rule: V-023
-    source_text: Kārandekārbahr bā -ande
+    source_text: Kārandekārbahr -ande
     test: ends_with
     values: [ande]
     strictness: stated
+    note: Row 143 (fixed 140), Ravandegi.
 
   - rule: V-025
-    source_text: Čonyāftekārbahr bā -ā
+    source_text: Čonidekārbahr -ā
     test: ends_with
     values: ["ā"]
     strictness: stated
-
-  - rule: V-027
-    source_text: Kāridekārbahr-ā
-    test: ends_with
-    values: ["ā"]
-    strictness: stated
+    note: Row 144 (fixed 141), Dānāyi.
 
   - rule: V-030
-    source_text: Kārandekārbahr-ān
+    source_text: Čonidekārbahr -ān
     test: ends_with
     values: ["ān"]
     strictness: stated
+    note: Row 146 (fixed 143), Ravāni; Kārandekārbahr-ān on 2026-11-19.
 
   - rule: V-031
     source_text: Kārandekārbahr-ān
     test: ends_with
     values: ["ān"]
     strictness: stated
+    note: >-
+      Row 225 (fixed 229), Širinoxorān. The class is read as Čonidekārbahr
+      (rules/decisions.yaml, V-031); the ending is the row's own.
 
   - rule: V-082
-    source_text: Kāridekārbahr bā -e
+    source_text: Barjākārbahr bā -e
     test: ends_with
     values: [e]
     strictness: stated
+    note: Row 142 (fixed 139), Zadegi; Kāridekārbahr on 2026-11-19.
 
   - rule: N-092
     source_text: Nām bā -e
     test: ends_with
     values: [e]
     strictness: stated
+    note: Row 79 (fixed 76), xānegi, haftegi.
 
-  # -- the stem's group, which we cannot test yet ---------------------------
+  # -- a group of stems ----------------------------------------------------
   #
-  # The lexicon carries `stem_rule` and `stem_group` columns, so a test is
-  # within reach. What is missing is the mapping: whether NKZ is stem group 1
-  # in karbon's numbering is a linguistic question and nobody has ruled on it.
-  # Guessing it would silently mark half the verbs as breaking a rule.
-  # See docs/OPEN_QUESTIONS S7.
+  # V-001 and V-002 (rows 153 and 154 of 2026-12-02, fixed 154 and 155) still
+  # write «Konunkārboné nāgozarā az G1 / G2». The linguist answered L2 on
+  # 2026-12-05: the three groups only serve to find the two stems, and
+  # «دستور ساخته‌شدن نابسودکارواژه با افزودن āndan به کنون کاربن برای همه
+  # کنون‌کاربن‌ها جاری است». So neither carries a condition any more; the
+  # group was never tested, and no built word changes.
 
-  - rule: V-001
-    source_text: Konunkārboné nāgozarā az G1
-    test: stem_group
-    values: [G1]
-    strictness: stated
-    needs_expert_check: true
-    note: >-
-      Which of karbon's stem groups G1 names has not been settled (L2), so this
-      is recorded and not tested. The August grammar wrote "Goruhé yek (NKZ)".
-
-  - rule: V-002
-    source_text: Konunkārboné nāgozarā az G2
-    test: stem_group
-    values: [G2]
-    strictness: stated
-    needs_expert_check: true
-    note: >-
-      Which of karbon's stem groups G2 names has not been settled (L2), so this
-      is recorded and not tested. The August grammar wrote "Goruhé do (NKDZ)".
-
-  # -- a meaning of the base, which we cannot test --------------------------
-  #
-  # Added 2026-11-19. Row 115 of the corrected rules, «-i (Zamān)», takes
-  # «Nām (Zamān)»: a noun of time (šabi, ruzi, sahari). The lexicon says
-  # nothing about which nouns name a time, so the rule takes every noun and
-  # this records the restriction it does not apply.
   - rule: N-124
     source_text: Nām (Zamān)
     test: meaning

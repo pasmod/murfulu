@@ -5,7 +5,7 @@
  "stem_source_document": "قواعد_مصدر_و_لاتین‌نویسی_…_۲۰۲۶۰۵۱۴.docx",
  "stem_source_sha256": "0d73079e9de447b2d97706a23dc4135cb287044240c21309c2936d126423dbe7",
  "affix_source_document": "Dasturhāyeé Vāžesāzi.docx",
- "affix_source_sha256": "f74bd9ade88f8e30a7428f855c60516656602364e676d08e9fee63dfb5abfadf",
+ "affix_source_sha256": "ade0d17bb8f212b88eafecfee51f828a1ed26aa3b0ba4c9f49d4eb7e059a8b13",
  "families": {
   "verb_stems": [
    {
@@ -314,7 +314,7 @@
     },
     "docx_row_position": 24,
     "current_source": {
-     "document": "2026-11-19",
+     "document": "2026-12-02",
      "table": "suffixes",
      "row": "140",
      "docx_row_position": 76
@@ -328,7 +328,7 @@
     },
     "docx_row_position": 25,
     "current_source": {
-     "document": "2026-11-19",
+     "document": "2026-12-02",
      "table": "suffixes",
      "row": "116",
      "docx_row_position": 52
@@ -342,7 +342,7 @@
     },
     "docx_row_position": 26,
     "current_source": {
-     "document": "2026-11-19",
+     "document": "2026-12-02",
      "table": "suffixes",
      "row": "141",
      "docx_row_position": 77
@@ -365,7 +365,7 @@
     },
     "docx_row_position": 28,
     "current_source": {
-     "document": "2026-11-19",
+     "document": "2026-12-02",
      "table": "suffixes",
      "row": "142",
      "docx_row_position": 78
@@ -393,7 +393,7 @@
     },
     "docx_row_position": 30,
     "current_source": {
-     "document": "2026-11-19",
+     "document": "2026-12-02",
      "table": "suffixes",
      "row": "117",
      "docx_row_position": 53
@@ -407,7 +407,7 @@
     },
     "docx_row_position": 31,
     "current_source": {
-     "document": "2026-11-19",
+     "document": "2026-12-02",
      "table": "suffixes",
      "row": "143",
      "docx_row_position": 79
@@ -1064,7 +1064,7 @@
     },
     "docx_row_position": 80,
     "current_source": {
-     "document": "2026-11-19",
+     "document": "2026-12-02",
      "table": "no_affix",
      "row": "224",
      "docx_row_position": 13
@@ -1092,7 +1092,7 @@
     },
     "docx_row_position": 82,
     "current_source": {
-     "document": "2026-11-19",
+     "document": "2026-12-02",
      "table": "no_affix",
      "row": "227",
      "docx_row_position": 16
@@ -1108,7 +1108,7 @@
     "docx_row_position": 9,
     "note": "unnumbered in the source document; appended to the family",
     "current_source": {
-     "document": "2026-11-19",
+     "document": "2026-12-02",
      "table": "suffixes",
      "row": "139",
      "docx_row_position": 75
@@ -1201,7 +1201,13 @@
      "table": "suffixes",
      "row": "118"
     },
-    "docx_row_position": 54
+    "docx_row_position": 54,
+    "current_source": {
+     "document": "2026-12-02",
+     "table": "suffixes",
+     "row": "118",
+     "docx_row_position": 54
+    }
    },
    {
     "id": "V-092",
@@ -1228,7 +1234,8 @@
      "table": "suffixes",
      "row": "148"
     },
-    "docx_row_position": 84
+    "docx_row_position": 84,
+    "retired_on": "2026-12-02"
    },
    {
     "id": "V-095",
@@ -1237,7 +1244,8 @@
      "table": "suffixes",
      "row": "149"
     },
-    "docx_row_position": 85
+    "docx_row_position": 85,
+    "retired_on": "2026-12-02"
    },
    {
     "id": "V-096",
@@ -1246,7 +1254,8 @@
      "table": "suffixes",
      "row": "150"
     },
-    "docx_row_position": 86
+    "docx_row_position": 86,
+    "retired_on": "2026-12-02"
    },
    {
     "id": "V-097",
@@ -1255,7 +1264,8 @@
      "table": "suffixes",
      "row": "151"
     },
-    "docx_row_position": 87
+    "docx_row_position": 87,
+    "retired_on": "2026-12-02"
    },
    {
     "id": "V-098",
@@ -1264,7 +1274,17 @@
      "table": "suffixes",
      "row": "152"
     },
-    "docx_row_position": 88
+    "docx_row_position": 88,
+    "retired_on": "2026-12-02"
+   },
+   {
+    "id": "V-099",
+    "source": {
+     "document": "2026-12-02",
+     "table": "suffixes",
+     "row": "230"
+    },
+    "docx_row_position": 87
    }
   ],
   "nominals": [
@@ -2128,7 +2148,7 @@
     },
     "docx_row_position": 64,
     "current_source": {
-     "document": "2026-11-19",
+     "document": "2026-12-02",
      "table": "suffixes",
      "row": "207",
      "docx_row_position": 143
@@ -2282,7 +2302,7 @@
     },
     "docx_row_position": 75,
     "current_source": {
-     "document": "2026-11-19",
+     "document": "2026-12-02",
      "table": "suffixes",
      "row": "208",
      "docx_row_position": 144
@@ -2506,7 +2526,7 @@
     },
     "docx_row_position": 92,
     "current_source": {
-     "document": "2026-11-19",
+     "document": "2026-12-02",
      "table": "suffixes",
      "row": "144",
      "docx_row_position": 80
@@ -2534,7 +2554,7 @@
     },
     "docx_row_position": 94,
     "current_source": {
-     "document": "2026-11-19",
+     "document": "2026-12-02",
      "table": "suffixes",
      "row": "79",
      "docx_row_position": 15
@@ -2585,7 +2605,7 @@
     },
     "docx_row_position": 98,
     "current_source": {
-     "document": "2026-11-19",
+     "document": "2026-12-02",
      "table": "suffixes",
      "row": "114",
      "docx_row_position": 50
@@ -2707,7 +2727,13 @@
      "table": "prefixes",
      "row": "8"
     },
-    "docx_row_position": 8
+    "docx_row_position": 8,
+    "current_source": {
+     "document": "2026-12-02",
+     "table": "prefixes",
+     "row": "8",
+     "docx_row_position": 8
+    }
    },
    {
     "id": "N-107",
@@ -2851,7 +2877,13 @@
      "table": "suffixes",
      "row": "110"
     },
-    "docx_row_position": 46
+    "docx_row_position": 46,
+    "current_source": {
+     "document": "2026-12-02",
+     "table": "suffixes",
+     "row": "110",
+     "docx_row_position": 46
+    }
    },
    {
     "id": "N-123",
@@ -2860,7 +2892,13 @@
      "table": "suffixes",
      "row": "111"
     },
-    "docx_row_position": 47
+    "docx_row_position": 47,
+    "current_source": {
+     "document": "2026-12-02",
+     "table": "suffixes",
+     "row": "111",
+     "docx_row_position": 47
+    }
    },
    {
     "id": "N-124",
@@ -2869,7 +2907,8 @@
      "table": "suffixes",
      "row": "115"
     },
-    "docx_row_position": 51
+    "docx_row_position": 51,
+    "retired_on": "2026-12-02"
    },
    {
     "id": "N-125",
@@ -2950,7 +2989,13 @@
      "table": "suffixes",
      "row": "184"
     },
-    "docx_row_position": 120
+    "docx_row_position": 120,
+    "current_source": {
+     "document": "2026-12-02",
+     "table": "suffixes",
+     "row": "184",
+     "docx_row_position": 120
+    }
    },
    {
     "id": "N-134",
@@ -3022,7 +3067,13 @@
      "table": "suffixes",
      "row": "206"
     },
-    "docx_row_position": 142
+    "docx_row_position": 142,
+    "current_source": {
+     "document": "2026-12-02",
+     "table": "suffixes",
+     "row": "206",
+     "docx_row_position": 142
+    }
    },
    {
     "id": "N-142",

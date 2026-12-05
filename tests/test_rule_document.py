@@ -250,7 +250,8 @@ def test_a_table_of_unknown_shape_is_an_error_not_a_skip():
 def test_the_stored_transcription_compares_as_unchanged_with_itself():
     dump = json.loads((RULES / "affix_source_rows.json").read_text(encoding="utf-8"))
     diff = compare(rules_of(dump), rules_of(dump))
-    assert diff.counts() == {"unchanged": 229}
+    # Version 4's 224 rules: 229 fixed rows less the six it dropped, plus 230.
+    assert diff.counts() == {"unchanged": 224}
     assert diff.duplicates == ["46"]
     assert ("120", "132") in diff.repeats
 

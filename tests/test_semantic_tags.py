@@ -1,7 +1,8 @@
 """The semantic tag set must cover every bracketed tag in the source grammar.
 
 Both rule sources count: the August grammar's two tables, which the retired
-rules still come from, and the linguist's corrected rules of 2026-11-19.
+rules still come from, and the linguist's corrected rules (2026-11-19, as
+updated by his version 4 of 2026-12-02).
 """
 
 import json
@@ -35,7 +36,7 @@ def _labels_in_the_source() -> set[str]:
         for row in dump["tables"][table]:
             if row["blank"]:
                 continue
-            for bracket in re.findall(r"\((.*?)\)", row["affix"] or ""):
+            for bracket in re.findall(r"\((.*?)\)", row["affix"] or "", re.S):
                 found.update(p.strip() for p in bracket.split(",") if p.strip())
     return found
 

@@ -84,7 +84,10 @@ rows:
     - {row: "45", id: V-069}
     - {row: "46", position: 46, id: V-070, change: "base Nābesudkārvāže, was Kārboné yek; tag pasravi, was pas"}
     - {row: "47", id: V-071, change: "base Nābesudkārvāže, was Kārboné yek; tag dobāregi, was dobāre"}
-    - {row: "46", position: 48, id: V-072, change: "numbered 46 a second time; base Nābesudkārvāže, was Kārboné yek"}
+    # The documents of 2026-11-19 and 2026-12-02 both write «46» on this row,
+    # the 48th of the table, between 47 and 49. Shown as 48, where it stands
+    # (DECISIONS 2026-12-05); the number as written is kept in the transcription.
+    - {row: "46", position: 48, id: V-072, shown_as: "48", change: "numbered 46 a second time; base Nābesudkārvāže, was Kārboné yek"}
     - {row: "49", id: V-074, change: "base Nābesudkārvāže, was Kārboé yek"}
     - {row: "50", id: V-075, change: "base Nābesudkārvāže, was Kārboné yek"}
     - {row: "51", id: V-076, change: "base Nābesudkārvāže, was Kārboné yek"}
@@ -154,7 +157,7 @@ rows:
     - {row: "112", id: N-036}
     - {row: "113", id: N-040}
     - {row: "114", id: N-097, change: "result Čonvāže, was Barnām; tag Barjastegi, was Čoni; same example nāgahāni"}
-    - {row: "115", id: N-124, new: true}
+    - {row: "115", id: N-124, new: true, dropped: "2026-12-02"}
     - {row: "116", id: V-024, change: "result Čonyāftekārbahr, was Kārandekārbahr; now also lists rahā and xānā, which were V-026"}
     - {row: "117", id: V-029, change: "result Čonyāftekārbahr, was Kārandekārbahr"}
     - {row: "118", id: V-091, new: true}
@@ -187,11 +190,11 @@ rows:
     - {row: "145", id: N-095}
     - {row: "146", id: V-014}
     - {row: "147", id: V-037}
-    - {row: "148", id: V-094, new: true}
-    - {row: "149", id: V-095, new: true}
-    - {row: "150", id: V-096, new: true}
-    - {row: "151", id: V-097, new: true}
-    - {row: "152", id: V-098, new: true}
+    - {row: "148", id: V-094, new: true, dropped: "2026-12-02"}
+    - {row: "149", id: V-095, new: true, dropped: "2026-12-02"}
+    - {row: "150", id: V-096, new: true, dropped: "2026-12-02"}
+    - {row: "151", id: V-097, new: true, dropped: "2026-12-02"}
+    - {row: "152", id: V-098, new: true, dropped: "2026-12-02"}
     - {row: "153", id: V-005}
     - {row: "154", id: V-001}
     - {row: "155", id: V-002}
@@ -251,6 +254,7 @@ rows:
     - {row: "209", id: N-142, new: true}
     - {row: "210", id: N-143, new: true}
     - {row: "211", id: N-144, new: true}
+    - {row: "230", id: V-099, new: true, document: "2026-12-02"}
 
   # -- Vāžesāzi bi Vand (no affix, compounding) ----------------------------
   no_affix:

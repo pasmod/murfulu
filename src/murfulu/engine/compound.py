@@ -23,6 +23,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from murfulu.engine.affix import CannotApplyError, DerivedForm, Step, Word, cased
+from murfulu.rules.conditions import check as check_condition
 from murfulu.rules.pack import FRONT_CLASS, Rule
 
 #: Constraints that need a second, different verb supplied.
@@ -195,6 +196,14 @@ def fill_slot(rule: Rule, front: Word, behind: Word) -> DerivedForm:
         raise CannotApplyError(
             f"{rule.id} takes {list(rule.input_types)} behind, "
             f"not {behind.word_class!r}"
+        )
+    # A stated ending on the word behind refuses, as on an affix rule (L3):
+    # Širinoxorān takes only a participle in -ān.
+    condition, _ = check_condition(rule.id, behind.latin)
+    if condition is not None and condition.refuses(behind.latin):
+        raise CannotApplyError(
+            f"{rule.id} takes behind only a word ending in "
+            f"{', '.join(condition.values)}, not {behind.latin!r}"
         )
 
     output_type = rule.output_types[0]

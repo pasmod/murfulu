@@ -175,14 +175,6 @@ tags:
   - nominals:44
   - prefixes:60
   - suffixes:167
-- tag: barjastegi
-  label_source:
-  - Barjastegi
-  gloss_fa: برجستگی
-  gloss_en: prominence
-  gloss_template_fa: null
-  used_by:
-  - suffixes:114
 - tag: barjastesazi
   label_source:
   - Barjastesāzi
@@ -376,6 +368,15 @@ tags:
   gloss_template_fa: null
   used_by:
   - suffixes:152
+- tag: gomani
+  label_source:
+  - Gomāni
+  gloss_fa: گمانی
+  gloss_en: conjecture
+  gloss_template_fa: null
+  used_by:
+  - suffixes:230
+  note: One of the six tags of row 151 of 2026-12-02 (fixed 230).
 - tag: gozarani
   label_source:
   - Gozarāni
@@ -563,6 +564,15 @@ tags:
   - nominals:88
   - suffixes:176
   - suffixes:189
+- tag: narowsani
+  label_source:
+  - Nārowšani
+  gloss_fa: ناروشنی
+  gloss_en: vagueness, some or a certain
+  gloss_template_fa: null
+  used_by:
+  - suffixes:114
+  note: Written in 2026-12-02 for row 117 (fixed 114, -í nāgahāní), which was Barjastegi.
 - tag: nasnai
   label_source:
   - Nāšnāi
@@ -646,6 +656,15 @@ tags:
   - nominals:93
   - nominals:100
   - nominals:103
+- tag: nesbati
+  label_source:
+  - Nesbati
+  gloss_fa: نسبتی
+  gloss_en: relation, of or belonging to
+  gloss_template_fa: null
+  used_by:
+  - suffixes:79
+  note: Written in 2026-12-02 for row 82 (fixed 79, -i irāni, šahri), which had no tag before.
 - tag: niya
   label_source:
   - Niyā
@@ -697,6 +716,15 @@ tags:
   - prefixes:50
   - prefixes:51
   - prefixes:62
+- tag: pendari
+  label_source:
+  - Pendāri
+  gloss_fa: پنداری
+  gloss_en: supposition
+  gloss_template_fa: null
+  used_by:
+  - suffixes:230
+  note: One of the six tags of row 151 of 2026-12-02 (fixed 230).
 - tag: pey
   label_source:
   - pey
@@ -723,6 +751,15 @@ tags:
   used_by:
   - nominals:53
   - suffixes:193
+- tag: pisingozarani
+  label_source:
+  - Pišingozarāni
+  gloss_fa: پیشین‌گذرانی
+  gloss_en: the habitual past
+  gloss_template_fa: null
+  used_by:
+  - suffixes:230
+  note: One of the six tags of row 151 of 2026-12-02 (fixed 230).
 - tag: pisro
   label_source:
   - pišro
@@ -861,6 +898,15 @@ tags:
   gloss_template_fa: null
   used_by:
   - verb_stems:56
+- tag: xabguyi
+  label_source:
+  - Xābguyi
+  gloss_fa: خواب‌گویی
+  gloss_en: dream-telling
+  gloss_template_fa: null
+  used_by:
+  - suffixes:230
+  note: One of the six tags of row 151 of 2026-12-02 (fixed 230).
 - tag: yeki
   label_source:
   - Yeki

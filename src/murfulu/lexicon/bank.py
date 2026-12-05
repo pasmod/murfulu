@@ -13,7 +13,14 @@ Three rules, all in :func:`word_classes_of`:
 - a reading in a group that is **out of word formation** (وام‌واژه) builds
   nothing, whatever its other groups say;
 - a snapshot from before the bank has no groups, and falls back to
-  ``rules/lexicon_categories.yaml`` exactly as before.
+  ``rules/lexicon_categories.yaml`` exactly as before;
+- a group may carry a ``split`` that decides each word's classes by its
+  ending instead of one list for the whole group. The participle group
+  «کاربهر» does: the linguist names four participle kinds, each made by its
+  own endings (book v1, chapter 1), and his answer to L17d says to sort them
+  by the rule that builds them, never by the dictionary's label. A word that
+  is itself a bare verb stem (listed in ``rules/participle_bare_stems.yaml``)
+  or that ends in none of the endings gets no participle kind.
 
 The file also holds the one switch an open ruling decides,
 ``karnam_counts_as_nam`` (L26 with L18). The rule pack reads it
@@ -58,6 +65,44 @@ class ExcludedFromWordFormationError(UnmappableCategoryError):
 
 
 @dataclass(frozen=True)
+class EndingSplit:
+    """A group's words sorted by ending, first match wins.
+
+    ``by_ending`` pairs a tuple of Latin endings with the classes a word that
+    ends so is given; a word must keep at least ``min_stem`` letters in front
+    of the ending (so *xā* is not *x* + *-ā*). ``bare_stems`` are words that are
+    themselves a verb's present or past stem: they get no class from the split
+    even when they happen to end like a participle (*gozār*, *negār*).
+    """
+
+    by_ending: tuple[tuple[tuple[str, ...], tuple[str, ...]], ...]
+    bare_stems: frozenset[str] = frozenset()
+    min_stem: int = 2
+
+    def classes_for(self, latin: str) -> tuple[str, ...]:
+        """The classes the split gives one Latin form; empty when none."""
+        word = latin.lower()
+        if word in self.bare_stems:
+            return ()
+        for endings, classes in self.by_ending:
+            for ending in endings:
+                if word.endswith(ending) and len(word) - len(ending) >= self.min_stem:
+                    return classes
+        return ()
+
+    def ending_of(self, latin: str) -> str | None:
+        """Which ending sorted the form, for reports; None when none did."""
+        word = latin.lower()
+        if word in self.bare_stems:
+            return None
+        for endings, _classes in self.by_ending:
+            for ending in endings:
+                if word.endswith(ending) and len(word) - len(ending) >= self.min_stem:
+                    return ending
+        return None
+
+
+@dataclass(frozen=True)
 class BankGroup:
     """One of the linguist's groups and what it feeds."""
 
@@ -68,6 +113,23 @@ class BankGroup:
     grounding: str
     note: str
     rows: int | None = None
+    split: EndingSplit | None = None
+
+    @property
+    def feeds(self) -> tuple[str, ...]:
+        """Every class a word of this group can get, for listings."""
+        if self.split is None:
+            return self.word_classes
+        seen: list[str] = []
+        for _endings, classes in self.split.by_ending:
+            seen.extend(name for name in classes if name not in seen)
+        return tuple(seen)
+
+    def classes_for(self, reading: Reading) -> tuple[str, ...]:
+        """What this group feeds for one reading: its split, or its list."""
+        if self.split is None:
+            return self.word_classes
+        return self.split.classes_for(reading.latin)
 
 
 @dataclass(frozen=True)
@@ -91,6 +153,34 @@ class BankMapping:
 
 
 _GROUNDINGS = frozenset({"linguist", "source", "ours"})
+
+
+def _load_split(path: Path, key: str, raw: dict[str, Any]) -> EndingSplit:
+    """A group's ``split``: its endings, and the bare-stem list it points to."""
+    by_ending: list[tuple[tuple[str, ...], tuple[str, ...]]] = []
+    for entry in raw.get("by_ending") or []:
+        classes = tuple(entry.get("word_classes") or ())
+        unknown = [name for name in classes if not is_word_class(name)]
+        if unknown:
+            raise BankGroupError(
+                f"{path}: «{key}» splits to unknown word class(es) {unknown}"
+            )
+        endings = tuple(str(one).lower() for one in entry.get("endings") or ())
+        if not endings:
+            raise BankGroupError(f"{path}: «{key}» has a split entry with no endings")
+        by_ending.append((endings, classes))
+    bare: frozenset[str] = frozenset()
+    if raw.get("bare_stems_file"):
+        listed = path.parent / str(raw["bare_stems_file"])
+        document = yaml.safe_load(listed.read_text(encoding="utf-8")) or {}
+        bare = frozenset(
+            str(entry["latin"]).lower() for entry in document.get("bare_stems") or []
+        )
+    return EndingSplit(
+        by_ending=tuple(by_ending),
+        bare_stems=bare,
+        min_stem=int(raw.get("min_stem", 2)),
+    )
 
 
 def load(directory: Path | None = None) -> BankMapping:
@@ -118,6 +208,16 @@ def load(directory: Path | None = None) -> BankMapping:
                 f"{path}: «{key}» is out of word formation and still maps to "
                 f"{list(classes)}; say one or the other"
             )
+        split = _load_split(path, key, raw["split"]) if raw.get("split") else None
+        if split is not None and classes:
+            raise BankGroupError(
+                f"{path}: «{key}» has both word_classes and a split; the split "
+                f"decides each word's classes, so leave word_classes empty"
+            )
+        if split is not None and not raw.get("in_word_formation", True):
+            raise BankGroupError(
+                f"{path}: «{key}» is out of word formation and still splits"
+            )
         groups[key] = BankGroup(
             key=key,
             label_fa=raw["label_fa"],
@@ -126,6 +226,7 @@ def load(directory: Path | None = None) -> BankMapping:
             grounding=raw["grounding"],
             note=" ".join(str(raw.get("note", "")).split()),
             rows=raw.get("rows"),
+            split=split,
         )
     switches = document.get("switches") or {}
     return BankMapping(
@@ -173,7 +274,7 @@ def word_classes_of(
         )
     classes: list[str] = []
     for group in groups:
-        for name in group.word_classes:
+        for name in group.classes_for(reading):
             if name not in classes:
                 classes.append(name)
     if not classes:

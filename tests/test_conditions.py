@@ -4,9 +4,12 @@ The source states a condition for 186 of 195 rules. For 164 it is the word
 class again, which `input_types` already enforces. **Twelve say more, and
 nothing read them** — the text sat in the YAML and no code looked at it.
 
-What is checked here is mostly restraint: that a condition is recorded and
-never used to refuse a word, that a tendency is not reported as a rule, and
-that "we could not test this" never comes back looking like "this failed".
+Since the linguist's answer to L3 (2026-12-05) a **stated ending refuses**: a
+rule whose own row names the ending of its base («Kārandekārbahr -ande»)
+builds nothing from a base that does not end so. Everything else is still
+restraint: a tendency (*bištar*, *kamtar bā*) never refuses, is not reported
+as a rule, and "we could not test this" never comes back looking like "this
+failed".
 """
 
 from __future__ import annotations
@@ -119,21 +122,28 @@ def test_a_condition_we_cannot_test_is_not_reported_as_failed(
 ):
     """The difference between *we did not check* and *it did not hold*.
 
-    V-001 turns on which of karbon's stem groups NKZ names, and nobody has
-    ruled on that. Guessing would silently mark half the verbs as breaking a
-    rule they may well keep.
+    N-124 (dropped in version 4) took nouns of time, which no word list in
+    the lexicon marks. Guessing would mark words as breaking a rule they may
+    well keep, so it is recorded and never tested — and never refuses.
     """
-    v001 = table["V-001"]
-    assert v001.needs_expert_check
-    assert v001.testable is False
-    assert v001.met_by("raft") is None
+    n124 = table["N-124"]
+    assert n124.needs_expert_check
+    assert n124.testable is False
+    assert n124.met_by("šab") is None
+    assert n124.refuses("šab") is False
+
+
+def test_the_stem_groups_of_l2_are_gone(table: dict[str, conditions.Condition]):
+    """His answer to L2: the two -āndan rules take any present stem."""
+    assert "V-001" not in table
+    assert "V-002" not in table
 
 
 # -- what it must not do ------------------------------------------------------
 
 
-def test_a_failing_condition_never_stops_the_rule():
-    """The source hedges, and a filter is the linguist's ruling, not ours."""
+def test_a_failing_tendency_never_stops_the_rule():
+    """The source hedges («bištar»), so the rule still builds."""
     pack = loaded_pack()
     rule = pack.by_id("V-010")
     built = apply(pack, rule, Word(latin="row", fa="رو", word_class="karbon_yek"))
@@ -160,11 +170,32 @@ def test_a_tendency_is_marked_as_a_tendency(table: dict[str, conditions.Conditio
     assert "بیشتر" not in table["V-023"].describe_fa()
 
 
-def test_the_engine_refuses_nothing_it_used_to_build():
-    """A word that was generated yesterday is still generated today.
+def test_a_stated_ending_refuses_a_base_that_does_not_end_so():
+    """L3: «Kārandekārbahr -ande» means only an -ande participle."""
+    from murfulu.engine.affix import CannotApplyError, can_apply
 
-    Recording a condition must not quietly become a filter, which is the one
-    way this change could damage the project.
+    pack = loaded_pack()
+    rule = pack.by_id("V-023")
+    good = Word(latin="ravande", fa="رونده", word_class="karandekarbahr")
+    bare = Word(latin="xaridār", fa="خریدار", word_class="karandekarbahr")
+    assert can_apply(rule, good)
+    assert apply(pack, rule, good).path[0].condition_met is True
+    assert not can_apply(rule, bare)
+    with pytest.raises(CannotApplyError):
+        apply(pack, rule, bare)
+
+
+def test_only_the_six_stated_endings_refuse(table: dict[str, conditions.Condition]):
+    """Exactly the rows L3 named, as fixed numbers 76, 139–141, 143, 229."""
+    refusing = sorted(rule for rule, condition in table.items() if condition.refusing)
+    assert refusing == ["N-092", "V-023", "V-025", "V-030", "V-031", "V-082"]
+
+
+def test_the_engine_refuses_nothing_on_a_verb_stem():
+    """No stated ending speaks to a bare verb stem, so a stem loses nothing.
+
+    Every rule that takes a کاربن still builds from it; only the six rows
+    whose base must end in a named ending refuse, and none takes a stem.
     """
     pack = loaded_pack()
     from murfulu.engine.affix import apply_all

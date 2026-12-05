@@ -34,8 +34,11 @@ def test_no_id_appears_twice_across_the_pack():
 
 
 def test_the_counts_match_the_source_documents():
-    """81 and 105 from August; 16 and 39 new ids since 2026-11-19 (V-077 reserved)."""
-    assert len(PACK["verb_stems"]["rules"]) == 81 + 16
+    """81 and 105 from August; 17 and 39 new ids since (V-077 reserved).
+
+    16 verb ids came with 2026-11-19, and V-099 with version 4 of 2026-12-02.
+    """
+    assert len(PACK["verb_stems"]["rules"]) == 81 + 17
     assert len(PACK["nominals"]["rules"]) == 105 + 39
     assert len(PACK["glides"]["rules"]) == 17
     assert len(PACK["stem_rules"]["rules"]) == 9

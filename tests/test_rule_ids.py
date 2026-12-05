@@ -164,10 +164,13 @@ def test_an_august_id_is_either_carried_or_retired():
 
 
 def test_new_ids_are_appended_after_the_august_ones():
-    """N-106 … N-144 and V-083 … V-098, in the document's own order."""
+    """N-106 … N-144 and V-083 … V-099, in the document's own order.
+
+    V-099 is version 4's one new rule (his 151, fixed row 230), appended last.
+    """
     for table, prefix, first, last in (
         ("nominals", "N", 106, 144),
-        ("verb_stems", "V", 83, 98),
+        ("verb_stems", "V", 83, 99),
     ):
         new = [e for e in REGISTER["families"][table] if e["source"].get("document")]
         assert [e["id"] for e in new] == [

@@ -230,6 +230,8 @@ VERB_CLASSES = frozenset(
         "nabesudkarvaze",
         "karandekarbahr",
         "karidekarbahr",
+        "jonidekarbahr",
+        "ayakarbahr",
         "karvaze",
     }
 )

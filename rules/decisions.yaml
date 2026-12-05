@@ -297,3 +297,42 @@ rules:
       bexordan — بخوردن, بشدن, written joined with ب. The affix table spells
       be- به, which is right before a noun (N-004, bexrad) and would build
       بهخوردن here. Found by review.
+  # -- The rules of 2026-12-02 (version 4), imported 2026-12-05 ------------
+  - id: V-099
+    active: false
+    ruled_on: 2026-12-05
+    reason: >-
+      Inflection, not word formation, as V-094 to V-098, which this rule
+      replaces: row 151 of 2026-12-02 (fixed 230) gathers their -í of the
+      habitual past, wish, condition, supposition and dream-telling into one
+      row (šavandí, āmadí, konamí). The linguist's Behnevis book, version 1,
+      writing rule 18, says this -í «جایگاه دستوری واژه را دگرگون نمی‌کند و
+      واژهٔ تازه‌ای نمی‌آفریند». Its examples are inflected verbs (konam,
+      šavand) with the -í after them, which the engine does not build.
+      Unconfirmed.
+    reason_fa: >-
+      واژه‌سازی نیست: ـí پیشین‌گذرانی، آرزویی، اگری، پنداری، گمانی و خواب‌گویی بر کارواژهٔ صرف‌شده می‌نشیند (šavandí، āmadí، konamí) و، چنان‌که دستور ۱۸ «بهنویسی فارسی» می‌گوید، واژهٔ تازه‌ای نمی‌آفریند. مانند پنج ردیفی که این ردیف به جای آن‌ها آمده است، اجرا نمی‌شود؛ شناسه و آوانگاشت ردیف بر جای مانده است.
+  - id: N-097
+    active: false
+    ruled_on: 2026-12-05
+    reason: >-
+      Not word formation, as N-099 and N-133: row 117 of 2026-12-02 (fixed
+      114) is now the stressed -í of vagueness, «-í (Nārowšani)», on an adverb
+      (nāgahāní, tondí, čandí), and the linguist's Behnevis book, version 1,
+      writing rule 18, counts the -í of vagueness among those that make no
+      new word and are written í for that reason. Until 2026-12-02 the row was
+      «-i (Barjastegi)» and built 950 words in one step. Unconfirmed.
+    reason_fa: >-
+      واژه‌سازی نیست: این ردیف در نسخهٔ ۲ دسامبر ـí ناروشنی شده است (nāgahāní، tondí، čandí)، و دستور ۱۸ «بهنویسی فارسی» ی ناروشن‌ساز را از پسوندهایی می‌شمارد که واژهٔ تازه‌ای نمی‌آفرینند و از این رو í نوشته می‌شوند. اجرا نمی‌شود؛ شناسه و آوانگاشت ردیف بر جای مانده است.
+  - id: V-031
+    input_types: [jonidekarbahr]
+    ruled_on: 2026-12-05
+    reason: >-
+      Row 225 of 2026-12-02 (fixed 229), Širinoxorān, still names its second
+      half «Kārandekārbahr-ān», while the same version builds the participle
+      in -ān as Čonidekārbahr (row 120, ravān) and corrected the other row
+      that took it (row 146, Ravāni, was «Kārandekārbahr-ān» on 2026-11-19).
+      The linguist's Behnevis book, version 1, builds Čonidekārbahr with -ān
+      and Kārandekārbahr with -ande, -ār, -gār, -gar, -kār, never -ān. Read as
+      Čonidekārbahr in -ān; otherwise the rule could take nothing at all.
+      Unconfirmed.

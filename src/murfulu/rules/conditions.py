@@ -9,7 +9,7 @@ So V-010 says its stem *mostly* ends in ``-t`` or ``-d``, and the engine
 happily ran it on stems that do not. That is the difference between *Raftār*,
 which the corpus has 1,206 times, and forms nobody has written.
 
-**Nothing here refuses to run a rule**, and that is deliberate:
+**A tendency never refuses to run a rule**, and that is deliberate:
 
 *The source hedges.* V-010 says **bištar** — mostly. A tendency reported as a
 prohibition would be a stronger claim than the grammar makes.
@@ -19,8 +19,11 @@ should be stopped from firing when its condition fails is the linguist's
 ruling, not an engineering default. What this module does is **record** it, so
 a result can say the condition was not met and a reader can weigh that.
 
-*A word never disappears.* The project's rule everywhere else — say what the
-evidence is, never hide the word — applies here too.
+**A stated ending does refuse**, because the linguist ruled so (L3,
+2026-12-05): «اگر پایانهٔ پایه با شرط جدول نخواند، قاعده هیچ واژه‌ای نسازد».
+A rule that names its base by the ending that formed it — "the
+Kārandekārbahr in -ande" — builds nothing from a base without that ending
+(:meth:`Condition.refuses`).
 """
 
 from __future__ import annotations
@@ -83,6 +86,15 @@ class Condition:
         if not self.testable or not base:
             return None
         return any(base.lower().endswith(value.lower()) for value in self.values)
+
+    @property
+    def refusing(self) -> bool:
+        """True when a base that fails this condition builds nothing (L3)."""
+        return self.testable and self.strictness == "stated"
+
+    def refuses(self, base: str) -> bool:
+        """True when this base may not be built on at all (L3, 2026-12-05)."""
+        return self.refusing and self.met_by(base) is False
 
     def describe_fa(self) -> str:
         """One line in Persian for a reader, from the source's own words."""

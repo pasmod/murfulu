@@ -37,7 +37,9 @@ from murfulu.rules.source_text import TYPE_FA, clean, parse_input, word_classes
 
 KIND_FA = {"suffix": "پسوند", "prefix": "پیشوند", "infix": "میانوند"}
 
-_BRACKETS = re.compile(r"\(.*?\)")
+# A bracket may run over a line break: rule 151 of 2026-12-02 lists six
+# tags across two lines.
+_BRACKETS = re.compile(r"\(.*?\)", re.S)
 _SPLIT = re.compile(r"[\n/,]+")
 
 #: One worked derivation: "row + eš = Raveš". A cell may hold several.
@@ -356,6 +358,7 @@ def _affix_rows(
                 "record": found[0],
                 "change": entry.get("change"),
                 "dropped": entry.get("dropped"),
+                "shown_as": entry.get("shown_as"),
             }
     retired = {r["id"]: r for r in row_map.get("retired") or []}
     return by_id, retired, repeats
@@ -379,6 +382,16 @@ def _build_current(
         },
     }
     rule = _build_rule(issued, record, affixes, known_tags)
+    # The number the linguist's latest document gives the rule, which is the
+    # one every screen shows him (DECISIONS 2026-12-05): the fixed number
+    # stays the row's key, and the document's number, where it differs, is
+    # recorded beside it on import as `written_as`. `shown_as` in the row map
+    # settles the one number a document writes twice.
+    if record.get("written_as"):
+        rule["source"]["written_as"] = record["written_as"]
+    rule["source"]["number"] = (
+        current.get("shown_as") or record.get("written_as") or record["row"]
+    )
     also = repeats.get(f"{current['table']}:{record['row']}")
     if also:
         rule["source"]["also_rows"] = also
@@ -411,7 +424,7 @@ def _retire(rule: dict[str, Any], reason: dict[str, Any]) -> dict[str, Any]:
 
 
 #: The version every generated rule file carries.
-PACK_VERSION = "0.2.0"
+PACK_VERSION = "0.3.0"
 
 #: The ``document`` a 2026-11-19 row's source carries.
 AFFIX_DOCUMENT = "2026-11-19"

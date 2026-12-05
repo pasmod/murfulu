@@ -58,12 +58,17 @@ families:
         sent_as: Dasturhāyeé Vāžesāzi.docx
         sha256: ade0d17bb8f212b88eafecfee51f828a1ed26aa3b0ba4c9f49d4eb7e059a8b13
         replaces: [3]
+        transcribed_into: rules/affix_source_rows.json
         note: >-
           224 rules. Written the day before the numbers were fixed, so it puts
           rules in where they belong and moves most numbers after them; read
           by content (tools/diff_rule_document.py --by-content), every rule
-          keeps its version-3 number. Compared, not yet imported: the change
-          list waits for the linguist (docs/rule_changes/changes-v3-v4.*).
+          keeps its version-3 number as its fixed key and records the number
+          version 4 writes (`written_as`), which is the number every screen
+          shows. Imported 2026-12-05 after the linguist's answers of that
+          night («we follow what he says»): 203 rules unchanged, 20 changed,
+          6 dropped (fixed 115, 148–152) and one new (his 151, fixed 230,
+          V-099). Change list: docs/rule_changes/changes-v3-v4.*.
 
   behnevis:
     title: Behnevis (until 2026-11 Vājnevisi), the transcription rules
@@ -161,5 +166,10 @@ releases:
     from: "2026-11-19"
     word_formation: {version: 3, sha256: f74bd9ade88f8e30a7428f855c60516656602364e676d08e9fee63dfb5abfadf}
     # The glide table exists only in version 1 of the word-formation rules.
+    glides: {version: 1, sha256: 5c897ce4a071ec3f45315accf03ec5d8b5f955b417243ca18a50a06d08e35170}
+    stem_rules: {version: 1, sha256: 0d73079e9de447b2d97706a23dc4135cb287044240c21309c2936d126423dbe7}
+  - pack: 0.3.0
+    from: "2026-12-05"
+    word_formation: {version: 4, sha256: ade0d17bb8f212b88eafecfee51f828a1ed26aa3b0ba4c9f49d4eb7e059a8b13}
     glides: {version: 1, sha256: 5c897ce4a071ec3f45315accf03ec5d8b5f955b417243ca18a50a06d08e35170}
     stem_rules: {version: 1, sha256: 0d73079e9de447b2d97706a23dc4135cb287044240c21309c2936d126423dbe7}

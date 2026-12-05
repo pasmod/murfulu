@@ -112,23 +112,47 @@ classes:
     confirmed: true
     source: the linguist's terminology table, docs/FINDINGS.md
 
+  # **The four kinds of participle (کاربهر)**, as the linguist's Behnevis
+  # book, version 1 (2026-12-03), chapter 1, names and builds them; his rules
+  # of 2026-12-02 use the same four names. Which kind a participle is follows
+  # from the rule that builds it, never from the dictionary's labels (his
+  # answer to L17d, 2026-12-05). The explanations are shortened from the book.
   - name: karandekarbahr
     behnevis: Kārandekārbahr
     coined_fa: کارنده‌کاربهر
     traditional_fa: صفت فاعلی
-    gloss_en: the doer participle — the one who does it
-    explanation_fa: آن که کار را انجام می‌دهد، مانندِ «رونده».
+    gloss_en: the doer participle — the one who does it (ravande, xaridār)
+    explanation_fa: کسی یا چیزی که کنندهٔ کاری است، مانندِ «رونده» و «خریدار».
     confirmed: true
-    source: the linguist's terminology table, docs/FINDINGS.md
+    source: the linguist's Behnevis book, version 1 (2026-12-03), chapter 1
 
+  # Barjākārbahr, formerly Kāridekārbahr. The id stays: an id is permanent.
   - name: karidekarbahr
-    behnevis: Kāridekārbahr
-    coined_fa: کاریده‌کاربهر
+    behnevis: Barjākārbahr
+    coined_fa: برجاکاربهر
     traditional_fa: صفت مفعولی
-    gloss_en: the done-to participle — the one it is done to
-    explanation_fa: آن که کار بر او انجام شده است، مانندِ «گفته».
+    gloss_en: the done participle — the doing seen as done (rafte, goftār)
+    explanation_fa: کار را از دیدگاه انجام‌یافتگی می‌نمایاند، مانندِ «رفته» و «گفتار».
     confirmed: true
-    source: the linguist's terminology table, docs/FINDINGS.md
+    source: the linguist's Behnevis book, version 1 (2026-12-03), chapter 1; was کاریده‌کاربهر
+
+  - name: jonidekarbahr
+    behnevis: Čonidekārbahr
+    coined_fa: چونیده‌کاربهر
+    traditional_fa: صفت فاعلی
+    gloss_en: the quality participle — a quality gained by doing (ravān, dānā)
+    explanation_fa: کسی یا چیزی که از کنندگیِ کاری چونی یا ویژگی‌ای یافته است، مانندِ «روان» و «دانا».
+    confirmed: true
+    source: the linguist's Behnevis book, version 1 (2026-12-03), chapter 1; was چون‌یافته‌کاربهر (2026-11-19)
+
+  - name: ayakarbahr
+    behnevis: Āyākārbahr
+    coined_fa: آیاکاربهر
+    traditional_fa: صفت لیاقت
+    gloss_en: the participle of what may or must be done (xordani, raftani)
+    explanation_fa: کاری که شاید یا باید یا شایسته است انجام شود، مانندِ «خوردنی» و «رفتنی».
+    confirmed: true
+    source: the linguist's Behnevis book, version 1 (2026-12-03), chapter 1
 
   # The four the terminology table does not cover. Three are now the
   # linguist's own word-bank group names; the vocative is still open (L17c).

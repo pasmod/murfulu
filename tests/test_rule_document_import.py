@@ -128,7 +128,11 @@ def test_the_family_follows_the_base(attaches_to: str, expected: str | None):
 
 
 def test_the_family_rule_agrees_with_every_new_id_of_2026_11_19():
-    """The 55 ids issued on 2026-11-19 were judged by hand; the rule must agree."""
+    """The 55 ids issued on 2026-11-19 were judged by hand; the rule must agree.
+
+    So must V-099, issued for version 4's one new rule: 55 checked, row 99
+    (which names no base) left out.
+    """
     dump = json.loads((RULES / "affix_source_rows.json").read_text(encoding="utf-8"))
     row_map = yaml.safe_load((RULES / "affix_rows.yaml").read_text(encoding="utf-8"))
     checked = 0
@@ -149,7 +153,7 @@ def test_the_family_rule_agrees_with_every_new_id_of_2026_11_19():
                 continue
             assert guess == entry["id"][0], entry
             checked += 1
-    assert checked == 54
+    assert checked == 55
 
 
 # -- end to end on the real rules ---------------------------------------------
@@ -164,22 +168,23 @@ def _tool(name: str) -> ModuleType:
 
 
 def test_an_import_runs_through_the_id_register_and_the_rule_pack(tmp_path: Path):
-    """A made-up version 4 of the real document, imported all the way.
+    """A made-up version 5 of the real document, imported all the way.
 
     One rule changed, two added, two dropped: one with an August id, one with
-    an id issued on 2026-11-19.
+    an id issued on 2026-11-19. Version 4 is already in, so the new rows are
+    231 and 232 and the next ids N-145 and V-100.
     """
     rules = tmp_path / "rules"
     shutil.copytree(RULES, rules)
     stored = json.loads((rules / "affix_source_rows.json").read_text(encoding="utf-8"))
 
     new = copy.deepcopy(stored)
-    new["source_document"], new["source_sha256"] = "v4.docx", "4" * 64
+    new["source_document"], new["source_sha256"] = "v5.docx", "5" * 64
     prefixes, suffixes = new["tables"]["prefixes"], new["tables"]["suffixes"]
     row_18 = next(r for r in prefixes if r["row"] == "18")
     row_18["examples"] += ", sarāqāz"
     new["tables"]["prefixes"] = [r for r in prefixes if r["row"] not in ("2", "8")]
-    for number, affix, base in (("230", "pād-", "Nām"), ("231", "-eš", "Konunkārbon")):
+    for number, affix, base in (("231", "pād-", "Nām"), ("232", "-eš", "Konunkārbon")):
         table = new["tables"]["prefixes" if affix.endswith("-") else "suffixes"]
         table.append(
             {
@@ -195,16 +200,16 @@ def test_an_import_runs_through_the_id_register_and_the_rule_pack(tmp_path: Path
     assert suffixes is new["tables"]["suffixes"]
 
     diff = compare(rules_of(stored), rules_of(new))
-    assert diff.counts() == {"unchanged": 226, "changed": 1, "new": 2, "dropped": 2}
-    imported = merge(stored, new, diff, version=4, received="2026-12-02")
+    assert diff.counts() == {"unchanged": 221, "changed": 1, "new": 2, "dropped": 2}
+    imported = merge(stored, new, diff, version=5, received="2026-12-09")
     register = json.loads((rules / "rule_ids.json").read_text(encoding="utf-8"))
     text, given = update_row_map(
         (rules / "affix_rows.yaml").read_text(encoding="utf-8"),
         imported,
-        received="2026-12-02",
+        received="2026-12-09",
         issued=[e["id"] for es in register["families"].values() for e in es],
     )
-    assert given == [("230", "N-145"), ("231", "V-099")]
+    assert given == [("231", "N-145"), ("232", "V-100")]
     (rules / "affix_source_rows.json").write_text(
         json.dumps(imported.dump, ensure_ascii=False, indent=1), encoding="utf-8"
     )
@@ -220,15 +225,15 @@ def test_an_import_runs_through_the_id_register_and_the_rule_pack(tmp_path: Path
     assign._check_ids_did_not_move(register, fresh)  # no id changes meaning
     ids = {e["id"]: e for es in fresh["families"].values() for e in es}
     assert ids["N-145"]["source"] == {
-        "document": "2026-12-02",
+        "document": "2026-12-09",
         "table": "prefixes",
-        "row": "230",
+        "row": "231",
     }
-    assert ids["V-099"]["source"]["row"] == "231"
-    assert ids["N-003"]["retired_on"] == "2026-12-02"  # August id, row 2
+    assert ids["V-100"]["source"]["row"] == "232"
+    assert ids["N-003"]["retired_on"] == "2026-12-09"  # August id, row 2
     assert ids["N-003"]["current_source"]["row"] == "2"  # its last row, kept
-    assert ids["N-106"]["retired_on"] == "2026-12-02"  # issued 2026-11-19, row 8
-    assert ids["N-027"]["current_source"]["document"] == "2026-12-02"  # row 18
+    assert ids["N-106"]["retired_on"] == "2026-12-09"  # issued 2026-11-19, row 8
+    assert ids["N-027"]["current_source"]["document"] == "2026-12-09"  # row 18
 
     (rules / "rule_ids.json").write_text(
         json.dumps(fresh, ensure_ascii=False, indent=1), encoding="utf-8"
@@ -236,14 +241,15 @@ def test_an_import_runs_through_the_id_register_and_the_rule_pack(tmp_path: Path
     built = _tool("build_rule_pack").build(rules)
     pack = {r["id"]: r for r in built["nominals"] + built["verb_stems"]}
     assert pack["N-003"]["active"] is False
-    assert "2026-12-02" in pack["N-003"]["retired_reason"]
+    assert "2026-12-09" in pack["N-003"]["retired_reason"]
     assert pack["N-106"]["active"] is False
     assert "sarāqāz" in pack["N-027"]["examples"]
-    assert pack["N-027"]["source"]["document"] == "2026-12-02"
+    assert pack["N-027"]["source"]["document"] == "2026-12-09"
     assert pack["N-145"]["active"] is True
     assert pack["N-145"]["source"] == {
-        "document": "2026-12-02",
+        "document": "2026-12-09",
         "table": "prefixes",
-        "row": "230",
+        "row": "231",
+        "number": "231",
     }
-    assert pack["V-099"]["active"] is True
+    assert pack["V-100"]["active"] is True

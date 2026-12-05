@@ -37,23 +37,23 @@ TYPE_SPELLINGS: dict[str, str] = {
     "barnam": "barnam",
     "bārnām": "barnam",
     "bārnāmen": "barnam",
+    # The four kinds of participle (کاربهر) of the linguist's Behnevis book,
+    # version 1 (2026-12-03), and of his rules of 2026-12-02; each is its own
+    # class (his answer to L17d, 2026-12-05). Kāridekārbahr is the old name of
+    # Barjākārbahr («نام کاریده‌کاربهر حذف شده است»): the machine id
+    # `karidekarbahr` stays, as `karbon_yek` stayed when the stems were renamed.
     "kārandekārbahr": "karandekarbahr",
-    "kāridekārbahr": "karidekarbahr",
-    # The 2026-11-19 document's result classes, mapped onto the closed set.
-    # Each mapping is recorded with its reason in docs/DECISIONS.md
-    # (2026-11-19); the unclear ones are asked (questions_fa.yaml, L46).
-    # Barjākārbahr is Kāridekārbahr renamed: the same rows (zade, goftār,
-    # ranje, Kāvāk) that produced Kāridekārbahr in August produce it now.
     "barjākārbahr": "karidekarbahr",
+    "kāridekārbahr": "karidekarbahr",
+    "čonidekārbahr": "jonidekarbahr",
+    # The 2026-11-19 name of the same three rows (dānā, ravān, zāu).
+    "čonyāftekārbahr": "jonidekarbahr",
+    "āyākārbahr": "ayakarbahr",
     # A kind of نام, and its rows (Xorāk, Pušāk) produced Nām in August.
     "kārpazirnām": "nam",
-    # A kind of برنام by its own name; šāhvār was Barnām in August.
+    # A kind of برنام by its own name; šāhvār was Barnām in August. The rules
+    # of 2026-12-02 write Barnām in these rows themselves.
     "šāyestbarnām": "barnam",
-    # Not clear, and asked (L46). dānā, ravān were Kārandekārbahr in August,
-    # and row 143 still calls ravān a Kārandekārbahr; the conservative reading.
-    "čonyāftekārbahr": "karandekarbahr",
-    # Not clear, and asked (L46). xordani was Barnām in August (N-098).
-    "āyākārbahr": "barnam",
     # Mordegān, Raftegān: a plural, which the pack does not run (row 119).
     "kārāk dar biši": "nam",
     # Two classes the closed set gained on 2026-11-19, fed by no word-bank
@@ -62,6 +62,8 @@ TYPE_SPELLINGS: dict[str, str] = {
     "kārvāže": "karvaze",
     "čonvāže": "jonvaze",
     "čonvāze": "jonvaze",
+    # A slip of the 2026-12-02 document, in row 147 (fixed 144).
+    "čonvāče": "jonvaze",
     "jānām": "janam",
     "pišvāže": "pisvaze",
     "nedāyi": "nedayi",
@@ -69,7 +71,8 @@ TYPE_SPELLINGS: dict[str, str] = {
 
 #: Persian display name per word class, from the grammar's terminology table —
 #: except the two stems, which the linguist renamed in his word bank
-#: (2026-11-09): کاربن یک is پیشین‌کاربن, کاربن دو is کنون‌کاربن.
+#: (2026-11-09): کاربن یک is پیشین‌کاربن, کاربن دو is کنون‌کاربن; and the
+#: participles, which his Behnevis book (2026-12-03) names in four kinds.
 TYPE_FA: dict[str, str] = {
     "karbon_yek": "پیشین‌کاربن",
     "karbon_do": "کنون‌کاربن",
@@ -78,7 +81,9 @@ TYPE_FA: dict[str, str] = {
     "nam": "نام",
     "barnam": "برنام",
     "karandekarbahr": "کارنده‌کاربهر",
-    "karidekarbahr": "کاریده‌کاربهر",
+    "karidekarbahr": "برجاکاربهر",
+    "jonidekarbahr": "چونیده‌کاربهر",
+    "ayakarbahr": "آیاکاربهر",
     "jonvaze": "چون‌واژه",
     "janam": "جانام",
     "pisvaze": "پیش‌واژه",
@@ -109,6 +114,11 @@ NEGATOR = "na"
 #: "bištar" — *mostly*. A row that says it states a tendency, not a rule that
 #: always applies.
 _TENDENCY = re.compile(r"[,،(]?\s*\bbištar\b.*$", re.IGNORECASE)
+
+#: "kamtar bā Konunkārbon" — *less often with* a present stem (rule 151 of
+#: 2026-12-02). The class is named, and taken; the hedge is kept as the row's
+#: tendency, as "bištar" is.
+_LESS_OFTEN = re.compile(r"\bkamtar\s+bā\s+", re.IGNORECASE)
 
 #: "Konun- va Pišinkārbon" — both stems, the first written as a truncated
 #: word (2026-11-19). Read as the two stems it names.
@@ -199,6 +209,10 @@ def parse_input(cell: str) -> ParsedInput:
     if match := _TENDENCY.search(text):
         parsed.tendency = match.group(0).lstrip(" ,،(").rstrip(" )")
         text = text[: match.start()]
+    if match := _LESS_OFTEN.search(text):
+        hedged = text[match.start() :].strip(" ,،")
+        parsed.tendency = "; ".join(t for t in (parsed.tendency, hedged) if t)
+        text = text[: match.start()] + text[match.end() :]
 
     parts = [part.strip() for part in text.split("+") if part.strip()]
     if len(parts) <= 1:

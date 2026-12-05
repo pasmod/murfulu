@@ -60,12 +60,15 @@ def test_a_rule_carries_its_farsi(client: TestClient):
     rule = client.get("/rules/V-010").json()
     assert rule["explanation_fa"]
     assert rule["label_fa"]
-    # The linguist's own number in his corrected rules of 2026-11-19; V-010
-    # was issued for row 10 of the August grammar, which the register keeps.
+    # The fixed row of his corrected rules of 2026-11-19 is the key; version
+    # 4 writes it as 137, and that is the number shown. V-010 was issued for
+    # row 10 of the August grammar, which the register keeps.
     assert rule["source"] == {
         "document": "2026-11-19",
         "table": "suffixes",
         "row": "134",
+        "written_as": "137",
+        "number": "137",
     }
 
 

@@ -98,7 +98,7 @@ def test_the_one_ambiguous_vowel_pair_is_reported_not_hidden():
         ("V-033", "pazir", "karbon_do", "Pazireš"),
         # PLAN 2.2 names this one: row + eš.
         ("V-033", "row", "karbon_do", "Raveš"),
-        ("V-025", "dānā", "karandekarbahr", "Dānāyi"),
+        ("V-025", "dānā", "jonidekarbahr", "Dānāyi"),
         # Prefixes.
         ("V-053", "angixtan", "nabesudkarvaze", "barangixtan"),
         ("N-008", "kār", "nam", "bikār"),
@@ -302,7 +302,7 @@ def test_a_result_can_be_fed_back_in():
     [
         ("V-033", "gu", "گو", "karbon_do", "Guyeš", "گویش"),
         ("V-033", "row", "رو", "karbon_do", "Raveš", "روش"),
-        ("V-025", "dānā", "دانا", "karandekarbahr", "Dānāyi", "دانایی"),
+        ("V-025", "dānā", "دانا", "jonidekarbahr", "Dānāyi", "دانایی"),
     ],
 )
 def test_the_persian_gets_the_glide_letter_too(

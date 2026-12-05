@@ -1,10 +1,11 @@
-version: 0.2.0
+version: 0.3.0
 rules:
 - id: N-001
   source:
     document: '2026-11-19'
     table: prefixes
     row: '52'
+    number: '52'
   kind: prefix
   affix: a-
   affix_source: A-
@@ -36,6 +37,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '1'
+    number: '1'
   kind: prefix
   affix: bā-
   affix_source: bā-
@@ -65,6 +67,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '2'
+    number: '2'
   kind: prefix
   affix: bar-
   affix_source: bar-
@@ -92,6 +95,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '3'
+    number: '3'
   kind: prefix
   affix: be-
   affix_source: be-
@@ -149,6 +153,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '19'
+    number: '19'
   kind: prefix
   affix: be-
   affix_source: be-
@@ -206,6 +211,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '4'
+    number: '4'
   kind: prefix
   affix: bi-
   affix_source: bi-
@@ -235,6 +241,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '5'
+    number: '5'
   kind: prefix
   affix: dar-
   affix_source: dar-
@@ -262,6 +269,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '55'
+    number: '55'
   kind: prefix
   affix: doš-
   affix_source: doš-
@@ -291,6 +299,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '56'
+    number: '56'
   kind: prefix
   affix: dož-
   affix_source: dož-
@@ -320,6 +329,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '57'
+    number: '57'
   kind: prefix
   affix: em-
   affix_source: em-
@@ -349,6 +359,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '21'
+    number: '21'
   kind: prefix
   affix: farā-
   affix_source: farā-
@@ -376,6 +387,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '6'
+    number: '6'
   kind: prefix
   affix: foru-
   affix_source: foru-
@@ -404,6 +416,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '7'
+    number: '7'
   kind: prefix
   affix: ham-
   affix_source: ham-
@@ -432,6 +445,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '22'
+    number: '22'
   kind: prefix
   affix: ham-
   affix_source: ham-
@@ -459,6 +473,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '23'
+    number: '23'
   kind: prefix
   affix: ham-
   affix_source: ham-
@@ -487,6 +502,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '14'
+    number: '14'
   kind: prefix
   affix: na-
   affix_source: na-
@@ -568,6 +584,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '9'
+    number: '9'
     also_rows:
     - '10'
   kind: prefix
@@ -598,6 +615,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '11'
+    number: '11'
   kind: prefix
   affix: nā-
   affix_source: nā-
@@ -653,6 +671,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '59'
+    number: '59'
   kind: prefix
   affix: pād-
   affix_source: pād-
@@ -681,6 +700,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '60'
+    number: '60'
   kind: prefix
   affix: pād-
   affix_source: pād-
@@ -710,6 +730,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '63'
+    number: '63'
   kind: prefix
   affix: piš-
   affix_source: piš-
@@ -738,6 +759,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '18'
+    number: '18'
   kind: prefix
   affix: por-
   affix_source: por-
@@ -768,6 +790,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '64'
+    number: '64'
   kind: prefix
   affix: sar-
   affix_source: sar-
@@ -797,6 +820,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '16'
+    number: '16'
   kind: prefix
   affix: var-
   affix_source: var-
@@ -825,6 +849,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '17'
+    number: '17'
   kind: prefix
   affix: zebar-
   affix_source: zebar-
@@ -853,6 +878,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '62'
+    number: '62'
   kind: prefix
   affix: zir-
   affix_source: zir-
@@ -882,6 +908,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '109'
+    written_as: '112'
+    number: '112'
   kind: suffix
   affix: -ā
   affix_source: -ā
@@ -916,6 +944,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '133'
+    written_as: '136'
+    number: '136'
   kind: suffix
   affix: -ā
   affix_source: -ā
@@ -947,6 +977,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '67'
+    written_as: '70'
+    number: '70'
   kind: suffix
   affix: -āsā
   affix_source: -āsā
@@ -976,6 +1008,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '66'
+    written_as: '69'
+    number: '69'
   kind: suffix
   affix: -āgin
   affix_source: -āgin
@@ -1006,6 +1040,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '112'
+    written_as: '115'
+    number: '115'
   kind: suffix
   affix: -ān
   affix_source: -ān
@@ -1034,6 +1070,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '159'
+    written_as: '158'
+    number: '158'
   kind: suffix
   affix: -ān
   affix_source: -ān
@@ -1063,6 +1101,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '166'
+    written_as: '165'
+    number: '165'
   kind: suffix
   affix: -andar
   affix_source: -andar
@@ -1121,6 +1161,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '113'
+    written_as: '116'
+    number: '116'
   kind: suffix
   affix: -āne
   affix_source: -āne
@@ -1150,6 +1192,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '162'
+    written_as: '161'
+    number: '161'
   kind: suffix
   affix: -āne
   affix_source: -āne
@@ -1178,6 +1222,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '106'
+    written_as: '109'
+    number: '109'
   kind: suffix
   affix: -āne
   affix_source: -āne
@@ -1213,6 +1259,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '168'
+    written_as: '167'
+    number: '167'
   kind: suffix
   affix: -bār
   affix_source: -bār
@@ -1242,6 +1290,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '167'
+    written_as: '166'
+    number: '166'
   kind: suffix
   affix: -bān
   affix_source: -bān
@@ -1270,6 +1320,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '92'
+    written_as: '95'
+    number: '95'
   kind: suffix
   affix: -tar
   affix_source: -tar
@@ -1299,6 +1351,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '170'
+    written_as: '169'
+    number: '169'
   kind: suffix
   affix: -če
   affix_source: -če
@@ -1328,6 +1382,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '69'
+    written_as: '72'
+    number: '72'
   kind: suffix
   affix: -či
   affix_source: -či
@@ -1355,6 +1411,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '171'
+    written_as: '170'
+    number: '170'
   kind: suffix
   affix: -dān
   affix_source: -dān
@@ -1383,6 +1441,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '172'
+    written_as: '171'
+    number: '171'
   kind: suffix
   affix: -dis
   affix_source: -dis
@@ -1413,6 +1473,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '204'
+    written_as: '203'
+    number: '203'
   kind: suffix
   affix: -zār
   affix_source: -zār
@@ -1441,6 +1503,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '89'
+    written_as: '92'
+    number: '92'
   kind: suffix
   affix: -sār
   affix_source: -sār
@@ -1469,6 +1533,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '192'
+    written_as: '191'
+    number: '191'
   kind: suffix
   affix: -sār
   affix_source: -sār
@@ -1497,6 +1563,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '193'
+    written_as: '192'
+    number: '192'
   kind: suffix
   affix: -sār
   affix_source: -sār
@@ -1525,6 +1593,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '90'
+    written_as: '93'
+    number: '93'
   kind: suffix
   affix: -sār
   affix_source: -sār
@@ -1553,6 +1623,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '91'
+    written_as: '94'
+    number: '94'
   kind: suffix
   affix: -sār
   affix_source: -sār
@@ -1581,6 +1653,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '88'
+    written_as: '91'
+    number: '91'
   kind: suffix
   affix: -sān
   affix_source: -sān
@@ -1609,6 +1683,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '195'
+    written_as: '194'
+    number: '194'
   kind: suffix
   affix: -stān
   affix_source: -stān
@@ -1639,6 +1715,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '194'
+    written_as: '193'
+    number: '193'
   kind: suffix
   affix: -sir
   affix_source: -sir
@@ -1666,6 +1744,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '165'
+    written_as: '164'
+    number: '164'
   kind: suffix
   affix: -ak
   affix_source: -ak
@@ -1694,6 +1774,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '163'
+    written_as: '162'
+    number: '162'
   kind: suffix
   affix: -ak
   affix_source: -ak
@@ -1722,6 +1804,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '164'
+    written_as: '163'
+    number: '163'
   kind: suffix
   affix: -ak
   affix_source: -ak
@@ -1751,6 +1835,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '186'
+    written_as: '185'
+    number: '185'
   kind: suffix
   affix: -kade
   affix_source: -kade
@@ -1779,6 +1865,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '182'
+    written_as: '181'
+    number: '181'
   kind: suffix
   affix: -gār
   affix_source: -gār
@@ -1806,9 +1894,11 @@ rules:
   change_2026_11_19: written -gār, was -gar; same example Ruzgār; tag Nesbat dropped
 - id: N-064
   source:
-    document: '2026-11-19'
+    document: '2026-12-02'
     table: suffixes
     row: '207'
+    written_as: '67'
+    number: '67'
   kind: suffix
   affix: -gān
   affix_source: -gān
@@ -1839,6 +1929,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '73'
+    written_as: '76'
+    number: '76'
   kind: suffix
   affix: -gān
   affix_source: -gān
@@ -1868,6 +1960,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '74'
+    written_as: '77'
+    number: '77'
   kind: suffix
   affix: -gāne
   affix_source: -gāne
@@ -1895,6 +1989,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '138'
+    written_as: '141'
+    number: '141'
   kind: suffix
   affix: -gāni
   affix_source: -gāni
@@ -1926,6 +2022,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '180'
+    written_as: '179'
+    number: '179'
   kind: suffix
   affix: -gāh
   affix_source: -gāh
@@ -1956,6 +2054,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '77'
+    written_as: '80'
+    number: '80'
   kind: suffix
   affix: -gin
   affix_source: -gin
@@ -1988,6 +2088,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '187'
+    written_as: '186'
+    number: '186'
   kind: suffix
   affix: -lāx
   affix_source: -lāx
@@ -2016,6 +2118,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '85'
+    written_as: '88'
+    number: '88'
   kind: suffix
   affix: -mand
   affix_source: -mand
@@ -2045,6 +2149,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '189'
+    written_as: '188'
+    number: '188'
   kind: suffix
   affix: -nā
   affix_source: -nā
@@ -2075,6 +2181,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '87'
+    written_as: '90'
+    number: '90'
   kind: suffix
   affix: -nāk
   affix_source: -nāk
@@ -2106,6 +2214,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '96'
+    written_as: '99'
+    number: '99'
   kind: suffix
   affix: -vār
   affix_source: -vār
@@ -2132,9 +2242,11 @@ rules:
     row: '74'
 - id: N-075
   source:
-    document: '2026-11-19'
+    document: '2026-12-02'
     table: suffixes
     row: '208'
+    written_as: '68'
+    number: '68'
   kind: suffix
   affix: -vār
   affix_source: -vār
@@ -2164,6 +2276,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '97'
+    written_as: '100'
+    number: '100'
   kind: suffix
   affix: -vār
   affix_source: -vār
@@ -2194,6 +2308,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '98'
+    written_as: '101'
+    number: '101'
   kind: suffix
   affix: -vār
   affix_source: -vār
@@ -2222,6 +2338,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '200'
+    written_as: '199'
+    number: '199'
   kind: suffix
   affix: -vāre
   affix_source: -vāre
@@ -2251,6 +2369,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '201'
+    written_as: '200'
+    number: '200'
   kind: suffix
   affix: -vāre
   affix_source: -vāre
@@ -2285,6 +2405,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '95'
+    written_as: '98'
+    number: '98'
   kind: suffix
   affix: -var
   affix_source: -var
@@ -2313,6 +2435,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '94'
+    written_as: '97'
+    number: '97'
   kind: suffix
   affix: -ur
   affix_source: -ur
@@ -2343,6 +2467,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '100'
+    written_as: '103'
+    number: '103'
   kind: suffix
   affix: -vaš
   affix_source: -vaš
@@ -2374,6 +2500,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '93'
+    written_as: '96'
+    number: '96'
   kind: suffix
   affix: -umand
   affix_source: -umand
@@ -2402,6 +2530,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '202'
+    written_as: '201'
+    number: '201'
   kind: suffix
   affix: -vand
   affix_source: -vand
@@ -2433,6 +2563,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '70'
+    written_as: '73'
+    number: '73'
   kind: suffix
   affix: -e
   affix_source: -e
@@ -2461,6 +2593,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '175'
+    written_as: '174'
+    number: '174'
   kind: suffix
   affix: -e
   affix_source: -e
@@ -2493,6 +2627,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '71'
+    written_as: '74'
+    number: '74'
   kind: suffix
   affix: -e
   affix_source: -e
@@ -2521,6 +2657,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '176'
+    written_as: '175'
+    number: '175'
   kind: suffix
   affix: -e
   affix_source: -e
@@ -2551,6 +2689,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '178'
+    written_as: '177'
+    number: '177'
   kind: suffix
   affix: -e
   affix_source: -e
@@ -2580,6 +2720,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '179'
+    written_as: '178'
+    number: '178'
   kind: suffix
   affix: -é
   affix_source: -é
@@ -2617,9 +2759,11 @@ rules:
     نشده است؛ شناسه و آوانگاشتِ ردیف بر جای مانده و تنها اجرا نمی‌شود.'
 - id: N-091
   source:
-    document: '2026-11-19'
+    document: '2026-12-02'
     table: suffixes
     row: '144'
+    written_as: '147'
+    number: '147'
   kind: suffix
   affix: -i
   affix_source: -i
@@ -2629,7 +2773,9 @@ rules:
     types:
     - janam
     - pisvaze
-    condition_text: Jānām, Pišvāže
+    - jonvaze
+    - barnam
+    condition_text: Jānām, Pišvāže, Čonvāče, Barnām
   output:
     types:
     - karnam
@@ -2640,8 +2786,11 @@ rules:
   - Māyi
   - Azi
   - Rāyi
-  label_fa: جانام / پیش‌واژه + -i
-  explanation_fa: از جانام یا پیش‌واژه با پسوند -i کارنام ساخته می‌شود
+  - Čandi
+  - Zudi
+  - Besyāri
+  label_fa: جانام / پیش‌واژه / چون‌واژه / برنام + -i
+  explanation_fa: از جانام یا پیش‌واژه یا چون‌واژه یا برنام با پسوند -i کارنام ساخته می‌شود
   active: true
   former_source:
     table: nominals
@@ -2651,6 +2800,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '76'
+    written_as: '79'
+    number: '79'
   kind: suffix
   affix: -gi
   affix_source: -gi
@@ -2676,9 +2827,11 @@ rules:
     row: '92'
 - id: N-093
   source:
-    document: '2026-11-19'
+    document: '2026-12-02'
     table: suffixes
     row: '79'
+    written_as: '82'
+    number: '82'
   kind: suffix
   affix: -i
   affix_source: -i
@@ -2691,7 +2844,8 @@ rules:
   output:
     types:
     - barnam
-  semantic_tags: []
+  semantic_tags:
+  - Nesbati
   strength: null
   examples:
   - irāni
@@ -2744,6 +2898,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '145'
+    written_as: '148'
+    number: '148'
   kind: suffix
   affix: -i
   affix_source: -i
@@ -2777,6 +2933,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '107'
+    written_as: '110'
+    number: '110'
   kind: suffix
   affix: -i
   affix_source: -i
@@ -2804,12 +2962,14 @@ rules:
   change_2026_11_19: result Čonvāže and Barnām, was Čonvāže; tag Čoni dropped; šabi moved to row 115
 - id: N-097
   source:
-    document: '2026-11-19'
+    document: '2026-12-02'
     table: suffixes
     row: '114'
+    written_as: '117'
+    number: '117'
   kind: suffix
-  affix: -i
-  affix_source: -i
+  affix: -í
+  affix_source: -í
   affix_fa: ی
   affix_variants: []
   input:
@@ -2820,24 +2980,35 @@ rules:
     types:
     - jonvaze
   semantic_tags:
-  - Barjastegi
+  - Nārowšani
   strength: null
   examples:
-  - Nāgahāni
-  - tondi
-  - zudi
-  label_fa: چون‌واژه + -i
-  explanation_fa: از چون‌واژه با پسوند -i چون‌واژه ساخته می‌شود
-  active: true
+  - nāgahāní
+  - tondí
+  - zudí
+  - čandí
+  - šabí
+  label_fa: چون‌واژه + -í
+  explanation_fa: از چون‌واژه با پسوند -í چون‌واژه ساخته می‌شود
+  active: false
   former_source:
     table: nominals
     row: '97'
   change_2026_11_19: result Čonvāže, was Barnām; tag Barjastegi, was Čoni; same example nāgahāni
+  retired_reason: 'Not word formation, as N-099 and N-133: row 117 of 2026-12-02 (fixed 114) is now the
+    stressed -í of vagueness, «-í (Nārowšani)», on an adverb (nāgahāní, tondí, čandí), and the linguist''s
+    Behnevis book, version 1, writing rule 18, counts the -í of vagueness among those that make no new
+    word and are written í for that reason. Until 2026-12-02 the row was «-i (Barjastegi)» and built 950
+    words in one step. Unconfirmed.'
+  retired_reason_fa: 'واژه‌سازی نیست: این ردیف در نسخهٔ ۲ دسامبر ـí ناروشنی شده است (nāgahāní، tondí،
+    čandí)، و دستور ۱۸ «بهنویسی فارسی» ی ناروشن‌ساز را از پسوندهایی می‌شمارد که واژهٔ تازه‌ای نمی‌آفرینند
+    و از این رو í نوشته می‌شوند. اجرا نمی‌شود؛ شناسه و آوانگاشت ردیف بر جای مانده است.'
 - id: N-098
   source:
     document: '2026-11-19'
     table: suffixes
     row: '65'
+    number: '65'
   kind: suffix
   affix: -i
   affix_source: -i
@@ -2849,7 +3020,7 @@ rules:
     condition_text: Nābesudkārvāže
   output:
     types:
-    - barnam
+    - ayakarbahr
   semantic_tags:
   - Āyāyi
   strength: null
@@ -2858,7 +3029,7 @@ rules:
   - didani
   - šenidani
   label_fa: نابسودکارواژه + -i
-  explanation_fa: از نابسودکارواژه با پسوند -i برنام ساخته می‌شود
+  explanation_fa: از نابسودکارواژه با پسوند -i آیاکاربهر ساخته می‌شود
   active: true
   former_source:
     table: nominals
@@ -2869,6 +3040,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '185'
+    written_as: '184'
+    number: '184'
   kind: suffix
   affix: -í
   affix_source: -í
@@ -2909,6 +3082,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '80'
+    written_as: '83'
+    number: '83'
   kind: suffix
   affix: -in
   affix_source: -in
@@ -2937,6 +3112,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '81'
+    written_as: '84'
+    number: '84'
   kind: suffix
   affix: -in
   affix_source: -in
@@ -2965,6 +3142,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '82'
+    written_as: '85'
+    number: '85'
   kind: suffix
   affix: -in
   affix_source: -in
@@ -2992,6 +3171,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '83'
+    written_as: '86'
+    number: '86'
   kind: suffix
   affix: -ine
   affix_source: -ine
@@ -3058,6 +3239,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '203'
+    written_as: '202'
+    number: '202'
   kind: suffix
   affix: -vand
   affix_source: -vand
@@ -3086,9 +3269,10 @@ rules:
   change_2026_11_19: tag Vābast, was Nesbat
 - id: N-106
   source:
-    document: '2026-11-19'
+    document: '2026-12-02'
     table: prefixes
     row: '8'
+    number: '8'
   kind: prefix
   affix: kam-
   affix_source: -kam
@@ -3105,9 +3289,7 @@ rules:
   semantic_tags: []
   strength: null
   examples:
-  - kampul
   - kamzur
-  - kamkār
   - kamxān
   label_fa: kam- + نام / کنون‌کاربن
   explanation_fa: از نام یا کنون‌کاربن با پیشوند kam- برنام ساخته می‌شود
@@ -3117,6 +3299,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '20'
+    number: '20'
   kind: prefix
   affix: bi-
   affix_source: bi-
@@ -3142,6 +3325,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '53'
+    number: '53'
   kind: prefix
   affix: degar-
   affix_source: degar-
@@ -3167,6 +3351,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '54'
+    number: '54'
   kind: prefix
   affix: digar-
   affix_source: digar-
@@ -3192,6 +3377,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '58'
+    number: '58'
   kind: prefix
   affix: xar-
   affix_source: xar-
@@ -3218,6 +3404,7 @@ rules:
     document: '2026-11-19'
     table: prefixes
     row: '61'
+    number: '61'
   kind: prefix
   affix: vāž-
   affix_source: vāž-
@@ -3245,6 +3432,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '68'
+    written_as: '71'
+    number: '71'
   kind: suffix
   affix: -bāre
   affix_source: -bāre
@@ -3272,6 +3461,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '72'
+    written_as: '75'
+    number: '75'
   kind: suffix
   affix: -fām
   affix_source: -fām
@@ -3299,6 +3490,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '75'
+    written_as: '78'
+    number: '78'
   kind: suffix
   affix: -gen
   affix_source: -gen
@@ -3325,6 +3518,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '78'
+    written_as: '81'
+    number: '81'
   kind: suffix
   affix: -gun
   affix_source: -gun
@@ -3351,6 +3546,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '84'
+    written_as: '87'
+    number: '87'
   kind: suffix
   affix: -ize
   affix_source: -ize
@@ -3376,6 +3573,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '99'
+    written_as: '102'
+    number: '102'
   kind: suffix
   affix: -van
   affix_source: -van
@@ -3407,6 +3606,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '102'
+    written_as: '105'
+    number: '105'
   kind: suffix
   affix: -var
   affix_source: -var
@@ -3435,6 +3636,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '103'
+    written_as: '106'
+    number: '106'
   kind: suffix
   affix: -u
   affix_source: -u
@@ -3462,6 +3665,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '104'
+    written_as: '107'
+    number: '107'
   kind: suffix
   affix: -ur
   affix_source: -ur
@@ -3489,6 +3694,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '105'
+    written_as: '108'
+    number: '108'
   kind: suffix
   affix: -ā
   affix_source: -ā
@@ -3514,12 +3721,14 @@ rules:
   active: true
 - id: N-122
   source:
-    document: '2026-11-19'
+    document: '2026-12-02'
     table: suffixes
     row: '110'
+    written_as: '113'
+    number: '113'
   kind: suffix
-  affix: -i
-  affix_source: -i
+  affix: -í
+  affix_source: -í
   affix_fa: ی
   affix_variants: []
   input:
@@ -3536,9 +3745,9 @@ rules:
   strength: null
   examples: []
   example_sentences:
-  - če Soxané zešti!, če Goli!
-  label_fa: نام / برنام + -i
-  explanation_fa: از نام یا برنام با پسوند -i نام یا برنام ساخته می‌شود
+  - če Soxané zeští!, če Golí!
+  label_fa: نام / برنام + -í
+  explanation_fa: از نام یا برنام با پسوند -í نام یا برنام ساخته می‌شود
   active: false
   retired_reason: 'Not word formation: the -i of exclamation (če Goli!, če Soxané zešti!), an enclitic
     on a word in a sentence. Not run, as N-099.'
@@ -3546,12 +3755,14 @@ rules:
     اجرا نمی‌شود.'
 - id: N-123
   source:
-    document: '2026-11-19'
+    document: '2026-12-02'
     table: suffixes
     row: '111'
+    written_as: '114'
+    number: '114'
   kind: suffix
-  affix: -i
-  affix_source: -i
+  affix: -í
+  affix_source: -í
   affix_fa: ی
   affix_variants: []
   input:
@@ -3568,9 +3779,9 @@ rules:
   strength: null
   examples: []
   example_sentences:
-  - Ketābi, ke… Ān Ketābi, ke…. Yek Ketābi, ke… Ketābé zibāi, ke…
-  label_fa: نام / برنام + -i
-  explanation_fa: از نام یا برنام با پسوند -i نام یا برنام ساخته می‌شود
+  - Ketābí, ke… Ān Ketābí, ke…. Yek Ketābí, ke… Ketābé zibāí, ke…
+  label_fa: نام / برنام + -í
+  explanation_fa: از نام یا برنام با پسوند -í نام یا برنام ساخته می‌شود
   active: false
   retired_reason: 'Not word formation: the -i before a relative clause (Ketābi ke…), an enclitic. Not
     run, as N-099.'
@@ -3581,6 +3792,7 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '115'
+    number: '115'
   kind: suffix
   affix: -i
   affix_source: -i
@@ -3602,12 +3814,16 @@ rules:
   - sahari
   label_fa: نام + -i
   explanation_fa: از نام با پسوند -i چون‌واژه ساخته می‌شود
-  active: true
+  active: false
+  retired_reason: 'Dropped by the linguist: row 115 is not in the rules document of 2026-12-02.'
+  retired_reason_fa: در نسخهٔ ۲ دسامبر ۲۰۲۶ دستورهای واژه‌سازی کنار رفت (ردیف ۱۱۵).
 - id: N-125
   source:
     document: '2026-11-19'
     table: suffixes
     row: '127'
+    written_as: '130'
+    number: '130'
   kind: suffix
   affix: -kār
   affix_source: -kār
@@ -3643,6 +3859,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '158'
+    written_as: '157'
+    number: '157'
   kind: suffix
   affix: -āl
   affix_source: -āl
@@ -3668,6 +3886,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '160'
+    written_as: '159'
+    number: '159'
   kind: suffix
   affix: -ān
   affix_source: -ān
@@ -3698,6 +3918,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '161'
+    written_as: '160'
+    number: '160'
   kind: suffix
   affix: -ān
   affix_source: -ān
@@ -3725,6 +3947,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '169'
+    written_as: '168'
+    number: '168'
   kind: suffix
   affix: -bad
   affix_source: -bad
@@ -3753,6 +3977,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '177'
+    written_as: '176'
+    number: '176'
   kind: suffix
   affix: -e
   affix_source: -e
@@ -3780,6 +4006,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '181'
+    written_as: '180'
+    number: '180'
   kind: suffix
   affix: -gāhān
   affix_source: -gāhān
@@ -3807,6 +4035,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '183'
+    written_as: '182'
+    number: '182'
   kind: suffix
   affix: -hā
   affix_source: -hā
@@ -3832,9 +4062,11 @@ rules:
   retired_reason_fa: 'واژه‌سازی نیست: ـhā نشانهٔ جمع است (Kuhhā). مانند N-127 اجرا نمی‌شود.'
 - id: N-133
   source:
-    document: '2026-11-19'
+    document: '2026-12-02'
     table: suffixes
     row: '184'
+    written_as: '183'
+    number: '183'
   kind: suffix
   affix: -i
   affix_source: -i
@@ -3850,9 +4082,9 @@ rules:
   semantic_tags:
   - Yeki
   strength: null
-  examples:
-  - Sāli
-  - barāmad
+  examples: []
+  example_sentences:
+  - Sālí (yek Sāl), Māhí. Ruzí
   label_fa: نام + -i
   explanation_fa: از نام با پسوند -i نام ساخته می‌شود
   active: false
@@ -3864,6 +4096,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '190'
+    written_as: '189'
+    number: '189'
   kind: suffix
   affix: -pād
   affix_source: -pād
@@ -3889,6 +4123,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '191'
+    written_as: '190'
+    number: '190'
   kind: suffix
   affix: -šan
   affix_source: -šan
@@ -3913,6 +4149,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '196'
+    written_as: '195'
+    number: '195'
   kind: suffix
   affix: -vā
   affix_source: -vā
@@ -3939,6 +4177,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '197'
+    written_as: '196'
+    number: '196'
   kind: suffix
   affix: -vān
   affix_source: -vān
@@ -3965,6 +4205,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '198'
+    written_as: '197'
+    number: '197'
   kind: suffix
   affix: -vān
   affix_source: -vān
@@ -3991,6 +4233,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '199'
+    written_as: '198'
+    number: '198'
   kind: suffix
   affix: -vāne
   affix_source: -vāne
@@ -4017,6 +4261,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '205'
+    written_as: '204'
+    number: '204'
   kind: suffix
   affix: -yār
   affix_source: -yār
@@ -4041,9 +4287,11 @@ rules:
   active: true
 - id: N-141
   source:
-    document: '2026-11-19'
+    document: '2026-12-02'
     table: suffixes
     row: '206'
+    written_as: '66'
+    number: '66'
   kind: suffix
   affix: -āne
   affix_source: -āne
@@ -4071,6 +4319,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '209'
+    written_as: '205'
+    number: '205'
   kind: suffix
   affix: -gāne
   affix_source: -gāne
@@ -4097,6 +4347,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '210'
+    written_as: '206'
+    number: '206'
   kind: suffix
   affix: -om
   affix_source: -om
@@ -4124,6 +4376,8 @@ rules:
     document: '2026-11-19'
     table: suffixes
     row: '211'
+    written_as: '207'
+    number: '207'
   kind: suffix
   affix: -tā
   affix_source: -tā
