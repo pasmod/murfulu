@@ -13,8 +13,9 @@ Each entry: what we looked at, what we found, what it means for Murfulu.
 
 - **The pool.** 33,246 readings may stand on either side (a nām, or a kārnām,
   which counts as one). Run freely, one step would build 1,105,296,516 words,
-  33,246 for every noun. So it is reached only when both nouns are named, on
-  the compound screen, like every rule with two free sides.
+  33,246 for every noun. So it is reached only when both nouns are named,
+  like every rule with two free sides; the API takes the second noun, but
+  no screen asks for one yet (OPEN_QUESTIONS S61).
 - **The build screen is untouched.** It runs only the affix rules: at two
   steps خانه builds 4,014 forms with the rule off and on, دل 13,244, آب 4,109
   (distinct Persian and Latin, in-process, without the corpus), in the same

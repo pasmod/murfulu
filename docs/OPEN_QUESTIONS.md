@@ -7,6 +7,25 @@ Things we need answered before or during planning. Move each one to
 
 ## Opened 2026-12-05 (evening)
 
+### S61. Rule 226 is built but no screen shows a compound made with it
+
+Found while checking the deploy (DEPLOY §37). Two things, both ours:
+
+1. **The compound screen has no field for a second word.** The API builds
+   روز + نامه → Ruznāme when it is given both (`partner`), but the screen
+   asks with the one word only, so the two-sided rules (226, and the verb
+   templates whose sides differ) never appear there. A second field, or a
+   pick from the dictionary, would bring them on screen.
+2. **The rule's Persian explanation drops the «و».** It is composed from the
+   input classes, and two equal sides collapse into one: «از پیوندِ نام نام
+   ساخته می‌شود» on the rules screen, where «از پیوندِ دو نام، نام ساخته
+   می‌شود» is meant. The same happens to the verb templates with two past
+   stems («از پیوندِ پیشین‌کاربن کارنام …», Budonabud). A few lines in
+   `_explanation_fa` (`tools/build_rule_pack.py`).
+
+Neither was fixed in this deploy: the OK covered the four answers, and both
+need their own screen or text check.
+
 ### S60. How a compound of two nouns is written in Persian
 
 Rule 226 (N-145, L28) writes a compound as one word and closes a silent ه

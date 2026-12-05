@@ -1090,3 +1090,38 @@ No store change, no migration.
 | 3 | both screens, through an SSH tunnel to the web container, headless Chromium at 1280 and 375 px | «معناها» asks `/api/meanings` (every state but withdrawn) again; the three boxes ۲۱۵ در انتظار تصمیم, ۰ پذیرفته, ۰ کنار گذاشته; «از ۲۱۵ جمله، دربارهٔ ۰ جمله تصمیم گرفته‌اید»; 215 cards. The questions screen unchanged: ۸ بی‌پاسخ, «پرسش ۱ از ۸». No page wider than its window. Every request but a GET was blocked, and none was made; nothing was clicked |
 
 The site password was not used.
+
+## 37. His four answers of the evening: rule 226, and his examples corrected — run 2026-12-05
+
+The work of DECISIONS and FINDINGS 2026-12-05 (night): L28 as his rule 226,
+nām + nām (N-145, pack 0.3.1), and L58–L60, which needed no change to the
+system and correct his Behnevis examples instead. On the project lead's word
+(«آره، پیاده کن و ببر»), relayed the same day, for these four answers
+exactly. Committed as `4faac04` on `claude/rule-226-and-behnevis-capitals`,
+pushed, and `main` fast-forwarded from `0ebfbdc` and pushed; run from the
+branch's worktree with the main checkout's host files and untracked
+`uv.lock` beside it, each checked identical. The server ran `0431649`'s code
+(§36). No migration, no `.env` change, no data file, no corpus or
+search-index change. **The rollback is `deploy` from `0ebfbdc`**; the one
+new meaning sentence (N-145) would then stand for a rule the pack does not
+have, and is removed with the backup below or left as an unused draft.
+
+| step | command | what it did |
+|---|---|---|
+| — | on the Mac, before | ruff, mypy (206 files) and the whole pytest suite green; `tools/public_check.py --all` clean; an independent Codex review found three things (a later document carrying rule 226 could not continue N-145; six nouns of his examples still small; the measurement called near matches exact), all fixed, and a second review of the fixes found nothing |
+| — | inside the api, before (measured earlier the same evening) | `/generate` at two steps with `limit=0`: خانه 4.8 s, 8.4 MB, 4,174 forms; دل 22.1 s, 43.5 MB, 22,238 forms; pack `0.3.0+karnam-as-nam` |
+| 0 | the dry run (`rsync -n -c --itemize-changes`, `deploy`'s options) | 36 files differ: the 35 the commit changed and `DEPLOY.md` (§36's record); nothing deleted |
+| 1 | `pg_dump` on the server | `data/backups/db-before-rule-226-20261205.dump`, 804 KB, 15 tables listed by `pg_restore -l`; the store at migration 0011, 215 meaning sentences, all drafts; L28, L58, L59, L60 answered |
+| 2 | `deploy/server.sh deploy` | the api rebuilt and recreated, healthy; the web image unchanged (71 s) |
+| 3 | `deploy/server.sh questions` | nothing to do: 8 unchanged, 11 kept as answered (L58–L60 among them, «has a ruling; its wording is left alone»), 0 added or withdrawn. Not applied |
+| 4 | `deploy/server.sh meanings`, then `--apply` | N-145 added. A second dry run: 216 unchanged |
+| 5 | `deploy/server.sh check` | all checks passed, corpus v22, `lexicon-20261111`, 43 questions; the site answers 401 logged out |
+| 6 | inside the api, after | pack `0.3.1+karnam-as-nam`. خانه 4.1 s (3.0 s warm), 8.4 MB; دل 20.7 s (18.7 s warm), 43.5 MB — the same answers as before. `/compound` with `partner`: روز + نامه → Ruznāme / روزنامه by N-145 (4.0 s); خانه + باغ and شاه + راه in 0.05 s; مرد alone: no N-145 row |
+| 7 | the pages, through an SSH tunnel to the web container, headless Chromium at 1280 and 375 px | «معناها»: 216 cards, «از ۲۱۶ جمله، دربارهٔ ۰ جمله تصمیم گرفته‌اید», rule ۲۲۶ with its draft and examples Ketābxāne، Golāb، Ruznāme. The questions: ۸ بی‌پاسخ (L36, L48, L61–L66), none of the four shown. The rules screen: row ۲۲۶ after «۲۴۹ دستور دیگر را هم نشان بده», the list's own show-more button and the one thing clicked. The compound screen for روز loads. No page wider than its window. Every request but a GET was blocked, and none was made |
+
+**Two gaps found on the live pages, not fixed here** (OPEN_QUESTIONS S61):
+no screen sends a second word, so a compound by rule 226 is built through
+the API only; and the rule's Persian explanation reads «از پیوندِ نام نام
+ساخته می‌شود», with the «و» between two equal sides lost.
+
+The site password was not used.

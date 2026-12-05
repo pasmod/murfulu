@@ -22,10 +22,13 @@ brought it back.
 
 **It is bounded the way every rule with two free sides is.** Over the
 dictionary it is every nām against every nām: 33,246 readings, 1.1 billion
-words in one step. So it is reached on the compound screen when the reader
-names both nouns (`/compound?word=…&partner=…`), as N-104 was; a noun alone
-is not paired with every other noun, and the build screen, which runs only
-the affix rules, builds exactly what it built before (FINDINGS, this date).
+words in one step. So it is reached only when both nouns are named
+(`/compound?word=…&partner=…`), as N-104 was; a noun alone is not paired
+with every other noun, and the build screen, which runs only the affix
+rules, builds exactly what it built before (FINDINGS, this date). **No screen
+names a second word yet**: the compound screen sends only the one word, so
+rule 226 builds through the API and shows on the rules screen and on
+«معناها», but no screen builds a compound with it (OPEN_QUESTIONS S61).
 
 **A compound is written as one word.** The bank writes a nām with a capital,
 so a template now drops the capital of every part after the first (*Ruznāme*,
