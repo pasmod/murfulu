@@ -2,6 +2,18 @@
 
 Settled choices, with the reason. Append; do not rewrite history.
 
+## 2026-12-05 (evening, later) — «معناها» shows only the drafts still waiting for him
+
+The project lead made the same request for the rule-meanings screen («tu
+bakhshe manaye dasturha»). `/meanings` asks the API for `state=draft` alone,
+lists and counts only those, and no longer offers the boxes «پذیرفته» and
+«کنار گذاشته» as filters or says how many he has decided. One box says how
+many drafts wait. A sentence he decides stays where it was until he leaves
+the screen, no longer counted; the next visit does not show it. Nothing is
+deleted and the API is unchanged: `/api/meanings` returns every sentence but
+the withdrawn, each with every decision, and `?state=accepted` or
+`?state=rejected` narrows it, for us.
+
 ## 2026-12-05 (evening) — the questions screen shows only what still waits for him
 
 The project lead, 2026-12-05: «what has been answered, hide it». The

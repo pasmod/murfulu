@@ -1,9 +1,10 @@
 /**
  * The meaning-sentence screen.
  *
- * What matters: the waiting drafts come first, a placeholder reads as a marked
- * word rather than raw braces, each decision is sent as what he chose, and a
- * decided sentence stays on screen with what he decided.
+ * What matters: only the waiting drafts are asked for, shown and counted, a
+ * placeholder reads as a marked word rather than raw braces, each decision is
+ * sent as what he chose, and a sentence decided on this visit stays on screen
+ * with what he decided.
  */
 
 import { screen, waitFor } from "@testing-library/react";
@@ -54,10 +55,12 @@ function list(rows: Sentence[]): Sentences {
 
 describe("the meaning-sentence screen", () => {
   let sent: { url: string; body: unknown }[];
+  let asked: string[];
 
   beforeEach(() => {
     vi.restoreAllMocks();
     sent = [];
+    asked = [];
   });
 
   afterEach(() => {
@@ -78,6 +81,7 @@ describe("the meaning-sentence screen", () => {
           return new Response(JSON.stringify(after(given)), { status: 201 });
         }
         if (url.includes("/meanings")) {
+          asked.push(url);
           return new Response(JSON.stringify(body), { status: 200 });
         }
         return new Response(JSON.stringify({ numbers: {} }), { status: 200 });
@@ -114,9 +118,11 @@ describe("the meaning-sentence screen", () => {
       }),
     );
     renderApp("/meanings");
-    await userEvent.click(
-      await screen.findByRole("button", { name: "پذیرفتن" }),
-    );
+    const accept = await screen.findByRole("button", { name: "پذیرفتن" });
+    const waiting = () =>
+      screen.getByText("در انتظار تصمیم").closest("p")!.textContent;
+    expect(waiting()).toMatch(/۱/);
+    await userEvent.click(accept);
     await waitFor(() => expect(sent).toHaveLength(1));
     expect(sent[0]?.url).toContain("/meanings/1/decision");
     expect(sent[0]?.body).toMatchObject({
@@ -125,6 +131,8 @@ describe("the meaning-sentence screen", () => {
       draft_fa: sentence().draft_fa,
     });
     expect(await screen.findByText("پذیرفتید.")).toBeInTheDocument();
+    // Still on screen to be read back, but no longer counted as waiting.
+    expect(waiting()).toMatch(/۰/);
   });
 
   it("sends his own wording as a correction", async () => {
@@ -192,7 +200,10 @@ describe("the meaning-sentence screen", () => {
     expect(await screen.findByText("کنار گذاشتید.")).toBeInTheDocument();
   });
 
-  it("filters by state and by what is typed", async () => {
+  it("asks for the waiting drafts alone, shows only them, and searches them", async () => {
+    // The project lead, 2026-12-05: what he has decided is hidden. The API is
+    // asked for drafts only; were a decided one ever in the answer, the
+    // screen would still not list or count it.
     serve(
       list([
         sentence(),
@@ -214,9 +225,14 @@ describe("the meaning-sentence screen", () => {
     );
     renderApp("/meanings");
     await screen.findByText("ظرف یا جایی که", { exact: false });
+    expect(asked.length).toBeGreaterThan(0);
+    for (const url of asked) expect(url).toContain("state=draft");
     expect(screen.queryByText("-gāh")).not.toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: /پذیرفته/ }));
-    expect(await screen.findByText("-gāh")).toBeInTheDocument();
+    expect(screen.getByText("در انتظار تصمیم").closest("p")!.textContent).toMatch(/۱/);
+    for (const gone of [/پذیرفته/, /کنار گذاشته/, /در انتظار تصمیم/]) {
+      expect(screen.queryByRole("button", { name: gone })).toBeNull();
+    }
+    expect(document.body.textContent).not.toMatch(/تصمیم گرفته‌اید/);
     await userEvent.type(screen.getByRole("searchbox"), "zzz");
     expect(
       await screen.findByText("جمله‌ای با این نوشته پیدا نشد."),
