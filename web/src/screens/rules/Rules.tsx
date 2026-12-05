@@ -103,7 +103,14 @@ export function Rules() {
     if (only === "unmeasured") {
       found = found.filter((one) => isAffixRule(one) && !one.productivity?.measured);
     }
-    return found;
+    // In the linguist's own order: by the number his latest document gives
+    // each rule. A rule with none (retired before he numbered them, or a
+    // glide) follows, by id.
+    const numberOf = (one: (typeof found)[number]) =>
+      isAffixRule(one) && one.source?.number ? Number(one.source.number) : Infinity;
+    return [...found].sort(
+      (a, b) => numberOf(a) - numberOf(b) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
+    );
   }, [pack, family, only]);
 
   // Folded again whenever the reader narrows: opening the whole pack and then

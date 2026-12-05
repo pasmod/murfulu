@@ -55,6 +55,16 @@ def test_the_flagged_rules_can_be_asked_for(client: TestClient):
     assert all(rule["notes"] for rule in body["rules"])
 
 
+def test_every_numbered_rule_has_the_linguists_number(client: TestClient):
+    """The screens name a rule by his number, never by our id."""
+    body = client.get("/rules/numbers").json()
+    numbers = body["numbers"]
+    assert numbers["V-010"] == "137"  # fixed row 134, written 137 in version 4
+    assert numbers["V-072"] == "48"  # the second «46» of his prefix table
+    assert numbers["V-099"] == "151"  # his one new rule of 2026-12-02
+    assert "G-01" not in numbers  # a glide has none; its id is shown
+
+
 def test_a_rule_carries_its_farsi(client: TestClient):
     """The interface is in Farsi; a rule with no Farsi cannot be shown."""
     rule = client.get("/rules/V-010").json()

@@ -24,6 +24,7 @@ import { useState } from "react";
 import type { BuiltForm, Step } from "../../api/generate";
 import { Judge } from "../../feedback/Judge";
 import { Latin } from "../../text/Latin";
+import { RuleNumber } from "../../text/RuleNumber";
 import { Mixed } from "../../text/Mixed";
 import { Num } from "../../text/Num";
 import styles from "./FormRow.module.css";
@@ -73,7 +74,7 @@ function Chain({
         {steps.map((step, at) => (
           <li key={`${step.rule_id}-${at}`} className={styles.step}>
             <span className={styles.ruleId}>
-              <Latin>{step.rule_id}</Latin>
+              <RuleNumber id={step.rule_id} />
             </span>
             {/* The rule pack's sentence, with its Latin set apart: printed
                 plain, the dash of "-ande" took the line's direction and the

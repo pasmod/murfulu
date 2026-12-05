@@ -21,6 +21,7 @@ import { useId, useState } from "react";
 
 import type { BuiltForm } from "../../api/generate";
 import { Latin } from "../../text/Latin";
+import { RuleNumber } from "../../text/RuleNumber";
 import { Mixed } from "../../text/Mixed";
 import { Num } from "../../text/Num";
 import { persianNumber, persianPercent } from "../../text/numbers";
@@ -161,7 +162,7 @@ function RuleDetail({
           <ul className={styles.list}>
             {counted.map((one) => (
               <li key={one.rule_id}>
-                <Latin>{one.rule_id}</Latin> — <Num value={one.types} /> واژه
+                <RuleNumber id={one.rule_id} /> — <Num value={one.types} /> واژه
                 می‌سازد و <Num value={one.attested} /> تای آن‌ها در پیکرهٔ{" "}
                 <Latin>{one.corpus_version}</Latin> آمده است.
               </li>
@@ -214,7 +215,7 @@ function MeaningDetail({
   return (
     <>
       <p>
-        دستور <Latin>{semantic.rule_id}</Latin> از{" "}
+        دستور <RuleNumber id={semantic.rule_id} /> از{" "}
         <Num value={semantic.bases_measured} /> بن واژه‌هایی ساخته که در پیکرهٔ{" "}
         <Latin>{corpusVersion ?? "?"}</Latin> آمده‌اند. از میان آن بن‌ها، این‌ها از
         همه بیشتر به بن‌های معمول این دستور می‌مانند. درصد کنار هر کدام اندازهٔ
@@ -236,7 +237,7 @@ function MeaningDetail({
       </p>
       {semantic.rule_says_fa ? (
         <p className={styles.rule}>
-          <Latin>{semantic.rule_id}</Latin>
+          <RuleNumber id={semantic.rule_id} />
           <span className={styles.ruleSays}>
             <Mixed>{semantic.rule_says_fa}</Mixed>
           </span>

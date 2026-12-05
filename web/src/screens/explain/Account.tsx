@@ -8,6 +8,7 @@
 
 import type { Account as Analysis } from "../../api/explain";
 import { Latin } from "../../text/Latin";
+import { RuleNumber } from "../../text/RuleNumber";
 import { Mixed } from "../../text/Mixed";
 import { Num } from "../../text/Num";
 import { FUNCTION_WORD_SHORT, wordGroup } from "../../text/lexicon";
@@ -64,7 +65,7 @@ export function Account({ account, form }: { account: Analysis; form: string }) 
               ) : null}
             </span>
             <span className={styles.rule}>
-              <Latin>{step.rule_id}</Latin>
+              <RuleNumber id={step.rule_id} />
             </span>
             <span className={styles.explanation}>
               <Mixed>{step.explanation_fa ?? step.label_fa ?? ""}</Mixed>

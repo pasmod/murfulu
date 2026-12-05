@@ -17,6 +17,7 @@
 
 import type { BuiltForm, FormScore } from "../../api/generate";
 import { Latin } from "../../text/Latin";
+import { RuleNumber } from "../../text/RuleNumber";
 import { Num } from "../../text/Num";
 import { FUNCTION_WORD_HOMOGRAPH } from "../../text/lexicon";
 import { persianNumber } from "../../text/numbers";
@@ -94,7 +95,7 @@ export function MadeWith({ form }: { form: BuiltForm }) {
           {last.affix!}
         </Latin>
       ) : (
-        <Latin className={styles.ruleId}>{last.rule_id}</Latin>
+        <RuleNumber id={last.rule_id} className={styles.ruleId} />
       )}
       <span className={styles.faint}>
         {" "}
@@ -124,7 +125,7 @@ function ruleSays(score: FormScore): React.ReactNode {
     </>
   ) : (
     <>
-      دستور <Latin>{rule.rule_id}</Latin>
+      دستور <RuleNumber id={rule.rule_id} />
     </>
   );
   const rate = rule.attested / rule.types;

@@ -131,7 +131,12 @@ export interface Rule {
   retired_reason_fa?: string;
   needs_expert_check: boolean;
   notes?: string[];
-  source?: { table?: string; row?: string };
+  /**
+   * Where the rule comes from. `number` is the linguist's number for it in
+   * his latest document, the one every screen shows; `row` is the fixed key
+   * (his version-3 number) and never shown.
+   */
+  source?: { table?: string; row?: string; number?: string; written_as?: string };
   productivity: Productivity | null;
   semantic: SemanticCentre | null;
 }
@@ -151,5 +156,19 @@ export function rules(signal?: AbortSignal): Promise<RulePack> {
   return get<RulePack>("/rules", {}, signal).then((body) => ({
     ...body,
     rules: body.rules ?? [],
+  }));
+}
+
+/** The linguist's number for each rule his latest document numbers. */
+export interface RuleNumbers {
+  rule_pack_version: string;
+  /** Rule id → the number he writes for it. A rule with none is absent. */
+  numbers: Record<string, string>;
+}
+
+export function ruleNumbers(signal?: AbortSignal): Promise<RuleNumbers> {
+  return get<RuleNumbers>("/rules/numbers", {}, signal).then((body) => ({
+    ...body,
+    numbers: body?.numbers ?? {},
   }));
 }

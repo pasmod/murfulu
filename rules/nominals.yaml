@@ -146,7 +146,7 @@ rules:
   active: false
   retired_reason: No row in the 2026-11-19 document. be- (Dāštan) makes a Čonvāže now only from a Kārnām
     (row 19, N-006); besāmān is not among its examples.
-  retired_reason_fa: 'در جدول ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست: be- (Dāštan) اکنون تنها از کارنام چون‌واژه
+  retired_reason_fa: 'از نسخهٔ ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست: be- (Dāštan) اکنون تنها از کارنام چون‌واژه
     می‌سازد (ردیف ۱۹).'
 - id: N-006
   source:
@@ -204,8 +204,8 @@ rules:
   explanation_fa: از نام با پیشوند be- نام ساخته می‌شود
   active: false
   retired_reason: 'No row in the 2026-11-19 document: be- (Nesbat), Nām to Nām (Bedast), is gone.'
-  retired_reason_fa: 'در جدول ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست: be- (Nesbat) از نام به نام (Bedast) کنار
-    رفته است.'
+  retired_reason_fa: 'از نسخهٔ ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست: be- (Nesbat) از نام به نام (Bedast)
+    کنار رفته است.'
 - id: N-008
   source:
     document: '2026-11-19'
@@ -550,7 +550,7 @@ rules:
   active: false
   retired_reason: No row in the 2026-11-19 document. Its example nastuh now stands under na- on Konunkārbon
     (row 12, V-063).
-  retired_reason_fa: در جدول ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست، و نمونهٔ آن، nastuh، اکنون زیر na- بر
+  retired_reason_fa: از نسخهٔ ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست، و نمونهٔ آن، nastuh، اکنون زیر na- بر
     کنون‌کاربن آمده است (ردیف ۱۲).
 - id: N-020
   source:
@@ -576,9 +576,8 @@ rules:
   explanation_fa: از برنام با میانوند -na- برنام ساخته می‌شود
   active: false
   retired_reason: The infix -na- (xodānašnās) is not in the 2026-11-19 document. Whether that is on purpose
-    is asked (L45).
-  retired_reason_fa: میانوند -na- (xodānašnās) در جدول ۱۹ نوامبر ۲۰۲۶ نیامده است. پرسیده شده است که آیا
-    این کنار گذاشتن خواسته بوده است (L45).
+    was asked (L45); version 4 of 2026-12-02 leaves it out too, which settles it.
+  retired_reason_fa: میانوند -na- (xodānašnās) نه در نسخهٔ ۱۹ نوامبر ۲۰۲۶ آمده است و نه در نسخهٔ ۲ دسامبر.
 - id: N-021
   source:
     document: '2026-11-19'
@@ -663,9 +662,8 @@ rules:
   explanation_fa: از برنام با میانوند -nā- برنام ساخته می‌شود
   active: false
   retired_reason: The infix -nā- (delnāčasb) is not in the 2026-11-19 document. Whether that is on purpose
-    is asked (L45).
-  retired_reason_fa: میانوند -nā- (delnāčasb) در جدول ۱۹ نوامبر ۲۰۲۶ نیامده است. پرسیده شده است که آیا
-    این کنار گذاشتن خواسته بوده است (L45).
+    was asked (L45); version 4 of 2026-12-02 leaves it out too, which settles it.
+  retired_reason_fa: میانوند -nā- (delnāčasb) نه در نسخهٔ ۱۹ نوامبر ۲۰۲۶ آمده است و نه در نسخهٔ ۲ دسامبر.
 - id: N-024
   source:
     document: '2026-11-19'
@@ -1154,7 +1152,7 @@ rules:
   active: false
   retired_reason: 'Merged into row 106 (N-042): -āne on Nām is one row now, and its examples include this
     rule''s divāne and zanāne.'
-  retired_reason_fa: 'با ردیف ۱۰۶ (N-042) یکی شد: ـāne بر نام اکنون یک ردیف است و divāne و zanāne در نمونه‌های
+  retired_reason_fa: 'با ردیف ۱۰۹ یکی شد: ـāne بر نام اکنون یک ردیف است و divāne و zanāne در نمونه‌های
     آن آمده‌اند.'
 - id: N-040
   source:
@@ -2891,8 +2889,8 @@ rules:
   active: false
   retired_reason: 'Merged into row 79 (N-093): -i on Nām making a Barnām is one row now, and its examples
     include this rule''s čubi and āhani.'
-  retired_reason_fa: 'با ردیف ۷۹ (N-093) یکی شد: ـi بر نام که برنام می‌سازد اکنون یک ردیف است و čubi و
-    āhani در نمونه‌های آن آمده‌اند.'
+  retired_reason_fa: 'با ردیف ۸۲ یکی شد: ـi بر نام که برنام می‌سازد اکنون یک ردیف است و čubi و āhani در
+    نمونه‌های آن آمده‌اند.'
 - id: N-095
   source:
     document: '2026-11-19'
@@ -3232,8 +3230,8 @@ rules:
     type: nam
   retired_reason: Nām + ā + Nām (Sarāsar) is not in the 2026-11-19 document, so the engine no longer builds
     کتاباخانه from کتاب and خانه. Whether two nouns join with nothing between them is still asked (L28).
-  retired_reason_fa: نام + ā + نام (Sarāsar) در جدول ۱۹ نوامبر ۲۰۲۶ نیامده است. پرسش پیوستن دو نام بی
-    واکه همچنان باز است (L28).
+  retired_reason_fa: نام + ā + نام (Sarāsar) نه در نسخهٔ ۱۹ نوامبر ۲۰۲۶ آمده است و نه در نسخهٔ ۲ دسامبر.
+    پرسش پیوستن دو نام بی واکه همچنان باز است (L28).
 - id: N-105
   source:
     document: '2026-11-19'
@@ -3816,7 +3814,7 @@ rules:
   explanation_fa: از نام با پسوند -i چون‌واژه ساخته می‌شود
   active: false
   retired_reason: 'Dropped by the linguist: row 115 is not in the rules document of 2026-12-02.'
-  retired_reason_fa: در نسخهٔ ۲ دسامبر ۲۰۲۶ دستورهای واژه‌سازی کنار رفت (ردیف ۱۱۵).
+  retired_reason_fa: در نسخهٔ ۲ دسامبر ۲۰۲۶ دستورهای واژه‌سازی کنار رفت؛ در نسخهٔ پیش از آن ردیف ۱۱۵ بود.
 - id: N-125
   source:
     document: '2026-11-19'

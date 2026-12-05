@@ -33,6 +33,7 @@ from typing import Any
 import yaml
 
 from murfulu.rules.document.merge import dropped_reason
+from murfulu.rules.document.persian import fa_digits
 from murfulu.rules.source_text import TYPE_FA, clean, parse_input, word_classes
 
 KIND_FA = {"suffix": "پسوند", "prefix": "پیشوند", "infix": "میانوند"}
@@ -475,6 +476,7 @@ def build(directory: Path) -> dict[str, list[dict[str, Any]]]:
             rules.append(_decide(rule, rulings))
         built[table] = sorted(rules, key=lambda r: r["id"])
 
+    _fill_numbers(built["verb_stems"] + built["nominals"])
     built["glides"] = _build_glides(source, register, decisions.get("glides") or [])
     built["stem_forms"] = list(decisions.get("stem_finals") or [])
 
@@ -492,6 +494,40 @@ def build(directory: Path) -> dict[str, list[dict[str, Any]]]:
             {r["infinitive_fa"]: r for r in resolutions},
         )
     return built
+
+
+#: ``{{rule:V-024}}`` in an authored Persian text: the number the linguist
+#: writes for that rule in his latest document, in Persian digits.
+_NUMBER_TOKEN = re.compile(r"\{\{rule:([VN]-\d{3})\}\}")
+
+
+def _fill_numbers(rules: list[dict[str, Any]]) -> None:
+    """Put the linguist's current numbers into the Persian texts we author.
+
+    A retirement reason that names another rule ("merged into row 116") goes
+    stale with every version he sends, and an id like V-024 means nothing to
+    him. Authored texts write ``{{rule:V-024}}`` instead, and this fills in
+    the number his latest document gives that rule (119 in version 4).
+    """
+    numbers = {
+        rule["id"]: rule["source"].get("number")
+        for rule in rules
+        if rule.get("source", {}).get("number")
+    }
+
+    def fill(match: re.Match[str]) -> str:
+        rule_id = match.group(1)
+        if rule_id not in numbers:
+            raise SystemExit(
+                f"{{{{rule:{rule_id}}}}} names a rule with no number in the "
+                f"linguist's document"
+            )
+        return fa_digits(str(numbers[rule_id]))
+
+    for rule in rules:
+        for key, value in rule.items():
+            if key.endswith("_fa") and isinstance(value, str):
+                rule[key] = _NUMBER_TOKEN.sub(fill, value)
 
 
 def _resolve(

@@ -178,8 +178,8 @@ rules:
   active: false
   retired_reason: No row in the 2026-11-19 document. -an on Pišinkārbon now makes only the infinitive
     (row 153, V-005); the row that made a Kārnām of the same form (Porsidan) is gone.
-  retired_reason_fa: 'در جدول ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست: ـan بر پیشین‌کاربن اکنون تنها نابسودکارواژه
-    می‌سازد (ردیف ۱۵۳).'
+  retired_reason_fa: 'از نسخهٔ ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست: ـan بر پیشین‌کاربن اکنون تنها نابسودکارواژه
+    می‌سازد (ردیف ۱۵۲).'
 - id: V-007
   source:
     document: '2026-11-19'
@@ -461,8 +461,8 @@ rules:
   active: false
   retired_reason: No row in the 2026-11-19 document. -bān now stands only on Nām (row 167, Darbān); the
     August row that put it on Kārboné yek (Didebān) is gone.
-  retired_reason_fa: 'در جدول ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست: ـbān اکنون تنها بر نام می‌نشیند (ردیف
-    ۱۶۷، Darbān).'
+  retired_reason_fa: 'از نسخهٔ ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست: ـbān اکنون تنها بر نام می‌نشیند (ردیف
+    ۱۶۶، Darbān).'
 - id: V-016
   source:
     document: '2026-11-19'
@@ -826,8 +826,8 @@ rules:
   active: false
   retired_reason: 'Merged into row 116 (V-024): -ā on Konunkārbon is one row now, and its examples are
     this rule''s (rahā, xānā) and V-024''s (dānā, dārā).'
-  retired_reason_fa: 'با ردیف ۱۱۶ (V-024) یکی شد: ـā بر کنون‌کاربن اکنون یک ردیف است و نمونه‌های این قاعده،
-    rahā و xānā، در آن آمده‌اند.'
+  retired_reason_fa: 'با ردیف ۱۱۹ یکی شد: ـā بر کنون‌کاربن اکنون یک ردیف است و نمونه‌های این قاعده، rahā
+    و xānā، در آن آمده‌اند.'
 - id: V-027
   source:
     document: '2026-12-02'
@@ -2068,9 +2068,9 @@ rules:
   explanation_fa: از کنون‌کاربن با پیشوند nā- برنام ساخته می‌شود
   active: false
   retired_reason: No row in the 2026-11-19 document. Its example nāšenās now stands under na- on Konunkārbon
-    (row 12, V-063); whether nā- on a stem is gone on purpose is asked (L45).
-  retired_reason_fa: در جدول ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست، و نمونهٔ آن، nāšenās، اکنون زیر na- بر
-    کنون‌کاربن آمده است (ردیف ۱۲). پرسیده شده است (L45).
+    (row 12, V-063). Version 4 of 2026-12-02 leaves it out too, which settles L45.
+  retired_reason_fa: از نسخهٔ ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست، و نمونهٔ آن، nāšenās، اکنون زیر na- بر
+    کنون‌کاربن آمده است (ردیف ۱۲).
   corrected_by: The row's own example nāšenās is nā- on šenās, the present stem of šenāxtan. Paired with
     V-066, which is the same prefix on the past stem.
 - id: V-066
@@ -2096,10 +2096,10 @@ rules:
   label_fa: nā- + پیشین‌کاربن
   explanation_fa: از پیشین‌کاربن با پیشوند nā- برنام ساخته می‌شود
   active: false
-  retired_reason: 'No row in the 2026-11-19 document: nā- on Pišinkārbon (nāšāyest) is gone with V-065.
-    Asked (L45).'
-  retired_reason_fa: 'در جدول ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست: nā- بر پیشین‌کاربن (nāšāyest) همراه V-065
-    کنار رفته است. پرسیده شده است (L45).'
+  retired_reason: 'No row in the 2026-11-19 document: nā- on Pišinkārbon (nāšāyest) is gone with V-065;
+    version 4 leaves it out too, which settles L45.'
+  retired_reason_fa: 'از نسخهٔ ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست: nā- بر پیشین‌کاربن (nāšāyest) همراه
+    nā- بر کنون‌کاربن (nāšenās) کنار رفته است.'
   corrected_by: The row's own example nāšāyest is nā- on šāyest, the past stem of šāyestan. Paired with
     V-065, which is the same prefix on the present stem.
 - id: V-067
@@ -2324,8 +2324,8 @@ rules:
   active: false
   retired_reason: No row in the 2026-11-19 document. Its example vāxāstan now stands under vā- (pasravi),
     row 46 (V-070).
-  retired_reason_fa: در جدول ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست، و نمونهٔ آن، vāxāstan، اکنون زیر vā- (pasravi)
-    آمده است (ردیف ۴۶).
+  retired_reason_fa: از نسخهٔ ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست، و نمونهٔ آن، vāxāstan، اکنون زیر vā-
+    (pasravi) آمده است (ردیف ۴۶).
 - id: V-074
   source:
     document: '2026-11-19'

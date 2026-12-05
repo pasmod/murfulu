@@ -20,6 +20,7 @@ import { Judge } from "../../feedback/Judge";
 import { Latin } from "../../text/Latin";
 import { Mixed } from "../../text/Mixed";
 import { Num } from "../../text/Num";
+import { ruleLabel } from "../../text/ruleNumbers";
 import styles from "./RuleRow.module.css";
 
 const BAND_LABEL: Record<string, string> = {
@@ -47,12 +48,22 @@ function rate(value: number | null): string {
 export function RuleRow({ rule }: { rule: Rule }) {
   const [open, setOpen] = useState(false);
   const measured = rule.productivity;
+  // His number for the rule, from the rule itself; our id only where his
+  // documents give it none (an August rule retired before he numbered them).
+  const number = rule.source?.number;
+  const name = number ? ruleLabel(rule.id, { [rule.id]: number }) : rule.id;
 
   return (
     <li className={styles.row}>
       <div className={styles.head}>
         <span className={styles.identity}>
-          <Latin className={styles.id}>{rule.id}</Latin>
+          {number ? (
+            <span className={styles.id} title={rule.id} data-rule={rule.id}>
+              {name}
+            </span>
+          ) : (
+            <Latin className={styles.id}>{rule.id}</Latin>
+          )}
           {rule.affix ? (
             <>
               <Latin affix className={styles.affix}>
@@ -146,7 +157,7 @@ export function RuleRow({ rule }: { rule: Rule }) {
           subject={{
             target_type: "rule",
             target_id: rule.id,
-            label: `دستور ${rule.id}`,
+            label: `دستور ${name}`,
             corpus_version: measured?.corpus_version ?? null,
             context: {
               rule_id: rule.id,

@@ -24,6 +24,7 @@ import type { CompoundScore, Pairing } from "../../api/compound";
 import type { WordClass } from "../../api/generate";
 import { Info } from "../../text/Info";
 import { Latin } from "../../text/Latin";
+import { RuleNumber } from "../../text/RuleNumber";
 import { Mixed } from "../../text/Mixed";
 import { Num } from "../../text/Num";
 import { Term } from "../../text/Term";
@@ -369,7 +370,7 @@ function CompoundRow({ row, classes }: { row: Pairing; classes: WordClass[] }) {
         </span>
         <span className={cells.made}>
           {row.front.fa} + {row.behind.fa}{" "}
-          <Latin className={styles.rule}>{row.rule_id}</Latin>
+          <RuleNumber id={row.rule_id} className={styles.rule} />
         </span>
         <div className={cells.actions}>
           <button
@@ -462,7 +463,7 @@ function CompoundRow({ row, classes }: { row: Pairing; classes: WordClass[] }) {
           </ol>
           {row.explanation_fa ? (
             <p className={styles.howRule}>
-              <Latin>{row.rule_id}</Latin>
+              <RuleNumber id={row.rule_id} />
               {": "}
               <Mixed>{row.explanation_fa}</Mixed>
             </p>

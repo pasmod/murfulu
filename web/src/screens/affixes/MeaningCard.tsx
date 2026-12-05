@@ -11,6 +11,7 @@ import { Link } from "react-router-dom";
 
 import type { Meaning } from "../../api/affixes";
 import { Latin } from "../../text/Latin";
+import { RuleNumber } from "../../text/RuleNumber";
 import { Num } from "../../text/Num";
 import styles from "./MeaningCard.module.css";
 
@@ -46,7 +47,7 @@ export function MeaningCard({ meaning }: { meaning: Meaning }) {
             )}
 
             <Link className={styles.rule} to={`/rules?rule=${one.rule_id}`}>
-              <Latin>{one.rule_id}</Latin>
+              <RuleNumber id={one.rule_id} />
             </Link>
           </li>
         ))}

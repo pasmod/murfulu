@@ -36,6 +36,7 @@ import {
 } from "../../api/affixes";
 import { ApiError } from "../../api/client";
 import { Latin } from "../../text/Latin";
+import { RuleNumber } from "../../text/RuleNumber";
 import { Num } from "../../text/Num";
 import { Waiting } from "../../text/Waiting";
 import { SCREENS } from "../../shell/screens";
@@ -282,7 +283,7 @@ export function Affixes() {
                 {joined.map((one) => (
                   <li key={one.rule_id} className={styles.joinedItem}>
                     <Link className={styles.rule} to={`/rules?rule=${one.rule_id}`}>
-                      <Latin>{one.rule_id}</Latin>
+                      <RuleNumber id={one.rule_id} />
                     </Link>
                     {one.examples.length > 0 ? (
                       <span className={styles.examples}>

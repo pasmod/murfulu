@@ -287,84 +287,86 @@ retired:
       infinitive (row 153, V-005); the row that made a Kārnām of the same form
       (Porsidan) is gone.
     reason_fa: >-
-      در جدول ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست: ـan بر پیشین‌کاربن اکنون تنها نابسودکارواژه می‌سازد (ردیف ۱۵۳).
+      از نسخهٔ ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست: ـan بر پیشین‌کاربن اکنون تنها نابسودکارواژه می‌سازد (ردیف {{rule:V-005}}).
   - id: V-015
     reason: >-
       No row in the 2026-11-19 document. -bān now stands only on Nām (row 167,
       Darbān); the August row that put it on Kārboné yek (Didebān) is gone.
     reason_fa: >-
-      در جدول ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست: ـbān اکنون تنها بر نام می‌نشیند (ردیف ۱۶۷، Darbān).
+      از نسخهٔ ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست: ـbān اکنون تنها بر نام می‌نشیند (ردیف {{rule:N-044}}، Darbān).
   - id: V-026
     reason: >-
       Merged into row 116 (V-024): -ā on Konunkārbon is one row now, and its
       examples are this rule's (rahā, xānā) and V-024's (dānā, dārā).
     reason_fa: >-
-      با ردیف ۱۱۶ (V-024) یکی شد: ـā بر کنون‌کاربن اکنون یک ردیف است و نمونه‌های این قاعده، rahā و xānā، در آن آمده‌اند.
+      با ردیف {{rule:V-024}} یکی شد: ـā بر کنون‌کاربن اکنون یک ردیف است و نمونه‌های این قاعده، rahā و xānā، در آن آمده‌اند.
   - id: V-065
     reason: >-
       No row in the 2026-11-19 document. Its example nāšenās now stands under
-      na- on Konunkārbon (row 12, V-063); whether nā- on a stem is gone on
-      purpose is asked (L45).
+      na- on Konunkārbon (row 12, V-063). Version 4 of 2026-12-02 leaves it
+      out too, which settles L45.
     reason_fa: >-
-      در جدول ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست، و نمونهٔ آن، nāšenās، اکنون زیر na- بر کنون‌کاربن آمده است (ردیف ۱۲). پرسیده شده است (L45).
+      از نسخهٔ ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست، و نمونهٔ آن، nāšenās، اکنون زیر na- بر کنون‌کاربن آمده است (ردیف {{rule:V-063}}).
   - id: V-066
     reason: >-
       No row in the 2026-11-19 document: nā- on Pišinkārbon (nāšāyest) is
-      gone with V-065. Asked (L45).
+      gone with V-065; version 4 leaves it out too, which settles L45.
     reason_fa: >-
-      در جدول ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست: nā- بر پیشین‌کاربن (nāšāyest) همراه V-065 کنار رفته است. پرسیده شده است (L45).
+      از نسخهٔ ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست: nā- بر پیشین‌کاربن (nāšāyest) همراه nā- بر کنون‌کاربن (nāšenās) کنار رفته است.
   - id: V-073
     reason: >-
       No row in the 2026-11-19 document. Its example vāxāstan now stands under
       vā- (pasravi), row 46 (V-070).
     reason_fa: >-
-      در جدول ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست، و نمونهٔ آن، vāxāstan، اکنون زیر vā- (pasravi) آمده است (ردیف ۴۶).
+      از نسخهٔ ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست، و نمونهٔ آن، vāxāstan، اکنون زیر vā- (pasravi) آمده است (ردیف {{rule:V-070}}).
   - id: N-005
     reason: >-
       No row in the 2026-11-19 document. be- (Dāštan) makes a Čonvāže now only
       from a Kārnām (row 19, N-006); besāmān is not among its examples.
     reason_fa: >-
-      در جدول ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست: be- (Dāštan) اکنون تنها از کارنام چون‌واژه می‌سازد (ردیف ۱۹).
+      از نسخهٔ ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست: be- (Dāštan) اکنون تنها از کارنام چون‌واژه می‌سازد (ردیف {{rule:N-006}}).
   - id: N-007
     reason: >-
       No row in the 2026-11-19 document: be- (Nesbat), Nām to Nām (Bedast), is
       gone.
     reason_fa: >-
-      در جدول ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست: be- (Nesbat) از نام به نام (Bedast) کنار رفته است.
+      از نسخهٔ ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست: be- (Nesbat) از نام به نام (Bedast) کنار رفته است.
   - id: N-019
     reason: >-
       No row in the 2026-11-19 document. Its example nastuh now stands under
       na- on Konunkārbon (row 12, V-063).
     reason_fa: >-
-      در جدول ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست، و نمونهٔ آن، nastuh، اکنون زیر na- بر کنون‌کاربن آمده است (ردیف ۱۲).
+      از نسخهٔ ۱۹ نوامبر ۲۰۲۶ ردیفی برای آن نیست، و نمونهٔ آن، nastuh، اکنون زیر na- بر کنون‌کاربن آمده است (ردیف {{rule:V-063}}).
   - id: N-020
     reason: >-
       The infix -na- (xodānašnās) is not in the 2026-11-19 document. Whether
-      that is on purpose is asked (L45).
+      that is on purpose was asked (L45); version 4 of 2026-12-02 leaves it out
+      too, which settles it.
     reason_fa: >-
-      میانوند -na- (xodānašnās) در جدول ۱۹ نوامبر ۲۰۲۶ نیامده است. پرسیده شده است که آیا این کنار گذاشتن خواسته بوده است (L45).
+      میانوند -na- (xodānašnās) نه در نسخهٔ ۱۹ نوامبر ۲۰۲۶ آمده است و نه در نسخهٔ ۲ دسامبر.
   - id: N-023
     reason: >-
       The infix -nā- (delnāčasb) is not in the 2026-11-19 document. Whether
-      that is on purpose is asked (L45).
+      that is on purpose was asked (L45); version 4 of 2026-12-02 leaves it out
+      too, which settles it.
     reason_fa: >-
-      میانوند -nā- (delnāčasb) در جدول ۱۹ نوامبر ۲۰۲۶ نیامده است. پرسیده شده است که آیا این کنار گذاشتن خواسته بوده است (L45).
+      میانوند -nā- (delnāčasb) نه در نسخهٔ ۱۹ نوامبر ۲۰۲۶ آمده است و نه در نسخهٔ ۲ دسامبر.
   - id: N-039
     reason: >-
       Merged into row 106 (N-042): -āne on Nām is one row now, and its examples
       include this rule's divāne and zanāne.
     reason_fa: >-
-      با ردیف ۱۰۶ (N-042) یکی شد: ـāne بر نام اکنون یک ردیف است و divāne و zanāne در نمونه‌های آن آمده‌اند.
+      با ردیف {{rule:N-042}} یکی شد: ـāne بر نام اکنون یک ردیف است و divāne و zanāne در نمونه‌های آن آمده‌اند.
   - id: N-094
     reason: >-
       Merged into row 79 (N-093): -i on Nām making a Barnām is one row now, and
       its examples include this rule's čubi and āhani.
     reason_fa: >-
-      با ردیف ۷۹ (N-093) یکی شد: ـi بر نام که برنام می‌سازد اکنون یک ردیف است و čubi و āhani در نمونه‌های آن آمده‌اند.
+      با ردیف {{rule:N-093}} یکی شد: ـi بر نام که برنام می‌سازد اکنون یک ردیف است و čubi و āhani در نمونه‌های آن آمده‌اند.
   - id: N-104
     reason: >-
       Nām + ā + Nām (Sarāsar) is not in the 2026-11-19 document, so the engine
       no longer builds کتاباخانه from کتاب and خانه. Whether two nouns join with
       nothing between them is still asked (L28).
     reason_fa: >-
-      نام + ā + نام (Sarāsar) در جدول ۱۹ نوامبر ۲۰۲۶ نیامده است. پرسش پیوستن دو نام بی واکه همچنان باز است (L28).
+      نام + ā + نام (Sarāsar) نه در نسخهٔ ۱۹ نوامبر ۲۰۲۶ آمده است و نه در نسخهٔ ۲ دسامبر. پرسش پیوستن دو نام بی واکه همچنان باز است (L28).

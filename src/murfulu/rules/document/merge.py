@@ -387,7 +387,7 @@ def dropped_reason(row: str, dated: str) -> dict[str, str]:
             f"of {dated}."
         ),
         "reason_fa": (
-            f"در نسخهٔ {fa_date(dated)} دستورهای واژه‌سازی کنار رفت "
-            f"(ردیف {fa_digits(row)})."
+            f"در نسخهٔ {fa_date(dated)} دستورهای واژه‌سازی کنار رفت؛ "
+            f"در نسخهٔ پیش از آن ردیف {fa_digits(row)} بود."
         ),
     }

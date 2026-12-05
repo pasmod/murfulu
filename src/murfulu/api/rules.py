@@ -227,6 +227,28 @@ def _word_classes() -> list[dict[str, Any]]:
     ]
 
 
+@router.get("/rules/numbers")
+def rule_numbers() -> dict[str, Any]:
+    """The linguist's number for every rule his documents number.
+
+    Every screen names a rule the way he does — «ردیف ۱۴۳» — never by our
+    permanent id (V-023), which he never sees and which means nothing to him.
+    The number is the one his latest document writes (``source.number``), so
+    it follows each version he sends. A rule with no number (an August rule
+    retired before his numbered versions, a glide, a stem rule) is absent, and
+    the screen shows its id.
+    """
+    pack = _pack()
+    return {
+        "rule_pack_version": pack.version,
+        "numbers": {
+            rule.id: str(rule.source["number"])
+            for rule in pack.rules
+            if rule.source.get("number")
+        },
+    }
+
+
 @router.get("/rules/{rule_id}")
 def get_rule(rule_id: str) -> dict[str, Any]:
     """One rule by its permanent id, with everything the list carries.
