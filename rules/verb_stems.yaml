@@ -517,7 +517,7 @@ rules:
   - Zadoxord
   - Goftošenid
   label_fa: پیشین‌کاربن
-  explanation_fa: از پیوندِ پیشین‌کاربن کارنام ساخته می‌شود
+  explanation_fa: از پیوندِ پیشین‌کاربن و پیشین‌کاربن، کارنام ساخته می‌شود
   active: true
   pattern: '{a} + o + {b}'
   pattern_fa: '{a}و{b}'
@@ -555,7 +555,7 @@ rules:
   examples:
   - Goftogu
   label_fa: پیشین‌کاربن + کنون‌کاربن
-  explanation_fa: از پیوندِ پیشین‌کاربن و کنون‌کاربن کارنام ساخته می‌شود
+  explanation_fa: از پیوندِ پیشین‌کاربن و کنون‌کاربن، کارنام ساخته می‌شود
   active: true
   pattern: '{a} + o + {b}'
   pattern_fa: '{a}و{b}'
@@ -593,7 +593,7 @@ rules:
   examples:
   - Xordoxāb
   label_fa: پیشین‌کاربن + کنون‌کاربن
-  explanation_fa: از پیوندِ پیشین‌کاربن و کنون‌کاربن کارنام ساخته می‌شود
+  explanation_fa: از پیوندِ پیشین‌کاربن و کنون‌کاربن، کارنام ساخته می‌شود
   active: true
   pattern: '{a} + o + {b}'
   pattern_fa: '{a}و{b}'
@@ -659,7 +659,7 @@ rules:
   examples:
   - Budonabud
   label_fa: پیشین‌کاربن
-  explanation_fa: از پیوندِ پیشین‌کاربن کارنام ساخته می‌شود
+  explanation_fa: از پیوندِ پیشین‌کاربن و پیشین‌کاربن، کارنام ساخته می‌شود
   active: true
   pattern: '{a} + o + na + {b}'
   pattern_fa: '{a}ونا{b}'
@@ -1374,7 +1374,7 @@ rules:
   examples:
   - Suzogodāz
   label_fa: کنون‌کاربن
-  explanation_fa: از پیوندِ کنون‌کاربن نام ساخته می‌شود
+  explanation_fa: از پیوندِ کنون‌کاربن و کنون‌کاربن، نام ساخته می‌شود
   active: true
   pattern: '{a} + o + {b}'
   pattern_fa: '{a}و{b}'
@@ -1411,7 +1411,7 @@ rules:
   examples:
   - Kešākeš
   label_fa: کنون‌کاربن
-  explanation_fa: از پیوندِ کنون‌کاربن نام ساخته می‌شود
+  explanation_fa: از پیوندِ کنون‌کاربن و کنون‌کاربن، نام ساخته می‌شود
   active: true
   pattern: '{a} + ā + {b}'
   pattern_fa: '{a}ا{b}'
@@ -1448,7 +1448,7 @@ rules:
   examples:
   - Takāpu
   label_fa: کنون‌کاربن
-  explanation_fa: از پیوندِ کنون‌کاربن نام ساخته می‌شود
+  explanation_fa: از پیوندِ کنون‌کاربن و کنون‌کاربن، نام ساخته می‌شود
   active: true
   pattern: '{a} + ā + {b}'
   pattern_fa: '{a}ا{b}'
@@ -1487,7 +1487,7 @@ rules:
   - Šostošow
   - Soxtosāz
   label_fa: پیشین‌کاربن + کنون‌کاربن
-  explanation_fa: از پیوندِ پیشین‌کاربن و کنون‌کاربن نام ساخته می‌شود
+  explanation_fa: از پیوندِ پیشین‌کاربن و کنون‌کاربن، نام ساخته می‌شود
   active: true
   pattern: '{a} + o + {b}'
   pattern_fa: '{a}و{b}'
@@ -1526,7 +1526,7 @@ rules:
   - Rixtopāš
   - Jastoxiz
   label_fa: پیشین‌کاربن + کنون‌کاربن
-  explanation_fa: از پیوندِ پیشین‌کاربن و کنون‌کاربن کارنام ساخته می‌شود
+  explanation_fa: از پیوندِ پیشین‌کاربن و کنون‌کاربن، کارنام ساخته می‌شود
   active: true
   pattern: '{a} + o + {b}'
   pattern_fa: '{a}و{b}'

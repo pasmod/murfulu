@@ -3219,7 +3219,7 @@ rules:
   - sārāsar
   - Sarāpā
   label_fa: نام
-  explanation_fa: از پیوندِ نام نام یا چون‌واژه ساخته می‌شود
+  explanation_fa: از پیوندِ نام و نام، نام یا چون‌واژه ساخته می‌شود
   active: false
   pattern: '{a} + ā + {b}'
   pattern_fa: '{a}ا{b}'
@@ -4426,7 +4426,7 @@ rules:
   - Ruznāme
   - Šabnam
   label_fa: نام
-  explanation_fa: از پیوندِ نام نام ساخته می‌شود
+  explanation_fa: از پیوندِ نام و نام، نام ساخته می‌شود
   active: true
   pattern: '{a} + {b}'
   pattern_fa: '{a}{b}'

@@ -24,6 +24,7 @@ import { useSearchParams } from "react-router-dom";
 import { ApiError } from "../../api/client";
 import {
   everyCompound,
+  pairOf,
   type CompoundReading,
   type Compounds,
 } from "../../api/compound";
@@ -48,8 +49,17 @@ const SCREEN = SCREENS.find((one) => one.path === "/compound")!;
 /** Only words the rules build from: a compound needs a word that takes part. */
 const BUILDS = wordSource({ builds: true });
 
+/** Any word of the dictionary can be the second half the reader names. */
+const ANY = wordSource();
+
 /** Nouns that make compounds. Checked against the API, never guessed. */
 const EXAMPLES = ["دل", "آب", "سر", "دست", "کار"];
+
+/**
+ * A pair the rules join, checked against the running API: روز + نامه is
+ * روزنامه by rule 226 (N-145), a nām joined to a nām (DEPLOY §37).
+ */
+const PAIR = ["روز", "نامه"] as const;
 
 /**
  * The first few words of the dictionary's definition, enough to tell two
@@ -102,6 +112,11 @@ function whyFirst(readings: CompoundReading[]): Why | null {
 export function Compound() {
   const [params, setParams] = useSearchParams();
   const word = params.get("word") ?? "";
+  // **The second word, when the reader names one.** Without it the rules
+  // with two free sides — rule 226 joins a nām to a nām — never run: over
+  // the dictionary they would be every noun against every noun. With it the
+  // screen asks about that one pair (OPEN_QUESTIONS S61, 2026-12-05).
+  const partner = params.get("partner") ?? "";
   // **Which of a spelling's entries is showing.** دل is four entries in the
   // dictionary — the heart, a tree, an ailment and an adjective — and the page
   // stacked all four, the tree first, so the reader met «دل Dal» and the
@@ -109,10 +124,17 @@ export function Compound() {
   // best-evidenced first, with the others one tap away and in the address.
   const chosen = params.get("entry");
   const [draft, setDraft] = useState(word);
+  const [partnerDraft, setPartnerDraft] = useState(partner);
   // In an effect, not during the render: the router navigates inside a
   // transition and a render-time adjustment can be discarded when the
   // transition replays. Measured on the other two search boxes.
-  useEffect(() => setDraft(word), [word]);
+  // **Both boxes follow the address together**: when only one followed its
+  // own half, Back from دل to سر kept a second word typed and never sent,
+  // and the next press asked for سر + نامه (the review of 2026-12-05).
+  useEffect(() => {
+    setDraft(word);
+    setPartnerDraft(partner);
+  }, [word, partner]);
   const [found, setFound] = useState<Compounds | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
   // **What tells two identical-looking rows apart.** V-078 and V-079 both join
@@ -143,8 +165,9 @@ export function Compound() {
     const stop = new AbortController();
     setError(null);
     // The best thousand, ranked best built first by the API, and every row
-    // the corpus has; the table filters.
-    everyCompound(word, stop.signal)
+    // the corpus has; the table filters. A named pair is a handful of rows,
+    // all of them asked for at once.
+    (partner ? pairOf(word, partner, stop.signal) : everyCompound(word, stop.signal))
       .then(setFound)
       .catch((reason: unknown) => {
         if (reason instanceof DOMException && reason.name === "AbortError") return;
@@ -156,14 +179,20 @@ export function Compound() {
         );
       });
     return () => stop.abort();
-  }, [word]);
+  }, [word, partner]);
 
   const run = useCallback(
-    (next: string) => setParams(next ? { word: next } : {}),
+    (next: string, second = "") =>
+      setParams(next ? (second ? { word: next, partner: second } : { word: next }) : {}),
     [setParams],
   );
 
   const readings = found?.readings ?? [];
+  // **The second word the answer was made for**, not the one in the address:
+  // while a pair is asked for, the one-word answer is still on screen, and a
+  // sentence naming the new pair above it claimed دل + نامه built thousands
+  // (the review of 2026-12-05).
+  const pairedWith = found?.partner ?? "";
   const shown = readings.find((one) => entryOf(one) === chosen) ?? readings[0];
   const why = whyFirst(readings);
   const oneSpelling = new Set(readings.map((one) => one.spelling_fa)).size === 1;
@@ -185,7 +214,7 @@ export function Compound() {
         className={styles.box}
         onSubmit={(event) => {
           event.preventDefault();
-          run(draft.trim());
+          run(draft.trim(), partnerDraft.trim());
         }}
       >
         <label className={styles.label} htmlFor="compound-word">
@@ -203,13 +232,30 @@ export function Compound() {
             listLabel="واژه‌هایی که می‌شود با آن‌ها ترکیب ساخت"
             onPick={(one) => {
               setDraft(one.word.value);
-              run(one.word.value);
+              run(one.word.value, partnerDraft.trim());
             }}
           />
           <button className={styles.submit} type="submit">
             بچسبان
           </button>
         </div>
+        <label className={styles.label} htmlFor="compound-partner">
+          و اگر بخواهید، واژهٔ دوم، تا فقط پیوند این دو را ببینید
+        </label>
+        <Suggest
+          id="compound-partner"
+          className={styles.input}
+          dir="auto"
+          placeholder="نامه"
+          value={partnerDraft}
+          onChange={setPartnerDraft}
+          source={ANY}
+          listLabel="واژه‌هایی برای نیمهٔ دوم"
+          onPick={(one) => {
+            setPartnerDraft(one.word.value);
+            if (draft.trim()) run(draft.trim(), one.word.value);
+          }}
+        />
         {/* Five, not one — each checked against the running API. */}
         {!word ? (
           <p className={styles.examples}>
@@ -221,12 +267,25 @@ export function Compound() {
                 className={styles.example}
                 onClick={() => {
                   setDraft(one);
+                  setPartnerDraft("");
                   run(one);
                 }}
               >
                 {one}
               </button>
             ))}
+            <span className={styles.examplesSays}>دو واژه با هم:</span>
+            <button
+              type="button"
+              className={styles.example}
+              onClick={() => {
+                setDraft(PAIR[0]);
+                setPartnerDraft(PAIR[1]);
+                run(PAIR[0], PAIR[1]);
+              }}
+            >
+              {PAIR[0]} + {PAIR[1]}
+            </button>
           </p>
         ) : null}
       </form>
@@ -234,7 +293,9 @@ export function Compound() {
       {error ? (
         <p className={styles.trouble} role="status">
           {error.trouble === "missing"
-            ? notFound("نمی‌توانیم آن را با واژهٔ دیگری ترکیب کنیم.")
+            ? partner
+              ? `یکی از این دو واژه در ${LEXICON} نیامده، پس نمی‌توانیم آن‌ها را با هم ترکیب کنیم.`
+              : notFound("نمی‌توانیم آن را با واژهٔ دیگری ترکیب کنیم.")
             : "سرور جواب نداد. کمی بعد دوباره امتحان کنید."}
         </p>
       ) : null}
@@ -283,7 +344,12 @@ export function Compound() {
                 className={styles.pick}
                 aria-pressed={one === shown}
                 onClick={() =>
-                  setParams({ word, entry: entryOf(one) }, { replace: true })
+                  setParams(
+                    partner
+                      ? { word, partner, entry: entryOf(one) }
+                      : { word, entry: entryOf(one) },
+                    { replace: true },
+                  )
                 }
               >
                 {oneSpelling ? null : (
@@ -329,7 +395,19 @@ export function Compound() {
               واژهٔ دیگر … آزموده شد» is three figures about nothing, and the
               reader's actual question — why nothing? — went unanswered.
               Reported for کار on 2026-08-18. */}
-          {reading.built > 0 ? (
+          {pairedWith ? (
+            <p className={styles.counts}>
+              {reading.built > 0 ? (
+                <>
+                  دستورها از «{reading.spelling_fa}» و «{pairedWith}»{" "}
+                  <Num value={reading.built} /> ترکیب می‌سازند و{" "}
+                  <Num value={reading.attested} /> تای آن‌ها در پیکره آمده است.
+                </>
+              ) : (
+                `هیچ دستوری «${reading.spelling_fa}» و «${pairedWith}» را به هم نمی‌پیوندد.`
+              )}
+            </p>
+          ) : reading.built > 0 ? (
             <p className={styles.counts}>
               دستورها با این واژه <Num value={reading.built} /> ترکیب می‌سازند و{" "}
               <Num value={reading.attested} /> تای آن‌ها در پیکره آمده است. برای

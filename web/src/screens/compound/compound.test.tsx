@@ -785,3 +785,137 @@ describe("the attested rows beyond the best thousand", () => {
     expect(asked.some((one) => one.includes("limit=0"))).toBe(true);
   });
 });
+
+describe("two words the reader names", () => {
+  /** روز + نامه by rule 226, a nām joined to a nām, as the API answered on 2026-12-05. */
+  const PAIRED: Compounds = {
+    ...ANSWER,
+    word: "روز",
+    partner: "نامه",
+    showing: "everything built",
+    readings: [
+      {
+        ...ANSWER.readings[0]!,
+        latin: "Ruz",
+        spelling_fa: "روز",
+        built: 1,
+        attested: 1,
+        unattested: 0,
+        partners_tried: 1,
+        skipped: {},
+        returned: 1,
+        count: 1,
+        pairings: [
+          pairing({
+            form_latin: "Ruznāme",
+            form_fa: "روزنامه",
+            word_class: "nam",
+            rule_id: "N-145",
+            explanation_fa: "از پیوندِ نام و نام، نام ساخته می‌شود",
+            front: { fa: "روز", latin: "Ruz", type: "nam" },
+            behind: { fa: "نامه", latin: "nāme", type: "nam", of: null },
+          }),
+        ],
+      },
+    ],
+  };
+
+  const asked = (fetcher: ReturnType<typeof answers>) =>
+    fetcher.mock.calls
+      .map((call) => String(call[0]))
+      .filter((one) => one.includes("/compound"));
+
+  it("asks for that one pair, every row of it, and shows the two-noun compound", async () => {
+    const fetcher = answers(PAIRED);
+    vi.stubGlobal("fetch", fetcher);
+    renderApp(
+      `/compound?word=${encodeURIComponent("روز")}&partner=${encodeURIComponent("نامه")}`,
+    );
+    expect(await screen.findByText("روزنامه")).toBeInTheDocument();
+    const calls = asked(fetcher);
+    // One request, not the one-word pair of a thousand best and the attested.
+    expect(calls).toHaveLength(1);
+    expect(calls[0]).toContain(`partner=${encodeURIComponent("نامه")}`);
+    expect(calls[0]).toContain("attested=false");
+    expect(calls[0]).toContain("limit=0");
+    expect(screen.getByText(/دستورها از «روز» و «نامه»/)).toBeInTheDocument();
+    // The sentence about a thousand partners tried is the one-word list's.
+    expect(screen.queryByText(/واژهٔ دیگر را در نیمهٔ دوم/)).toBeNull();
+  });
+
+  it("sends the word typed in the second field", async () => {
+    const fetcher = answers(PAIRED);
+    vi.stubGlobal("fetch", fetcher);
+    renderApp("/compound");
+    await userEvent.type(screen.getByLabelText("واژه‌ای بنویسید"), "روز");
+    await userEvent.type(screen.getByLabelText(/واژهٔ دوم/), "نامه{Enter}");
+    expect(await screen.findByText("روزنامه")).toBeInTheDocument();
+    expect(asked(fetcher).some((one) => one.includes("partner="))).toBe(true);
+  });
+
+  it("offers a pair to try, next to the single words", async () => {
+    const fetcher = answers(PAIRED);
+    vi.stubGlobal("fetch", fetcher);
+    renderApp("/compound");
+    await userEvent.click(screen.getByRole("button", { name: "روز + نامه" }));
+    expect(await screen.findByText("روزنامه")).toBeInTheDocument();
+    expect(screen.getByLabelText(/واژهٔ دوم/)).toHaveValue("نامه");
+  });
+
+  it("drops the second word when it is emptied", async () => {
+    const fetcher = answers(ANSWER);
+    vi.stubGlobal("fetch", fetcher);
+    renderApp(
+      `/compound?word=${encodeURIComponent("دل")}&partner=${encodeURIComponent("بر")}`,
+    );
+    await screen.findByText("دلبر");
+    fetcher.mockClear();
+    await userEvent.clear(screen.getByLabelText(/واژهٔ دوم/));
+    await userEvent.type(screen.getByLabelText("واژه‌ای بنویسید"), "{Enter}");
+    await waitFor(() => expect(asked(fetcher).length).toBeGreaterThan(0));
+    expect(asked(fetcher).every((one) => !one.includes("partner="))).toBe(true);
+  });
+
+  it("empties both boxes when the address moves, so a word typed and not sent is not sent later", async () => {
+    vi.stubGlobal("fetch", answers(ANSWER));
+    renderApp(`/compound?word=${encodeURIComponent("دل")}`);
+    await screen.findByText("دلبر");
+    await userEvent.type(screen.getByLabelText(/واژهٔ دوم/), "نامه");
+    // The menu's own link: the address loses its word, as Back would change it.
+    const nav = screen.getByRole("navigation", { name: "بخش‌های اصلی" });
+    await userEvent.click(within(nav).getByRole("link", { name: "چسباندن" }));
+    await waitFor(() => expect(screen.getByLabelText("واژه‌ای بنویسید")).toHaveValue(""));
+    expect(screen.getByLabelText(/واژهٔ دوم/)).toHaveValue("");
+  });
+
+  it("names a pair only above the answer made for it", async () => {
+    // The pair is still on its way: the one-word answer stays on screen, and
+    // a sentence naming نامه above دل's thousands would be false.
+    const fetcher = vi.fn((url: string) =>
+      url.includes("partner=")
+        ? new Promise<Response>(() => {})
+        : Promise.resolve({
+            ok: true,
+            status: 200,
+            statusText: "",
+            json: async () => ANSWER,
+          } as Response),
+    );
+    vi.stubGlobal("fetch", fetcher);
+    renderApp(`/compound?word=${encodeURIComponent("دل")}`);
+    await screen.findByText("دلبر");
+    await userEvent.type(screen.getByLabelText(/واژهٔ دوم/), "نامه{Enter}");
+    await waitFor(() =>
+      expect(fetcher.mock.calls.some(([url]) => String(url).includes("partner="))).toBe(true),
+    );
+    expect(screen.queryByText(/دستورها از «دل» و «نامه»/)).toBeNull();
+  });
+
+  it("says when one of the two is not in the dictionary", async () => {
+    vi.stubGlobal("fetch", answers({ detail: "no entry" }, 404));
+    renderApp(
+      `/compound?word=${encodeURIComponent("روز")}&partner=${encodeURIComponent("نیستک")}`,
+    );
+    expect(await screen.findByText(/یکی از این دو واژه/)).toBeInTheDocument();
+  });
+});

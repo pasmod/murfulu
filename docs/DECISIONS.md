@@ -4317,3 +4317,24 @@ Persian, with `/rules/{id}` as a stable address the linguist can link to.
 same reading becomes one record, with `source_entry_ids` and `sense_count`
 preserved, so the app can show "the dictionary lists this in 4 senses". Cheap
 now, unrecoverable later. — project lead
+
+## 2026-12-05 (later still) — a second word on the compound screen, and a two-sided rule named by its sides
+
+Closes OPEN_QUESTIONS S61. Under the project lead's word for L28 («آره، پیاده
+کن و ببر»), relayed the same day: a rule no reader can reach was not taken live.
+
+- **The second word goes on «واژه‌های ترکیبی», not on «ساخت واژه».** The
+  compound route already builds a named pair (`partner`); the build screen's
+  `/generate` derives from one word and must stay as fast as it is (خانه about
+  4 s, دل about 21 s). The box is optional; without it the screen asks exactly
+  what it asked before.
+- **A named pair is one request for every row.** It makes a handful of rows,
+  so nothing is cut and nothing is ranked away; rule 226 runs only for the two
+  nouns named, never over the dictionary.
+- **The sentence above a list names the pair the answer was made for**, read
+  from the answer, not from the address; and both boxes follow the address
+  together. Both from the review of the same day.
+- **A template's explanation names each side in order**, joined with «و», with
+  a comma before what comes out: «از پیوندِ نام و نام، نام ساخته می‌شود». The
+  classes alone, kept once each, lost a side whenever both were the same.
+

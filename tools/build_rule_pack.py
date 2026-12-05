@@ -135,9 +135,21 @@ def _label_fa(input_types: list[str], affix: str, kind: str) -> str | None:
 
 
 def _explanation_fa(
-    input_types: list[str], output_types: list[str], affix: str, kind: str
+    input_types: list[str],
+    output_types: list[str],
+    affix: str,
+    kind: str,
+    sides: list[str] | None = None,
 ) -> str | None:
-    """Composed from the grammar's own Persian names, not written freehand."""
+    """Composed from the grammar's own Persian names, not written freehand.
+
+    ``sides`` are a template's slots in order. **A template is named by its
+    sides, not by its classes**: the classes are kept once each, so rule 226,
+    a nām joined to a nām, read «از پیوندِ نام نام ساخته می‌شود» on the rules
+    screen, the «و» and one side lost (found live 2026-12-05, OPEN_QUESTIONS
+    S61). The comma keeps the last side apart from what comes out when the
+    two are the same word: «از پیوندِ نام و نام، نام ساخته می‌شود».
+    """
     if not input_types or not output_types:
         return None
     source = " یا ".join(TYPE_FA[t] for t in input_types)
@@ -148,8 +160,8 @@ def _explanation_fa(
         # The base itself is the new word: Parhiz, Sāxt, Darxāst.
         return f"خودِ {source} {result} است"
     if kind == "template":
-        joined = " و ".join(TYPE_FA[t] for t in input_types)
-        return f"از پیوندِ {joined} {result} ساخته می‌شود"
+        joined = " و ".join(TYPE_FA[t] for t in (sides or input_types))
+        return f"از پیوندِ {joined}، {result} ساخته می‌شود"
     if kind == "slot":
         return f"از {SLOT_FA.get(affix, affix)} و {source} {result} ساخته می‌شود"
     return None
@@ -229,7 +241,11 @@ def _build_rule(
         ),
         "label_fa": _label_fa(input_types, corrected or primary, kind),
         "explanation_fa": _explanation_fa(
-            input_types, output_types, corrected or primary, kind
+            input_types,
+            output_types,
+            corrected or primary,
+            kind,
+            [slot.type for slot in parsed.slots],
         ),
         "active": True,
     }
@@ -315,7 +331,13 @@ def _decide(rule: dict[str, Any], rulings: dict[str, dict[str, Any]]) -> dict[st
         "affix_fa": affix_fa,
         "input": {**rule["input"], "types": inputs},
         "label_fa": _label_fa(inputs, affix, kind),
-        "explanation_fa": _explanation_fa(inputs, rule["output"]["types"], affix, kind),
+        "explanation_fa": _explanation_fa(
+            inputs,
+            rule["output"]["types"],
+            affix,
+            kind,
+            [slot["type"] for slot in rule.get("slots", [])],
+        ),
         "corrected_by": clean(decision["reason"]),
     }
 

@@ -5,6 +5,47 @@ Each entry: what we looked at, what we found, what it means for Murfulu.
 
 ---
 
+## 2026-12-05 (later still) — rule 226 reaches a page: the compound screen takes a second word, and the two-sided rules name both sides
+
+After the deploy of rule 226 (DEPLOY §37) no page could show a compound it
+builds (OPEN_QUESTIONS S61, now closed). Done under the project lead's word
+for L28 («آره، پیاده کن و ببر»), relayed the same day: a rule no reader can
+reach was not taken live.
+
+**What was missing was only the screen.** `/compound` has taken a second word
+(`partner`) since August and builds روز + نامه → Ruznāme / روزنامه by N-145;
+«واژه‌های ترکیبی» never sent one. It now has a second, optional box («و اگر
+بخواهید، واژهٔ دوم…»), a pair to try beside the single-word examples (روز +
+نامه), and the address `?word=روز&partner=نامه`. A named pair is **one**
+request for all its rows (`attested=false&limit=0`): measured against the
+live API through the tunnel before the deploy, روز + نامه came back as one
+row, روزنامه, نام, 123 texts, the sentence «دستورها از «روز» و «نامه» ۱ ترکیب
+می‌سازند و ۱ تای آن‌ها در پیکره آمده است», at 375 and 1280 px with no page
+wider than its window. The one-word path is untouched: still its two
+requests (the best thousand and the attested rows), and rule 226 still never
+runs without a named pair, so «ساخت واژه» and the one-word list cost what they
+cost before. The verb templates that join two *different* verbs (V-017,
+V-019, V-043, V-047) are reachable on screen the same way.
+
+**The explanation named classes, not sides.** `_explanation_fa` joined a
+template's input classes, which are kept once each, so «از پیوندِ نام نام
+ساخته می‌شود» lost the second nām and its «و», and the two-past-stem
+templates (Budonabud) lost theirs the same way. It now names each slot in
+order, with a comma before the result: «از پیوندِ نام و نام، نام ساخته
+می‌شود». Eleven explanations changed (N-145, the retired N-104, nine verb
+templates), nothing else in the pack.
+
+**روز is filed کارنام** (اسم معنی) and still joins under rule 226, because the
+pack counts kārnām as nām (FINDINGS 2026-12-05, deploy). The row says نام;
+the reading's own label says کارنام. Nothing to change here, but a reader
+may ask why.
+
+An independent Codex review found two things, both fixed and tested: Back
+kept a second word typed and never sent (the boxes followed the address one
+half each), and while a pair was being asked for, the sentence named the new
+pair above the previous one-word answer. A second review of the fixes found
+nothing.
+
 ## 2026-12-05 (late night) — every meaning sentence rewritten with its examples: 227 sentences, 887 examples, and 58 rules the corpus barely shows
 
 On the project lead's word (DECISIONS, same date), every sentence the

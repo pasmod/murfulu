@@ -180,6 +180,29 @@ export function compound(
   }));
 }
 
+/**
+ * Two words the reader named, joined every way the rules allow: all rows,
+ * attested or not.
+ *
+ * **The only way a rule with two free sides reaches a screen.** Rule 226
+ * (N-145) joins a nām to a nām; over the whole dictionary that is 43,225
+ * nouns against themselves, so the API builds it only for a named pair —
+ * روز + نامه gives روزنامه. Until 2026-12-05 no screen sent the second word
+ * and no compound by rule 226 was ever shown (OPEN_QUESTIONS S61). A pair
+ * makes a handful of rows, so all of them are asked for at once.
+ */
+export function pairOf(
+  word: string,
+  partner: string,
+  signal?: AbortSignal,
+): Promise<Compounds> {
+  return get<Compounds>(
+    "/compound",
+    { word, partner, attested: "false", limit: "0" },
+    signal,
+  ).then((body) => ({ ...body, readings: body.readings ?? [] }));
+}
+
 /** One row, across the two answers: the same join, by the same rule, of the same half. */
 function rowKey(row: Pairing): string {
   return `${row.form_fa}|${row.form_latin}|${row.rule_id}|${row.behind.latin}`;

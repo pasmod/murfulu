@@ -86,3 +86,23 @@ def test_the_negation_survives_a_compounding_pattern() -> None:
     v021 = next(r for r in BUILT["verb_stems"] if r["id"] == "V-021")
     assert v021["pattern"] == "{a} + o + na + {b}"
     assert v021["pattern_fa"] == "{a}ونا{b}"
+
+
+def test_a_template_names_each_of_its_sides() -> None:
+    """Rule 226 joins a nām to a nām; its explanation must say both.
+
+    It read «از پیوندِ نام نام ساخته می‌شود»: the classes are kept once each,
+    so the second side and its «و» were lost (OPEN_QUESTIONS S61, found live
+    on 2026-12-05). Budonabud's two past stems lost theirs the same way.
+    """
+    nouns = {r["id"]: r for r in BUILT["nominals"]}
+    verbs = {r["id"]: r for r in BUILT["verb_stems"]}
+
+    assert nouns["N-145"]["explanation_fa"] == "از پیوندِ نام و نام، نام ساخته می‌شود"
+    assert verbs["V-021"]["explanation_fa"] == (
+        "از پیوندِ پیشین‌کاربن و پیشین‌کاربن، کارنام ساخته می‌شود"
+    )
+    for rule in [*nouns.values(), *verbs.values()]:
+        if rule["kind"] == "template":
+            sides = rule["explanation_fa"].split("، ")[0]
+            assert sides.count(" و ") == len(rule["slots"]) - 1, rule["id"]
