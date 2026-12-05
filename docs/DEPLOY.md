@@ -1125,3 +1125,35 @@ the API only; and the rule's Persian explanation reads «از پیوندِ نا�
 ساخته می‌شود», with the «و» between two equal sides lost.
 
 The site password was not used.
+
+## 38. Every meaning sentence rewritten, with its examples on «معناها» — run 2026-12-05
+
+The work of FINDINGS and DECISIONS 2026-12-05 (late night): every meaning
+sentence the linguist had not decided on, rewritten the way the eight
+approved samples do it, one sentence per meaning where a rule's own words
+mean different things, each with its examples, their one-line explanations
+and their sources, shown under the sentence on «معناها». On the project
+lead's word («آره، همه را»), relayed the same day. Committed as `b22d890` on
+`claude/meaning-sentences-examples`, pushed, and `main` fast-forwarded from
+`3381223` and pushed; run from the branch's worktree with the main
+checkout's host files and untracked `uv.lock` beside it, each checked
+identical. The server ran `4faac04`'s code (§37). Migration 0012 adds two
+nullable JSONB columns (the examples of a sentence, and of a decision on
+one); no `.env` change, no data file, no corpus or search-index change.
+**The rollback is `deploy` from `3381223` and restoring the backup below**:
+the old code ignores the new columns, but only the backup brings back the
+216 sentences as they were and the store at migration 0011.
+
+| step | command | what it did |
+|---|---|---|
+| — | on the Mac, before | ruff, mypy and the whole pytest suite green, the live-database tests against a scratch Postgres included; vitest for «معناها» (11), tsc, oxlint, the web build; `tools/public_check.py --all` clean. The loader run twice against the scratch Postgres with three decided sentences in it: they stayed as they were, and the second run changed nothing. An independent Codex review found seven things and a second review of the fixes two more, all fixed (FINDINGS) |
+| 0 | the dry run (`rsync -n -c --itemize-changes`, `deploy`'s options) | 21 files differ: the 20 the commit changed and `DEPLOY.md` (§37's record); nothing deleted |
+| 1 | `pg_dump` on the server | `data/backups/db-before-meaning-examples-20261205.dump`, 804 KB, 15 tables listed by `pg_restore -l`; the store at migration 0011, 216 meaning sentences, all drafts, 0 decisions |
+| 2 | `deploy/server.sh deploy` | the api and web images rebuilt and recreated, both healthy (72 s) |
+| 3 | `deploy/server.sh migrate` | 0011 → 0012 |
+| 4 | the linguist's decisions read again, right before the load | 0 decisions; all 216 sentences still drafts, so nothing he left could be overwritten |
+| 5 | `deploy/server.sh meanings`, then `--apply` | the dry run: 11 added, 216 reworded, 0 kept, 0 withdrawn. Applied. A second dry run: 227 unchanged. The store: 227 drafts for 213 rules, every one with examples, 887 examples |
+| 6 | `deploy/server.sh check` | all checks passed, corpus v22, `lexicon-20261111`, 43 questions, a generation of پر; the site answers 401 logged out |
+| 7 | «معناها», through an SSH tunnel to the web container, headless Chromium at 1280 and 375 px | 227 cards for 213 rules (twelve rules with more than one card, rule ۱۵۶ with three), «از ۲۲۷ جمله، دربارهٔ ۰ جمله تصمیم گرفته‌اید» and the new help text on the four placeholders; 887 examples under their sentences, each with its explanation and its source line (his table of 2 December, the corpus count, Dehkhoda), 96 marked as not fitting; no raw brace in any card (the placeholders show as named marks). The page's own search for خمیدن finds rule ۱۵۶'s card with its one example and its note. No page wider than its window; no script error. Every request but a GET was blocked, and none was made |
+
+The site password was not used.
