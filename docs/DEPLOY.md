@@ -1070,3 +1070,23 @@ is `deploy` from `da60701`.**
 | 5 | the public address, logged out | 401 on `/meanings` and `/api/meanings` |
 
 The site password was not used.
+
+## 36. §35 reverted: «معناها» shows every sentence again — run 2026-12-05
+
+The request behind §35 was misread («tu bakhshe manaye dasturha» began a
+question about rule numbers); the project lead then said nothing should be
+hidden on the meanings screen. The three files of the screen were reverted to
+their state at `da60701` (the version live since §33) and the decision marked
+withdrawn (DECISIONS 2026-12-05, *evening, later*). The questions screen of
+§34 stays. `main` was fast-forwarded from `63f93e9` to `0431649` and pushed.
+No store change, no migration.
+
+| step | command | what it did |
+|---|---|---|
+| — | on the Mac, before | the screen's three files identical to `da60701` (`git diff` empty); the meanings and questions tests 32 of 32; `tsc` clean |
+| 0 | the dry run | 5 files differ: the screen's 3, `DECISIONS.md`, `DEPLOY.md` (§35); nothing deleted |
+| 1 | `deploy/server.sh deploy` | api and web rebuilt and recreated, healthy (17 s) |
+| 2 | `deploy/server.sh check` | all checks passed; the site answers 401 logged out |
+| 3 | both screens, through an SSH tunnel to the web container, headless Chromium at 1280 and 375 px | «معناها» asks `/api/meanings` (every state but withdrawn) again; the three boxes ۲۱۵ در انتظار تصمیم, ۰ پذیرفته, ۰ کنار گذاشته; «از ۲۱۵ جمله، دربارهٔ ۰ جمله تصمیم گرفته‌اید»; 215 cards. The questions screen unchanged: ۸ بی‌پاسخ, «پرسش ۱ از ۸». No page wider than its window. Every request but a GET was blocked, and none was made; nothing was clicked |
+
+The site password was not used.
