@@ -15,6 +15,7 @@
 #   migrate   alembic upgrade head on the server
 #   proposals  fetch the readings picked or typed on the reading screen into data/ (for build_behnevis)
 #   questions [--apply]  load rules/questions_fa.yaml into the server's store (dry run without --apply)
+#   meanings [--apply]   load rules/meaning_sentences_fa.yaml into the server's store (dry run without --apply)
 #   check     health, served corpus version, a generation, L16 — on the server, not public
 #   counts    ES document counts and Postgres rows, fallback vs server
 #   cutover   check, stop the fallback's connector, copy the DB once more, start the server's
@@ -291,6 +292,12 @@ EOF
     # The linguist's questions from rules/questions_fa.yaml into the server's
     # store: a dry run, or `questions --apply` (tools/load_questions.py).
     remote "cd $REMOTE_DIR && $COMPOSE exec -T api python tools/load_questions.py ${2:-}"
+    ;;
+  meanings)
+    # The meaning-sentence drafts from rules/meaning_sentences_fa.yaml into the
+    # server's store: a dry run, or `meanings --apply`
+    # (tools/load_meaning_sentences.py). Only accepted sentences are ever shown.
+    remote "cd $REMOTE_DIR && $COMPOSE exec -T api python tools/load_meaning_sentences.py ${2:-}"
     ;;
   check)
     remote "cd $REMOTE_DIR && $COMPOSE ps --format 'table {{.Service}}\t{{.Status}}'"
