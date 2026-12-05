@@ -2,6 +2,63 @@
 
 Settled choices, with the reason. Append; do not rewrite history.
 
+## 2026-12-05 (night) — his four answers of the evening are built: rule 226, and his examples corrected by his rulings
+
+The project lead's word in HQ, 2026-12-05: «آره، پیاده کن و ببر», for L28,
+L58, L59 and L60 exactly.
+
+**L28 is his rule 226, nām + nām = nām (N-145).** His words: «این دستور را
+به عنوان دستور ۲۲۶ ثبت کنید». A row he adds by a ruling, not in a table of a
+document, goes into a section of its own, `ruled`, in
+`rules/affix_rows.yaml`: the four cells written as his table writes them, his
+number, the question and his words. The id register and the pack are built
+from it like any row, so the rule is generated, not hand-edited. When a later
+version of his document carries the row, the map gives that row N-145 as a
+continuing id; the `ruled` entry stays as the place the id was issued, and
+the pack builds the table's row with the ruling attached (a test runs it).
+Pack 0.3.1. The examples are the question's (Ketābxāne, Golāb, Ruznāme, Šabnam).
+Sarāsar (N-104) stays retired: he chose `new_row`, not the option that
+brought it back.
+
+**It is bounded the way every rule with two free sides is.** Over the
+dictionary it is every nām against every nām: 33,246 readings, 1.1 billion
+words in one step. So it is reached on the compound screen when the reader
+names both nouns (`/compound?word=…&partner=…`), as N-104 was; a noun alone
+is not paired with every other noun, and the build screen, which runs only
+the affix rules, builds exactly what it built before (FINDINGS, this date).
+
+**A compound is written as one word.** The bank writes a nām with a capital,
+so a template now drops the capital of every part after the first (*Ruznāme*,
+not *RuzNāme*), and closes a silent ه with a zero-width non-joiner when
+another part follows (خانه‌باغ), as a suffix already does. A verb template's
+parts are stems in small letters whose final ه is a consonant, so they are
+untouched. **Unconfirmed**, ours: آ at the start of the second noun is kept
+(گلآب where the corpus writes گلاب), because both spellings are written and
+no rule of his says which (OPEN_QUESTIONS S60).
+
+**L58, L59 and L60 needed no change to the system**: each answer is what rule
+11 and rule 3 say and what the system already wrote. What changed is his
+examples. `rules/behnevis_gold.yaml` keeps the book's line in `book` and puts
+the line as ruled in `behnevis`, with `ruled` naming the questions: 20 words
+of 17 lines (L58 one, L59 eight, L60 eleven). Six of them his questions did
+not list, because the system wrote them small too: his rule says *always*,
+so *Yuro* after a numeral, *Edāme dād* and *Dard mikonad* are corrected as
+well, and a test now checks every prose line for a small word after a
+numeral. The three causes the gold check
+sorted these under are marked `answered` and no longer given, so a
+difference the old test would still find is sorted among our own faults. The
+counting tools for the open Behnevis questions drop the three.
+
+**Three words the L60 count named are not the nām of a compound verb**, and
+the ruling is not stretched to them: *pāyin āmad*, *Gušé šenavāyi nadārad*,
+*Del qavi dār*. They stay as the book writes them, and the difference is
+ours (قوی and پایین are not in the bank; شنوایی is read as the noun). Put to
+him with the rest (FOR_THE_LINGUIST L69).
+
+**The four questions stay answered.** The loader leaves an answered question
+alone and the screen shows only waiting ones, so nothing is withdrawn or
+reworded; `rules/questions_fa.yaml` notes that they are built.
+
 ## 2026-12-05 (evening, later) — «معناها» shows only the drafts still waiting for him — **withdrawn the same evening**
 
 *Withdrawn.* The request was misread: «tu bakhshe manaye dasturha» began a

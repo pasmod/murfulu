@@ -84,6 +84,11 @@ class Entry:
     unsure: frozenset[str] = frozenset()
     #: Words of an Arabic quotation.
     arabic: frozenset[str] = frozenset()
+    #: The book's own line, where his ruling corrected it; ``behnevis`` is
+    #: then the line as ruled, and that is what is compared.
+    book: tuple[str, ...] | None = None
+    #: The questions whose answers corrected the line (L58, L59, L60).
+    ruled: tuple[str, ...] = ()
 
     @property
     def verse(self) -> bool:
@@ -103,6 +108,8 @@ def load(path: Path = GOLD) -> tuple[int, list[Entry]]:
             persian=item.get("persian", "reconstructed"),
             unsure=frozenset(item.get("unsure", ())),
             arabic=frozenset(item.get("arabic", ())),
+            book=(item["book"],) if "book" in item else None,
+            ruled=tuple(item.get("ruled", ())),
         )
         for item in raw.get("prose") or []
     ]

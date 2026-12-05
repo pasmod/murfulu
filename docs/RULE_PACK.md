@@ -112,7 +112,17 @@ August row the id was issued for: ids are permanent.
 - `rules/affix_rows.yaml` says which row is which id — the same rule keeps its
   id, a new rule gets the next id of its family (N-106 … N-144, V-083 …
   V-098, in document order), an August rule with no row is retired with a
-  reason. Two rows repeat another and build nothing of their own.
+  reason. Two rows repeat another and build nothing of their own. A row he
+  adds **by a ruling** rather than in a document's table sits in its own
+  section, `ruled`: the four cells as his table would write them, his number,
+  the question and his words (rule 226, N-145, from L28). It is built like a
+  table row. It is not in the transcription, so when a later version carries
+  it in its table, the import sees a new row and gives it the next id: edit
+  the map by hand so that row takes the ruled id *without* `new`, as a row
+  that continues an issued id. Keep the `ruled` entry: it records where the
+  id was issued. The register then gives the id a `current_source`, and the
+  pack builds the document's row with the ruling still attached
+  (`tests/test_rule_document_import.py` runs this).
 - `rules/rule_ids.json` records the consequences: new ids with their new row
   as `source` (`document: 2026-11-19`), `current_source` on the ids that
   continue, `retired_on` on those that do not. The August `source` of an id

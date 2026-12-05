@@ -101,6 +101,29 @@ def test_the_retired_noun_compound_builds_nothing():
         fill(rule, Word("sar", "سر", "nam"), Word("pā", "پا", "nam"))
 
 
+def test_two_nouns_join_with_nothing_between_them():
+    """His rule 226 (L28, answered 2026-12-05): nām + nām, as in Ketābxāne.
+
+    The bank writes a nām with a capital, so the second noun loses its own:
+    روزنامه is *Ruznāme*, not *RuzNāme*. A silent ه that a second noun
+    follows is closed off with a zero-width non-joiner, as Persian writes it.
+    """
+    rule = PACK.by_id("N-145")
+    assert rule.active and rule.kind == "template"
+    assert rule.source["number"] == "226"
+    assert "Ketābxāne" in rule.examples
+    built = fill(rule, Word("Ruz", "روز", "nam"), Word("Nāme", "نامه", "nam"))
+    assert (built.latin, built.fa, built.word_class) == ("Ruznāme", "روزنامه", "nam")
+    built = fill(rule, Word("Xāne", "خانه", "nam"), Word("Bāq", "باغ", "nam"))
+    assert (built.latin, built.fa) == ("Xānebāq", "خانه\u200cباغ")
+    # ـاه is a consonant (*šāh*): no non-joiner after it.
+    built = fill(rule, Word("Šāh", "شاه", "nam"), Word("Rāh", "راه", "nam"))
+    assert built.fa == "شاهراه"
+    # The noun that ends the word is left as it is.
+    built = fill(rule, Word("Ketāb", "کتاب", "nam"), Word("Xāne", "خانه", "nam"))
+    assert (built.latin, built.fa) == ("Ketābxāne", "کتابخانه")
+
+
 def test_a_slot_refuses_the_wrong_kind_of_word():
     with pytest.raises(CannotApplyError, match="was given"):
         fill(PACK.by_id("V-017"), Word("sar", "سر", "nam"), Word("pā", "پا", "nam"))
@@ -109,7 +132,7 @@ def test_a_slot_refuses_the_wrong_kind_of_word():
 def test_every_compounding_rule_in_the_pack_can_be_filled():
     """No template may sit in the pack unusable."""
     templates = [r for r in PACK.rules if r.kind == "template" and r.active]
-    assert len(templates) == 9, "nine join verb stems; none joins nouns since N-104"
+    assert len(templates) == 10, "nine join verb stems; N-145 (226) joins two nouns"
     sar = Word("sar", "سر", "nam")
     for rule in templates:
         needs_two = any(

@@ -37,9 +37,10 @@ def test_the_counts_match_the_source_documents():
     """81 and 105 from August; 17 and 39 new ids since (V-077 reserved).
 
     16 verb ids came with 2026-11-19, and V-099 with version 4 of 2026-12-02.
+    N-145 is no document's row: his ruling of 2026-12-05 added it (L28).
     """
     assert len(PACK["verb_stems"]["rules"]) == 81 + 17
-    assert len(PACK["nominals"]["rules"]) == 105 + 39
+    assert len(PACK["nominals"]["rules"]) == 105 + 39 + 1
     assert len(PACK["glides"]["rules"]) == 17
     assert len(PACK["stem_rules"]["rules"]) == 9
 
@@ -289,8 +290,9 @@ def test_the_stem_sub_rules_hang_off_rule_four():
 
 
 #: What each Latin joining element is written as in Persian. Only the three
-#: the source uses; a fourth would have to be added deliberately.
-JOINS = {"o": "و", "ona": "ونا", "ā": "ا"}
+#: the source uses, and nothing at all for his rule 226 (N-145, two nouns
+#: side by side); another would have to be added deliberately.
+JOINS = {"o": "و", "ona": "ونا", "ā": "ا", "": ""}
 
 
 def test_a_compounding_pattern_says_the_same_thing_in_both_alphabets():

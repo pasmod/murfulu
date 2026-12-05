@@ -12,6 +12,19 @@
 # - `behnevis` is copied from the book letter for letter, its slips included;
 #   a word the book itself seems to have wrong is listed in `unsure` and not
 #   counted (a question for the linguist, FOR_THE_LINGUIST L57).
+# - **Where the linguist has ruled an example wrong**, `behnevis` is the line
+#   as his ruling writes it, `book` keeps the book's letters, and `ruled`
+#   names the questions (rules/questions_fa.yaml). His answers of 2026-12-05:
+#   L58 joins the marker to the pronoun (Beman begu), L59 and L60 write a nām
+#   with a capital after a numeral (se Ruz) and as the nām of a compound verb
+#   (Kār mikonam): 14 words of 12 lines that his questions listed, and 6 more
+#   his rule reaches though the questions did not list them, because the
+#   system did not write them with a capital either: Yuro after a numeral
+#   (r18-010, r18-014, r18-015), Edāme dād and Dard mikonad (r23-065, r23-085,
+#   r23-086) — 20 words of 17 lines in all. Three more words the L60 count named
+#   (pāyin āmad, Gušé šenavāyi, Del qavi dār) are not the nām of a compound
+#   verb, so the ruling does not reach them and they stay as the book writes
+#   them (FOR_THE_LINGUIST L69).
 # - `fa`: the book gives the Persian of one prose example only (`persian:
 #   book`). For the rest it is **reconstructed** here (`persian:
 #   reconstructed`): ordinary unvowelled Persian, as an edited modern text
@@ -73,42 +86,58 @@ prose:
     rule: "18"
     persian: reconstructed
     fa: "روزی دو بار ورزش می‌کنم."
-    behnevis: "Ruzí do bār varzeš mikonam."
+    behnevis: "Ruzí do Bār Varzeš mikonam."
+    book: "Ruzí do bār varzeš mikonam."
+    ruled: [L59, L60]
   - id: r18-010
     rule: "18"
     persian: reconstructed
     fa: "ماهی هزار یورو درآمد دارم."
-    behnevis: "Māhí hezār yuro darāmad dāram."
+    behnevis: "Māhí hezār Yuro Darāmad dāram."
+    book: "Māhí hezār yuro darāmad dāram."
+    ruled: [L59, L60]
   - id: r18-011
     rule: "18"
     persian: reconstructed
     fa: "سالی یک بار به ایران می‌روم."
-    behnevis: "Sālí yek bār be Irān miravam."
+    behnevis: "Sālí yek Bār be Irān miravam."
+    book: "Sālí yek bār be Irān miravam."
+    ruled: [L59]
   - id: r18-012
     rule: "18"
     persian: reconstructed
     fa: "هفته‌ای سه روز کار می‌کنم."
-    behnevis: "Hafteí se ruz kār mikonam."
+    behnevis: "Hafteí se Ruz Kār mikonam."
+    book: "Hafteí se ruz kār mikonam."
+    ruled: [L59, L60]
   - id: r18-013
     rule: "18"
     persian: reconstructed
     fa: "کیلویی صد هزار تومان."
-    behnevis: "Kiluí sad hezār tumān."
+    behnevis: "Kiluí sad hezār Tumān."
+    book: "Kiluí sad hezār tumān."
+    ruled: [L59]
   - id: r18-014
     rule: "18"
     persian: reconstructed
     fa: "متری ده یورو."
-    behnevis: "Metrí dah yuro."
+    behnevis: "Metrí dah Yuro."
+    book: "Metrí dah yuro."
+    ruled: [L59]
   - id: r18-015
     rule: "18"
     persian: reconstructed
     fa: "ساعتی بیست یورو."
-    behnevis: "Sā'atí bist yuro."
+    behnevis: "Sā'atí bist Yuro."
+    book: "Sā'atí bist yuro."
+    ruled: [L59]
   - id: r18-016
     rule: "18"
     persian: reconstructed
     fa: "دانه‌ای پنج هزار تومان."
-    behnevis: "Dāneí panj hezār tumān."
+    behnevis: "Dāneí panj hezār Tumān."
+    book: "Dāneí panj hezār tumān."
+    ruled: [L59]
   - id: r18-017
     rule: "18"
     persian: reconstructed
@@ -168,7 +197,9 @@ prose:
     rule: "18"
     persian: reconstructed
     fa: "به من بگو، تنهایی چگونه است."
-    behnevis: "Be man begu, Tanhāyi čegune ast."
+    behnevis: "Beman begu, Tanhāyi čegune ast."
+    book: "Be man begu, Tanhāyi čegune ast."
+    ruled: [L58]
   - id: r18-029
     rule: "18"
     persian: book
@@ -328,7 +359,9 @@ prose:
     rule: "23"
     persian: reconstructed
     fa: "از آنجا، که تو زندگی می‌کنی، نان بخر و بیاور."
-    behnevis: "Az ānjā, ke to zendegi mikoni, Nān bexar va biyāvar."
+    behnevis: "Az ānjā, ke to Zendegi mikoni, Nān bexar va biyāvar."
+    book: "Az ānjā, ke to zendegi mikoni, Nān bexar va biyāvar."
+    ruled: [L60]
   - id: r23-061
     rule: "23"
     persian: reconstructed
@@ -343,7 +376,9 @@ prose:
     rule: "23"
     persian: reconstructed
     fa: "تا جایی که می‌دانم، او در دماوند زندگی می‌کند."
-    behnevis: "Tājāyike midānam, u dar Damāvand zendegi mikonad."
+    behnevis: "Tājāyike midānam, u dar Damāvand Zendegi mikonad."
+    book: "Tājāyike midānam, u dar Damāvand zendegi mikonad."
+    ruled: [L60]
   - id: r23-064
     rule: "23"
     persian: reconstructed
@@ -353,7 +388,9 @@ prose:
     rule: "23"
     persian: reconstructed
     fa: "با آنکه خسته بود، به کارش ادامه داد."
-    behnevis: "Bāānke xaste bud, be Kāraš edāme dād."
+    behnevis: "Bāānke xaste bud, be Kāraš Edāme dād."
+    book: "Bāānke xaste bud, be Kāraš edāme dād."
+    ruled: [L60]
   - id: r23-066
     rule: "23"
     persian: reconstructed
@@ -368,17 +405,23 @@ prose:
     rule: "23"
     persian: reconstructed
     fa: "به هر گونه، که تو می‌پسندی، من این کار را انجام می‌دهم."
-    behnevis: "Be har Gune, ke to mipasandi, man in Kārrā anjām midaham."
+    behnevis: "Be har Gune, ke to mipasandi, man in Kārrā Anjām midaham."
+    book: "Be har Gune, ke to mipasandi, man in Kārrā anjām midaham."
+    ruled: [L60]
   - id: r23-069
     rule: "23"
     persian: reconstructed
     fa: "من این کار را به آن گونه‌ای، که تو می‌پسندی، انجام می‌دهم."
-    behnevis: "Man in Kārrā be ān Guneyí, ke to mipasandi, anjām midaham."
+    behnevis: "Man in Kārrā be ān Guneyí, ke to mipasandi, Anjām midaham."
+    book: "Man in Kārrā be ān Guneyí, ke to mipasandi, anjām midaham."
+    ruled: [L60]
   - id: r23-070
     rule: "23"
     persian: reconstructed
     fa: "آن‌گونه که تو می‌پسندی، من این کار را انجام می‌دهم."
-    behnevis: "Ānguneke to mipasandi, man in Kārrā anjām midaham."
+    behnevis: "Ānguneke to mipasandi, man in Kārrā Anjām midaham."
+    book: "Ānguneke to mipasandi, man in Kārrā anjām midaham."
+    ruled: [L60]
   - id: r23-071
     rule: "23"
     persian: reconstructed
@@ -453,12 +496,16 @@ prose:
     rule: "23"
     persian: reconstructed
     fa: "سرم درد می‌کند، با این وجود با شما می‌آیم."
-    behnevis: "Saram dard mikonad, bāinvojud bā šomā miāyam."
+    behnevis: "Saram Dard mikonad, bāinvojud bā šomā miāyam."
+    book: "Saram dard mikonad, bāinvojud bā šomā miāyam."
+    ruled: [L60]
   - id: r23-086
     rule: "23"
     persian: reconstructed
     fa: "با وجود اینکه سرم درد می‌کند، با شما می‌آیم."
-    behnevis: "Bāvojudeinke Saram dard mikonad, bā šomā miāyam."
+    behnevis: "Bāvojudeinke Saram Dard mikonad, bā šomā miāyam."
+    book: "Bāvojudeinke Saram dard mikonad, bā šomā miāyam."
+    ruled: [L60]
   - id: r23-087
     rule: "23"
     persian: reconstructed

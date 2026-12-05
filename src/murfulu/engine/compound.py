@@ -23,6 +23,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from murfulu.engine.affix import CannotApplyError, DerivedForm, Step, Word, cased
+from murfulu.engine.glides import SILENT_HE, SOUNDED_HE_AFTER, ZWNJ
 from murfulu.rules.pack import FRONT_CLASS, Rule
 
 #: Constraints that need a second, different verb supplied.
@@ -121,8 +122,9 @@ def fill(rule: Rule, first: Filler, second: Filler | None = None) -> DerivedForm
     for index, slot in enumerate(rule.slots):
         source = second if (index and second is not None) else first
         stem = _part(source, slot)
-        latin = latin.replace(f"{{{slot['name']}}}", stem.latin)
-        fa = fa.replace(f"{{{slot['name']}}}", stem.fa)
+        placeholder = f"{{{slot['name']}}}"
+        latin = latin.replace(placeholder, _inner(stem.latin) if index else stem.latin)
+        fa = fa.replace(placeholder, _closed(stem, fa.endswith(placeholder)))
 
     output_type = rule.output_types[0]
     return DerivedForm(
@@ -142,6 +144,34 @@ def fill(rule: Rule, first: Filler, second: Filler | None = None) -> DerivedForm
         ),
         semantic_tags=rule.semantic_tags,
     )
+
+
+def _inner(latin: str) -> str:
+    """A word inside a compound, with its own capital dropped.
+
+    A nām is written with a capital, so the bank holds *Xāne* and *Nāme*; in
+    a compound only the whole word's first letter follows its class, which
+    :func:`cased` sets. Joined as it is, rule 226 wrote *RuzNāme* for
+    روزنامه, which the linguist writes *Ruznāme* (L28).
+    """
+    return latin[:1].lower() + latin[1:]
+
+
+def _closed(part: Word, last: bool) -> str:
+    """A part's Persian, closed off where a silent ه meets what follows.
+
+    Persian writes a zero-width non-joiner after a silent ه that another part
+    follows (خانه‌باغ, not خانهباغ), as :func:`~murfulu.engine.glides.join_fa`
+    does for a suffix. Silent is read off the Latin (*xāne* ends in *e*), and
+    ـاه is always a consonant (*šāh*). Only a nām can end so: a verb stem's
+    final ه is a consonant (*deh*), so the verb templates are untouched.
+    """
+    silent = (
+        part.fa.endswith(SILENT_HE)
+        and not part.fa.endswith(SOUNDED_HE_AFTER)
+        and part.latin.lower().endswith("e")
+    )
+    return part.fa + ZWNJ if silent and not last else part.fa
 
 
 def parts_used(

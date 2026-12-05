@@ -24,11 +24,12 @@
 # `note_en` says why where the draft is a guess. Numbers in the comments are
 # his numbers in version 4 (2026-12-02); `rule` is the permanent id.
 #
-# Written 2026-12-05 against pack 0.3.0.
+# Written 2026-12-05 against pack 0.3.0; N-145 (his rule 226, L28) added the
+# same evening with pack 0.3.1.
 
 version: 1
 written: 2026-12-05
-pack_version: 0.3.0
+pack_version: 0.3.1
 
 sentences:
   # -- prefixes, on a noun (rows 1–23) --------------------------------------
@@ -267,3 +268,6 @@ sentences:
   - {rule: V-081, sense: main, draft_fa: "آنچه کاری بر آن {پایه} انجام می‌شود"}              # 223 diryāb
   - {rule: V-016, sense: main, draft_fa: "کاری که با {پایه} انجام می‌شود، چونان یک نام"}      # 224 Čašmdāšt
   - {rule: V-031, sense: main, draft_fa: "رویدادی که در آن کاری با {پایه} انجام می‌شود", note_en: "Širinoxorān; a guess"}  # 225
+
+  # -- by his ruling (L28, 2026-12-05): «این دستور را به عنوان دستور ۲۲۶ ثبت کنید»
+  - {rule: N-145, sense: main, draft_fa: "نامی تازه از {پایه} و نامی دیگر، که چیزی یا جایی را می‌نامد که به هر دو بسته است", note_en: "Ketābxāne, Ruznāme; a guess: the relation between the two nouns differs word by word"}  # 226 Ketābxāne

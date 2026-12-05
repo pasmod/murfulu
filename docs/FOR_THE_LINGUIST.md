@@ -32,7 +32,8 @@ nothing they already answer. The app's questions screen holds 19 questions;
 | L26, L18, L35 | **withdrawn, settled by the book** («نام و کارنام») | a kārnām counts as a nām |
 | L43, L44, L45, L46 | **withdrawn, settled by version 4 and the book** | as his documents say |
 | L47 | **withdrawn, settled by the book** | the numeral is a kind; our list stands in for the bank's group |
-| L28 | **open, reworded onto version 4** | rows 208–225 and book rule 16; the only rule question still asked |
+| L28 | **answered 2026-12-05, built** | nām + nām is his rule 226 (N-145); reached on the compound screen when both nouns are named |
+| L58, L59, L60 | **answered 2026-12-05, built** | as rule 11 and rule 3 say, which the system already wrote; 14 words of his examples corrected by the rulings, the book's letters kept; three words left for L69 |
 
 **Built by us, unconfirmed** — to show him in one go rather than ask one
 at a time, under the working rule (build what we believe now, mark it):
@@ -3277,6 +3278,37 @@ counts as changed rather than new and dropped, and the class a rule builds;
 (5) whether the new rule builds from the present stem at all; (6) whether the
 next comparison runs by number or by content again; (7) nothing in the code,
 only the book's wording.
+
+## L69. Three words before a light verb that are not a nām
+
+Gathered 2026-12-05, after his answer to L60, **not a question in the app**.
+L60 asked whether the nām part of a compound verb is capitalised and said
+eleven words of his examples would change; he answered yes, «یازده واژه …
+دگرگون می‌شوند». Eight of the eleven are a nām (*Varzeš mikonam*, *Kār
+mikonam*, *Zendegi mikonad*, *Anjām midaham* …) and are corrected. The test
+that counted them took every word before a light verb, and three are not a
+nām:
+
+| example | rule | the word | what it is |
+|---|---|---|---|
+| U az bālāyé Kuh pāyin āmad. | 22 | pāyin | an adverb («down»), not in the bank |
+| Ānjāke Soxan Gušé šenavāyi nadārad … | 23 | šenavāyi | *šenavā* + indefinite *-í* («a hearing ear»), not the noun *Šenavāyi* |
+| Del qavi dār, ke Bonyādé Baqā … | 24 (Saadi) | qavi | an adjective («strong»), not in the bank |
+
+**What we did meanwhile:** they stay small, as the book writes them; the
+system's capital on them is our fault (the bank lacks قوی and پایین, and
+شنوایی is read as the noun).
+
+**For him to know, not to answer:** six nouns his questions did not list are
+corrected by the same rulings, because «نام همواره … بزرگ» reaches them:
+*hezār Yuro*, *dah Yuro*, *bist Yuro* (rule 18), *be Kāraš Edāme dād* and
+*Saram Dard mikonad* twice (rule 23). The questions missed them because the
+system wrote them small as well.
+
+**The question:** small, as the book has them, because none is a nām?
+
+**What changes with the other answer:** the three are corrected like the
+eight, and the gold check counts three more words as ours.
 
 ## L68. The short-vowel marks around ع
 

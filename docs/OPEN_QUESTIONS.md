@@ -7,20 +7,23 @@ Things we need answered before or during planning. Move each one to
 
 ## Opened 2026-12-05 (evening)
 
-### S59. Four rulings of the evening, not yet built
+### S60. How a compound of two nouns is written in Persian
 
-The linguist answered four more questions on the screen after the deploy of
-§33 (17:06–17:22, read back through the API for DEPLOY §34). Stored, not yet
-followed in code or docs:
+Rule 226 (N-145, L28) writes a compound as one word and closes a silent ه
+with a zero-width non-joiner (خانه‌باغ). Two places are ours and open:
 
-1. **L28** (`new_row`): the compound of two nāms is a rule of its own,
-   «این دستور را به عنوان دستور ۲۲۶ ثبت کنید» — a new row 226, nām + nām.
-2. **L58** (`joined`): the marker always joins the pronoun, and rule 18's
-   example is written «Beman begu».
-3. **L59** (`capital`): a nām is always capitalised in Behnevis; the examples
-   listed that were not are his mistakes.
-4. **L60** (`capital`): the nām part of a compound verb is capitalised like
-   any nām (*Kār mikonam*); eleven examples of «بهنویسی فارسی» change.
+1. **آ at the start of the second noun.** گل + آب is built گلآب; the
+   corpus and his question write گلاب. Both spellings are in use (سرآغاز
+   keeps the آ), so the engine keeps it. A list, or a ruling, would settle it.
+2. **The slot rules join without the non-joiner**: a nām in silent ه before
+   a verb stem is written خانهدار, not خانه‌دار, so the compound screen cannot
+   find such a word in the corpus. The same fix as the templates', not made
+   here because the OK of 2026-12-05 covered the four answers only.
+
+### ~~S59. Four rulings of the evening~~ — built 2026-12-05 (night)
+
+L28 is rule 226 (N-145); L58, L59 and L60 needed no change to the system and
+correct his examples instead (DECISIONS 2026-12-05, night; DEPLOY §37).
 
 ## Opened 2026-12-05 (version 4 and the meaning sentences)
 

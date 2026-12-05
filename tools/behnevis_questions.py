@@ -3,8 +3,9 @@
     python tools/behnevis_questions.py DOCUMENTS.json            # check
     python tools/behnevis_questions.py DOCUMENTS.json --write    # record
 
-The Behnevis questions to the linguist (L58–L65 in ``rules/questions_fa.yaml``)
-each quote counts: how many words of the linguist's examples and of the four
+The open Behnevis questions to the linguist (L61–L65 in
+``rules/questions_fa.yaml``; he answered L58–L60 on 2026-12-05) each quote
+counts: how many words of the linguist's examples and of the four
 corpus texts each option would change (``tools/behnevis_proposals.py``), and
 behind them the words of the gold check that differ for that reason
 (``tools/measure_behnevis_gold.py``, ``murfulu.behnevis.gold_causes``). Every
@@ -51,9 +52,6 @@ RECORD = ROOT / "rules" / "behnevis_question_counts.yaml"
 #: Each question's gold causes: the differences of the gold check it is about.
 #: An empty list: the question was raised by the corpus, not by the examples.
 CAUSES: dict[str, list[str]] = {
-    "L58": ["c_pronoun_apart"],
-    "L59": ["b_counted_noun"],
-    "L60": ["b_light_verb_noun"],
     "L61": ["b_verse_capital"],
     "L62": ["b_glide"],
     "L63": ["c_stressed_list"],
@@ -199,8 +197,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.write:
         header = (
             "# Written by tools/behnevis_questions.py --write: the counts and\n"
-            "# examples behind the Behnevis questions L58–L65, on the system as it\n"
-            "# stood.\n"
+            "# examples behind the open Behnevis questions L61–L65, on the system\n"
+            "# as it stood.\n"
             "# Do not edit by hand; run the tool again.\n"
         )
         RECORD.write_text(

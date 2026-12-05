@@ -114,3 +114,56 @@ def test_the_set_has_the_shape_the_measure_needs():
             assert not set("َُِ") & set("".join(entry.fa))  # no vowels
         for word in entry.unsure:
             assert word in " ".join(entry.behnevis)
+
+
+def test_his_rulings_correct_his_examples_and_keep_the_book():
+    """L58, L59 and L60 (2026-12-05): 20 words of 17 lines, as he ruled them.
+
+    14 words his questions listed, and 6 his rule reaches that they did not
+    (Yuro after a numeral, Edāme dād, Dard mikonad). ``behnevis`` is the line
+    as ruled and is what is compared; ``book`` keeps the book's letters, and
+    only a capital or a join differs between them.
+    """
+    _, entries = gold.load()
+    ruled = [entry for entry in entries if entry.ruled]
+    assert len(ruled) == 17
+    assert {q for entry in ruled for q in entry.ruled} == {"L58", "L59", "L60"}
+    for entry in ruled:
+        assert entry.book is not None and entry.book != entry.behnevis
+        book, ruled_line = entry.book[0], entry.behnevis[0]
+        assert book.lower().replace(" ", "") == ruled_line.lower().replace(" ", "")
+    by_id = {entry.id: entry for entry in entries}
+    assert by_id["r18-028"].behnevis == ("Beman begu, Tanhāyi čegune ast.",)
+    assert by_id["r18-012"].behnevis == ("Hafteí se Ruz Kār mikonam.",)
+    assert by_id["r18-014"].behnevis == ("Metrí dah Yuro.",)
+    assert by_id["r23-065"].behnevis == ("Bāānke xaste bud, be Kāraš Edāme dād.",)
+    assert by_id["r23-085"].behnevis[0].startswith("Saram Dard mikonad")
+    # Not the nām of a compound verb, so L60 does not reach it (L69).
+    assert by_id["r22-058"].book is None
+
+
+#: The numerals a counted noun follows in his prose examples.
+NUMERALS = {"yek", "do", "se", "panj", "dah", "bist", "sad", "hezār"}
+
+
+def test_no_prose_example_writes_a_counted_noun_small():
+    """L59: a nām is always written with a capital, also after a numeral.
+
+    Checked over every prose line, not only the ones his question listed: the
+    list was built from where the system disagreed, and a noun the bank lacks
+    (yuro) was small on both sides.
+    """
+    _, entries = gold.load()
+    small = []
+    # The poems are left out: in «čun Bolbol hezār ārad» a verb follows it.
+    for entry in (e for e in entries if not e.id.startswith("r24-")):
+        words = [w.strip(".,!?;:") for line in entry.behnevis for w in line.split()]
+        small += [
+            (entry.id, before, word)
+            for before, word in zip(words, words[1:], strict=False)
+            if before.lower() in NUMERALS
+            and word
+            and word not in NUMERALS
+            and word[0].islower()
+        ]
+    assert small == []

@@ -8,13 +8,18 @@ example lines as the linguist writes them and as the system writes them.
 (``tools/behnevis_sample.py``, which says how to export them); the model
 reads them (``MURFULU_BEHNEVIS_PATH``, ``MURFULU_LEXICON_PATH``).
 
-For each question about a writing rule in ``rules/questions_fa.yaml``
-(L58–L65) it applies the proposed rule, and the main other option, to both
+For each open question about a writing rule in ``rules/questions_fa.yaml``
+(L61–L65) it applies the proposed rule, and the main other option, to both
 and counts the words that would change: in the linguist's examples, the
 words the book would have to correct; in the four corpus texts, the words
 the system would write differently from now. Each count is a general test
 on the written words (and, for compound verbs, the Persian word after), the
 same test the question states.
+
+L58, L59 and L60 were counted here until the linguist answered them on
+2026-12-05, each with our proposal; their counting went with the answer (git
+keeps it), and the book's examples are corrected by his rulings in
+``rules/behnevis_gold.yaml``.
 """
 
 from __future__ import annotations
@@ -28,7 +33,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from murfulu.behnevis import gold, gold_causes, serve, writing
+from murfulu.behnevis import gold, serve, writing
 from murfulu.behnevis.transcribe import key
 from murfulu.search.texts import lay_out
 
@@ -168,98 +173,6 @@ def _pairs(lines: Sequence[Line]) -> Iterator[tuple[Line, int, Token, Token | No
         for i, token in enumerate(line.tokens):
             following = line.tokens[i + 1] if i + 1 < len(line.tokens) else None
             yield line, i, token, following
-
-
-def _marker_pronoun(token: str, rules: writing.Rules) -> bool:
-    plain = _plain(token)
-    for marker in rules.markers.values():
-        mark = writing.plain(marker)
-        if plain.startswith(mark) and plain[len(mark) :] in rules.pronouns_always:
-            return True
-    return False
-
-
-def pronoun_joining(book: list[Line], corpus: list[Line]) -> dict[str, Any]:
-    """Rule 11: «be», «az», «barāyé» joined to a personal pronoun, or apart."""
-    rules = writing.load()
-    markers = {writing.plain(m) for m in rules.markers.values()}
-    apart, joined, corpus_joined = Count(), Count(), Count()
-    for _, _, token, following in _pairs(book):
-        if (
-            following is not None
-            and _plain(token.written) in markers
-            and _plain(following.written) in rules.pronouns_always
-        ):
-            apart.add(f"{token.written} {following.written}")
-        elif _marker_pronoun(token.written, rules):
-            joined.add(token.written)
-    for _, _, token, _ in _pairs(corpus):
-        if _marker_pronoun(token.written, rules):
-            corpus_joined.add(token.written)
-    return {
-        "proposal": "joined, as rule 11 says",
-        "proposal_book": apart,
-        "proposal_corpus": Count(),
-        "other": "apart, as rule 18's example",
-        "other_book": joined,
-        "other_corpus": corpus_joined,
-    }
-
-
-def _is_numeral(token: Token | None, causes: gold_causes.Causes) -> bool:
-    return token is not None and _plain(token.written) in causes.numerals
-
-
-def counted_noun(book: list[Line], corpus: list[Line]) -> dict[str, Any]:
-    """A noun straight after a numeral: capital (rule 3b) or small."""
-    causes = gold_causes.load()
-    small_book = Count(n=sum(line.causes.get("b_counted_noun", 0) for line in book))
-    capital_book, capital_corpus = Count(), Count()
-    for line in book:
-        for before, token in zip(line.tokens, line.tokens[1:], strict=False):
-            if (
-                _is_numeral(before, causes)
-                and token.written[:1].isupper()
-                and not _is_numeral(token, causes)
-            ):
-                capital_book.add(f"{before.written} {token.written}")
-    for line in corpus:
-        for before, token in zip(line.tokens, line.tokens[1:], strict=False):
-            if _is_numeral(before, causes) and token.written[:1].isupper():
-                capital_corpus.add(f"{before.written} {token.written}")
-    return {
-        "proposal": "capital, as rule 3b writes every noun",
-        "proposal_book": small_book,
-        "proposal_corpus": Count(),
-        "other": "small after a numeral",
-        "other_book": capital_book,
-        "other_corpus": capital_corpus,
-    }
-
-
-def compound_verb_noun(book: list[Line], corpus: list[Line]) -> dict[str, Any]:
-    """The noun of a compound verb (before kardan, dāštan …): capital or small."""
-    causes = gold_causes.load()
-    small_book = Count(n=sum(line.causes.get("b_light_verb_noun", 0) for line in book))
-    capital_book, capital_corpus = Count(), Count()
-    for lines, found in ((book, capital_book), (corpus, capital_corpus)):
-        for _, _, token, following in _pairs(lines):
-            if (
-                token.written[:1].isupper()
-                and not token.first
-                and not token.after_stop
-                and gold_causes.light_verb(token.next_spelling, causes)
-                and following is not None
-            ):
-                found.add(f"{token.written} {following.written}")
-    return {
-        "proposal": "capital, as rule 3b writes every noun",
-        "proposal_book": small_book,
-        "proposal_corpus": Count(),
-        "other": "small before a light verb",
-        "other_book": capital_book,
-        "other_corpus": capital_corpus,
-    }
 
 
 def verse_capitals(book: list[Line], corpus: list[Line]) -> dict[str, Any]:
@@ -466,9 +379,6 @@ def conjunctions(book: list[Line], corpus: list[Line]) -> dict[str, Any]:
 
 #: Question reference → the function that counts its proposal.
 PROPOSALS: dict[str, Callable[[list[Line], list[Line]], dict[str, Any]]] = {
-    "L58": pronoun_joining,
-    "L59": counted_noun,
-    "L60": compound_verb_noun,
     "L61": verse_capitals,
     "L62": glide,
     "L63": stressed_list,

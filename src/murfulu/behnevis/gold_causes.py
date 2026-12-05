@@ -78,6 +78,10 @@ class Causes:
         """The kind (a, b, c) of a cause."""
         return str(self.causes[cause]["kind"])
 
+    def asked(self, cause: str) -> bool:
+        """Whether a question cause is still open: not once he has answered."""
+        return not self.causes[cause].get("answered")
+
 
 @lru_cache(maxsize=1)
 def load(path: Path = RULES) -> Causes:
@@ -141,16 +145,22 @@ def classify(facts: Facts, causes: Causes | None = None) -> str:
         and not gold.endswith("í")
     ):
         return "c_stressed_list"
-    if verdict == "joining" and _pronoun_joined(plain_system, plain_gold, rules):
+    if (
+        verdict == "joining"
+        and causes.asked("c_pronoun_apart")
+        and _pronoun_joined(plain_system, plain_gold, rules)
+    ):
         return "c_pronoun_apart"
     if verdict == "joining" and plain_system in rules.conjunctions:
         return "c_conjunction_apart"  # the list joins it; the example does not
     small = gold[:1].islower() and system[:1].isupper()
     if verdict == "capital" and small:
         before = writing.plain(_bare(facts.before or ""))
-        if before in causes.numerals:
+        if before in causes.numerals and causes.asked("b_counted_noun"):
             return "b_counted_noun"
-        if light_verb(facts.next_spelling, causes):
+        if light_verb(facts.next_spelling, causes) and causes.asked(
+            "b_light_verb_noun"
+        ):
             return "b_light_verb_noun"
     if verdict == "capital" and (
         (facts.verse and (facts.first or _sentence_ends(facts.before)))

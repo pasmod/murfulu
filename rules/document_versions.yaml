@@ -173,3 +173,11 @@ releases:
     word_formation: {version: 4, sha256: ade0d17bb8f212b88eafecfee51f828a1ed26aa3b0ba4c9f49d4eb7e059a8b13}
     glides: {version: 1, sha256: 5c897ce4a071ec3f45315accf03ec5d8b5f955b417243ca18a50a06d08e35170}
     stem_rules: {version: 1, sha256: 0d73079e9de447b2d97706a23dc4135cb287044240c21309c2936d126423dbe7}
+  # Same documents as 0.3.0; it adds the linguist's ruling of the same evening
+  # (L28: two nouns joined with nothing between them, his rule 226, N-145),
+  # which sits in rules/affix_rows.yaml under `ruled`, not in any document row.
+  - pack: 0.3.1
+    from: "2026-12-05"
+    word_formation: {version: 4, sha256: ade0d17bb8f212b88eafecfee51f828a1ed26aa3b0ba4c9f49d4eb7e059a8b13}
+    glides: {version: 1, sha256: 5c897ce4a071ec3f45315accf03ec5d8b5f955b417243ca18a50a06d08e35170}
+    stem_rules: {version: 1, sha256: 0d73079e9de447b2d97706a23dc4135cb287044240c21309c2936d126423dbe7}

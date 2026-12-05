@@ -397,7 +397,9 @@ they picked were checked against the lexicon. These are not rare words:
 نزدیک is one of the commonest adjectives in the language and the corpus writes
 it 4,609 times with no reading behind it. **کتاب is the sharper one**: the
 source grammar's own examples for two of its rules are *Ketābé u* and
-*Ketābí*, so the rule pack cites a word the lexicon does not hold.
+*Ketābí*, so the rule pack cites a word the lexicon does not hold. Since
+2026-12-05 it is also the first example of his rule 226 (L28), *Ketābxāne*,
+which the compound screen therefore cannot build from کتاب and خانه.
 
 **And the reason this matters more than the raw gap count:** a caller choosing
 a base by *meaning* — which is what any word-coining tool does — reaches for

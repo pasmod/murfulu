@@ -176,6 +176,31 @@ def test_two_named_words_reach_the_rules_with_two_free_sides(
     assert made
 
 
+def test_two_nouns_are_joined_only_when_both_are_named(client: TestClient) -> None:
+    """His rule 226 (L28): nām + nām, which is how it is bounded.
+
+    Over the lexicon it is every nām against every nām, 33,246 squared, so a
+    noun on its own is not paired with every other noun; naming the second
+    one joins the two, as for every rule with two free sides.
+    """
+    alone = client.get("/compound", params={"word": "مرد", "attested": False}).json()
+    assert not any(
+        row["rule_id"] == "N-145"
+        for reading in alone["readings"]
+        for row in reading["pairings"]
+    )
+    body = client.get(
+        "/compound", params={"word": "مرد", "partner": "مرد", "attested": False}
+    ).json()
+    joined = {
+        (row["form_fa"], row["form_latin"])
+        for reading in body["readings"]
+        for row in reading["pairings"]
+        if row["rule_id"] == "N-145"
+    }
+    assert ("مردمرد", "Mardmard") in joined
+
+
 def test_an_unknown_word_is_a_404(client: TestClient) -> None:
     assert client.get("/compound", params={"word": "نیستچنینچیزی"}).status_code == 404
 

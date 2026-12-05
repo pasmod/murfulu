@@ -125,7 +125,12 @@ AFFIXES = json.loads(
 
 
 def _current(entry: dict) -> dict | None:
-    """Where an id's rule is written in the 2026-11-19 document, if anywhere."""
+    """Where an id's rule is written in the 2026-11-19 document, if anywhere.
+
+    A row the linguist added by a ruling (N-145, L28) is in no document yet.
+    """
+    if entry["source"].get("table") == "ruled":
+        return None
     if entry["source"].get("document"):
         return {**entry["source"], "docx_row_position": entry["docx_row_position"]}
     return entry.get("current_source")
@@ -172,12 +177,30 @@ def test_new_ids_are_appended_after_the_august_ones():
         ("nominals", "N", 106, 144),
         ("verb_stems", "V", 83, 99),
     ):
-        new = [e for e in REGISTER["families"][table] if e["source"].get("document")]
+        new = [
+            e
+            for e in REGISTER["families"][table]
+            if e["source"].get("document") and e["source"]["table"] != "ruled"
+        ]
         assert [e["id"] for e in new] == [
             f"{prefix}-{n:03d}" for n in range(first, last + 1)
         ]
         rows = [int(e["source"]["row"]) for e in new]
         assert rows == sorted(rows)
+
+
+def test_a_ruled_row_takes_the_next_id_on_the_day_he_ruled():
+    """His rule 226 (L28, 2026-12-05) has no document row; it follows N-144."""
+    [ruled] = [
+        e
+        for entries in REGISTER["families"].values()
+        for e in entries
+        if e["source"].get("table") == "ruled"
+    ]
+    assert ruled["id"] == "N-145"
+    assert ruled["source"] == {"document": "2026-12-05", "table": "ruled", "row": "226"}
+    assert ruled["ruled_by"] == "L28"
+    assert "docx_row_position" not in ruled
 
 
 def test_an_id_keeps_the_august_row_it_was_issued_for():

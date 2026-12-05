@@ -1,4 +1,4 @@
-version: 0.3.0
+version: 0.3.1
 rules:
 - id: N-001
   source:
@@ -3229,9 +3229,11 @@ rules:
   - name: b
     type: nam
   retired_reason: Nām + ā + Nām (Sarāsar) is not in the 2026-11-19 document, so the engine no longer builds
-    کتاباخانه from کتاب and خانه. Whether two nouns join with nothing between them is still asked (L28).
+    کتاباخانه from کتاب and خانه. Asked in L28, the linguist answered on 2026-12-05 that two nouns joined
+    with nothing between them are a rule of their own, his rule 226 (N-145); he did not choose to bring
+    Sarāsar back.
   retired_reason_fa: نام + ā + نام (Sarāsar) نه در نسخهٔ ۱۹ نوامبر ۲۰۲۶ آمده است و نه در نسخهٔ ۲ دسامبر.
-    پرسش پیوستن دو نام بی واکه همچنان باز است (L28).
+    پیوستن دو نام بی هیچ واکه‌ای میان آن‌ها اکنون دستور ۲۲۶ است.
 - id: N-105
   source:
     document: '2026-11-19'
@@ -4398,3 +4400,43 @@ rules:
   label_fa: شمار + -tā
   explanation_fa: از شمار با پسوند -tā شمار ساخته می‌شود
   active: true
+- id: N-145
+  source:
+    document: '2026-12-05'
+    table: ruled
+    row: '226'
+    number: '226'
+  kind: template
+  affix: ‒
+  affix_source: ‒
+  affix_fa: ''
+  affix_variants: []
+  input:
+    types:
+    - nam
+    condition_text: Nām + Nām
+  output:
+    types:
+    - nam
+  semantic_tags: []
+  strength: null
+  examples:
+  - Ketābxāne
+  - Golāb
+  - Ruznāme
+  - Šabnam
+  label_fa: نام
+  explanation_fa: از پیوندِ نام نام ساخته می‌شود
+  active: true
+  pattern: '{a} + {b}'
+  pattern_fa: '{a}{b}'
+  slots:
+  - name: a
+    type: nam
+  - name: b
+    type: nam
+  ruled_by:
+    question: L28
+    choice: new_row
+    'on': '2026-12-05'
+    ruling_fa: «این دستور را به عنوان دستور ۲۲۶ ثبت کنید»

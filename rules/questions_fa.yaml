@@ -88,6 +88,13 @@
 # stays open: neither version has a two-noun row. Project lead, 2026-12-05:
 # follow the linguist, and ask him nothing his documents already answer.
 #
+# **Answered the same evening and built (2026-12-05).** L28: nām + nām is his
+# rule 226 (N-145, rules/affix_rows.yaml `ruled`). L58, L59, L60: each as
+# rule 11 and rule 3 say, which the system already wrote; his examples are
+# corrected by the rulings in rules/behnevis_gold.yaml (`book`, `ruled`).
+# They stay here as he answered them; the loader leaves an answered question
+# alone, and the screen shows only waiting ones.
+#
 # **Handles.** A question split into parts keeps its number and adds a letter:
 # L17, L17b, L17c, L17d. L26 also carries L18 (`covers`), which is the same
 # question asked from the compounding side.

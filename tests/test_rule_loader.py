@@ -48,7 +48,8 @@ def _write_pack(directory: Path, rule: dict[str, Any]) -> Path:
 
 
 def test_the_whole_pack_loads():
-    assert len(PACK.rules) == 98 + 144 + 9
+    # 144 nominal rules from the documents and his rule 226 (N-145, L28).
+    assert len(PACK.rules) == 98 + 144 + 1 + 9
     assert len(PACK.glides) == 17
 
 

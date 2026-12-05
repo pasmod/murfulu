@@ -24,14 +24,30 @@ def test_the_halves_split_whole_rules_and_poems():
 
 def test_an_example_against_its_own_rule():
     assert _cause("basi", "rule", "basí") == "c_stressed_list"
-    assert _cause("Be", "joining", "Beman") == "c_pronoun_apart"
 
 
 def test_a_rule_that_does_not_cover_the_case():
-    assert _cause("ruz", "capital", "Ruz", before="se") == "b_counted_noun"
-    assert _cause("kār", "capital", "Kār", next_spelling="میکنم") == "b_light_verb_noun"
     assert _cause("Čo", "capital", "čo", verse=True, first=True) == "b_verse_capital"
     assert _cause("Kiluí", "reading", "Kiluyí") == "b_glide"
+
+
+def test_an_answered_question_is_no_longer_a_cause():
+    """He answered L58, L59 and L60 on 2026-12-05, each as the rule says.
+
+    His examples are corrected by the rulings, so a difference the old tests
+    would still find is ours: «qavi» before «dār» is an adjective, which the
+    bank lacks, not the nām of a compound verb.
+    """
+    causes = load()
+    for cause in ("c_pronoun_apart", "b_counted_noun", "b_light_verb_noun"):
+        assert not causes.asked(cause)
+    assert _cause("Be", "joining", "Beman") == "a_joining"
+    assert _cause("ruz", "capital", "Ruz", before="se").startswith("a_")
+    assert (
+        _cause("qavi", "capital", "Qavi", next_spelling="دار", readings=((),))
+        == "a_bank_missing"
+    )
+    assert causes.asked("b_verse_capital")
 
 
 def test_ours_or_karbons():

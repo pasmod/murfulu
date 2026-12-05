@@ -198,6 +198,34 @@ def affix_row_positions(
     return resolved
 
 
+def _from_row(row: dict[str, Any]) -> dict[str, Any]:
+    """The register entry of a new id issued for a row of a document's table."""
+    where = {"table": row["table"], "row": row["row"]}
+    issued_in = row.get("document", AFFIX_DOCUMENT)
+    entry: dict[str, Any] = {
+        "id": row["id"],
+        "source": {"document": issued_in, **where},
+        "docx_row_position": row["position"],
+    }
+    if row["text_document"] != issued_in:
+        at = {**where, "docx_row_position": row["position"]}
+        entry["current_source"] = {"document": row["text_document"], **at}
+    return entry
+
+
+def _from_ruling(ruled: dict[str, Any]) -> dict[str, Any]:
+    """The register entry of a row the linguist added by a ruling."""
+    return {
+        "id": ruled["id"],
+        "source": {
+            "document": ruled["document"],
+            "table": "ruled",
+            "row": ruled["number"],
+        },
+        "ruled_by": ruled["question"],
+    }
+
+
 def apply_affix_rows(
     families: dict[str, list[dict[str, Any]]],
     affix_dump: dict[str, Any],
@@ -234,47 +262,54 @@ def apply_affix_rows(
     if unaccounted:
         raise ValueError(f"neither given a row nor retired: {unaccounted}")
 
+    # An id issued by a ruling (rule 226, L28) keeps that entry for good; a
+    # later version that writes the rule in its table continues it like any
+    # issued id, so its row is mapped to the ruled id without `new`.
+    ruled_ids = {r["id"] for r in row_map.get("ruled") or []}
+    continuing: list[dict[str, Any]] = []
     for row in mapped:
         match = _ID.match(row["id"])
         if match is None:
             raise ValueError(f"{row['id']} is not a V or N id")
         if row.get("new"):
-            if row["id"] in known:
+            if row["id"] in known or row["id"] in ruled_ids:
                 raise ValueError(f"{row['id']} is marked new but already issued")
             continue
-        if row["id"] not in known:
+        if row["id"] not in known and row["id"] not in ruled_ids:
             raise ValueError(f"{row['id']} is not an issued id; mark it new")
-        known[row["id"]]["current_source"] = {
+        continuing.append(row)
+
+    # New ids are appended to their family with no gap and nothing inserted, in
+    # the order the versions arrived and, within one, the order the map gives.
+    # A row the linguist added by a ruling (rule 226, L28) is issued on the day
+    # he ruled and takes its place among the versions by that date, so a
+    # version that arrives later gives its new rows the ids after it.
+    fresh: list[tuple[str, dict[str, Any]]] = [
+        (str(r.get("document", AFFIX_DOCUMENT)), _from_row(r))
+        for r in mapped
+        if r.get("new")
+    ]
+    fresh += [(str(r["document"]), _from_ruling(r)) for r in row_map.get("ruled") or []]
+    fresh.sort(key=lambda issued: issued[0])
+    for prefix, table in FAMILY_TABLE.items():
+        highest = max(int(e["id"].split("-")[1]) for e in families[table])
+        for _, entry in (f for f in fresh if f[1]["id"][0] == prefix):
+            highest += 1
+            if entry["id"] != f"{prefix}-{highest:03d}":
+                raise ValueError(
+                    f"{entry['id']} is out of order: the next {prefix} id is "
+                    f"{prefix}-{highest:03d}"
+                )
+            families[table].append(entry)
+
+    issued = {e["id"]: e for t in FAMILY_TABLE.values() for e in families[t]}
+    for row in continuing:
+        issued[row["id"]]["current_source"] = {
             "document": row["text_document"],
             "table": row["table"],
             "row": row["row"],
             "docx_row_position": row["position"],
         }
-
-    # New ids are appended to their family with no gap and nothing inserted, in
-    # the order the versions arrived and, within one, the order the map gives.
-    fresh = [r for r in mapped if r.get("new")]
-    fresh.sort(key=lambda r: str(r.get("document", AFFIX_DOCUMENT)))
-    for prefix, table in FAMILY_TABLE.items():
-        highest = max(int(e["id"].split("-")[1]) for e in families[table])
-        for row in (r for r in fresh if r["id"][0] == prefix):
-            highest += 1
-            if row["id"] != f"{prefix}-{highest:03d}":
-                raise ValueError(
-                    f"{row['id']} is out of order: the next {prefix} id is "
-                    f"{prefix}-{highest:03d}"
-                )
-            where = {"table": row["table"], "row": row["row"]}
-            issued_in = row.get("document", AFFIX_DOCUMENT)
-            entry: dict[str, Any] = {
-                "id": row["id"],
-                "source": {"document": issued_in, **where},
-                "docx_row_position": row["position"],
-            }
-            if row["text_document"] != issued_in:
-                at = {**where, "docx_row_position": row["position"]}
-                entry["current_source"] = {"document": row["text_document"], **at}
-            families[table].append(entry)
 
     for rule_id in retired:
         known[rule_id]["retired_on"] = AFFIX_DOCUMENT

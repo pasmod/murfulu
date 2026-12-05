@@ -3101,6 +3101,15 @@
      "row": "211"
     },
     "docx_row_position": 147
+   },
+   {
+    "id": "N-145",
+    "source": {
+     "document": "2026-12-05",
+     "table": "ruled",
+     "row": "226"
+    },
+    "ruled_by": "L28"
    }
   ],
   "glides": [

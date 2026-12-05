@@ -323,7 +323,10 @@ def _decide(rule: dict[str, Any], rulings: dict[str, dict[str, Any]]) -> dict[st
 def _affix_rows(
     directory: Path,
 ) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]], dict[str, list[str]]]:
-    """The 2026-11-19 rows by the id they build, the retirements, and repeats.
+    """The document rows by the id they build, the retirements, and repeats.
+
+    Rows the linguist added by a ruling (the map's ``ruled``) are among them,
+    under the table ``ruled``.
 
     Empty where the document has not been imported, so the August build still
     runs on its own.
@@ -368,6 +371,30 @@ def _affix_rows(
                 "dropped": entry.get("dropped"),
                 "shown_as": entry.get("shown_as"),
             }
+    # A row the linguist added by a ruling is built like a table row, from
+    # the cells the map writes for it (rule 226, L28). Once a later version
+    # writes it in its table and the map gives that row the ruled id, the
+    # document's row is built instead, and the ruling stays attached.
+    for ruled in row_map.get("ruled") or []:
+        ruled_by = {
+            "question": ruled["question"],
+            "choice": ruled["choice"],
+            "on": ruled["document"],
+            "ruling_fa": ruled["ruling_fa"],
+        }
+        if ruled["id"] in by_id:
+            by_id[ruled["id"]]["ruled_by"] = ruled_by
+            continue
+        by_id[ruled["id"]] = {
+            "table": "ruled",
+            "record": {
+                **ruled["record"],
+                "row": ruled["number"],
+                "document": ruled["document"],
+                "blank": False,
+            },
+            "ruled_by": ruled_by,
+        }
     retired = {r["id"]: r for r in row_map.get("retired") or []}
     return by_id, retired, repeats
 
@@ -417,6 +444,8 @@ def _build_current(
         }
     if current.get("change"):
         rule["change_2026_11_19"] = current["change"]
+    if current.get("ruled_by"):
+        rule["ruled_by"] = current["ruled_by"]
     if current.get("dropped"):
         rule = _retire(rule, dropped_reason(record["row"], current["dropped"]))
     return rule
@@ -432,7 +461,7 @@ def _retire(rule: dict[str, Any], reason: dict[str, Any]) -> dict[str, Any]:
 
 
 #: The version every generated rule file carries.
-PACK_VERSION = "0.3.0"
+PACK_VERSION = "0.3.1"
 
 #: The ``document`` a 2026-11-19 row's source carries.
 AFFIX_DOCUMENT = "2026-11-19"

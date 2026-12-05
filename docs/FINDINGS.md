@@ -5,6 +5,59 @@ Each entry: what we looked at, what we found, what it means for Murfulu.
 
 ---
 
+## 2026-12-05 (night) — rule 226 explains a quarter of the dictionary's nouns and costs the build screen nothing; his rulings lift the gold check by correcting his examples
+
+**Rule 226, nām + nām (L28, N-145)**, measured with
+`tools/measure_noun_compounds.py` on `lexicon-20261111`, pack
+`0.3.1+karnam-as-nam`:
+
+- **The pool.** 33,246 readings may stand on either side (a nām, or a kārnām,
+  which counts as one). Run freely, one step would build 1,105,296,516 words,
+  33,246 for every noun. So it is reached only when both nouns are named, on
+  the compound screen, like every rule with two free sides.
+- **The build screen is untouched.** It runs only the affix rules: at two
+  steps خانه builds 4,014 forms with the rule off and on, دل 13,244, آب 4,109
+  (distinct Persian and Latin, in-process, without the corpus), in the same
+  time (0.07, 0.42, 0.07 s). The server's times are in DEPLOY §37.
+- **What it explains.** 8,573 of the 33,246 nām readings (25.8%) are
+  rebuilt with the same letters, in both scripts, from two nām readings
+  (کارخانه, روزنامه, سرزمین); 6,017 of them exactly as the dictionary writes
+  them, and the rest differ only in a zero-width non-joiner or a capital,
+  which the dictionary writes unevenly. That is a ceiling: in 973 the second
+  part is also a suffix of the pack (دان, گاه, بان) and in 2,136 also a verb
+  stem (پاش, خور), so another rule may be the better reading; **5,464** are
+  neither. The commonest second parts are گاه (202), خانه (148), دان (126).
+
+Trying it on the question's own pairs found two faults in how a template
+writes a compound, both fixed: the second noun kept the capital the bank
+gives every nām (*RuzNāme*), and a silent ه met the next noun with no
+non-joiner (خانهباغ). گل + آب still gives گلآب where the corpus writes گلاب
+(OPEN_QUESTIONS S60). کتاب itself is not in the lexicon, so his first
+example, Ketābxāne, cannot be built from the bank (UPSTREAM).
+
+**L58, L59, L60 changed his examples, not the system.** Each answer is what
+rule 11 and rule 3 say and what the system already wrote; 20 words of 17
+example lines are corrected by the rulings, the book's letters kept beside
+them: the 14 his questions listed, and 6 nouns the questions missed because
+the system had them small too (*Yuro* three times after a numeral, *Edāme
+dād*, *Dard mikonad* twice; the independent review found them). The gold check (`tools/measure_behnevis_gold.py`, model
+`behnevis-v22`, same lexicon), before → after:
+
+| half | before | after |
+|---|---:|---:|
+| development | 78.0 % (301 of 386) | 80.5 % (310 of 385) |
+| held-out | 71.0 % (284 of 400) | 72.2 % (289 of 400) |
+
+The rise is the reference moving to his rulings, not a better system: no
+word the system writes changed. The six later words do not move the figures:
+the system already wrote them wrongly for another reason (*yvaru*, *adāme*,
+*Dord*). «Be man» became one word, «Beman», hence
+385. The held-out half's five words (*Zendegi*, *Anjām*) were corrected by
+the ruling's general test, but the words were printed while sorting which
+the ruling covers, so that half has been looked at once more. Three words
+the L60 count named are not a nām (*pāyin*, *šenavāyi*, *qavi*) and stay as
+the book writes them (FOR_THE_LINGUIST L69).
+
 ## 2026-12-05 (deploy) — what counting kārnām as nām costs one word
 
 Measured on the Mac with the switch off and on (lexicon-20261111, two

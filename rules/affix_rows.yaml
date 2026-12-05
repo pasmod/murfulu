@@ -366,7 +366,30 @@ retired:
   - id: N-104
     reason: >-
       Nām + ā + Nām (Sarāsar) is not in the 2026-11-19 document, so the engine
-      no longer builds کتاباخانه from کتاب and خانه. Whether two nouns join with
-      nothing between them is still asked (L28).
+      no longer builds کتاباخانه from کتاب and خانه. Asked in L28, the linguist
+      answered on 2026-12-05 that two nouns joined with nothing between them
+      are a rule of their own, his rule 226 (N-145); he did not choose to bring
+      Sarāsar back.
     reason_fa: >-
-      نام + ā + نام (Sarāsar) نه در نسخهٔ ۱۹ نوامبر ۲۰۲۶ آمده است و نه در نسخهٔ ۲ دسامبر. پرسش پیوستن دو نام بی واکه همچنان باز است (L28).
+      نام + ā + نام (Sarāsar) نه در نسخهٔ ۱۹ نوامبر ۲۰۲۶ آمده است و نه در نسخهٔ ۲ دسامبر. پیوستن دو نام بی هیچ واکه‌ای میان آن‌ها اکنون دستور {{rule:N-145}} است.
+
+# Rows the linguist added by a ruling rather than in a document's table. Each
+# is built exactly like a document row (the four cells below are written as
+# his table writes them) and numbered as he numbered it; `question` and
+# `ruling_fa` say where and how he ruled, word for word. When a later version
+# of his document carries the row in its table, the table row takes over and
+# keeps this id. Read by tools/assign_rule_ids.py and tools/build_rule_pack.py.
+ruled:
+  - id: N-145
+    number: "226"
+    document: "2026-12-05"
+    question: L28
+    choice: new_row
+    ruling_fa: «این دستور را به عنوان دستور ۲۲۶ ثبت کنید»
+    # His chosen option: «ردیفی تازه (نام + نام = نام)». The examples are the
+    # question's own, which he answered; Ketābxāne is his (book rule 16).
+    record:
+      attaches_to: "Nām + Nām"
+      produces: "Nām"
+      affix: "‒"
+      examples: "Ketābxāne, Golāb, Ruznāme, Šabnam"

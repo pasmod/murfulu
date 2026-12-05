@@ -11,7 +11,11 @@
 #   c  the linguist's own example contradicts the linguist's own rule: also a
 #      question, with the rule's reading proposed.
 # Each b or c cause names the question in the app (rules/questions_fa.yaml)
-# that settles it.
+# that settles it. Once the linguist has answered, the cause says `answered`
+# and is no longer given: his examples are corrected by the ruling
+# (rules/behnevis_gold.yaml, `book` and `ruled`), and a difference the test
+# would still find is sorted among the kind a, where it belongs — L60 covers
+# a nām before a light verb, not the adjective of «Del qavi dār».
 #
 # The sort is automatic and general: each cause is a test on the word, its
 # neighbours and the bank, never a list of the examples' words. It was read
@@ -73,6 +77,7 @@ causes:
   c_pronoun_apart:
     kind: c
     question: L58
+    answered: 2026-12-05
     de: "Das Beispiel schreibt «be», «az» oder «barāyé» getrennt vor einem Pronomen, das Regel 11 anhängt"
   c_conjunction_apart:
     kind: c
@@ -87,10 +92,12 @@ causes:
   b_counted_noun:
     kind: b
     question: L59
+    answered: 2026-12-05
     de: "Nomen nach einem Zahlwort klein (se ruz, hezār tumān), obwohl Regel 3b Nomen großschreibt"
   b_light_verb_noun:
     kind: b
     question: L60
+    answered: 2026-12-05
     de: "Nomen eines zusammengesetzten Verbs: die Beispiele schreiben es mal klein (kār mikonam), mal groß (Hesāb konim)"
   b_verse_capital:
     kind: b
