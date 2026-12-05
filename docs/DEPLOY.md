@@ -1046,3 +1046,27 @@ rollback is `deploy` from `1b2cdcd`.**
 | 5 | the public address, logged out | 401 on `/questions`, `/api/questions` and `/api/questions/L2` |
 
 The site password was not used.
+
+## 35. «معناها» shows only the drafts still waiting — run 2026-12-05
+
+DECISIONS 2026-12-05 (*evening, later*): the project lead's «hide what has
+been answered» covers the rule-meanings screen too. `/meanings` asks the API
+for `state=draft` alone, lists and counts only those, and has no filter boxes
+for what he accepted or set aside and no count of his decisions; a sentence
+decided on a visit stays where it was until he leaves the screen. Relayed
+the same evening; the same word as §34 covers it. `main` was fast-forwarded
+from `da60701` to `63c9f8b` and pushed. Nothing writes to the store (no
+backup; §33's is the latest), no migration, the API unchanged. **The rollback
+is `deploy` from `da60701`.**
+
+| step | command | what it did |
+|---|---|---|
+| — | on the Mac, before | ruff clean, pytest passed, `tsc` clean, the web tests 532 of 532; a Codex review found nothing, and checked against the API in memory that `state=draft` and `counts.draft` give what the screen assumes |
+| 0 | the dry run (`rsync -n -c --itemize-changes`, `deploy`'s options) | 6 files differ: the 3 of the screen, `DECISIONS.md`, and §34's `DEPLOY.md` and `OPEN_QUESTIONS.md`; nothing deleted |
+| 1 | `deploy/server.sh deploy` | api and web rebuilt and recreated, healthy (41 s) |
+| 2 | `deploy/server.sh check` | all checks passed; the site answers 401 logged out |
+| 3 | the store, through the API | 215 drafts, none accepted, corrected or set aside yet — so the hiding is shown by the tests, not yet by a real decision |
+| 4 | both screens, through an SSH tunnel to the web container, headless Chromium at 1280 and 375 px | «معناها» asked only `/api/meanings?state=draft`; the box says ۲۱۵ در انتظار تصمیم; 215 cards, all drafts; no box or button «پذیرفته» or «کنار گذاشته», no «تصمیم گرفته‌اید». The questions screen as in §34: ۸ بی‌پاسخ, «پرسش ۱ از ۸». No page wider than its window. Every request but a GET was blocked, and none was made; nothing was clicked |
+| 5 | the public address, logged out | 401 on `/meanings` and `/api/meanings` |
+
+The site password was not used.
