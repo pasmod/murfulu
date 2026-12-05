@@ -210,16 +210,15 @@ export function FormRow({
         </div>
       </div>
 
-      {(form.meanings_fa?.length
-        ? form.meanings_fa
-        : form.meaning_fa
-          ? [form.meaning_fa]
-          : []
-      ).map((text) => (
-        <p key={text} className={styles.meaning}>
-          {text}
-        </p>
-      ))}
+      <Meanings
+        texts={
+          form.meanings_fa?.length
+            ? form.meanings_fa
+            : form.meaning_fa
+              ? [form.meaning_fa]
+              : []
+        }
+      />
 
       {showing ? (
         <div className={styles.evidence}>
@@ -244,3 +243,28 @@ export function FormRow({
     </li>
   );
 }
+
+/**
+ * What the word means, in the sentences the linguist accepted for its rule.
+ *
+ * **Several are alternatives, and the screen says so** (the project lead's
+ * ruling on OPEN_QUESTIONS S62, 2026-12-05): -gāh is a place in دانشگاه and a
+ * time in سحرگاه, and the program cannot tell which a new word is, so all are
+ * shown under «یکی از این معناها». Where the senses differ by the base, the
+ * API has already kept only the one that fits, and one sentence stands alone.
+ */
+function Meanings({ texts }: { texts: string[] }) {
+  if (!texts.length) return null;
+  if (texts.length === 1) return <p className={styles.meaning}>{texts[0]}</p>;
+  return (
+    <div className={styles.meaning}>
+      <p className={styles.meaningLead}>یکی از این معناها:</p>
+      <ul className={styles.meaningList}>
+        {texts.map((text) => (
+          <li key={text}>{text}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+

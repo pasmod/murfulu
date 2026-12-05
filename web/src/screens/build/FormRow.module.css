@@ -60,6 +60,16 @@
   font-size: var(--text-sm);
 }
 
+/* Several meanings: one line saying they are alternatives, then the list. */
+.meaningLead {
+  margin: 0;
+}
+
+.meaningList {
+  margin: 0;
+  padding-inline-start: var(--space-4);
+}
+
 .actions {
   display: flex;
   justify-content: flex-end;

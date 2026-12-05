@@ -123,6 +123,12 @@ class Step:
     #: The source's own words, when there is a condition. Kept so a result can
     #: say **why** rather than only that something did not match.
     condition_text: str = ""
+    #: The word class the rule was applied to: ``nam``, ``karbon_do``… **What
+    #: picks a meaning where a rule's senses differ by the base**: kam- on a
+    #: noun is «کم‌زور», someone with little strength, and on a present stem
+    #: «کم‌خوان», someone who reads little (OPEN_QUESTIONS S62, decided
+    #: 2026-12-05). Empty where it was not recorded, which picks nothing.
+    base_class: str = ""
 
 
 @dataclass(frozen=True)
@@ -280,6 +286,7 @@ def apply(pack: RulePack, rule: Rule, word: Word) -> DerivedForm:
                 glide_alternatives=alternatives,
                 condition_met=met,
                 condition_text=condition.source_text if condition else "",
+                base_class=word.word_class,
             ),
         ),
         semantic_tags=rule.semantic_tags,

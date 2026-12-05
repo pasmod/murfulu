@@ -4122,6 +4122,7 @@ sentences:
   # 8 kam-  (kam- + نام / کنون‌کاربن)
   - rule: N-106
     sense: main
+    base_kinds: [nam, karnam]
     draft_fa: کسی یا چیزی که {پایه} کم دارد
     note_en: 'The rule takes both nouns and present stems. Split in two: nouns (kamzur, kammāye) and stems (kam-āzār ''harms little''). The noun sentence is the old one with ''آنکه'' replaced.'
     examples:
@@ -4145,6 +4146,7 @@ sentences:
       gloss_fa: کسی که سخن کم دارد، یعنی کم‌حرف است.
   - rule: N-106
     sense: verb
+    base_kinds: [karbon_do]
     draft_fa: کسی یا چیزی که کم {می‌کند}
     note_en: 'Second sense: kam- + present stem. kamxān is his table word; I could not find a spelling in the corpus, and its meaning (reads little?) is a guess.'
     examples:

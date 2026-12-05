@@ -100,6 +100,13 @@ export interface Sentence {
   examples_note_fa: string | null;
   /** The examples as accepted: ours, or his correction of them. */
   accepted_examples: Example[] | null;
+  /**
+   * The bases the sentence speaks of, where the rule's senses differ by them
+   * — kam- of a noun and of a present stem — with their Persian names. Empty
+   * for every base the rule takes. Absent from an API older than 2026-12-05.
+   */
+  base_kinds?: string[];
+  base_kinds_fa?: string[];
   /** The rule, or null if the pack no longer has it. */
   rule: SentenceRule | null;
   /** Every decision on it, oldest first. */
@@ -130,6 +137,8 @@ export interface DecisionIn {
   /** The examples as the screen showed them, refused with 409 the same way. */
   draft_examples: Example[];
   draft_examples_note_fa: string | null;
+  /** The bases the card said the sentence is for; refused with 409 the same way. */
+  draft_base_kinds: string[];
   text_fa?: string | null;
   /** For a correction: ours with his explanations, less any he dropped. */
   examples?: ExampleIn[] | null;

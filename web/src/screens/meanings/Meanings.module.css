@@ -137,6 +137,13 @@
   line-height: 1.9;
 }
 
+/* Which bases a sentence is for: under it, quieter than it. */
+.kinds {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
 /* «پایه» and «معنای پایه» as marked words, not raw braces. */
 .slot {
   display: inline-block;

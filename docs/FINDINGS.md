@@ -5,6 +5,34 @@ Each entry: what we looked at, what we found, what it means for Murfulu.
 
 ---
 
+## 2026-12-05 (last) — of twelve rules with several meanings, one can be told apart by its base
+
+Done on the project lead's ruling of S62 (DECISIONS, same date). Each of the
+twelve rules that carry more than one sentence was read against its input
+classes and its examples' bases in `lexicon-20261111`:
+
+- **Rule 8, kam- (N-106)** is the clean case: its noun sense («کسی یا چیزی
+  که {پایه} کم دارد»: کم‌زور، کم‌رنگ، کم‌سخن) and its stem sense («… کم
+  {می‌کند}»: کم‌خوان، کم‌خور، کم‌یاب) split exactly along the base. Once
+  both were accepted, a stem's word would have read «کسی یا چیزی که خوان کم
+  دارد» beside the right one; the stem sentence already dropped out on a
+  noun, because «{می‌کند}» has no verb there.
+- **Rule 156, -idan (V-003)** looked like a second: «{پایه} شدن» for an
+  adjective (خمیدن). But the dictionary files خم as a nām (*Xam*, اسم ذات)
+  beside the adjective *xom*, so tying the sense to barnām would hide it from
+  its own example. Its three meanings stay together.
+- **The other ten** (-gāh place/time, -āne each/like, -i of/made of, sar-
+  chief/tip, -yār, -gāni, -ine, vā-, sar- on a verb, rule 226) differ by what
+  the base *means*, which no word class says. They are shown together under
+  «یکی از این معناها» on the build screen. Rule 226 builds only on the
+  compound screen, which shows no meaning sentences yet.
+
+The engine now records on each step the class the rule was applied to
+(`Step.base_class`); only the meaning reads it. An independent Codex review
+found one thing, fixed and tested: a card read before the loader changed a
+sentence's bases could still accept it, so the bases now travel with every
+decision and a change is refused like a reworded draft.
+
 ## 2026-12-05 (later still) — rule 226 reaches a page: the compound screen takes a second word, and the two-sided rules name both sides
 
 After the deploy of rule 226 (DEPLOY §37) no page could show a compound it

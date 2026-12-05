@@ -91,6 +91,32 @@ class VerbSaid:
 
 
 @dataclass(frozen=True)
+class Accepted:
+    """One sentence the linguist accepted, and the bases it is for.
+
+    **Where a rule's senses differ by what it is applied to, each says which**
+    (the project lead's ruling on OPEN_QUESTIONS S62, 2026-12-05, «هر دو راه
+    با هم»): kam- says «کسی یا چیزی که {پایه} کم دارد» of a noun and «کسی یا
+    چیزی که کم {می‌کند}» of a present stem, and only the one that fits the
+    base is shown. *base_kinds* are word-class names (``nam``, ``karbon_do``);
+    empty means the sentence is for every base the rule takes. Where the
+    program cannot tell which sense a word has, every sentence left is shown,
+    and the screen says they are alternatives.
+    """
+
+    text_fa: str
+    base_kinds: tuple[str, ...] = ()
+
+    def fits(self, base_class: str) -> bool:
+        """Whether this sentence may speak of a base of this class.
+
+        An unrecorded class (empty) fits every sentence: not knowing the base
+        is no reason to hide a meaning.
+        """
+        return not self.base_kinds or not base_class or base_class in self.base_kinds
+
+
+@dataclass(frozen=True)
 class Meaning:
     """What a form means, in every sentence the linguist accepted for its rule."""
 
@@ -147,7 +173,7 @@ def fill(
 def compose(
     pack: RulePack,
     form: DerivedForm,
-    sentences: Mapping[str, Sequence[str]] | None = None,
+    sentences: Mapping[str, Sequence[str | Accepted]] | None = None,
     base_meaning: str | None = None,
     verb: VerbSaid | None = None,
 ) -> Meaning:
@@ -157,15 +183,22 @@ def compose(
     none passed means none accepted, and the form gets no meaning. The base
     the sentence talks about is what the last step was applied to, in
     Persian: the reader reads Persian, not the Latin working form. *verb* is
-    the verb that base is a stem of, where the caller knows it.
+    the verb that base is a stem of, where the caller knows it. A sentence
+    for another kind of base than the last step's is left out (:class:`Accepted`).
     """
     del pack  # the rules no longer carry sentences of their own (L10)
     if not form.path or not sentences:
         return Meaning()
-    rule_id = form.path[-1].rule_id
+    last = form.path[-1]
+    rule_id = last.rule_id
+    said = (
+        Accepted(item) if isinstance(item, str) else item
+        for item in sentences.get(rule_id, ())
+    )
     filled = tuple(
         text
-        for template in sentences.get(rule_id, ())
-        if (text := fill(template, form.base_fa, base_meaning, verb))
+        for sentence in said
+        if sentence.fits(last.base_class)
+        and (text := fill(sentence.text_fa, form.base_fa, base_meaning, verb))
     )
     return Meaning(texts_fa=filled, rule_id=rule_id if filled else None)

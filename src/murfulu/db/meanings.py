@@ -27,6 +27,7 @@ from murfulu.db.models.meanings import (
     MeaningSentence,
     MeaningSentenceDecision,
 )
+from murfulu.engine.meaning import Accepted
 
 #: A placeholder in a sentence: anything in braces.
 _PLACEHOLDER = re.compile(r"\{[^{}]*\}")
@@ -265,6 +266,20 @@ def find(session: Session, rule_id: str, sense: str) -> MeaningSentence | None:
     ).one_or_none()
 
 
+def base_kinds(value: object, what: str) -> list[str] | None:
+    """The kinds of base a sentence is for, as a list; None for every kind."""
+    if value is None or value == []:
+        return None
+    if not isinstance(value, list) or not all(
+        isinstance(one, str) and one.strip() for one in value
+    ):
+        raise MeaningRefusedError(f"{what}: base_kinds must be a list of word classes")
+    kinds = [one.strip() for one in value]
+    if len(set(kinds)) != len(kinds):
+        raise MeaningRefusedError(f"{what}: base_kinds names a kind twice")
+    return kinds
+
+
 def add(
     session: Session,
     *,
@@ -275,8 +290,9 @@ def add(
     position: int = 0,
     examples: list[dict[str, Any]] | None = None,
     examples_note_fa: str | None = None,
+    kinds: list[str] | None = None,
 ) -> MeaningSentence:
-    """A new draft, waiting for him, with its examples."""
+    """A new draft, waiting for him, with its examples and the bases it is for."""
     what = f"{rule_id} {sense}"
     row = MeaningSentence(
         rule_id=rule_id,
@@ -287,6 +303,7 @@ def add(
         state="draft",
         examples=checked_examples(examples, what),
         examples_note_fa=" ".join((examples_note_fa or "").split()) or None,
+        base_kinds=base_kinds(kinds, what),
     )
     session.add(row)
     session.flush()
@@ -302,6 +319,7 @@ def reword(
     position: int = 0,
     examples: list[dict[str, Any]] | None = None,
     examples_note_fa: str | None = None,
+    kinds: list[str] | None = None,
 ) -> bool:
     """Put a new draft and examples in place of undecided ones; True if any changed.
 
@@ -318,7 +336,8 @@ def reword(
     draft = _checked(draft_fa, f"the draft for {what}")
     listed = checked_examples(examples, what)
     note = " ".join((examples_note_fa or "").split()) or None
-    before = (row.draft_fa, row.examples or [], row.examples_note_fa)
+    for_kinds = base_kinds(kinds, what)
+    before = (row.draft_fa, row.examples or [], row.examples_note_fa, row.base_kinds)
     changed = (
         row.draft_fa,
         row.note_en,
@@ -326,10 +345,11 @@ def reword(
         row.state,
         row.examples or [],
         row.examples_note_fa,
-    ) != (draft, note_en, position, "draft", listed, note)
+        row.base_kinds,
+    ) != (draft, note_en, position, "draft", listed, note, for_kinds)
     if not changed:
         return False
-    if before != (draft, listed, note):
+    if before != (draft, listed, note, for_kinds):
         context = dict(row.context or {})
         context["reworded"] = [
             *context.get("reworded", []),
@@ -337,6 +357,7 @@ def reword(
                 "draft_fa": row.draft_fa,
                 "examples": row.examples or [],
                 "examples_note_fa": row.examples_note_fa,
+                "base_kinds": row.base_kinds,
                 "until": datetime.now(UTC).isoformat(),
             },
         ]
@@ -344,6 +365,7 @@ def reword(
     row.draft_fa, row.note_en = draft, note_en
     row.position, row.state = position, "draft"
     row.examples, row.examples_note_fa = listed, note
+    row.base_kinds = for_kinds
     session.flush()
     return True
 
@@ -369,6 +391,7 @@ def decide(
     seen_examples: list[dict[str, Any]] | None = None,
     seen_examples_note_fa: str | None = None,
     examples: list[dict[str, Any]] | None = None,
+    seen_base_kinds: list[str] | None = None,
 ) -> MeaningSentenceDecision:
     """Record his decision and set what a reader sees.
 
@@ -383,6 +406,9 @@ def decide(
     now, :class:`DraftChangedError`, because he would be deciding on a
     wording or on examples he never read. A screen that names the draft but
     not the examples is refused the same way when there are examples.
+    *seen_base_kinds* are the bases the screen said the sentence is for, and
+    are held to the same rule: accepting kam- «for a noun» must not accept
+    it for a present stem (the review of 2026-12-05).
     """
     if action not in ACTIONS:
         raise MeaningRefusedError(f"action must be one of {', '.join(ACTIONS)}")
@@ -403,6 +429,17 @@ def decide(
     ):
         raise DraftChangedError(
             "the examples changed after they were shown; read them again first"
+        )
+    kinds = list(sentence.base_kinds or [])
+    if seen_draft_fa is not None and kinds and seen_base_kinds is None:
+        raise DraftChangedError(
+            "this sentence names the bases it is for and the screen did not show "
+            "them; read it again first"
+        )
+    if seen_base_kinds is not None and list(seen_base_kinds) != kinds:
+        raise DraftChangedError(
+            "the bases this sentence is for changed after they were shown; "
+            "read it again first"
         )
     corrected = None
     his: list[dict[str, Any]] | None = None
@@ -446,16 +483,21 @@ def decisions_on(
     )
 
 
-def accepted_by_rule(session: Session) -> dict[str, tuple[str, ...]]:
-    """What a reader may see: each rule's accepted sentences, in order."""
-    found: dict[str, list[str]] = {}
+def accepted_by_rule(session: Session) -> dict[str, tuple[Accepted, ...]]:
+    """What a reader may see: each rule's accepted sentences, in order.
+
+    Each comes with the kinds of base it is for (S62), empty for every kind.
+    """
+    found: dict[str, list[Accepted]] = {}
     for row in sentences(session, state="accepted"):
         if row.text_fa:
-            found.setdefault(row.rule_id, []).append(row.text_fa)
-    return {rule: tuple(texts) for rule, texts in found.items()}
+            found.setdefault(row.rule_id, []).append(
+                Accepted(row.text_fa, tuple(row.base_kinds or ()))
+            )
+    return {rule: tuple(said) for rule, said in found.items()}
 
 
-def load_accepted() -> dict[str, tuple[str, ...]]:
+def load_accepted() -> dict[str, tuple[Accepted, ...]]:
     """The accepted sentences, read in a session of their own.
 
     **Empty when the store cannot be reached**: a word is still built without

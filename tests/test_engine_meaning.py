@@ -1,5 +1,7 @@
 """Grouping repeated forms, and saying what a word means."""
 
+from dataclasses import replace
+
 import pytest
 
 from murfulu.engine import (
@@ -9,7 +11,7 @@ from murfulu.engine import (
     deduplicate,
     generate,
 )
-from murfulu.engine.meaning import fill, opening
+from murfulu.engine.meaning import Accepted, VerbSaid, fill, opening
 from murfulu.rules.pack import load
 
 PACK = load()
@@ -52,6 +54,48 @@ def test_a_rule_with_two_meanings_shows_both_in_order():
     meaning = compose(PACK, gah, {"N-068": ("جای {پایه}", "هنگام {پایه}")})
     assert meaning.texts_fa == ("جای دانش", "هنگام دانش")
     assert meaning.text_fa == "جای دانش"
+
+
+#: Rule 8, kam-, as drafted: one sentence for a noun, one for a present stem.
+KAM = {
+    "N-106": (
+        Accepted("کسی یا چیزی که {پایه} کم دارد", ("nam", "karnam")),
+        Accepted("کسی یا چیزی که کم {می‌کند}", ("karbon_do",)),
+    )
+}
+
+
+def test_a_sense_for_another_kind_of_base_is_left_out():
+    """S62, decided 2026-12-05: where the senses differ by the base, one fits.
+
+    کم‌زور is someone with little strength, not someone who «زور»s little;
+    کم‌خوان is someone who reads little, not someone short of «خوان».
+    """
+    zur = apply(PACK, PACK.by_id("N-106"), Word("zur", "زور", "nam"))
+    assert zur.path[-1].base_class == "nam"
+    assert compose(PACK, zur, KAM).texts_fa == ("کسی یا چیزی که زور کم دارد",)
+
+    xan = apply(PACK, PACK.by_id("N-106"), Word("xān", "خوان", "karbon_do"))
+    assert xan.path[-1].base_class == "karbon_do"
+    read = VerbSaid.of("خواندن", "خوان", "xān")
+    assert compose(PACK, xan, KAM, verb=read).texts_fa == ("کسی یا چیزی که کم می‌خواند",)
+    # Without its verb the stem's sentence cannot be said, and the noun's is
+    # not for a stem: nothing, rather than «کسی که خوان کم دارد».
+    assert not compose(PACK, xan, KAM)
+
+
+def test_senses_the_base_cannot_tell_apart_are_all_kept():
+    """-gāh is a place in دانشگاه and a time in سحرگاه; دانش does not say which."""
+    gah = apply(PACK, PACK.by_id("N-068"), Word("dāneš", "دانش", "nam"))
+    both = {"N-068": (Accepted("جای {پایه}"), Accepted("هنگام {پایه}"))}
+    assert compose(PACK, gah, both).texts_fa == ("جای دانش", "هنگام دانش")
+
+
+def test_a_base_of_unrecorded_kind_hides_no_sense():
+    """A step that does not say what it was applied to picks nothing out."""
+    zur = apply(PACK, PACK.by_id("N-106"), Word("zur", "زور", "nam"))
+    unrecorded = replace(zur, path=(replace(zur.path[-1], base_class=""),))
+    assert compose(PACK, unrecorded, KAM).texts_fa == ("کسی یا چیزی که زور کم دارد",)
 
 
 def test_the_sentence_is_the_last_rules():

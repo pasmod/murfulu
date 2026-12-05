@@ -4338,3 +4338,27 @@ Closes OPEN_QUESTIONS S61. Under the project lead's word for L28 («آره، پ�
   a comma before what comes out: «از پیوندِ نام و نام، نام ساخته می‌شود». The
   classes alone, kept once each, lost a side whenever both were the same.
 
+## 2026-12-05 (last) — a rule with several meanings: the one that fits the base, or all as alternatives
+
+The project lead's word in HQ, answering how a rule with several meanings
+shows them (OPEN_QUESTIONS S62, now closed): «هر دو راه با هم», both ways
+together.
+
+- **Where the senses differ by the kind of base, each sentence names the
+  kinds it is for, and only the fitting one is shown.** The kinds are word
+  classes (`base_kinds` in `rules/meaning_sentences_fa.yaml`, a column of the
+  sentence since migration 0013), and the base is what the last step was
+  applied to (`Step.base_class`). So far one rule: rule 8, kam- (N-106),
+  «… {پایه} کم دارد» for nām and kārnām, «… کم {می‌کند}» for a present stem.
+  The kinds are ours, shown on «معناها» under the sentence, sent back with a
+  decision and refused (409) if they changed since the card was read; once he
+  has decided, they stay as he saw them.
+- **Where the program cannot tell, every accepted sentence is shown, under
+  «یکی از این معناها»** on the build screen: -gāh is a place in دانشگاه and a
+  time in سحرگاه, and nothing in a new word says which.
+- **A step that does not record its base hides nothing.** Compounds and the
+  analysis screen build steps without it; neither shows meaning sentences
+  today, and if one ever does, an unrecorded base keeps every sentence.
+- Nothing on «معناها» is hidden: the choice changes only what a reader sees
+  on the build screen, and only once he has accepted sentences.
+

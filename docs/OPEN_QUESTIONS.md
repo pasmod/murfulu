@@ -5,28 +5,6 @@ Things we need answered before or during planning. Move each one to
 
 ---
 
-## Opened 2026-12-05 (late night, the rewritten meaning sentences)
-
-### S62. A rule with several meanings shows them all, for every word it builds
-
-Found while rewriting the sentences (FINDINGS, same date). `compose` fills
-**every** accepted sentence of the last rule, so once he accepts all three of
-rule 156's, ترسیدن reads «به ترس دچار شدن», «ترس کردن» and «ترس شدن» at
-once. Twelve rules now have more than one sentence. Two ways, a call for the
-project lead:
-
-1. **Show them as alternatives**, under one line such as «یکی از این
-   معناها»: honest, since the program cannot tell which meaning a built word
-   has, and nothing to build.
-2. **Pick by what the base is**, where the senses differ by it: rule 8 (kam-)
-   has one sentence for a noun (کم‌زور) and one for a present stem
-   (کم‌خوان); the verb sentence already drops out on a noun, because
-   «{می‌کند}» stays empty there, but the noun sentence still reads «کسی که
-   خوان کم دارد» on a stem. A sense could name the input kind it is for.
-
-Until then nothing is wrong on screen: no sentence is accepted yet, and only
-accepted sentences are shown.
-
 ## Opened 2026-12-05 (evening)
 
 ### S60. How a compound of two nouns is written in Persian

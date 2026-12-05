@@ -175,6 +175,17 @@ def read(
         if stray := store.unknown_placeholders(draft):
             raise ValueError(f"{one['rule']} {one['sense']}: unknown {stray}")
         what = f"{one['rule']} {one['sense']}"
+        # The bases a sentence is for must be bases its rule takes: a kind
+        # the rule never runs on would hide the sentence from every word.
+        try:
+            kinds = store.base_kinds(one.get("base_kinds"), what)
+        except store.MeaningRefusedError as refused:
+            raise ValueError(str(refused)) from None
+        if stray_kinds := [k for k in kinds or [] if k not in rule.input_types]:
+            raise ValueError(
+                f"{what}: base_kinds {stray_kinds} are not bases {rule.id} takes "
+                f"({', '.join(rule.input_types)})"
+            )
         if not one.get("examples"):
             raise ValueError(f"{what} has no examples")
         for example in one["examples"]:
@@ -214,6 +225,7 @@ def load(session: Session, data: dict[str, Any]) -> Plan:
         positions[rule_id] += 1
         draft, note = one["draft_fa"].strip(), one.get("note_en")
         examples, examples_note = one.get("examples") or [], one.get("examples_note_fa")
+        kinds = one.get("base_kinds")
         row = store.find(session, rule_id, sense)
         if row is None:
             store.add(
@@ -225,6 +237,7 @@ def load(session: Session, data: dict[str, Any]) -> Plan:
                 position=position,
                 examples=examples,
                 examples_note_fa=examples_note,
+                kinds=kinds,
             )
             plan.added += 1
             plan.say(f"add       {rule_id} {sense}")
@@ -241,6 +254,7 @@ def load(session: Session, data: dict[str, Any]) -> Plan:
             position=position,
             examples=examples,
             examples_note_fa=examples_note,
+            kinds=kinds,
         ):
             plan.reworded += 1
             plan.say(f"reword    {rule_id} {sense}")

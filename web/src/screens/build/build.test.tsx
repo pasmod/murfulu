@@ -200,6 +200,45 @@ function wholeText(text: string) {
 }
 
 describe("the build screen", () => {
+  it("says several meanings are alternatives, and lets one stand alone", async () => {
+    // S62, decided 2026-12-05: the program cannot tell a place from a time
+    // in a new -gāh word, so both are shown as «یکی از این معناها»; where the
+    // API kept only the sense that fits the base, one sentence stands alone.
+    const [first, second, third] = BUILT.readings[0]!.forms;
+    const meant: Generated = {
+      ...BUILT,
+      readings: [
+        {
+          ...BUILT.readings[0]!,
+          forms: [
+            { ...first!, meanings_fa: ["جای روش", "هنگام روش"] },
+            { ...second!, meanings_fa: ["کسی که کم می‌رود"] },
+            third!,
+          ],
+        },
+      ],
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((url: string) =>
+        Promise.resolve(
+          String(url).includes("/rules") ? answers(CLASSES) : answers(meant),
+        ),
+      ),
+    );
+    renderApp(ROUTE);
+    await showForms();
+    const several = (await screen.findByText("روشناک")).closest("li")!;
+    expect(within(several).getByText("یکی از این معناها:")).toBeInTheDocument();
+    expect(within(several).getAllByRole("listitem").map((one) => one.textContent)).toEqual([
+      "جای روش",
+      "هنگام روش",
+    ]);
+    const one = screen.getByText("رفتار").closest("li")!;
+    expect(within(one).getByText("کسی که کم می‌رود")).toBeInTheDocument();
+    expect(within(one).queryByText("یکی از این معناها:")).toBeNull();
+  });
+
   it("says when the dictionary itself doubts the reading", async () => {
     // بلند has two readings in the snapshot: Baland, filed as an اسم ذات and
     // flagged needs_review, and boland, filed as a صفت and clean. The screen

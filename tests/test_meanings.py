@@ -26,6 +26,7 @@ from murfulu.api import meanings as route
 from murfulu.api.app import app
 from murfulu.db import meanings as store
 from murfulu.db.models import Base, User
+from murfulu.engine.meaning import Accepted
 from murfulu.rules.pack import loaded
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -102,7 +103,7 @@ def test_accepting_shows_the_draft_as_it_stands(session: Session, author: User) 
     row = store.add(session, rule_id="N-048", sense="vessel", draft_fa=DAN)
     store.decide(session, author=author, sentence=row, action="accept")
     assert row.state == "accepted"
-    assert store.accepted_by_rule(session) == {"N-048": (DAN,)}
+    assert store.accepted_by_rule(session) == {"N-048": (Accepted(DAN),)}
 
 
 def test_a_correction_shows_his_words_and_keeps_our_draft(
@@ -117,7 +118,7 @@ def test_a_correction_shows_his_words_and_keeps_our_draft(
         text_fa="  ظرفِ   {پایه} ",
         note_fa="کوتاه‌تر",
     )
-    assert store.accepted_by_rule(session) == {"N-048": ("ظرفِ {پایه}",)}
+    assert store.accepted_by_rule(session) == {"N-048": (Accepted("ظرفِ {پایه}"),)}
     assert row.draft_fa == DAN
     (decision,) = store.decisions_on(session, row)
     assert decision.draft_fa == DAN
@@ -157,7 +158,9 @@ def test_several_meanings_of_one_rule_come_in_the_files_order(
     )
     for row in (later, first):
         store.decide(session, author=author, sentence=row, action="accept")
-    assert store.accepted_by_rule(session) == {"N-068": ("جای {پایه}", "هنگام {پایه}")}
+    assert store.accepted_by_rule(session) == {
+        "N-068": (Accepted("جای {پایه}"), Accepted("هنگام {پایه}"))
+    }
 
 
 @pytest.mark.parametrize(
@@ -193,7 +196,7 @@ def test_a_decision_on_a_draft_reworded_since_it_was_read_is_refused(
         action="accept",
         seen_draft_fa="ظرف {پایه}",
     )
-    assert store.accepted_by_rule(session) == {"N-048": ("ظرف {پایه}",)}
+    assert store.accepted_by_rule(session) == {"N-048": (Accepted("ظرف {پایه}"),)}
 
 
 def test_an_unknown_action_is_refused(session: Session, author: User) -> None:
@@ -222,6 +225,93 @@ def test_rewording_keeps_the_earlier_draft(session: Session) -> None:
     assert store.reword(session, row, draft_fa="ظرف {پایه}")
     assert not store.reword(session, row, draft_fa="ظرف {پایه}")
     assert row.context["reworded"][0]["draft_fa"] == DAN
+
+
+#: Rule 8, kam-: its two senses differ by the base (S62, 2026-12-05).
+KAM_NOUN = "کسی یا چیزی که {پایه} کم دارد"
+KAM_STEM = "کسی یا چیزی که کم {می‌کند}"
+
+
+def test_a_sentence_carries_the_bases_it_is_for(session: Session, author: User) -> None:
+    noun = store.add(
+        session,
+        rule_id="N-106",
+        sense="main",
+        draft_fa=KAM_NOUN,
+        kinds=["nam", "karnam"],
+    )
+    stem = store.add(
+        session,
+        rule_id="N-106",
+        sense="verb",
+        draft_fa=KAM_STEM,
+        position=1,
+        kinds=["karbon_do"],
+    )
+    for row in (noun, stem):
+        store.decide(session, author=author, sentence=row, action="accept")
+    assert store.accepted_by_rule(session) == {
+        "N-106": (
+            Accepted(KAM_NOUN, ("nam", "karnam")),
+            Accepted(KAM_STEM, ("karbon_do",)),
+        )
+    }
+
+
+def test_a_decision_on_bases_changed_since_they_were_read_is_refused(
+    session: Session, author: User
+) -> None:
+    """The card said «for a noun»; the loader then made it «for a present stem».
+
+    Same wording, same examples: only the bases changed, and accepting would
+    accept a scope he never read (the review of 2026-12-05).
+    """
+    row = store.add(
+        session, rule_id="N-106", sense="main", draft_fa=KAM_NOUN, kinds=["nam"]
+    )
+    store.reword(session, row, draft_fa=KAM_NOUN, kinds=["karbon_do"])
+    seen = {"seen_draft_fa": KAM_NOUN, "seen_examples": []}
+    with pytest.raises(store.DraftChangedError, match="bases"):
+        store.decide(
+            session,
+            author=author,
+            sentence=row,
+            action="accept",
+            seen_base_kinds=["nam"],
+            **seen,
+        )
+    with pytest.raises(store.DraftChangedError, match="bases"):
+        store.decide(session, author=author, sentence=row, action="accept", **seen)
+    store.decide(
+        session,
+        author=author,
+        sentence=row,
+        action="accept",
+        seen_base_kinds=["karbon_do"],
+        **seen,
+    )
+    assert row.state == "accepted"
+
+
+def test_no_bases_named_is_every_base(session: Session) -> None:
+    row = store.add(session, rule_id="N-048", sense="vessel", draft_fa=DAN, kinds=[])
+    assert row.base_kinds is None
+
+
+@pytest.mark.parametrize("bad", ["nam", [""], ["nam", "nam"], [3]])
+def test_bases_that_are_not_a_list_of_classes_are_refused(
+    session: Session, bad: object
+) -> None:
+    with pytest.raises(store.MeaningRefusedError, match="base_kinds"):
+        store.add(session, rule_id="N-048", sense="vessel", draft_fa=DAN, kinds=bad)  # type: ignore[arg-type]
+
+
+def test_rewording_the_bases_keeps_the_earlier_ones(session: Session) -> None:
+    row = store.add(session, rule_id="N-106", sense="main", draft_fa=KAM_NOUN)
+    assert store.reword(session, row, draft_fa=KAM_NOUN, kinds=["nam"])
+    assert row.base_kinds == ["nam"]
+    assert row.context["reworded"][0]["base_kinds"] is None
+    assert not store.reword(session, row, draft_fa=KAM_NOUN, kinds=["nam"])
 
 
 def test_an_unreachable_store_shows_nothing(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -466,6 +556,25 @@ def test_a_decided_sentence_survives_a_reload(
     assert row.state == "rejected"
 
 
+def test_a_decided_sentence_keeps_its_bases_through_a_reload(
+    session: Session, author: User, drafts: dict
+) -> None:
+    tool.load(session, drafts)
+    first = next(one for one in drafts["sentences"] if one.get("base_kinds"))
+    row = store.find(session, first["rule"], first["sense"])
+    assert row is not None
+    assert row.base_kinds == first["base_kinds"]
+    store.decide(session, author=author, sentence=row, action="accept")
+    changed = {
+        "sentences": [
+            {**one, "base_kinds": None} if one is first else one
+            for one in drafts["sentences"]
+        ]
+    }
+    assert tool.load(session, changed).kept == 1
+    assert row.base_kinds == first["base_kinds"]
+
+
 def test_a_draft_dropped_from_the_file_is_withdrawn_not_deleted(
     session: Session, drafts: dict
 ) -> None:
@@ -603,6 +712,33 @@ def test_a_sentence_without_examples_is_refused(tmp_path: Path) -> None:
         tool.read(_drafted(tmp_path, [], "هیچ."), counts=_counted(tmp_path, {}))
 
 
+def test_a_base_the_rule_does_not_take_is_refused(tmp_path: Path) -> None:
+    """A sentence for present stems on -dān, which takes nouns, fits no word."""
+    path = _drafted(
+        tmp_path, [{"fa": "نمکدان", "latin": "Namakdān", "gloss_fa": "ظرف نمک."}]
+    )
+    data = yaml.safe_load(path.read_text())
+    data["sentences"][0]["base_kinds"] = ["karbon_do"]
+    path.write_text(yaml.safe_dump(data, allow_unicode=True))
+    with pytest.raises(ValueError, match="not bases N-048 takes"):
+        tool.read(path, counts=_counted(tmp_path, {}))
+
+
+def test_the_file_names_the_bases_only_where_the_senses_differ_by_them(
+    drafts: dict,
+) -> None:
+    """Rule 8 alone, so far: kam- of a noun and of a present stem."""
+    named = {
+        (one["rule"], one["sense"]): one["base_kinds"]
+        for one in drafts["sentences"]
+        if one.get("base_kinds")
+    }
+    assert named == {
+        ("N-106", "main"): ["nam", "karnam"],
+        ("N-106", "verb"): ["karbon_do"],
+    }
+
+
 def test_fewer_than_three_attested_must_say_why(tmp_path: Path) -> None:
     examples = [{"fa": "گلدان", "latin": "Goldān", "gloss_fa": "ظرف گل."}]
     with pytest.raises(ValueError, match="examples_note_fa"):
@@ -670,6 +806,48 @@ def test_the_screen_lists_the_drafts_with_their_rule(client: TestClient) -> None
     assert dan["decisions"] == []
 
 
+def test_the_screen_says_which_bases_a_sentence_is_for(
+    client: TestClient, session: Session
+) -> None:
+    store.add(
+        session,
+        rule_id="N-106",
+        sense="verb",
+        draft_fa=KAM_STEM,
+        kinds=["karbon_do"],
+    )
+    session.commit()
+    body = client.get("/meanings").json()
+    kam = next(s for s in body["sentences"] if s["rule_id"] == "N-106")
+    assert kam["base_kinds"] == ["karbon_do"]
+    assert kam["base_kinds_fa"] == ["کنون‌کاربن"]
+    dan = next(s for s in body["sentences"] if s["rule_id"] == "N-048")
+    assert dan["base_kinds"] == [] and dan["base_kinds_fa"] == []
+
+
+def test_a_card_showing_other_bases_than_stand_is_refused(
+    client: TestClient, session: Session
+) -> None:
+    row = store.add(
+        session, rule_id="N-106", sense="verb", draft_fa=KAM_STEM, kinds=["karbon_do"]
+    )
+    session.commit()
+    stale = client.post(
+        f"/meanings/{row.id}/decision",
+        json={"action": "accept", "draft_fa": KAM_STEM, "draft_base_kinds": ["nam"]},
+    )
+    assert stale.status_code == 409, stale.text
+    made = client.post(
+        f"/meanings/{row.id}/decision",
+        json={
+            "action": "accept",
+            "draft_fa": KAM_STEM,
+            "draft_base_kinds": ["karbon_do"],
+        },
+    )
+    assert made.status_code == 201, made.text
+
+
 def test_a_decision_is_recorded_and_shown_at_once(client: TestClient) -> None:
     made = client.post(
         f"/meanings/{_id(client, 'N-048')}/decision",
@@ -678,7 +856,7 @@ def test_a_decision_is_recorded_and_shown_at_once(client: TestClient) -> None:
     assert made.status_code == 201, made.text
     assert made.json()["state"] == "accepted"
     assert made.json()["decisions"][0]["action"] == "accept"
-    assert route.accepted() == {"N-048": (DAN,)}
+    assert route.accepted() == {"N-048": (Accepted(DAN),)}
     body = client.get("/meanings", params={"state": "accepted"}).json()
     assert [s["rule_id"] for s in body["sentences"]] == ["N-048"]
 

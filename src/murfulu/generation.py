@@ -34,7 +34,7 @@ from murfulu.engine import (
     deduplicate,
     generate,
 )
-from murfulu.engine.meaning import VerbSaid, opening
+from murfulu.engine.meaning import Accepted, VerbSaid, opening
 from murfulu.lexicon.bank import is_excluded, word_classes_of
 from murfulu.lexicon.categories import UnmappableCategoryError
 from murfulu.lexicon.entries import Reading
@@ -113,7 +113,7 @@ def from_reading(
     pack: RulePack,
     reading: Reading,
     depth: int = DEFAULT_DEPTH,
-    sentences: Mapping[str, Sequence[str]] | None = None,
+    sentences: Mapping[str, Sequence[str | Accepted]] | None = None,
 ) -> Result:
     """Build everything reachable from one lexicon reading.
 
@@ -200,7 +200,7 @@ def from_word(
     pack: RulePack,
     word: str,
     depth: int = DEFAULT_DEPTH,
-    sentences: Mapping[str, Sequence[str]] | None = None,
+    sentences: Mapping[str, Sequence[str | Accepted]] | None = None,
 ) -> list[Result]:
     """Look a Persian word up and build from every reading of it.
 

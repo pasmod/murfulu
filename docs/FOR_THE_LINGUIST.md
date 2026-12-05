@@ -55,6 +55,14 @@ at a time, under the working rule (build what we believe now, mark it):
 - rule 44 (sar- on a verb) leads with his tag, "beginning" (سرزدن), and
   keeps "the head" (سرشکستن, his own word) as a second meaning; سرآمدن,
   also his, means "to end" and is marked as not fitting;
+- rule 8 (kam-) is the one rule whose two meanings we tied to the base, by
+  our own reading: «کسی یا چیزی که {پایه} کم دارد» for a nām or kārnām
+  (کم‌زور), «کسی یا چیزی که کم {می‌کند}» for a present stem (کم‌خوان). The
+  card says so under each sentence; a reader sees only the one that fits.
+  Rule 156 (-idan) looked like a second case, «{پایه} شدن» for a barnām
+  (خمیدن), but the dictionary files خم as a nām, so its three meanings stay
+  together as alternatives. Whether he ties any other rule's meanings to
+  the base is his to say;
 - *doom*, *seom* where his examples write *dovom*, *sevom* (OPEN_QUESTIONS
   S58).
 

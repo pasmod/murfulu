@@ -25,7 +25,9 @@ from murfulu.db.models.meanings import (
     VERB,
     MeaningSentence,
 )
+from murfulu.engine.meaning import Accepted
 from murfulu.rules.pack import Rule, RulePack, loaded
+from murfulu.rules.source_text import TYPE_FA
 
 router = APIRouter(tags=["meanings"])
 
@@ -33,10 +35,10 @@ router = APIRouter(tags=["meanings"])
 #: decision made here clears it at once; this only bounds what another
 #: process (a second worker) can lag behind.
 _TTL_SECONDS = 60.0
-_cache: tuple[float, dict[str, tuple[str, ...]]] | None = None
+_cache: tuple[float, dict[str, tuple[Accepted, ...]]] | None = None
 
 
-def accepted() -> dict[str, tuple[str, ...]]:
+def accepted() -> dict[str, tuple[Accepted, ...]]:
     """The sentences a reader may see, by rule. Empty if the store is down."""
     global _cache
     now = monotonic()
@@ -69,6 +71,12 @@ class DecisionIn(BaseModel):
     )
     draft_examples_note_fa: str | None = Field(
         default=None, description="the note on the examples as the screen showed it"
+    )
+    draft_base_kinds: list[str] | None = Field(
+        default=None,
+        description="the bases the screen said the sentence is for ([] for every "
+        "base); refused (409) if they have changed since, or if the sentence "
+        "names bases and these are missing",
     )
     text_fa: str | None = Field(
         default=None,
@@ -124,6 +132,10 @@ def _body(session: Any, pack: RulePack, row: MeaningSentence) -> dict[str, Any]:
         "examples": list(row.examples or []),
         "examples_note_fa": row.examples_note_fa,
         "accepted_examples": row.accepted_examples,
+        # Which bases the sentence speaks of, where the rule's senses differ
+        # by it (S62): the names and, for the card, their Persian.
+        "base_kinds": list(row.base_kinds or []),
+        "base_kinds_fa": [TYPE_FA.get(one, one) for one in row.base_kinds or []],
         "rule": _rule(pack, row.rule_id),
         "decisions": [
             {
@@ -200,6 +212,7 @@ def decide(
             seen_examples=given.draft_examples,
             seen_examples_note_fa=given.draft_examples_note_fa,
             examples=given.examples,
+            seen_base_kinds=given.draft_base_kinds,
         )
     except store.UnknownSentenceError as absent:
         raise HTTPException(404, str(absent)) from None

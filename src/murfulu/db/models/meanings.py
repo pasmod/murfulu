@@ -118,6 +118,13 @@ class MeaningSentence(Base):
     #: **The examples a reader may be shown**, once accepted: ours as he
     #: accepted them, or his correction of them. Null until then.
     accepted_examples: Mapped[Any] = mapped_column(Json, nullable=True)
+    #: **Which bases the sentence speaks of**, as word-class names (``nam``,
+    #: ``karbon_do``), where a rule's senses differ by the base: kam- of a
+    #: noun and kam- of a present stem (OPEN_QUESTIONS S62, the project lead,
+    #: 2026-12-05). Null for every base the rule takes. Ours, written in the
+    #: file and shown on «معناها» beside the draft, so he decides on it with
+    #: the sentence; left alone once he has.
+    base_kinds: Mapped[Any] = mapped_column(Json, nullable=True)
     created_at: Mapped[datetime] = created_at_column()
 
 

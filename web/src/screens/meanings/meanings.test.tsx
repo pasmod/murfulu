@@ -333,6 +333,47 @@ describe("the meaning-sentence screen", () => {
     ).toBeNull();
   });
 
+  it("says which bases a sentence is for, where the rule's senses differ by them", async () => {
+    serve(
+      list([
+        sentence({
+          id: 7,
+          rule_id: "N-106",
+          sense: "verb",
+          draft_fa: "کسی یا چیزی که کم {می‌کند}",
+          base_kinds: ["karbon_do"],
+          base_kinds_fa: ["کنون‌کاربن"],
+        }),
+        sentence(),
+      ]),
+      () => sentence(),
+    );
+    renderApp("/meanings");
+    expect(
+      await screen.findByText(/این جمله تنها برای پایه‌ای است که کنون‌کاربن/),
+    ).toBeInTheDocument();
+    // A sentence for every base says nothing about bases.
+    expect(screen.getAllByText(/این جمله تنها برای پایه‌ای است/)).toHaveLength(1);
+  });
+
+  it("sends the bases it showed with a decision, so a changed scope is refused", async () => {
+    const kam = sentence({
+      id: 7,
+      rule_id: "N-106",
+      sense: "verb",
+      draft_fa: "کسی یا چیزی که کم {می‌کند}",
+      base_kinds: ["karbon_do"],
+      base_kinds_fa: ["کنون‌کاربن"],
+    });
+    serve(list([kam]), () => ({ ...kam, state: "accepted" }));
+    renderApp("/meanings");
+    await userEvent.click(
+      await screen.findByRole("button", { name: "پذیرفتن" }),
+    );
+    await waitFor(() => expect(sent).toHaveLength(1));
+    expect(sent[0]?.body).toMatchObject({ draft_base_kinds: ["karbon_do"] });
+  });
+
   it("marks the verb placeholders as words", async () => {
     serve(
       list([

@@ -274,6 +274,7 @@ export function Card({
         draft_fa: sentence.draft_fa,
         draft_examples: sentence.examples,
         draft_examples_note_fa: sentence.examples_note_fa,
+        draft_base_kinds: sentence.base_kinds ?? [],
         text_fa: action === "correct" ? text.trim() : null,
         examples:
           action === "correct"
@@ -328,6 +329,15 @@ export function Card({
       <p className={styles.sentence}>
         <Template text={sentence.draft_fa} />
       </p>
+      {/* **Which bases the sentence is for**, where the rule's senses differ
+          by them (S62, 2026-12-05): a reader sees only the sentence that fits
+          the base, so he decides on that too. Nothing is hidden here. */}
+      {sentence.base_kinds_fa?.length ? (
+        <p className={styles.kinds}>
+          این جمله تنها برای پایه‌ای است که {sentence.base_kinds_fa.join(" یا ")}{" "}
+          باشد.
+        </p>
+      ) : null}
 
       {writing ? null : (
         <Examples

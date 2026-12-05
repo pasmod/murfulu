@@ -32,7 +32,7 @@ from dataclasses import dataclass, field
 from murfulu import generation
 from murfulu.engine.affix import Step
 from murfulu.engine.dedupe import GroupedForm
-from murfulu.engine.meaning import Meaning
+from murfulu.engine.meaning import Accepted, Meaning
 from murfulu.lexicon.entries import Reading
 from murfulu.lexicon.store import Lexicon
 from murfulu.rules.pack import Rule, RulePack
@@ -177,7 +177,7 @@ class Precompute:
         depth: int = DEFAULT_DEPTH,
         corpus_version: str = "",
         generated_at: str = "",
-        sentences: Mapping[str, Sequence[str]] | None = None,
+        sentences: Mapping[str, Sequence[str | Accepted]] | None = None,
     ) -> None:
         self.pack = pack
         self.attestation = attestation
@@ -398,7 +398,7 @@ def run(
     depth: int = DEFAULT_DEPTH,
     corpus_version: str = "",
     generated_at: str = "",
-    sentences: Mapping[str, Sequence[str]] | None = None,
+    sentences: Mapping[str, Sequence[str | Accepted]] | None = None,
 ) -> Precompute:
     """Run the whole pass over one pool of readings and time it.
 
