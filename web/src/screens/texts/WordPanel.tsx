@@ -44,6 +44,7 @@ import {
   marked as fetchMarked,
   markWrong,
 } from "../../api/texts";
+import { DefinitionText } from "../../text/Definition";
 import { Latin } from "../../text/Latin";
 import { Num } from "../../text/Num";
 import { Here } from "./Here";
@@ -257,7 +258,9 @@ function ReadingRow({
         ) : null}
       </p>
       {reading.definition_fa ? (
-        <p className={styles.definition}>{reading.definition_fa}</p>
+        <p className={styles.definition}>
+          <DefinitionText text={reading.definition_fa} />
+        </p>
       ) : null}
 
       {marked || state === "done" ? (

@@ -111,6 +111,11 @@ export interface CompoundReading {
   /** The dictionary's own words for this entry: what tells دل the heart from دل the tree. */
   definition_fa?: string | null;
   /**
+   * karbon's flag: the definition was cut at 200 characters. Absent from an
+   * older API, when the length decides (see `text/Definition.tsx`).
+   */
+  definition_truncated?: boolean | null;
+  /**
    * How many words built on this reading the dictionary holds under exactly
    * this reading **and** the corpus has. The API puts the reading with the
    * most first: دل's *Del* has 24, its *Dal* and *Dol* none. Null when the

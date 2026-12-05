@@ -821,6 +821,42 @@ the spelling but not the linguist's reading or not its case:
 - a verb filed as a noun: بنگر only *Bangar*, not *bengar*; جهت without the
   preposition reading.
 
+### B17. The whole Dehkhoda definition, not its first 200 characters
+
+**2026-12-05, from the linguist's answer L10c**: the meaning of a base word
+comes from Dehkhoda. Ours carries `definition_preview`, which karbon cuts at
+200 characters, and the flag `definition_truncated`.
+
+Measured in `lexicon-20261111` (karbon 1.3.2): **19,311 of the 57,211
+definitions (33.8%) are cut**, and 17,659 of those (91.4%) stop in the middle
+of a word. The flag and the length agree on every row (all cut rows are 199
+or 200 characters long, no uncut row is). What it costs us so far is small,
+because the meaning sentences use only a definition's first sense
+(«{معنای پایه}», `engine/meaning.py`): in 18,960 of the cut definitions that
+first sense ends inside the 200 characters, and only **351 (1.8%) are cut
+inside their first sense**. Everywhere a definition is shown, a cut one now
+ends in «…» and says that the rest is in Dehkhoda (`web/src/text/Definition.tsx`).
+That is the honest mark L10c asks for, not a fix.
+
+**Drafted issue text, not sent** (it goes upstream on the project lead's word):
+
+> **Could the lexicon carry each definition in full?**
+>
+> `definition_preview` holds the first 200 characters of the Dehkhoda
+> definition. In `lexicon-20261111` that cuts 19,311 of 57,211 definitions
+> (33.8%), 91.4% of them mid-word. murfulu now builds meaning sentences from
+> the base word's definition, at the linguist's request, and shows the
+> definition on five screens, so the cut is visible to readers.
+>
+> What would help, in order of preference: (1) a column with the whole
+> definition beside the preview; (2) the definition split into its numbered
+> senses, so the first sense can be taken without parsing; (3) failing both,
+> the cut moved to the end of the last whole sense within 200 characters,
+> which would leave no definition ending mid-word.
+>
+> `definition_truncated` should stay as it is: it is what tells a reader the
+> text goes on.
+
 ## C — built here, belongs in karbon eventually
 
 ### C1. The nine stem rules exist in both repositories

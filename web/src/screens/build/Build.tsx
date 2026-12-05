@@ -31,6 +31,7 @@ import {
   type Generated,
   type WordClass,
 } from "../../api/generate";
+import { DefinitionText } from "../../text/Definition";
 import { Latin } from "../../text/Latin";
 import { Num } from "../../text/Num";
 import { Waiting } from "../../text/Waiting";
@@ -40,7 +41,6 @@ import {
   LEXICON,
   NEEDS_REVIEW,
   notFound,
-  wasCut,
 } from "../../text/lexicon";
 import { SCREENS } from "../../shell/screens";
 import styles from "./Build.module.css";
@@ -561,8 +561,10 @@ export function Build() {
           {reading.definition_fa ? (
             <p className={styles.definition}>
               <span className={styles.definitionLabel}>{FROM_LEXICON}</span>{" "}
-              {reading.definition_fa}
-              {wasCut(reading.definition_fa) ? "…" : ""}
+              <DefinitionText
+                text={reading.definition_fa}
+                truncated={reading.definition_truncated}
+              />
             </p>
           ) : null}
 

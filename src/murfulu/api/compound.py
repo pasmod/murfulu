@@ -462,6 +462,9 @@ def compound(
                 # the page: the dictionary's own words, as the build screen
                 # shows them.
                 "definition_fa": result.reading.definition_fa,
+                # karbon's flag that the definition stops at 200 characters
+                # (L10c): the screen says the rest is in Dehkhoda.
+                "definition_truncated": result.reading.definition_truncated,
                 # Why this reading stands where it does (`_leading`).
                 # A reading that built nothing has nothing to ask about: zero,
                 # measured. Only a corpus that did not answer leaves it unknown.

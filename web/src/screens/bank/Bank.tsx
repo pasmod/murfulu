@@ -26,6 +26,7 @@ import {
 import { SCREENS } from "../../shell/screens";
 import { Suggest } from "../../suggest/Suggest";
 import { wordSource } from "../../suggest/sources";
+import { DefinitionText } from "../../text/Definition";
 import { Latin } from "../../text/Latin";
 import { Num } from "../../text/Num";
 import styles from "./Bank.module.css";
@@ -105,8 +106,10 @@ function Row({ word, labels }: { word: BankWord; labels: BankGroups["stem_labels
       <Stems word={word} labels={labels} />
       {word.definition_fa ? (
         <p className={styles.definition}>
-          {word.definition_fa}
-          {word.definition_truncated ? "…" : null}
+          <DefinitionText
+            text={word.definition_fa}
+            truncated={word.definition_truncated}
+          />
         </p>
       ) : null}
       {word.in_word_formation ? (

@@ -797,3 +797,19 @@ def test_a_word_that_rebuilds_says_nothing_about_other_casings(
     ).json()
     assert answer["rebuilt"] is True
     assert answer["built_in_another_case"] == []
+
+
+def test_a_reading_says_whether_its_definition_was_cut(
+    with_fixture_lexicon: TestClient,
+):
+    """L10c: the screen marks a cut definition, so the route says which is cut.
+
+    The fixture's definitions are whole, and its snapshot has no flag column,
+    so the flag is null and the screen falls back to the length.
+    """
+    body = with_fixture_lexicon.get(
+        "/generate", params={"word": "مرد", "limit": 0}
+    ).json()
+    for reading in body["readings"]:
+        assert "definition_truncated" in reading
+        assert not reading["definition_truncated"]

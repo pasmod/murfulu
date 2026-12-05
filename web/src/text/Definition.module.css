@@ -1,0 +1,10 @@
+/* The line under a cut definition: on its own line, small and quiet, so the
+   definition still reads first and the note is found by whoever wonders why
+   it stops. */
+.cut {
+  display: block;
+  margin-block-start: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  color: var(--ink-faint);
+}

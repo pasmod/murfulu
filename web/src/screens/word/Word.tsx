@@ -19,6 +19,7 @@ import { Link, useParams } from "react-router-dom";
 import { ApiError } from "../../api/client";
 import { word as fetchWord, type WordDetail } from "../../api/search";
 import { useSubject } from "../../feedback/subject";
+import { DefinitionText } from "../../text/Definition";
 import { Latin } from "../../text/Latin";
 import { Num } from "../../text/Num";
 import {
@@ -27,7 +28,6 @@ import {
   FUNCTION_WORD_HOMOGRAPH,
   FUNCTION_WORD_LETTERS,
   NO_READING,
-  wasCut,
   wordGroup,
 } from "../../text/lexicon";
 import { persianCentury } from "../../text/numbers";
@@ -131,8 +131,7 @@ export function Word() {
         {word.definition_fa ? (
           <p className={styles.definition}>
             <span className={styles.definitionLabel}>{FROM_LEXICON}</span>{" "}
-            {word.definition_fa}
-            {wasCut(word.definition_fa) ? "…" : ""}
+            <DefinitionText text={word.definition_fa} />
           </p>
         ) : null}
         {word.latin_variants?.length ? (

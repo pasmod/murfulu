@@ -28,13 +28,13 @@ import {
   type Compounds,
 } from "../../api/compound";
 import { wordClasses, type WordClass } from "../../api/generate";
+import { DefinitionText } from "../../text/Definition";
 import { Latin } from "../../text/Latin";
 import { Num } from "../../text/Num";
 import {
   FROM_LEXICON,
   LEXICON,
   notFound,
-  wasCut,
   wordGroup,
 } from "../../text/lexicon";
 import { SCREENS } from "../../shell/screens";
@@ -317,8 +317,10 @@ export function Compound() {
           {reading.definition_fa ? (
             <p className={styles.definition}>
               <span className={styles.definitionLabel}>{FROM_LEXICON}</span>{" "}
-              {reading.definition_fa}
-              {wasCut(reading.definition_fa) ? "…" : ""}
+              <DefinitionText
+                text={reading.definition_fa}
+                truncated={reading.definition_truncated}
+              />
             </p>
           ) : null}
 

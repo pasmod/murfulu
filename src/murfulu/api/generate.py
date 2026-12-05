@@ -887,6 +887,9 @@ def generate(
                 # from. A preview: cut at 200 characters, and no مصدر has
                 # one, so a verb still says nothing about what it means.
                 "definition_fa": result.reading.definition_fa,
+                # karbon's flag that the definition stops at 200 characters
+                # (L10c): the screen says the rest is in Dehkhoda.
+                "definition_truncated": result.reading.definition_truncated,
                 "latin_variants": list(result.reading.latin_variants),
                 "built_from": [
                     {"latin": base.latin, "fa": base.fa, "word_class": base.word_class}
