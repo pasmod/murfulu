@@ -8,21 +8,13 @@
  *
  * **A list, not one card at a time.** The questions screen pages because each
  * question is several paragraphs; a sentence is one line, there are about 220
- * of them, and the work is reading down the list deciding each. A search box
- * finds one.
+ * of them, and the work is reading down the list deciding each. A filter by
+ * state and a search box find the rest.
  *
- * **Only what still waits for him** (the project lead, 2026-12-05: «what has
- * been answered, hide it», for this screen as for the questions). The screen
- * asks the API for the drafts alone and counts only them; what he accepted,
- * corrected or set aside is not listed, counted or offered as a filter. His
- * decisions stay in the store, and we read them at `/api/meanings` (every
- * sentence with every decision) or `/api/meanings?state=accepted`.
- *
- * **A decided sentence stays where it was until he leaves the screen.** Accept
- * one and dropping it at once would take the decision just made off the
- * screen before it could be read back — the same thing the questions screen
- * guards against. It is no longer counted as waiting, and the next visit does
- * not show it.
+ * **A decided sentence stays where it was.** Accept one while looking at the
+ * waiting ones and the filter would drop it at once, taking the decision just
+ * made off the screen before it could be read back — the same thing the
+ * questions screen guards against.
  */
 
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -33,6 +25,7 @@ import {
   meanings as fetchMeanings,
   type Action,
   type Sentence,
+  type SentenceState,
   type Sentences,
 } from "../../api/meanings";
 import { Latin } from "../../text/Latin";
@@ -44,6 +37,13 @@ import { SCREENS } from "../../shell/screens";
 import styles from "./Meanings.module.css";
 
 const SCREEN = SCREENS.find((one) => one.path === "/meanings")!;
+
+/** The boxes at the top, which are also the filter. */
+const TALLIES: { state: SentenceState; label: string }[] = [
+  { state: "draft", label: "در انتظار تصمیم" },
+  { state: "accepted", label: "پذیرفته" },
+  { state: "rejected", label: "کنار گذاشته" },
+];
 
 /** What a placeholder stands for, said where the sentence is read. */
 const PLACEHOLDER_SAYS: Record<string, string> = {
@@ -313,14 +313,14 @@ function matches(sentence: Sentence, typed: string): boolean {
 export function Meanings(): React.ReactElement {
   const [list, setList] = useState<Sentences | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [only, setOnly] = useState<SentenceState>("draft");
   const [typed, setTyped] = useState("");
-  // Decided on this visit, so they stay where they were until he leaves.
+  // Decided here, so they stay on screen whatever the filter says.
   const [held, setHeld] = useState<Set<number>>(new Set());
 
   const load = useCallback(() => {
     setError(null);
-    // The drafts alone: what he has decided never reaches this screen.
-    fetchMeanings("draft")
+    fetchMeanings()
       .then(setList)
       .catch((thrown: unknown) => {
         setList(null);
@@ -356,10 +356,13 @@ export function Meanings(): React.ReactElement {
     () =>
       (list?.sentences ?? []).filter(
         (one) =>
-          (one.state === "draft" || held.has(one.id)) && matches(one, typed),
+          (one.state === only || held.has(one.id)) && matches(one, typed),
       ),
-    [list, held, typed],
+    [list, only, held, typed],
   );
+
+  const decided = list ? list.counts.accepted + list.counts.rejected : 0;
+  const total = list ? decided + list.counts.draft : 0;
 
   return (
     <section className={styles.screen}>
@@ -372,17 +375,31 @@ export function Meanings(): React.ReactElement {
       {list ? (
         <>
           <p className={styles.summary}>
-            «پایه» در هر جمله جای واژه‌ای است که دستور روی آن کار می‌کند؛
-            «معنای پایه» جای آغاز تعریف آن واژه در دهخدا.
+            از <Num value={total} /> جمله، دربارهٔ <Num value={decided} /> جمله
+            تصمیم گرفته‌اید. «پایه» در هر جمله جای واژه‌ای است که دستور روی آن
+            کار می‌کند؛ «معنای پایه» جای آغاز تعریف آن واژه در دهخدا.
           </p>
 
-          {/* One figure, not a filter: only the waiting drafts are here. */}
-          <p className={styles.tally}>
-            <span className={styles.tallyCount}>
-              <Num value={list.counts.draft} />
-            </span>
-            <span className={styles.tallyLabel}>در انتظار تصمیم</span>
-          </p>
+          <ul className={styles.tallies}>
+            {TALLIES.map((tally) => (
+              <li key={tally.state}>
+                <button
+                  type="button"
+                  className={styles.tally}
+                  aria-pressed={only === tally.state}
+                  onClick={() => {
+                    setOnly(tally.state);
+                    setHeld(new Set());
+                  }}
+                >
+                  <span className={styles.tallyCount}>
+                    <Num value={list.counts[tally.state]} />
+                  </span>
+                  <span className={styles.tallyLabel}>{tally.label}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
 
           <label className={styles.search}>
             جست‌وجو
@@ -410,7 +427,9 @@ export function Meanings(): React.ReactElement {
             <p className={styles.empty}>
               {typed.trim()
                 ? "جمله‌ای با این نوشته پیدا نشد."
-                : "جمله‌ای در انتظار تصمیم نمانده است."}
+                : only === "draft"
+                  ? "جمله‌ای در انتظار تصمیم نمانده است."
+                  : "هنوز جمله‌ای اینجا نیست."}
             </p>
           )}
         </>

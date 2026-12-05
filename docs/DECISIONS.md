@@ -2,7 +2,15 @@
 
 Settled choices, with the reason. Append; do not rewrite history.
 
-## 2026-12-05 (evening, later) — «معناها» shows only the drafts still waiting for him
+## 2026-12-05 (evening, later) — «معناها» shows only the drafts still waiting for him — **withdrawn the same evening**
+
+*Withdrawn.* The request was misread: «tu bakhshe manaye dasturha» began a
+question about rule numbers, and the project lead then said that nothing
+should be hidden on the meanings screen. The change was reverted and the
+revert put live (DEPLOY §36); «معناها» lists every sentence and its three
+boxes again. The questions screen keeps the change of the entry below. What
+follows is the withdrawn decision, as it was written.
+
 
 The project lead made the same request for the rule-meanings screen («tu
 bakhshe manaye dasturha»). `/meanings` asks the API for `state=draft` alone,
