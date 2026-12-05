@@ -20,50 +20,23 @@
   gap: var(--space-2);
 }
 
-/* **The states, as boxes, at the top.** The screen had one checkbox — *only
-   the unanswered* — so how many questions there are, how many were answered
-   and how many are stopping work were all invisible until you counted cards.
-   The boxes say each figure and are the filter, which is one control instead
-   of two. */
-.tallies {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
+/* **How many questions wait, as one box at the top.** The screen had one
+   checkbox — *only the unanswered* — then a box per state, each a filter, then
+   two (unanswered, answered). Since 2026-12-05 it shows only the questions
+   still waiting, so the box is a figure, not a control: no pointer, no hover,
+   drawn in the accent like anything chosen in the app. `align-self` keeps it
+   the width of its figure instead of the page's. */
 .tally {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
   min-inline-size: 8rem;
-  min-height: var(--touch-target);
+  margin: 0;
   padding: var(--space-3) var(--space-4);
-  font: inherit;
-  text-align: start;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  cursor: pointer;
-  transition:
-    background-color var(--motion-fast) var(--ease),
-    border-color var(--motion-fast) var(--ease);
-}
-
-@media (hover: hover) {
-  .tally:hover {
-    background: var(--accent-wash);
-  }
-}
-
-/* Chosen the way every chosen thing in the app is: the accent's wash and the
-   accent's edge. It was the page's white with a grey edge, which read as the
-   one box that was switched *off*. */
-.tally[aria-pressed="true"] {
   background: var(--accent-wash);
-  border-color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-md);
+  align-self: start;
 }
 
 .tallyCount {
@@ -231,11 +204,6 @@
 
 .rulingText {
   line-height: 1.8;
-}
-
-.withdrawn {
-  font-size: var(--text-sm);
-  color: var(--ink-soft);
 }
 
 .changed {

@@ -9,11 +9,14 @@
  * it is the thing this screen replaces.
  */
 
-import { screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { MemoryRouter, type NavigateFunction, useNavigate } from "react-router-dom";
+
 import type { Question, Questions as QuestionList } from "../../api/questions";
+import { App } from "../../App";
 import { renderApp } from "../../test/render";
 
 function question(over: Partial<Question> = {}): Question {
@@ -200,57 +203,66 @@ describe("the questions screen", () => {
     expect(send).toBeDisabled();
   });
 
-  it("shows the ruling that stands, and says when the answer changed", async () => {
-    serve(
-      answer({
-        questions: [
-          question({
-            state: "answered",
-            rulings: 2,
-            ruling: {
-              ruling_fa: "بله.",
-              ruling_latin: null,
-              ruling_en: null,
-              affects: null,
-              supersedes_earlier: true,
-              ruled_at: null,
-            },
-          }),
-        ],
+  it("reads the ruling back on the card just answered, and says when the answer changed", async () => {
+    // Answered questions are not listed, so the only place a ruling shows is
+    // the card he has just answered, until he moves on. L1 had a «نمی‌دانم»
+    // on record, which leaves a question waiting, so this is a second ruling.
+    const ruled = {
+      ruling_fa: "بله.",
+      ruling_latin: null,
+      ruling_en: null,
+      affects: null,
+      supersedes_earlier: true,
+      ruled_at: null,
+    };
+    const before = answer({ questions: [question({ reference: "L1", rulings: 1 })] });
+    const after = answer({
+      questions: [question({ reference: "L1", state: "answered", rulings: 2, ruling: ruled })],
+    });
+    let sent = false;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_url: unknown, init?: RequestInit) => {
+        if (init?.method === "POST") {
+          sent = true;
+          return new Response("{}", { status: 201 });
+        }
+        return new Response(JSON.stringify(sent ? after : before), { status: 200 });
       }),
     );
     renderApp("/questions");
-    // The screen opens on the unanswered, so the answered ones are reached
-    // through their own box at the top.
-    await userEvent.click(
-      await screen.findByRole("button", { name: /پاسخ داده شده/ }),
-    );
+    await screen.findByText("L1");
+    await userEvent.type(screen.getByPlaceholderText("پاسختان را به فارسی بنویسید."), "بله.");
+    await userEvent.click(screen.getByRole("button", { name: "ثبت پاسخ" }));
     expect(await screen.findByText("بله.")).toBeInTheDocument();
     expect(screen.getByText(/پاسخ عوض شده/)).toBeInTheDocument();
   });
 
-  it("counts the questions by state, and each count is the filter", async () => {
-    // The screen had one checkbox and no figures: how many there are, how many
-    // are answered and how many are stopping work had to be counted by hand.
+  it("counts only the questions still waiting, and offers no box for the answered", async () => {
+    // The project lead, 2026-12-05: what he has answered is hidden. It is not
+    // a filter switched off but gone from the screen: no box, no count, no
+    // step to it.
     serve(
       answer({
         questions: [
           question({ reference: "L1" }),
-          question({ reference: "L2", state: "answered" }),
+          question({ reference: "L2", state: "answered", rulings: 1 }),
+          question({ reference: "L3", state: "blocked" }),
         ],
       }),
     );
     renderApp("/questions");
-    const waiting = await screen.findByRole("button", { name: /بی‌پاسخ/ });
-    expect(waiting.textContent).toMatch(/۱/);
-    expect(screen.getByRole("button", { name: /پاسخ داده شده/ }).textContent).toMatch(
-      /۱/,
-    );
-    // It opens on the unanswered, so L2 is not on screen until its box is hit.
     expect(await screen.findByText("L1")).toBeInTheDocument();
+    expect(screen.getByText("بی‌پاسخ").closest("p")!.textContent).toMatch(/۲/);
+    expect(screen.queryByRole("button", { name: /پاسخ داده شده/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /بی‌پاسخ/ })).toBeNull();
+    expect(screen.queryByText("پاسخ داده شده")).toBeNull();
+    const bars = screen.getAllByRole("navigation", { name: "رفتن میان پرسش‌ها" });
+    expect(bars[0]!.textContent).toMatch(/پرسش ۱ از ۲/);
+    await userEvent.click(screen.getAllByRole("button", { name: "پرسش بعدی" })[0]!);
+    expect(await screen.findByText("L3")).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: "پرسش بعدی" })[0]!).toBeDisabled();
     expect(screen.queryByText("L2")).toBeNull();
-    await userEvent.click(screen.getByRole("button", { name: /پاسخ داده شده/ }));
-    expect(await screen.findByText("L2")).toBeInTheDocument();
   });
 
   it("gives withdrawn and set-aside questions no box and no count", async () => {
@@ -274,12 +286,14 @@ describe("the questions screen", () => {
     for (const gone of [/همهٔ پرسش‌ها/, /کار به آن بند است/, /پس گرفته شده/, /فعلاً کنار گذاشته شده/]) {
       expect(screen.queryByRole("button", { name: gone })).toBeNull();
     }
-    expect(screen.getByRole("button", { name: /بی‌پاسخ/ }).textContent).toMatch(/۱/);
+    expect(screen.getByText("بی‌پاسخ").closest("p")!.textContent).toMatch(/۱/);
     expect(screen.queryByText("L2")).toBeNull();
     expect(screen.queryByText("L3")).toBeNull();
   });
 
-  it("still opens a withdrawn question from a link, with its reason", async () => {
+  it("opens on the first waiting question when a link names one that is not", async () => {
+    // A link from before, to a question he answered or we withdrew, must not
+    // bring it back: the screen holds only what still waits.
     serve(
       answer({
         questions: [
@@ -289,12 +303,17 @@ describe("the questions screen", () => {
             state: "withdrawn",
             context: { withdrawn_because: "قاعده‌های تازه پاسخ را داده‌اند." },
           }),
+          question({ reference: "L3", state: "answered", rulings: 1 }),
         ],
       }),
     );
-    renderApp("/questions?q=L2");
-    expect(await screen.findByText("L2")).toBeInTheDocument();
-    expect(screen.getByText(/این پرسش را پس گرفتیم، چون/)).toBeInTheDocument();
+    for (const named of ["L2", "L3"]) {
+      const { unmount } = renderApp(`/questions?q=${named}`);
+      expect(await screen.findByText("L1")).toBeInTheDocument();
+      expect(screen.queryByText(named)).toBeNull();
+      expect(screen.queryByText(/این پرسش را پس گرفتیم/)).toBeNull();
+      unmount();
+    }
   });
 
   it("shows one question at a time, and says which one", async () => {
@@ -347,11 +366,10 @@ describe("the questions screen", () => {
     expect(screen.getAllByRole("button", { name: "پرسش بعدی" })[0]!).toBeDisabled();
   });
 
-  it("stays on the question just answered, though the filter would drop it", async () => {
-    // The screen opens on the unanswered. Answering one makes it answered,
-    // and a filter applied blindly would drop it from the list and move the
-    // reader to a different question — so the ruling just written would
-    // vanish before it could be read back.
+  it("stays on the question just answered until he moves on", async () => {
+    // The screen shows only what waits. Answering one makes it answered, and
+    // dropping it at once would move the reader to a different question — so
+    // the ruling just written would vanish before it could be read back.
     const ruled = {
       ruling_fa: "بله، همان است.",
       ruling_latin: null,
@@ -381,7 +399,18 @@ describe("the questions screen", () => {
       }),
     );
 
-    renderApp("/questions");
+    // The router's own history, so the test can press Back as a browser would.
+    const navigate: { current: NavigateFunction | null } = { current: null };
+    function Hand(): null {
+      navigate.current = useNavigate();
+      return null;
+    }
+    render(
+      <MemoryRouter initialEntries={["/questions"]}>
+        <App />
+        <Hand />
+      </MemoryRouter>,
+    );
     await screen.findByText("L1");
     await userEvent.type(
       screen.getByPlaceholderText("پاسختان را به فارسی بنویسید."),
@@ -391,6 +420,25 @@ describe("the questions screen", () => {
 
     expect(await screen.findByText("بله، همان است.")).toBeInTheDocument();
     expect(screen.getByText("L1")).toBeInTheDocument();
+    // Only the waiting one is counted, by the box and by the bar, and once
+    // he moves on L1 is gone — the browser's Back does not bring it again.
+    expect(screen.getByText("بی‌پاسخ").closest("p")!.textContent).toMatch(/۱/);
+    const bars = screen.getAllByRole("navigation", { name: "رفتن میان پرسش‌ها" });
+    expect(bars[0]!.textContent).toMatch(/۱ پرسش بی‌پاسخ مانده است/);
+    expect(bars[0]!.textContent).not.toMatch(/از/);
+    await userEvent.click(screen.getAllByRole("button", { name: "پرسش بعدی" })[0]!);
+    expect(await screen.findByText("L2")).toBeInTheDocument();
+    expect(screen.queryByText("L1")).toBeNull();
+    expect(screen.getAllByRole("button", { name: "پرسش قبلی" })[0]!).toBeDisabled();
+    expect(
+      screen.getAllByRole("navigation", { name: "رفتن میان پرسش‌ها" })[0]!.textContent,
+    ).toMatch(/پرسش ۱ از ۱/);
+    await act(async () => {
+      await navigate.current?.(-1);
+    });
+    expect(await screen.findByText("L2")).toBeInTheDocument();
+    expect(screen.queryByText("L1")).toBeNull();
+    expect(screen.queryByText("پاسخ داده شده")).toBeNull();
   });
 
   it("opens on the question the address names", async () => {
@@ -501,29 +549,40 @@ describe("answering by choosing an option", () => {
   });
 
   it("shows the chosen option of an answer, and his words only when he wrote any", async () => {
-    serveAndRecord(
-      answer({
-        questions: [
-          question({
-            state: "answered",
-            rulings: 1,
-            choices: CHOICES,
-            ruling: {
-              ruling_fa: "املای سند درست است.",
-              choice_id: "document",
-              choice_fa: "املای سند درست است.",
-              ruling_latin: null,
-              ruling_en: null,
-              affects: null,
-              supersedes_earlier: false,
-              ruled_at: null,
-            },
-          }),
-        ],
+    const after = answer({
+      questions: [
+        question({
+          state: "answered",
+          rulings: 1,
+          choices: CHOICES,
+          ruling: {
+            ruling_fa: "املای سند درست است.",
+            choice_id: "document",
+            choice_fa: "املای سند درست است.",
+            ruling_latin: null,
+            ruling_en: null,
+            affects: null,
+            supersedes_earlier: false,
+            ruled_at: null,
+          },
+        }),
+      ],
+    });
+    let sent = false;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_url: unknown, init?: RequestInit) => {
+        if (init?.method === "POST") {
+          sent = true;
+          return new Response("{}", { status: 201 });
+        }
+        const body = sent ? after : answer({ questions: [question({ choices: CHOICES })] });
+        return new Response(JSON.stringify(body), { status: 200 });
       }),
     );
     renderApp("/questions");
-    await userEvent.click(await screen.findByRole("button", { name: /پاسخ داده شده/ }));
+    await userEvent.click(await screen.findByRole("radio", { name: /املای سند/ }));
+    await userEvent.click(screen.getByRole("button", { name: "ثبت پاسخ" }));
     expect(await screen.findByText("گزینهٔ برگزیده")).toBeInTheDocument();
     expect(screen.queryByText("نوشتهٔ شما")).toBeNull();
   });

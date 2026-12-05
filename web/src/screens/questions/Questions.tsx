@@ -59,39 +59,24 @@ const STATE_LABEL: Record<string, string> = {
 };
 
 /**
- * The boxes at the top: how many questions wait and how many are answered,
- * and the filter.
+ * Whether a question still waits for him: the only ones this screen shows.
  *
- * **Two boxes, not six** (the project lead, 2026-11-20). The store has five
- * states — `open`, `blocked`, `answered`, `withdrawn`, and since 2026-11-12
- * `deferred`, set aside until something else arrives (see
- * `db/models/rulings.py`) — and the screen had a box for most of them, plus
- * «همهٔ پرسش‌ها» and «کار را متوقف کرده». The linguist comes here to answer.
- * A withdrawn or deferred question is our bookkeeping, and a box for it
- * invited him to read questions nobody is asking him, so neither has a box
- * and neither is counted. A direct link (`?q=`) still opens one, with the
- * reason it was taken back or set aside. Whether a question stops work is
- * said on its own card, so it needs no box either.
- * *Resolved* — a maintainer closing a question after the linguist has ruled
- * on it — is a state the database does not have yet.
+ * **Only what is still open** (the project lead, 2026-12-05: «what has been
+ * answered, hide it»). The store has five states — `open`, `blocked`,
+ * `answered`, `withdrawn`, and since 2026-11-12 `deferred`, set aside until
+ * something else arrives (see `db/models/rulings.py`). The screen had a box
+ * for most of them until 2026-11-20, then two: the unanswered and the
+ * answered, each a filter. The linguist comes here to answer, and what he has
+ * answered, like what we withdrew or set aside, is no longer a question for
+ * him, so none of it is listed, counted, or opened from a link. His rulings
+ * stay in the store and the API (`/api/questions?state=answered`,
+ * `/api/questions/{reference}` with every ruling) and in the export, for us.
+ * The one exception is the question he has just answered, which stays on
+ * screen until he moves on — see `shown`.
  */
-interface Tally {
-  key: string;
-  label: string;
-  holds: (one: Question) => boolean;
+function waiting(one: Question): boolean {
+  return one.state === "open" || one.state === "blocked";
 }
-
-/** What still waits for an answer, and the fallback when no box is chosen. */
-const WAITING: Tally = {
-  key: "waiting",
-  label: "بی‌پاسخ",
-  holds: (one) => one.state === "open" || one.state === "blocked",
-};
-
-const TALLIES: Tally[] = [
-  WAITING,
-  { key: "answered", label: "پاسخ داده شده", holds: (one) => one.state === "answered" },
-];
 
 function Trouble({ error }: { error: ApiError }): React.ReactElement {
   // Every message says what to do next, which for this screen is almost
@@ -323,8 +308,6 @@ function Card({
   onAnswered: () => void;
 }): React.ReactElement {
   const [open, setOpen] = useState(false);
-  const withdrawnBecause = question.context?.[WITHDRAWN];
-  const deferredBecause = question.context?.[DEFERRED];
 
   return (
     <article className={styles.card} data-state={question.state}>
@@ -387,16 +370,6 @@ function Card({
         </details>
       ) : null}
 
-      {/* **Why it was taken back, in words.** The store keeps the reason on the
-          question and nothing showed it, so «پس گرفته شده» was a label with no
-          account behind it — asked about on 2026-08-20. */}
-      {question.state === "withdrawn" && typeof withdrawnBecause === "string" ? (
-        <p className={styles.withdrawn}>این پرسش را پس گرفتیم، چون {withdrawnBecause}</p>
-      ) : null}
-      {question.state === "deferred" && typeof deferredBecause === "string" ? (
-        <p className={styles.withdrawn}>فعلاً این پرسش را کنار گذاشته‌ایم، چون {deferredBecause}</p>
-      ) : null}
-
       {mayAnswer && question.state !== "withdrawn" && question.state !== "deferred" ? (
         <Answer
           reference={question.reference}
@@ -424,10 +397,13 @@ function Card({
 function Pager({
   at,
   count,
+  place,
   onGo,
 }: {
   at: number;
   count: number;
+  /** What to say instead of «پرسش n از m»: on the card just answered. */
+  place?: React.ReactNode;
   onGo: (to: number) => void;
 }): React.ReactElement {
   return (
@@ -444,7 +420,11 @@ function Pager({
         پرسش قبلی
       </button>
       <span className={styles.place}>
-        پرسش <Num value={at + 1} /> از <Num value={count} />
+        {place ?? (
+          <>
+            پرسش <Num value={at + 1} /> از <Num value={count} />
+          </>
+        )}
       </span>
       <button
         type="button"
@@ -461,9 +441,9 @@ function Pager({
 export function Questions(): React.ReactElement {
   const [list, setList] = useState<QuestionList | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
-  // Opens on the unanswered, which is what the screen opened on before —
-  // the linguist arrives to answer, not to read what he already answered.
-  const [only, setOnly] = useState("waiting");
+  // The question just answered here, held on screen until he moves on —
+  // see `shown`.
+  const [held, setHeld] = useState<string | null>(null);
   // **Which question is open is in the address**, so one can be linked to.
   // The rules screen has had `/rules/{id}` as a stable address since the
   // beginning for the same reason: a question is a thing to point at.
@@ -489,17 +469,39 @@ export function Questions(): React.ReactElement {
   useEffect(load, [load]);
 
   const all = list?.questions ?? [];
-  const chosen = TALLIES.find((one) => one.key === only) ?? WAITING;
-  // **The open question stays in the list whatever the filter says.** Answer
-  // one while looking at the unanswered and it stops being unanswered — the
-  // filter would drop it, the screen would jump to a different question, and
-  // the ruling just written would vanish before it could be read back.
+  const open = all.filter(waiting);
+  // **The question just answered stays on screen until he moves on.** Answer
+  // one and it stops waiting: dropped at once, the screen would jump to a
+  // different question and the ruling just written would vanish before it
+  // could be read back. Only that one, and only while it is the one open: a
+  // link to any other answered question opens on the first that waits, and
+  // so does going back to it once he has moved on (the effect below lets it
+  // go).
   const shown = all.filter(
-    (one) => chosen.holds(one) || one.reference === asked,
+    (one) => waiting(one) || (one.reference === held && one.reference === asked),
   );
   const found = shown.findIndex((one) => one.reference === asked);
   const at = found >= 0 ? found : 0;
   const current = shown[at] ?? null;
+  // **The held card is not counted.** «پرسش ۱ از ۲» beside a box saying one
+  // waits would count the answer he just gave; on that card the bar says how
+  // many still wait instead.
+  const place =
+    current && !waiting(current) ? (
+      open.length ? (
+        <>
+          <Num value={open.length} /> پرسش بی‌پاسخ مانده است
+        </>
+      ) : (
+        "پرسش بی‌پاسخی نمانده است"
+      )
+    ) : undefined;
+
+  // Once the address names another question, the one he answered is let go:
+  // the browser's Back does not bring it again.
+  useEffect(() => {
+    if (held && asked !== held) setHeld(null);
+  }, [held, asked]);
 
   /** Move to the question at this position, if there is one there. */
   const step = (to: number) => {
@@ -547,49 +549,32 @@ export function Questions(): React.ReactElement {
               : "پرسش‌ها را می‌بینید، ولی نمی‌توانید به آن‌ها پاسخ دهید."}
           </p>
 
-          <ul className={styles.tallies}>
-            {TALLIES.map((tally) => (
-              <li key={tally.key}>
-                <button
-                  type="button"
-                  className={styles.tally}
-                  data-kind={tally.key}
-                  aria-pressed={only === tally.key}
-                  // **The place is cleared with the filter.** A question is
-                  // held on screen when its own state changes underneath it —
-                  // see `shown` — and that must not follow a reader who asked
-                  // for a different box.
-                  onClick={() => {
-                    setOnly(tally.key);
-                    setParams({});
-                  }}
-                >
-                  <span className={styles.tallyCount}>
-                    <Num value={all.filter(tally.holds).length} />
-                  </span>
-                  <span className={styles.tallyLabel}>{tally.label}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
+          {/* **One figure, and not a button.** With only the waiting
+              questions on screen there is nothing to choose between, so the
+              box says how many wait and does nothing else. */}
+          <p className={styles.tally} data-kind="waiting">
+            <span className={styles.tallyCount}>
+              <Num value={open.length} />
+            </span>
+            <span className={styles.tallyLabel}>بی‌پاسخ</span>
+          </p>
 
           {current ? (
             <div className={styles.list} ref={top}>
-              <Pager at={at} count={shown.length} onGo={step} />
+              <Pager at={at} count={shown.length} place={place} onGo={step} />
               <Card
                 key={current.reference}
                 question={current}
                 mayAnswer={Boolean(list.answering_as)}
-                onAnswered={load}
+                onAnswered={() => {
+                  setHeld(current.reference);
+                  load();
+                }}
               />
-              <Pager at={at} count={shown.length} onGo={step} />
+              <Pager at={at} count={shown.length} place={place} onGo={step} />
             </div>
           ) : (
-            <p className={styles.empty}>
-              {only === "waiting"
-                ? "هیچ پرسشی بی‌پاسخ نمانده است."
-                : `در «${chosen.label}» هنوز پرسشی نیست.`}
-            </p>
+            <p className={styles.empty}>هیچ پرسشی بی‌پاسخ نمانده است.</p>
           )}
         </>
       ) : null}

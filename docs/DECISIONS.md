@@ -2,6 +2,21 @@
 
 Settled choices, with the reason. Append; do not rewrite history.
 
+## 2026-12-05 (evening) — the questions screen shows only what still waits for him
+
+The project lead, 2026-12-05: «what has been answered, hide it». The
+linguist comes to `/questions` to answer, so it lists, counts and opens only
+the questions in state `open` or `blocked`. The box «پاسخ داده شده» and its
+filter are gone, not switched off; one box says how many wait and is a
+figure, not a button. A link to an answered, withdrawn or deferred question
+(`?q=L2`) opens on the first that waits, and the withdrawal and deferral
+reasons are no longer shown on his screen. The one exception: the question he
+has just answered stays on screen until he moves on, so he can read his
+ruling back. **Nothing is deleted and the API is unchanged**: every ruling
+stays in the store and is read by us through `/api/questions?state=answered`
+and `/api/questions/{reference}`, which carries every ruling ever given. This
+replaces the two boxes of 2026-11-20.
+
 ## 2026-12-05 — version 4 imported; what his own documents settle is done, not asked; meaning sentences are his to accept
 
 The project lead, 2026-12-05: we follow the linguist, and ask him nothing his
