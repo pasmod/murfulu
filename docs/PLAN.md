@@ -1600,7 +1600,7 @@ queue was written, which is the argument for running it by hand again.
       semantic score *can* speak it remains the better measure.
 
 - [x] **9.18 The meaning sentences and the place he decides on them.** DONE
-      2026-12-05, not deployed.
+      2026-12-05, deployed the same day (DEPLOY §33).
       The linguist's answers L10 and L10b: a sentence belongs to a rule, a
       rule may have several, we draft, he accepts, corrects or sets each
       aside, and only accepted sentences are shown. 215 drafts for the 212

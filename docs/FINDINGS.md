@@ -5,6 +5,18 @@ Each entry: what we looked at, what we found, what it means for Murfulu.
 
 ---
 
+## 2026-12-05 (deploy) — what counting kārnām as nām costs one word
+
+Measured on the Mac with the switch off and on (lexicon-20261111, two
+steps): خانه 4,027 → 4,174 forms, دل 21,423 → 22,238, بلند 9,099 → 9,473,
+آب 4,110 → 4,257, مرد 4,959 → 5,186 — **about 4% for a noun**; رفتن
+1,142 → 2,136, **nearly double for a verb**, whose kārnām forms now take
+the noun rules too. The ×13 of the entry below is the pool of the whole
+lexicon, which only the search-index build pays. On the server the build
+screen's answer took as long after the deploy as before (خانه 4.2 s, دل
+20.3 s against 4.1 and 22.2; DEPLOY §33). دل's 20 s and 43 MB are an older
+cost: 22,000 forms with their corpus figures in one answer.
+
 ## 2026-12-05 — the linguist's version 4 is the rule pack; his answers L2, L3, L10, L10b, L10c and L17d are built; his own documents settle seven questions
 
 **Version 4 of 2026-12-02 is the source** (pack 0.3.0). A rule keeps its

@@ -978,3 +978,44 @@ change, no data file. **The rollback is `deploy` from `cf58548`.**
 | 6 | the public address, logged out | 401 on `/`, `/texts` and `/api/texts/ganjoor:hafez:2290` |
 
 The site password was not used.
+
+## 33. The linguist's version 4, his answers, and the meaning sentences — run 2026-12-05
+
+The work of DECISIONS and FINDINGS 2026-12-05: his rules version 4 as the
+pack (0.3.0, with kārnām counted as nām), his rule numbers on every screen,
+the seven questions his own documents settle withdrawn, the meaning
+sentences with the screen «معناها» where he decides on them, and a mark on
+every Dehkhoda definition the lexicon cut. On the project lead's word
+(«آره، ببر روی سرور»), relayed the same day. The branch was renamed to
+`claude/rules-v4` and pushed, and `main` was fast-forwarded from `3c51628`
+to `042ef11` and pushed; run from the branch's worktree with the main
+checkout's local host files and untracked `uv.lock` beside it. The server
+ran `3c51628`'s code (§32). Migration 0011; no `.env` change, no data file,
+no corpus or search-index change — the index is rebuilt only once he has
+accepted sentences (OPEN_QUESTIONS S58). **The rollback is `deploy` from
+`3c51628`**, with the backup below if the two new tables must go too
+(migration 0011 only adds them; the old code never reads them).
+
+| step | command | what it did |
+|---|---|---|
+| — | on the Mac, before | ruff, mypy, pytest and the 532 web tests green on `2887f8a`; `042ef11` only adds the `meanings` command to `deploy/server.sh` (`bash -n` clean); `tools/public_check.py --all` clean |
+| 0 | the dry run (`rsync -n -c --itemize-changes`, `deploy`'s options) | 101 files differ: the 100 the commits changed and `DEPLOY.md` (§32's record); the rest differ only in time stamp; nothing deleted |
+| 1 | `pg_dump` on the server | `data/backups/db-before-rules-v4-20261205.dump`, 791 KB, 13 tables listed by `pg_restore -l`; the store was at migration 0010 |
+| 2 | inside the api, before | `/generate` at two steps with `limit=0`, as the build screen asks: خانه 4.1 s and 8.1 MB, دل 22.2 s and 42.2 MB |
+| 3 | `deploy/server.sh deploy` | api and web rebuilt and recreated, both healthy (81 s) |
+| 4 | `deploy/server.sh migrate` | 0010 → 0011, the two meaning-sentence tables, empty (4 s) |
+| 5 | `deploy/server.sh questions`, then `--apply` | L28 reworded (4 options); L25, L26 and L43–L47 withdrawn, each with the document that settles it; L2, L3, L10, L10b, L10c, L17d and L21 kept as answered; 11 unchanged. A second dry run: nothing to do |
+| 6 | `deploy/server.sh meanings`, then `--apply` | 215 added. A second dry run: 215 unchanged |
+| 7 | `deploy/server.sh check` | all checks passed, corpus v22, `lexicon-20261111`, 43 questions; the site answers 401 logged out |
+| 8 | inside the api, after | pack `0.3.0+karnam-as-nam`. خانه 4.2 s (3.2 s warm), 4,174 forms, 8.4 MB; دل 20.3 s (17.6 s warm), 22,238 forms, 43.5 MB; بلند 11.0 s, 9,473 forms; رفتن 2.6 s, 2,136 forms. No form carries a meaning yet: none is accepted |
+| 9 | the pages, through an SSH tunnel to the web container, headless Chromium at 1280 and 375 px | the build screen for خانه: «۴٬۱۷۴ واژه», the answer in 3.5 s and the table on screen in 4.6 s, Dehkhoda's definition with «دنبالهٔ این تعریف در دهخدا هست…» under it; دل on screen in 20 s, رفتن in 2.8 s. «معناها»: ۲۱۵ waiting, ۰ accepted, ۰ set aside, rules headed by his numbers (۱ bā-, ۲ bar-). The questions: ۱۲ waiting, ۸ answered, L28 first in its version-4 wording («ردیف‌های ۲۰۸ تا ۲۲۵ نسخهٔ ۲ دسامبر»). No page wider than its window. Every request but a GET was blocked, and none was made; nothing was clicked |
+| 10 | the public address, logged out | 401 on `/`, `/meanings`, `/questions` and `/api/meanings` |
+
+**The build screen did not get slower.** Counting kārnām as nām makes the
+two-step pool of the *whole lexicon* 13 times larger, but one noun gains
+about 4% (دل 21,423 → 22,238 forms with the switch off and on, measured on
+the Mac); a verb nearly doubles (رفتن 1,142 → 2,136). دل's 18–22 s were the
+same before the deploy: they are the cost of 22,000 forms with their corpus
+figures in one 43 MB answer, not of this change.
+
+The site password was not used.

@@ -7,7 +7,7 @@ Things we need answered before or during planning. Move each one to
 
 ## Opened 2026-12-05 (version 4 and the meaning sentences)
 
-### S58. Three gaps the version 4 work left, and the deploy
+### S58. Three gaps the version 4 work left
 
 1. **-om after a vowel.** The numerals build *doom* and *seom*; his examples
    write *dovom* and *sevom*. The ordinal -om needs a v glide after o and e
@@ -19,10 +19,9 @@ Things we need answered before or during planning. Move each one to
 3. **The search index carries meanings only after it is rebuilt.**
    `tools/run_precompute.py` now reads the accepted sentences from the store;
    an index built before he accepts any carries none.
-4. **Deploy** (needs the project lead's OK): migration 0011, then
-   `tools/load_questions.py --apply` and `tools/load_meaning_sentences.py
-   --apply`, then the web image. The L26 switch makes the depth-2 build
-   pool ×13; watch the build screen's time on a common noun.
+4. ~~**Deploy**~~ — run 2026-12-05 (DEPLOY §33). The build screen did not
+   get slower: one noun gains about 4% forms from the L26 switch, a verb
+   nearly doubles; the ×13 is the whole lexicon's two-step pool.
 
 ## Opened 2026-12-04 (the Behnevis deploy)
 
