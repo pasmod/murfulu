@@ -1019,3 +1019,30 @@ same before the deploy: they are the cost of 22,000 forms with their corpus
 figures in one 43 MB answer, not of this change.
 
 The site password was not used.
+
+## 34. The questions screen shows only what still waits — run 2026-12-05
+
+DECISIONS 2026-12-05 (*evening*): the linguist sees only the questions in
+state `open` or `blocked`; what he answered, and what we withdrew or set
+aside, is neither listed, counted nor opened from a link, and the box
+«پاسخ داده شده» with its filter is gone. The question he has just answered
+stays on screen until he moves on. On the project lead's word («what has
+been answered, hide it»), relayed the same day. `main` was fast-forwarded
+from `1b2cdcd` to `d07377e` (branch `claude/hide-answered-questions`) and
+pushed. Nothing writes to the store, so no backup was taken (§33's of the
+same afternoon is the latest). No migration, no `.env`, no data file; the API
+is unchanged, and every ruling stays readable for us at
+`/api/questions?state=answered` and `/api/questions/{reference}`. **The
+rollback is `deploy` from `1b2cdcd`.**
+
+| step | command | what it did |
+|---|---|---|
+| — | on the Mac, before | ruff, mypy, pytest, `tsc`, oxlint (warnings only, none new) and the web tests: 27 of 27 on the questions screen; in the full run one build-screen test ran out of time and passes alone, 44 of 44 (S57). A Codex review found two faults, both fixed with a test each: Back brought an answered question back, and the bar counted it («۱ از ۲» beside a box saying one). A second Codex review found nothing |
+| 0 | the dry run (`rsync -n -c --itemize-changes`, `deploy`'s options) | 8 files differ: the 3 of the questions screen, `DECISIONS.md`, and §33's four doc files; nothing deleted |
+| 1 | `deploy/server.sh deploy` | api and web rebuilt and recreated, healthy (43 s) |
+| 2 | `deploy/server.sh check` | all checks passed, corpus v22, 43 questions in the store; the site answers 401 logged out |
+| 3 | the store, through the API | open L36, L48; blocked L61–L66; answered L2, L3, L10, L10b, L10c, L16, L17d, L21, and since §33 **L28, L58, L59 and L60** (ruled 17:06–17:22); 23 withdrawn |
+| 4 | the screen, through an SSH tunnel to the web container, headless Chromium at 1280 and 375 px | the box says ۸ بی‌پاسخ; the pager walks L61, L62, L63, L64, L65, L66, L36, L48, «پرسش ۱ از ۸» to «۸ از ۸»; no box or badge «پاسخ داده شده»; the only buttons are the pager's, «ثبت پاسخ» and «بازخورد». Links to L2, L10, L17d, L16 (answered) and L26, L43 (withdrawn) open on L61 and rewrite the address to it. Neither width wider than its window. Every request but a GET was blocked, and none was made; only the pager was pressed |
+| 5 | the public address, logged out | 401 on `/questions`, `/api/questions` and `/api/questions/L2` |
+
+The site password was not used.

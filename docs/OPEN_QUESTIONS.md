@@ -5,6 +5,23 @@ Things we need answered before or during planning. Move each one to
 
 ---
 
+## Opened 2026-12-05 (evening)
+
+### S59. Four rulings of the evening, not yet built
+
+The linguist answered four more questions on the screen after the deploy of
+§33 (17:06–17:22, read back through the API for DEPLOY §34). Stored, not yet
+followed in code or docs:
+
+1. **L28** (`new_row`): the compound of two nāms is a rule of its own,
+   «ثبت کنید به عنوان دستور ۲۲۶» — a new row 226, noun + noun.
+2. **L58** (`joined`): the marker always joins the pronoun, and rule 18's
+   example is written «Beman begu».
+3. **L59** (`capital`): a nām is always capitalised in Behnevis; the examples
+   listed that were not are his mistakes.
+4. **L60** (`capital`): the nām part of a compound verb is capitalised like
+   any nām (*Kār mikonam*); eleven examples of «بهنویسی فارسی» change.
+
 ## Opened 2026-12-05 (version 4 and the meaning sentences)
 
 ### S58. Three gaps the version 4 work left
