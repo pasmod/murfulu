@@ -1157,3 +1157,32 @@ the old code ignores the new columns, but only the backup brings back the
 | 7 | «معناها», through an SSH tunnel to the web container, headless Chromium at 1280 and 375 px | 227 cards for 213 rules (twelve rules with more than one card, rule ۱۵۶ with three), «از ۲۲۷ جمله، دربارهٔ ۰ جمله تصمیم گرفته‌اید» and the new help text on the four placeholders; 887 examples under their sentences, each with its explanation and its source line (his table of 2 December, the corpus count, Dehkhoda), 96 marked as not fitting; no raw brace in any card (the placeholders show as named marks). The page's own search for خمیدن finds rule ۱۵۶'s card with its one example and its note. No page wider than its window; no script error. Every request but a GET was blocked, and none was made |
 
 The site password was not used.
+
+## 39. A second word on the compound screen, so rule 226 reaches a page — run 2026-12-05
+
+The work of FINDINGS and DECISIONS 2026-12-05 (later still): «واژه‌های
+ترکیبی» takes an optional second word, so a compound by rule 226 (N-145,
+nām + nām) is shown to a reader for the first time, and the two-sided rules'
+Persian explanation names both sides («از پیوندِ نام و نام، نام ساخته
+می‌شود»). Closes OPEN_QUESTIONS S61. Under the project lead's word for L28
+(«آره، پیاده کن و ببر»), relayed the same day. Committed as `754685b` on
+`claude/compound-second-word`, pushed, and `main` fast-forwarded from
+`89a52b0` and pushed; run from the branch's worktree with the main checkout's
+host files and untracked `uv.lock` beside it, each checked identical. The
+server ran `b22d890`'s code (§38). No migration, no `.env` change, no data
+file, no corpus or search-index change. **The rollback is `deploy` from
+`89a52b0`.**
+
+| step | command | what it did |
+|---|---|---|
+| — | on the Mac, before | ruff, mypy and the whole pytest suite green; vitest whole (two tests of other screens timed out at 5 s under load and passed alone), tsc, oxlint; `tools/public_check.py --all` clean. The rule pack rebuilt by `tools/build_rule_pack.py` changes eleven explanations and nothing else. The built app, run against the live API through the tunnel before the deploy: روز + نامه gave one row, روزنامه. An independent Codex review found two things (Back kept an unsent second word; the pair's sentence could stand above the previous answer), both fixed with tests that fail without the fix; a second review of the fixes found nothing |
+| 0 | the dry run (`rsync -n -c --itemize-changes`, `deploy`'s options) | 12 files differ: the 11 the commit changed and `DEPLOY.md` (§38's record); nothing deleted |
+| 1 | `pg_dump` on the server | `data/backups/db-before-compound-second-word-20261205.dump`, 859 KB, 15 tables listed by `pg_restore -l`; the store at migration 0012, 227 meaning sentences, all drafts, 0 decisions |
+| — | through the tunnel, before | `/generate` at two steps with `limit=0`: خانه 3.9 s, 8.4 MB; دل 20.5 s, 43.5 MB. `/compound` for دل: the best thousand 3.8 s, the attested 1.5 s; روز with `partner=نامه` 0.18 s |
+| 2 | `deploy/server.sh deploy` | the api and web images rebuilt and recreated, both healthy (34 s) |
+| 3 | `deploy/server.sh meanings` and `questions` | nothing to do: 227 sentences unchanged, 0 decisions; 8 questions unchanged, 11 kept as answered. Neither applied |
+| 4 | `deploy/server.sh check` | all checks passed, corpus v22, `lexicon-20261111`, 43 questions; the site answers 401 logged out |
+| 5 | through the tunnel, after | خانه 3.7 s, 8.4 MB; دل 17.5 s, 43.5 MB — the same answers. `/compound` for دل 1.9 s and 1.7 s; روز + نامه 0.15 s; مرد alone has no N-145 row |
+| 6 | the pages, through an SSH tunnel to the web container, headless Chromium at 1280 and 375 px | «واژه‌های ترکیبی»: the button «روز + نامه» opens `?word=روز&partner=نامه` with one request, the row روزنامه (نام, 123 texts) by N-145 and «دستورها از «روز» و «نامه» ۱ ترکیب می‌سازند و ۱ تای آن‌ها در پیکره آمده است»; the row's «راه ساخت» shows «از پیوندِ نام و نام…». دل alone: its two requests as before, 4,685 built, 202 attested. The rules screen: row ۲۲۶ reads «از پیوندِ نام و نام، نام ساخته می‌شود», the old wording nowhere. «معناها»: 227 cards, 887 examples. No page wider than its window, no script error. Every request but a GET was blocked, and none was made |
+
+The site password was not used.
