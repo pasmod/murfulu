@@ -1186,3 +1186,35 @@ file, no corpus or search-index change. **The rollback is `deploy` from
 | 6 | the pages, through an SSH tunnel to the web container, headless Chromium at 1280 and 375 px | «واژه‌های ترکیبی»: the button «روز + نامه» opens `?word=روز&partner=نامه` with one request, the row روزنامه (نام, 123 texts) by N-145 and «دستورها از «روز» و «نامه» ۱ ترکیب می‌سازند و ۱ تای آن‌ها در پیکره آمده است»; the row's «راه ساخت» shows «از پیوندِ نام و نام…». دل alone: its two requests as before, 4,685 built, 202 attested. The rules screen: row ۲۲۶ reads «از پیوندِ نام و نام، نام ساخته می‌شود», the old wording nowhere. «معناها»: 227 cards, 887 examples. No page wider than its window, no script error. Every request but a GET was blocked, and none was made |
 
 The site password was not used.
+
+## 40. A rule's meanings by its base, or all of them as alternatives — run 2026-12-05
+
+The work of FINDINGS and DECISIONS 2026-12-05 (last): a meaning sentence may
+name the kinds of base it is for (`base_kinds`), the build page shows only the
+accepted sentences that fit the base a word was built on, and where more than
+one fits it lists them under «یکی از این معناها». «معناها» hides nothing: a
+sentence with kinds says under it which base it is for. Of the twelve rules
+with several meanings only rule 8 (N-106, ‑کم) is told apart by its base;
+its two sentences carry `[nam, karnam]` and `[karbon_do]`. Closes
+OPEN_QUESTIONS S62, under the project lead's word «هر دو راه با هم», relayed
+the same day. Committed as `7607c9a` on `claude/meanings-by-base`, pushed, and
+`main` fast-forwarded from `08b1411` and pushed; run from the branch's
+worktree with the main checkout's host files and untracked `uv.lock` beside
+it. The server ran `754685b`'s code (§39). Migration 0013 adds one nullable
+column, `meaning_sentences.base_kinds`. No `.env` change, no corpus or
+search-index change. **The rollback is `deploy` from `08b1411` and restoring
+the backup of step 1.**
+
+| step | command | what it did |
+|---|---|---|
+| — | on the Mac, before | ruff, mypy and the whole pytest suite green; vitest whole (two tests of other screens timed out under load and passed alone), tsc, oxlint; `tools/public_check.py --all` clean. An independent Codex review found one thing: a card opened before the kinds changed could still accept the sentence. Fixed: the decision now carries the kinds the card showed (`draft_base_kinds`) and a stale one is refused with 409, with tests that fail without the fix. A second review found the docs claiming the compound and analysis screens show meanings, which they do not yet; the wording was narrowed |
+| 0 | the dry run (`rsync -n -c --itemize-changes`, `deploy`'s options) | 24 files differ: the 23 the commit changed and `DEPLOY.md` (§39's record); nothing deleted |
+| 1 | `pg_dump` on the server | `data/backups/db-before-meanings-by-base-20261205.dump`, 859 KB, 15 tables listed by `pg_restore -l`; the store at migration 0012, 227 meaning sentences, all drafts, 0 decisions |
+| 2 | `deploy/server.sh deploy` | the api and web images rebuilt and recreated, both healthy (86 s) |
+| 3 | `deploy/server.sh migrate` | 0012 → 0013 |
+| 4 | `deploy/server.sh meanings`, then `meanings --apply` | the project lead's decisions counted right before: 0. The dry run: 0 added, 2 reworded (N-106's two sentences, which gain their kinds), 225 unchanged. Applied; a second dry run: 227 unchanged. The store: 227 drafts, two with kinds, `["nam","karnam"]` and `["karbon_do"]` |
+| 5 | `deploy/server.sh check` | all checks passed; the site answers 401 logged out |
+| 6 | a test acceptance on a throwaway database, on the Mac | a scratch Postgres in its own container, the 227 sentences loaded, four accepted (N-106's two, N-068's «جایی…» and «هنگام…»); the API run against it answered `/generate` for زور, خواندن and دانش. کمزور (on the noun) got only «کسی یا چیزی که زور کم دارد», کمخوان (on the present stem) only «کسی یا چیزی که کم می‌خواند», دانشگاه both of N-068's as alternatives. The live store was not touched; the container was removed afterwards |
+| 7 | the pages, through an SSH tunnel to the web container, headless Chromium at 1280 and 375 px | «معناها»: 227 cards, 887 examples, exactly two with a base line («…که نام یا کارنام باشد.», «…که کنون‌کاربن باشد.»). The build page for زور, live: 84 words in 1.5 s, no meaning line, since nothing is accepted. The same page given step 6's answers in place of the live ones: کمزور and کمخوان one sentence each, no lead line; دانشگاه «یکی از این معناها:» over a list of two. No page wider than its window, no script error. Every request but a GET was blocked, and none was made |
+
+The site password was not used.
