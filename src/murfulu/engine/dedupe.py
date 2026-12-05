@@ -64,10 +64,14 @@ def deduplicate(forms: list[DerivedForm]) -> list[GroupedForm]:
 
     result = []
     for key in order:
-        members = grouped[key]
-        first = members[0]
         # Stable: sorted() keeps the discovery order among equal lengths.
-        paths = tuple(sorted((m.path for m in members), key=len))
+        members = sorted(grouped[key], key=lambda m: len(m.path))
+        # The base is the shortest derivation's, the one shown first: a form
+        # whose first-found path ran through another word would otherwise
+        # name that word as its base (found 2026-12-05, when the meaning
+        # sentence of the shortest path's rule was filled with it).
+        first = members[0]
+        paths = tuple(m.path for m in members)
         tags: list[str] = []
         for member in members:
             for tag in member.semantic_tags:

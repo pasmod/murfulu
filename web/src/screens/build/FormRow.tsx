@@ -210,9 +210,16 @@ export function FormRow({
         </div>
       </div>
 
-      {form.meaning_fa ? (
-        <p className={styles.meaning}>{form.meaning_fa}</p>
-      ) : null}
+      {(form.meanings_fa?.length
+        ? form.meanings_fa
+        : form.meaning_fa
+          ? [form.meaning_fa]
+          : []
+      ).map((text) => (
+        <p key={text} className={styles.meaning}>
+          {text}
+        </p>
+      ))}
 
       {showing ? (
         <div className={styles.evidence}>

@@ -1,0 +1,218 @@
+.screen {
+  composes: screen from "../../styles/page.module.css";
+  --screen-gap: var(--space-5);
+}
+
+.purpose {
+  composes: purpose from "../../styles/page.module.css";
+}
+
+.summary,
+.empty {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+  line-height: 1.9;
+}
+
+/* The states as boxes, which are also the filter — as on the questions
+   screen, so the two places the linguist decides things look alike. */
+.tallies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tally {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-inline-size: 8rem;
+  min-height: var(--touch-target);
+  padding: var(--space-3) var(--space-4);
+  font: inherit;
+  text-align: start;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    background-color var(--motion-fast) var(--ease),
+    border-color var(--motion-fast) var(--ease);
+}
+
+@media (hover: hover) {
+  .tally:hover {
+    background: var(--accent-wash);
+  }
+}
+
+.tally[aria-pressed="true"] {
+  background: var(--accent-wash);
+  border-color: var(--accent);
+}
+
+.tallyCount {
+  font-size: var(--text-xl);
+  font-variant-numeric: tabular-nums;
+}
+
+.tallyLabel {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.search,
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+.input {
+  composes: field from "../../styles/controls.module.css";
+  width: 100%;
+}
+
+.area {
+  composes: fieldArea from "../../styles/controls.module.css";
+  width: 100%;
+  font-size: var(--text-base);
+}
+
+.hint {
+  font-size: var(--text-sm);
+  color: var(--ink-faint);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.card {
+  composes: card from "../../styles/page.module.css";
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* A decided sentence steps back; the waiting ones are the work. */
+.card[data-state="accepted"],
+.card[data-state="rejected"] {
+  opacity: 0.85;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.number {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.affix {
+  font-weight: 600;
+  color: var(--accent-strong);
+}
+
+.examples {
+  color: var(--ink-faint);
+}
+
+/* The sentence is what he reads, so it is the largest thing on the card. */
+.sentence {
+  margin: 0;
+  font-size: var(--text-lg);
+  line-height: 1.9;
+}
+
+/* «پایه» and «معنای پایه» as marked words, not raw braces. */
+.slot {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--accent-wash);
+  color: var(--accent-strong);
+  font-size: 0.9em;
+  line-height: 1.6;
+}
+
+.slot[data-slot="{معنای پایه}"] {
+  border: 1px dashed var(--accent);
+}
+
+.decided {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--accent-wash);
+  font-size: var(--text-sm);
+}
+
+.decided p {
+  margin: 0;
+}
+
+.decided[data-action="reject"] {
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.note {
+  color: var(--ink-soft);
+}
+
+.decide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-block-start: var(--space-2);
+  border-block-start: 1px solid var(--line);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.primary {
+  composes: primary from "../../styles/controls.module.css";
+}
+
+.secondary {
+  composes: secondary from "../../styles/controls.module.css";
+}
+
+.trouble {
+  composes: trouble from "../../styles/page.module.css";
+}
+
+/* «افزودن یادداشت»: a link-weight control, so the three decisions stay the
+   buttons the eye goes to. */
+.quiet {
+  align-self: center;
+  margin-inline-start: auto;
+  padding: var(--space-1) var(--space-2);
+  min-height: var(--touch-target);
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}

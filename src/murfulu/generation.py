@@ -22,6 +22,7 @@ out from the past one.
 
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 
 from murfulu.engine import (
@@ -33,6 +34,7 @@ from murfulu.engine import (
     deduplicate,
     generate,
 )
+from murfulu.engine.meaning import opening
 from murfulu.lexicon.bank import is_excluded, word_classes_of
 from murfulu.lexicon.categories import UnmappableCategoryError
 from murfulu.lexicon.entries import Reading
@@ -54,14 +56,16 @@ class Result:
 
     reading: Reading
     forms: list[GroupedForm] = field(default_factory=list)
-    meanings: dict[str, Meaning] = field(default_factory=dict)
+    #: By (Latin, word class), the key forms are grouped by: *biraft* the
+    #: noun and *biraft* the adjective are built by different rules.
+    meanings: dict[tuple[str, str], Meaning] = field(default_factory=dict)
     #: The starting points used. A verb has two; anything else has one.
     bases: tuple[Word, ...] = ()
     truncated: bool = False
 
-    def meaning_of(self, latin: str) -> Meaning | None:
-        """What a form means, if any of its tags has a written template."""
-        return self.meanings.get(latin)
+    def meaning_of(self, latin: str, word_class: str) -> Meaning | None:
+        """What a form means, if the linguist accepted a sentence for its rule."""
+        return self.meanings.get((latin, word_class))
 
 
 def bases_of(reading: Reading) -> list[Word]:
@@ -106,9 +110,17 @@ def bases_of(reading: Reading) -> list[Word]:
 
 
 def from_reading(
-    pack: RulePack, reading: Reading, depth: int = DEFAULT_DEPTH
+    pack: RulePack,
+    reading: Reading,
+    depth: int = DEFAULT_DEPTH,
+    sentences: Mapping[str, Sequence[str]] | None = None,
 ) -> Result:
-    """Build everything reachable from one lexicon reading."""
+    """Build everything reachable from one lexicon reading.
+
+    *sentences* are the meaning sentences the linguist accepted, by rule
+    (:func:`murfulu.db.meanings.accepted_by_rule`); without them no form gets
+    a meaning, which is the honest default for a caller with no store.
+    """
     bases = bases_of(reading)
     # A verb's two stems, so a verb the engine *builds* can be entered through
     # its own prefixed stems: ham- on andišidan gives hamandišidan, whose
@@ -124,11 +136,20 @@ def from_reading(
         truncated = truncated or run.truncated
 
     forms = deduplicate(built)
-    meanings = {}
+    meanings: dict[tuple[str, str], Meaning] = {}
+    # The base's Dehkhoda meaning (L10c) belongs to this reading, so only a
+    # form built from it in one step can say it; a two-step form's base is a
+    # word the engine built, which no dictionary defines.
+    defined = opening(reading.definition_fa, bool(reading.definition_truncated))
     for form in forms:
-        meaning = compose(pack, _as_derived(form))
+        meaning = compose(
+            pack,
+            _as_derived(form),
+            sentences,
+            defined if form.depth == 1 else None,
+        )
         if meaning:
-            meanings[form.latin] = meaning
+            meanings[form.key] = meaning
 
     return Result(
         reading=reading,
@@ -157,6 +178,7 @@ def from_word(
     pack: RulePack,
     word: str,
     depth: int = DEFAULT_DEPTH,
+    sentences: Mapping[str, Sequence[str]] | None = None,
 ) -> list[Result]:
     """Look a Persian word up and build from every reading of it.
 
@@ -172,7 +194,9 @@ def from_word(
         raise WordNotFoundError(
             f"{word!r} is not in lexicon snapshot {lexicon.snapshot_id}"
         )
-    return [from_reading(pack, reading, depth) for reading in ordered(readings)]
+    return [
+        from_reading(pack, reading, depth, sentences) for reading in ordered(readings)
+    ]
 
 
 def ordered(readings: list[Reading]) -> list[Reading]:

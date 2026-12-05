@@ -26,9 +26,11 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, Query
 
 from murfulu import generation
+from murfulu.api import meanings
 from murfulu.behnevis.vowels import vocalise
 from murfulu.engine.affix import Step
 from murfulu.engine.dedupe import GroupedForm
+from murfulu.engine.meaning import Meaning
 from murfulu.lexicon.store import Lexicon
 from murfulu.rules.pack import Rule, RulePack, loaded
 from murfulu.scoring import inflected, stored
@@ -337,7 +339,7 @@ def _inflection(form: GroupedForm) -> dict[str, Any] | None:
 def _form(
     pack: RulePack,
     form: GroupedForm,
-    meaning_fa: str | None,
+    meaning: Meaning | None,
     attestation: Attestation | None = None,
     base_attested: bool | None = None,
     worded: bool = True,
@@ -352,7 +354,11 @@ def _form(
         "word_class": form.word_class,
         "depth": form.depth,
         "semantic_tags": list(form.semantic_tags),
-        "meaning_fa": meaning_fa,
+        # The linguist's accepted sentences for the rule that made the form
+        # (L10, L10b), filled in; one per meaning of the rule. `meaning_fa` is
+        # the first, kept for the search index and older screens.
+        "meaning_fa": meaning.text_fa if meaning else None,
+        "meanings_fa": list(meaning.texts_fa) if meaning else [],
         "attestation": _evidence(attestation),
         # Two values, kept apart: how well the word is built (0 to 100, from
         # the chain's weakest rule) and what the corpus says (reading,
@@ -819,7 +825,9 @@ def generate(
     pack = loaded()
     try:
         with Lexicon.open() as lexicon:
-            results = generation.from_word(lexicon, pack, word, depth=depth)
+            results = generation.from_word(
+                lexicon, pack, word, depth=depth, sentences=meanings.accepted()
+            )
             snapshot = lexicon.snapshot_id
     except generation.WordNotFoundError as absent:
         raise HTTPException(404, str(absent)) from None
@@ -897,7 +905,7 @@ def generate(
                     _form(
                         pack,
                         form,
-                        (m.text_fa if (m := result.meaning_of(form.latin)) else None),
+                        result.meaning_of(form.latin, form.word_class),
                         corpus.look_up(form.fa, form.latin) if corpus else None,
                         grounded(form.paths, solid) if solid else None,
                         worded,

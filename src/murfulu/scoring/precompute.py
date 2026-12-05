@@ -26,7 +26,7 @@ and wants the numbers this run produces — see docs/LEXICON_ANALYSIS.md §6.
 from __future__ import annotations
 
 import time
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
 
 from murfulu import generation
@@ -177,6 +177,7 @@ class Precompute:
         depth: int = DEFAULT_DEPTH,
         corpus_version: str = "",
         generated_at: str = "",
+        sentences: Mapping[str, Sequence[str]] | None = None,
     ) -> None:
         self.pack = pack
         self.attestation = attestation
@@ -185,6 +186,9 @@ class Precompute:
         # write a score into the index without anyone asking for one.
         self.semantics = semantics
         self.depth = depth
+        # The meaning sentences the linguist accepted (L10b), passed in for
+        # the same reason: none passed, no form carries a meaning.
+        self.sentences = sentences
         self.corpus_version = corpus_version or (
             attestation.corpus_version if attestation else ""
         )
@@ -200,7 +204,9 @@ class Precompute:
     def add(self, reading: Reading) -> None:
         """Generate everything one lexicon reading produces and merge it in."""
         self._snapshot_id = self._snapshot_id or reading.snapshot_id
-        result = generation.from_reading(self.pack, reading, depth=self.depth)
+        result = generation.from_reading(
+            self.pack, reading, depth=self.depth, sentences=self.sentences
+        )
         self.report.entries += 1
         if result.truncated:
             self.report.entries_truncated += 1
@@ -214,7 +220,7 @@ class Precompute:
         meanings = result.meanings
         for form in result.forms:
             self.report.forms_built += 1
-            self._merge(form, reading, entry_types, meanings.get(form.latin))
+            self._merge(form, reading, entry_types, meanings.get(form.key))
 
     def _merge(
         self,
@@ -392,8 +398,14 @@ def run(
     depth: int = DEFAULT_DEPTH,
     corpus_version: str = "",
     generated_at: str = "",
+    sentences: Mapping[str, Sequence[str]] | None = None,
 ) -> Precompute:
-    """Run the whole pass over one pool of readings and time it."""
+    """Run the whole pass over one pool of readings and time it.
+
+    *sentences* are the meaning sentences the linguist accepted, by rule
+    (:func:`murfulu.db.meanings.load_accepted`); without them no record carries
+    a meaning, which is the honest default before he has decided any.
+    """
     started = time.monotonic()
     job = Precompute(
         pack,
@@ -402,6 +414,7 @@ def run(
         depth=depth,
         corpus_version=corpus_version,
         generated_at=generated_at,
+        sentences=sentences,
     )
     for reading in readings:
         job.add(reading)

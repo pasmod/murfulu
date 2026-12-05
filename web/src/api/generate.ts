@@ -81,6 +81,12 @@ export interface BuiltForm {
   depth: number;
   semantic_tags: string[];
   meaning_fa: string | null;
+  /**
+   * Every sentence the linguist accepted for the rule that made this form,
+   * filled in: one per meaning of the rule (his answers L10, L10b). The first
+   * is `meaning_fa`. Absent from an older API.
+   */
+  meanings_fa?: string[];
   /** Null when the corpus was never asked. Never confuse with level "none". */
   attestation: Attestation | null;
   /**
@@ -239,6 +245,11 @@ export interface Reading {
    * mid-word, and no مصدر has one — so a verb shows nothing here.
    */
   definition_fa?: string | null;
+  /**
+   * karbon's flag: the definition was cut at 200 characters. Absent from an
+   * older API, when the length decides (see `text/Definition.tsx`).
+   */
+  definition_truncated?: boolean | null;
   built_from: { latin: string; fa: string; word_class: string }[];
   /** The engine cut the chain short. Not the same as a page holding part. */
   truncated: boolean;

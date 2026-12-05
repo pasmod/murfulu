@@ -1599,6 +1599,16 @@ queue was written, which is the argument for running it by hand again.
       the vectors have nothing. It is a stand-in, not a rival: wherever the
       semantic score *can* speak it remains the better measure.
 
+- [x] **9.18 The meaning sentences and the place he decides on them.** DONE
+      2026-12-05, not deployed.
+      The linguist's answers L10 and L10b: a sentence belongs to a rule, a
+      rule may have several, we draft, he accepts, corrects or sets each
+      aside, and only accepted sentences are shown. 215 drafts for the 212
+      rules that build a word (`rules/meaning_sentences_fa.yaml`), loaded by
+      `tools/load_meaning_sentences.py` (dry run unless `--apply`) into two
+      new tables (migration 0011); the screen «معناها» (`/meanings`); the
+      build screen shows every accepted sentence of a form's last rule.
+
 - [x] **9.17 The verses behind a built word's corpus figures.** DONE
       2026-11-14 on the branch `build-evidence`, not deployed. The build
       screen's «پیکره» field shows, under «۲ بار، در ۲ متن از ۲ نویسنده», the

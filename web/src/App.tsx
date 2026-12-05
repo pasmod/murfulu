@@ -16,6 +16,7 @@ import { Build } from "./screens/build/Build";
 import { Compound } from "./screens/compound/Compound";
 import { Corpus } from "./screens/corpus/Corpus";
 import { Explain } from "./screens/explain/Explain";
+import { Meanings } from "./screens/meanings/Meanings";
 import { Questions } from "./screens/questions/Questions";
 import { Rules } from "./screens/rules/Rules";
 import { Search } from "./screens/search/Search";
@@ -37,6 +38,7 @@ const BUILT: Record<string, () => React.ReactElement> = {
   "/texts": Texts,
   "/corpus": Corpus,
   "/questions": Questions,
+  "/meanings": Meanings,
 };
 
 export function App() {

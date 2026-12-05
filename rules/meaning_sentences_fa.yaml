@@ -1,0 +1,269 @@
+# Meaning sentences — our drafts, one for each meaning of each rule, for the
+# linguist to accept, correct or set aside. Loaded into the store by
+# tools/load_meaning_sentences.py (dry run by default).
+#
+# **Why** (his answers of 2026-12-05). L10: a meaning sentence belongs to the
+# rule, and a rule with several meanings may have several. L10b: we draft one
+# for each, he accepts, corrects or sets it aside, and only what he accepted
+# is shown to a reader. Until then a built word shows no meaning sentence.
+#
+# **How they are written.** Short, plain Persian, the kind a dictionary uses;
+# one sentence, no full stop. `{پایه}` is the base the rule was applied to, in
+# Persian: a noun or adjective for most rules (نمک → «ظرف یا جایی که نمک را در
+# آن نگه می‌دارند»), the verb for a verb prefix (گرفتن → «دوباره گرفتن»), and
+# a bare stem for a rule on a stem (رو → «کسی یا چیزی که کار «رو» را انجام
+# می‌دهد»), which is why stem sentences name the stem in quotation marks. A
+# slot rule's base is the word in front (سخن in سخنگو); a template's is its
+# first stem (گفت in گفت‌وگو). `{معنای پایه}` — the opening of the base's
+# definition in Dehkhoda (L10c) — is available but unused in the drafts: it
+# reads well only where he chooses to put it.
+#
+# Every active rule that builds a word has one; the nine stem rules (S-01…)
+# make a verb's stems, not words with a meaning of their own. A rule whose row
+# gives two meanings (its tags, or examples that mean two things) has two.
+# `note_en` says why where the draft is a guess. Numbers in the comments are
+# his numbers in version 4 (2026-12-02); `rule` is the permanent id.
+#
+# Written 2026-12-05 against pack 0.3.0.
+
+version: 1
+written: 2026-12-05
+pack_version: 0.3.0
+
+sentences:
+  # -- prefixes, on a noun (rows 1–23) --------------------------------------
+  - {rule: N-002, sense: main, draft_fa: "دارای {پایه}"}                                   # 1 bā- bāhonar
+  - {rule: N-003, sense: main, draft_fa: "آنچه بر {پایه} یا در {پایه} است"}                 # 2 bar- barkenār
+  - {rule: N-004, sense: main, draft_fa: "دارای {پایه}"}                                   # 3 be- bexrad
+  - {rule: N-008, sense: main, draft_fa: "آنکه {پایه} ندارد"}                               # 4 bi- bikār
+  - {rule: N-009, sense: main, draft_fa: "آنچه در {پایه} جای دارد", note_en: "darham; a guess"}  # 5 dar-
+  - {rule: N-014, sense: main, draft_fa: "آنکه در {پایه} فروتر است", note_en: "forutan; a guess"}  # 6 foru-
+  - {rule: N-015, sense: main, draft_fa: "آنکه با دیگری در {پایه} شریک است"}                # 7 ham- hamkār
+  - {rule: N-106, sense: main, draft_fa: "آنکه {پایه} کم دارد"}                             # 8 kam- kamzur
+  - {rule: N-021, sense: main, draft_fa: "وارونهٔ {پایه}"}                                  # 9 nā- nādorost
+  - {rule: N-022, sense: main, draft_fa: "آنکه به {پایه} نرسیده یا {پایه} ندارد"}            # 11 nā- nākām
+  - {rule: V-063, sense: main, draft_fa: "آنچه کار «{پایه}» را نمی‌پذیرد یا نمی‌کند"}         # 12 na- nasuz
+  - {rule: V-064, sense: main, draft_fa: "آنچه کار «{پایه}» بر آن نرفته است"}               # 13 na- nadid
+  - {rule: N-018, sense: main, draft_fa: "نه {پایه}"}                                       # 14 na- nasanjide
+  - {rule: V-067, sense: main, draft_fa: "آنچه به {پایه} درآمده است", note_en: "padid; a guess"}  # 15 pa-
+  - {rule: N-029, sense: main, draft_fa: "آنچه در کنار {پایه} است"}                         # 16 var- vardast
+  - {rule: N-030, sense: main, draft_fa: "آنکه در {پایه} برتر است"}                         # 17 zebar- zebardast
+  - {rule: N-027, sense: main, draft_fa: "آنکه {پایه} بسیار دارد"}                          # 18 por- pordard
+  - {rule: N-006, sense: main, draft_fa: "با {پایه}"}                                       # 19 be- bexubi
+  - {rule: N-107, sense: main, draft_fa: "بی {پایه}"}                                       # 20 bi- bigoftošenid
+  - {rule: N-013, sense: main, draft_fa: "به سوی {پایه}"}                                   # 21 farā- farāham
+  - {rule: N-016, sense: main, draft_fa: "به همان گونه که {پایه}", note_en: "hamčonin; a guess"}  # 22 ham-
+  - {rule: N-017, sense: main, draft_fa: "خود {پایه}، نه دیگری"}                            # 23 ham- hamin
+
+  # -- prefixes, on a verb (rows 24–51) --------------------------------------
+  - {rule: V-051, sense: main, draft_fa: "{پایه}، تا به پایان", note_en: "ākandan; a guess"}  # 24 ā-
+  - {rule: V-052, sense: main, draft_fa: "{پایه} به درون"}                                   # 25 andar-
+  - {rule: V-083, sense: main, draft_fa: "{پایه} به سوی پس"}                                 # 26 bā- (bāz, vā)
+  - {rule: V-084, sense: main, draft_fa: "دوباره {پایه}"}                                    # 27 bāz- (dobāregi)
+  - {rule: V-085, sense: main, draft_fa: "{پایه}، چنان‌که چیزی آشکار شود"}                    # 28 bāz- (āškāregi)
+  - {rule: V-086, sense: main, draft_fa: "{پایه}، تا کاری از پیش نرود"}                       # 29 bāz- (jologiri)
+  - {rule: V-054, sense: main, draft_fa: "{پایه} به سوی پس، به جای نخست"}                     # 30 bāz- (pasravi)
+  - {rule: V-055, sense: main, draft_fa: "{پایه} به وارونه"}                                 # 31 bāž-
+  - {rule: V-053, sense: main, draft_fa: "{پایه} به سوی بالا"}                               # 32 bar-
+  - {rule: V-087, sense: main, draft_fa: "{پایه}، با تأکید بر خود کار"}                       # 33 be- (barjastesāzi)
+  - {rule: V-088, sense: main, draft_fa: "{پایه} به بیرون"}                                  # 34 borun-
+  - {rule: V-056, sense: main, draft_fa: "{پایه} از درون به بیرون"}                          # 35 dar- darāmadan
+  - {rule: V-057, sense: main, draft_fa: "{پایه} تا فرسودن", note_en: "farsudan alone; a guess"}  # 36 far-
+  - {rule: V-058, sense: main, draft_fa: "{پایه} به سوی چیزی"}                               # 37 farā-
+  - {rule: V-059, sense: main, draft_fa: "{پایه} به سوی بالا"}                               # 38 farāz- (boland)
+  - {rule: V-060, sense: main, draft_fa: "{پایه} به سوی پیش"}                                # 39 farāz- (bepiš)
+  - {rule: V-061, sense: main, draft_fa: "{پایه} به سوی پایین"}                              # 40 foru-
+  - {rule: V-062, sense: main, draft_fa: "{پایه} با دیگری"}                                  # 41 ham- hamandišidan
+  - {rule: V-089, sense: main, draft_fa: "{پایه} به سوی پس"}                                 # 42 pas-
+  - {rule: V-068, sense: main, draft_fa: "{پایه} به سوی پیش"}                                # 43 piš-
+  - {rule: V-090, sense: main, draft_fa: "آغاز به {پایه}"}                                   # 44 sar- (āqāz)
+  - {rule: V-069, sense: main, draft_fa: "{پایه}، تا کسی یا چیزی از کاری بازماند"}            # 45 vā- (jelogiri)
+  - {rule: V-070, sense: main, draft_fa: "{پایه} به سوی پس"}                                 # 46 vā- (pasravi)
+  - {rule: V-071, sense: main, draft_fa: "دوباره {پایه}"}                                    # 47 vā- (dobāregi)
+  - {rule: V-072, sense: reveal, draft_fa: "{پایه}، چنان‌که چیزی آشکار شود", note_en: "his tags: Āškāregi"}  # 48 vā-
+  - {rule: V-072, sense: open, draft_fa: "{پایه}، چنان‌که چیزی باز شود", note_en: "his tags: bāz"}
+  - {rule: V-074, sense: main, draft_fa: "{پایه} به کنار"}                                   # 49 var- (kenār)
+  - {rule: V-075, sense: main, draft_fa: "{پایه} به سوی پایین"}                              # 50 var- (pāyin)
+  - {rule: V-076, sense: main, draft_fa: "{پایه} به زیر"}                                    # 51 zir-
+
+  # -- prefixes that make a noun (rows 52–64) --------------------------------
+  - {rule: N-001, sense: main, draft_fa: "بی‌بهره از {پایه}"}                                # 52 a- Anuš
+  - {rule: N-108, sense: main, draft_fa: "یک {پایه} دیگر"}                                   # 53 degar- Degarruz
+  - {rule: N-109, sense: main, draft_fa: "یک {پایه} دیگر"}                                   # 54 digar-
+  - {rule: N-010, sense: main, draft_fa: "{پایه} بد"}                                        # 55 doš- Došnām
+  - {rule: N-011, sense: main, draft_fa: "{پایه} بد"}                                        # 56 dož-
+  - {rule: N-012, sense: main, draft_fa: "همین {پایه}"}                                      # 57 em- Emšab
+  - {rule: N-110, sense: main, draft_fa: "{پایه} درشت و بزرگ"}                               # 58 xar- Xarmagas
+  - {rule: N-024, sense: main, draft_fa: "آنچه در برابر {پایه} می‌ایستد"}                     # 59 pād- Pādzahr
+  - {rule: N-025, sense: main, draft_fa: "نگهبان یا سرور {پایه}"}                            # 60 pād- Pādšāh
+  - {rule: N-111, sense: main, draft_fa: "{پایه} وارونه"}                                    # 61 vāž- Vāžgun
+  - {rule: N-031, sense: main, draft_fa: "آنچه زیر {پایه} است"}                              # 62 zir- Zirdast
+  - {rule: N-026, sense: main, draft_fa: "آنچه پیش از {پایه} می‌آید"}                         # 63 piš- Pišāhang
+  - {rule: N-028, sense: main, draft_fa: "سر و آغاز {پایه}"}                                 # 64 sar- Sarmāye
+
+  # -- suffixes that make a barnām (rows 65–107) ------------------------------
+  - {rule: N-098, sense: main, draft_fa: "آنچه شایستهٔ {پایه} است"}                           # 65 -i xordani
+  - {rule: N-141, sense: main, draft_fa: "شایستهٔ {پایه}"}                                   # 66 -āne šāhāne
+  - {rule: N-064, sense: main, draft_fa: "شایسته یا ویژهٔ {پایه}"}                            # 67 -gān Šāhgān
+  - {rule: N-075, sense: main, draft_fa: "شایستهٔ {پایه}"}                                   # 68 -vār šāhvār
+  - {rule: N-035, sense: main, draft_fa: "آکنده از {پایه}"}                                  # 69 -āgin zahrāgin
+  - {rule: N-034, sense: main, draft_fa: "مانند {پایه}"}                                     # 70 -āsā Barqāsā
+  - {rule: N-112, sense: main, draft_fa: "آنکه {پایه} را بسیار دوست دارد"}                    # 71 -bāre zanbāre
+  - {rule: N-047, sense: main, draft_fa: "کسی که با {پایه} سر و کار دارد"}                    # 72 -či tamāšāči
+  - {rule: N-085, sense: main, draft_fa: "آنچه با {پایه} پیوند دارد", note_en: "hičkāre, nabarde; a guess"}  # 73 -e
+  - {rule: N-087, sense: main, draft_fa: "بسیار {پایه}"}                                     # 74 -e xodkāme
+  - {rule: N-113, sense: main, draft_fa: "به رنگ {پایه}"}                                    # 75 -fām Sorxfām
+  - {rule: N-065, sense: main, draft_fa: "دسته‌ای از {پایه} تا"}                             # 76 -gān dahgān
+  - {rule: N-066, sense: main, draft_fa: "به گونهٔ {پایه}"}                                  # 77 -gāne jodāgāne
+  - {rule: N-114, sense: main, draft_fa: "دارای {پایه}"}                                     # 78 -gen šarmgen
+  - {rule: N-092, sense: main, draft_fa: "وابسته به {پایه}"}                                 # 79 -gi xānegi
+  - {rule: N-069, sense: main, draft_fa: "آکنده از {پایه}"}                                  # 80 -gin xašmgin
+  - {rule: N-115, sense: main, draft_fa: "به رنگ یا گونهٔ {پایه}"}                            # 81 -gun nilgun
+  - {rule: N-093, sense: main, draft_fa: "وابسته به {پایه}"}                                 # 82 -i irāni
+  - {rule: N-100, sense: main, draft_fa: "ساخته از {پایه}"}                                  # 83 -in simin
+  - {rule: N-101, sense: main, draft_fa: "آنچه به‌راستی {پایه} است"}                          # 84 -in rāstin
+  - {rule: N-102, sense: main, draft_fa: "وابسته به {پایه}"}                                 # 85 -in dirin
+  - {rule: N-103, sense: main, draft_fa: "ساخته از {پایه} یا وابسته به آن"}                   # 86 -ine simine
+  - {rule: N-116, sense: main, draft_fa: "بسیار {پایه}"}                                     # 87 -ize Pākize
+  - {rule: N-071, sense: main, draft_fa: "دارای {پایه}"}                                     # 88 -mand dānešmand
+  - {rule: V-041, sense: main, draft_fa: "آکنده از «{پایه}»"}                                 # 89 -nāk xašmnāk
+  - {rule: N-073, sense: main, draft_fa: "آکنده از {پایه}"}                                  # 90 -nāk dardnāk
+  - {rule: N-056, sense: main, draft_fa: "مانند {پایه}"}                                     # 91 -sān divsān
+  - {rule: N-051, sense: main, draft_fa: "مانند {پایه}"}                                     # 92 -sār divsār
+  - {rule: N-054, sense: main, draft_fa: "آکنده از {پایه}"}                                  # 93 -sār šarmsār
+  - {rule: N-055, sense: main, draft_fa: "{پایه} در سر و رفتار"}                              # 94 -sār saboksār
+  - {rule: N-045, sense: main, draft_fa: "{پایه}، بیش از دیگری"}                              # 95 -tar xubtar
+  - {rule: N-083, sense: main, draft_fa: "دارای {پایه}"}                                     # 96 -umand tanumand
+  - {rule: N-081, sense: main, draft_fa: "دارای {پایه}"}                                     # 97 -ur ranjur
+  - {rule: N-080, sense: main, draft_fa: "دارای {پایه}"}                                     # 98 -var dānešvar
+  - {rule: N-074, sense: main, draft_fa: "دارای {پایه}"}                                     # 99 -vār omidvār
+  - {rule: N-076, sense: main, draft_fa: "مانند {پایه}"}                                     # 100 -vār širvār
+  - {rule: N-077, sense: main, draft_fa: "آنکه در رفتار {پایه} است"}                          # 101 -vār bozorgvār
+  - {rule: N-117, sense: main, draft_fa: "مانند {پایه}"}                                     # 102 -van
+  - {rule: N-082, sense: main, draft_fa: "مانند {پایه}"}                                     # 103 -vaš parivaš
+  - {rule: V-042, sense: main, draft_fa: "آنکه کار «{پایه}» از او برمی‌آید"}                   # 104 -var sāzvar
+  - {rule: N-118, sense: main, draft_fa: "دارای {پایه}"}                                     # 105 -var Bārvar
+  - {rule: N-119, sense: main, draft_fa: "آنکه {پایه} بسیار دارد"}                            # 106 -u tarsu
+  - {rule: N-120, sense: main, draft_fa: "دارای {پایه}"}                                     # 107 -ur ganjur
+
+  # -- suffixes that make a čonvāže or both (rows 108–118) -------------------
+  - {rule: N-121, sense: main, draft_fa: "چه {پایه}!"}                                        # 108 -ā xošā
+  - {rule: N-042, sense: each, draft_fa: "هر {پایه} یک بار", note_en: "māhāne, ruzāne"}       # 109 -āne
+  - {rule: N-042, sense: like, draft_fa: "به شیوهٔ {پایه}", note_en: "mardāne"}
+  - {rule: N-096, sense: main, draft_fa: "به گونهٔ {پایه}"}                                  # 110 -i penhāni
+  - {rule: V-028, sense: main, draft_fa: "کسی یا چیزی که کار «{پایه}» را انجام می‌دهد"}        # 111 -gār āmuzgār
+  - {rule: N-032, sense: main, draft_fa: "ای {پایه}!"}                                        # 112 -ā Yārā
+  - {rule: N-036, sense: main, draft_fa: "هنگام {پایه}"}                                     # 115 -ān bāmdādān
+  - {rule: N-040, sense: main, draft_fa: "به شیوهٔ کسی که {پایه} است"}                        # 116 -āne delirāne
+  - {rule: V-027, sense: main, draft_fa: "چنان‌که گویی «{پایه}»", note_en: "Pendāri; a guess"}  # 118 -i
+
+  # -- participles (rows 119–134) ---------------------------------------------
+  - {rule: V-024, sense: main, draft_fa: "کسی یا چیزی که از کار «{پایه}» ویژگی‌ای یافته است"}   # 119 -ā dānā
+  - {rule: V-029, sense: main, draft_fa: "کسی یا چیزی که از کار «{پایه}» ویژگی‌ای یافته است"}   # 120 -ān ravān
+  - {rule: V-091, sense: main, draft_fa: "کسی یا چیزی که از کار «{پایه}» ویژگی‌ای یافته است"}   # 121 -u zāu
+  - {rule: V-039, sense: main, draft_fa: "آنچه کار «{پایه}» بر آن می‌رود"}                    # 123 -āk Xorāk
+  - {rule: V-093, sense: main, draft_fa: "آنچه کار «{پایه}» را انجام می‌دهد"}                 # 124 -āk Rostāk
+  - {rule: V-011, sense: main, draft_fa: "کسی که کار «{پایه}» را انجام می‌دهد"}               # 125 -ār xaridār
+  - {rule: V-048, sense: main, draft_fa: "کسی که کار «{پایه}» را انجام می‌دهد"}               # 126 -ār parastār
+  - {rule: V-022, sense: main, draft_fa: "کسی یا چیزی که کار «{پایه}» را انجام می‌دهد"}        # 127 -ande ravande
+  - {rule: V-013, sense: main, draft_fa: "کسی که کار «{پایه}» را انجام می‌دهد"}               # 128 -gār āfaridgār
+  - {rule: V-032, sense: main, draft_fa: "کسی که کارش «{پایه}» است"}                         # 129 -gar dādgar
+  - {rule: N-125, sense: main, draft_fa: "کسی که کارش «{پایه}» است"}                         # 130 -kār setamkār
+  - {rule: V-040, sense: main, draft_fa: "آنچه کار «{پایه}» بر آن انجام شده است"}             # 131 -āk Kāvāk
+  - {rule: V-012, sense: main, draft_fa: "آنچه کار «{پایه}» بر آن انجام شده است"}             # 132 -ār goftār
+  - {rule: V-008, sense: main, draft_fa: "آنچه کار «{پایه}» بر آن انجام شده است"}             # 133 -e zade
+  - {rule: V-036, sense: main, draft_fa: "آنچه کار «{پایه}» بر آن انجام شده است"}             # 134 -e ranje
+
+  # -- suffixes that make a kārnām (rows 136–150) -----------------------------
+  - {rule: N-033, sense: main, draft_fa: "{پایه} بودن، و اندازهٔ آن"}                         # 136 -ā Pahnā
+  - {rule: V-010, sense: main, draft_fa: "کار «{پایه}»، چونان یک نام"}                       # 137 -ār Goftār
+  - {rule: V-035, sense: main, draft_fa: "کار «{پایه}»، چونان یک نام"}                       # 138 -e Xande
+  - {rule: V-033, sense: main, draft_fa: "کار «{پایه}»، چونان یک نام"}                       # 139 -eš Pazireš
+  - {rule: V-050, sense: main, draft_fa: "کار «{پایه}»، چونان یک نام"}                       # 140 -ešt Konešt
+  - {rule: N-067, sense: main, draft_fa: "{پایه} بودن"}                                      # 141 -gāni Dustgāni
+  - {rule: V-082, sense: main, draft_fa: "{پایه} بودن"}                                      # 142 -gi Zadegi
+  - {rule: V-023, sense: main, draft_fa: "{پایه} بودن"}                                      # 143 -gi Ravandegi
+  - {rule: V-025, sense: main, draft_fa: "{پایه} بودن"}                                      # 144 -i Dānāyi
+  - {rule: V-030, sense: main, draft_fa: "{پایه} بودن"}                                      # 146 -i Ravāni
+  - {rule: N-091, sense: main, draft_fa: "{پایه} بودن"}                                      # 147 -i Čandi
+  - {rule: N-095, sense: main, draft_fa: "{پایه} بودن، یا کار {پایه}"}                        # 148 -i Āmuzgāri
+  - {rule: V-014, sense: main, draft_fa: "کار «{پایه}»، یا آنچه از آن برمی‌آید"}             # 149 -mān Goftmān
+  - {rule: V-037, sense: main, draft_fa: "کار «{پایه}»، یا آنچه از آن برمی‌آید"}             # 150 -mān Sāzmān
+
+  # -- suffixes that make a verb (rows 152–156) -------------------------------
+  - {rule: V-005, sense: main, draft_fa: "خود کار «{پایه}»"}                                 # 152 -an raftan
+  - {rule: V-001, sense: main, draft_fa: "کسی یا چیزی را به کار «{پایه}» واداشتن"}             # 153 -āndan oftāndan
+  - {rule: V-002, sense: main, draft_fa: "کسی یا چیزی را به کار «{پایه}» واداشتن"}             # 154 -āndan pazāndan
+  - {rule: V-004, sense: main, draft_fa: "کسی را به {پایه} انداختن"}                          # 155 -ānidan tarsānidan
+  - {rule: V-003, sense: main, draft_fa: "{پایه} داشتن یا به {پایه} افتادن"}                   # 156 -idan tarsidan
+
+  # -- suffixes that make a noun (rows 157–204) -------------------------------
+  - {rule: N-126, sense: main, draft_fa: "آنچه مانند {پایه} است"}                            # 157 -āl Čangāl
+  - {rule: N-037, sense: main, draft_fa: "سرزمین یا جای {پایه}"}                             # 158 -ān Gilān
+  - {rule: N-128, sense: main, draft_fa: "فرزندان یا خاندان {پایه}"}                          # 160 -ān Bābakān
+  - {rule: N-041, sense: main, draft_fa: "آنچه برای {پایه} است"}                              # 161 -āne Angoštāne
+  - {rule: N-060, sense: main, draft_fa: "چیزی مانند {پایه}"}                                # 162 -ak Arusak
+  - {rule: N-061, sense: main, draft_fa: "چیزی که با {پایه} شناخته می‌شود"}                   # 163 -ak Sangak
+  - {rule: N-059, sense: main, draft_fa: "{پایه} کوچک"}                                      # 164 -ak Šāxak
+  - {rule: N-038, sense: main, draft_fa: "{پایه} ناتنی"}                                     # 165 -andar Mādarandar
+  - {rule: N-044, sense: main, draft_fa: "نگهبان {پایه}"}                                    # 166 -bān Darbān
+  - {rule: N-043, sense: main, draft_fa: "کنارهٔ {پایه}"}                                    # 167 -bār Rudbār
+  - {rule: N-129, sense: main, draft_fa: "سرپرست {پایه}"}                                    # 168 -bad Sepahbod
+  - {rule: N-046, sense: main, draft_fa: "{پایه} کوچک"}                                      # 169 -če Āluče
+  - {rule: N-048, sense: main, draft_fa: "ظرف یا جایی که {پایه} را در آن نگه می‌دارند"}        # 170 -dān Namakdān
+  - {rule: N-049, sense: main, draft_fa: "آنچه مانند {پایه} است"}                            # 171 -dis Tandis
+  - {rule: V-009, sense: main, draft_fa: "آنچه با کار «{پایه}» پیوند دارد", note_en: "Dide; a guess"}  # 172 -e
+  - {rule: V-034, sense: main, draft_fa: "ابزار یا چیزی که با آن کار «{پایه}» را انجام می‌دهند"}  # 173 -e Rande
+  - {rule: N-086, sense: main, draft_fa: "چیزی مانند {پایه}"}                                # 174 -e Češme
+  - {rule: N-088, sense: main, draft_fa: "چیزی که {پایه} است"}                               # 175 -e Zarde
+  - {rule: N-130, sense: main, draft_fa: "{پایه}، به زبانی خودمانی"}                          # 176 -e Pesare
+  - {rule: N-089, sense: main, draft_fa: "آنچه با {پایه} پیوند دارد", note_en: "Ruze, Pošte; a guess"}  # 177 -e
+  - {rule: N-068, sense: place, draft_fa: "جایی که {پایه} در آن است", note_en: "his tags: Jā"}   # 179 -gāh Dānešgāh
+  - {rule: N-068, sense: time, draft_fa: "هنگام {پایه}", note_en: "his tags: Zamān (Sahargāh)"}
+  - {rule: N-131, sense: main, draft_fa: "هنگام {پایه}"}                                     # 180 -gāhān Sahargāhān
+  - {rule: N-063, sense: main, draft_fa: "آنچه با {پایه} پیوند دارد", note_en: "Ruzgār, Yādgār; a guess"}  # 181 -gār
+  - {rule: N-062, sense: main, draft_fa: "خانه یا جایی که {پایه} در آن است"}                  # 185 -kade Meykade
+  - {rule: N-070, sense: main, draft_fa: "جایی که {پایه} بسیار دارد"}                        # 186 -lāx Sanglāx
+  - {rule: V-038, sense: main, draft_fa: "چیزی که با آن کار «{پایه}» را انجام می‌دهند"}        # 187 -mān Rismān
+  - {rule: N-072, sense: main, draft_fa: "جایی که {پایه} است"}                               # 188 -nā Tangnā
+  - {rule: N-134, sense: main, draft_fa: "نگهبان {پایه}"}                                    # 189 -pād Āzarpād
+  - {rule: N-135, sense: main, draft_fa: "جایی که {پایه} بسیار دارد"}                        # 190 -šan Golšan
+  - {rule: N-052, sense: main, draft_fa: "جایی که {پایه} بسیار دارد"}                        # 191 -sār Kuhsār
+  - {rule: N-053, sense: main, draft_fa: "پیرامون {پایه}"}                                   # 192 -sār Roxsār
+  - {rule: N-058, sense: main, draft_fa: "سرزمینی که {پایه} است"}                            # 193 -sir Garmsir
+  - {rule: N-057, sense: main, draft_fa: "جایی که {پایه} در آن بسیار است"}                   # 194 -stān Golestān
+  - {rule: N-136, sense: main, draft_fa: "کسی که کارش با {پایه} است"}                        # 195 -vā Nānvā
+  - {rule: N-137, sense: main, draft_fa: "آنکه مانند {پایه} است"}                            # 196 -vān Polvān
+  - {rule: N-138, sense: main, draft_fa: "نگهدارندهٔ {پایه}"}                                 # 197 -vān Sāyevān
+  - {rule: N-139, sense: main, draft_fa: "آنچه برای {پایه} است"}                              # 198 -vāne Dastvāne
+  - {rule: N-078, sense: main, draft_fa: "چیزی مانند {پایه}"}                                # 199 -vāre Gāhvāre
+  - {rule: N-079, sense: main, draft_fa: "آنچه به {پایه} آویخته یا وابسته است"}               # 200 -vāre Gošvāre
+  - {rule: N-084, sense: main, draft_fa: "دارنده یا خداوند {پایه}"}                          # 201 -vand Xodāvand
+  - {rule: N-105, sense: main, draft_fa: "وابسته به {پایه}"}                                 # 202 -vand Fulādvand
+  - {rule: N-050, sense: main, draft_fa: "جایی که {پایه} در آن بسیار است"}                   # 203 -zār Čamanzār
+  - {rule: N-140, sense: main, draft_fa: "دارای {پایه}"}                                     # 204 -yār Hušyār
+
+  # -- numerals (rows 205–207) ------------------------------------------------
+  - {rule: N-142, sense: main, draft_fa: "آنچه {پایه} بخش یا {پایه} گونه دارد"}              # 205 -gāne dogāne
+  - {rule: N-143, sense: main, draft_fa: "آنکه در شمارش جای {پایه} را دارد"}                 # 206 -om sevom
+  - {rule: N-144, sense: main, draft_fa: "{پایه} عدد از چیزی"}                               # 207 -tā dotā
+
+  # -- without an affix (rows 208–225) ----------------------------------------
+  - {rule: V-007, sense: main, draft_fa: "خود کار «{پایه}»، چونان یک نام"}                   # 208 Darxāst
+  - {rule: V-017, sense: main, draft_fa: "کار «{پایه}» و کاری دیگر، با هم یا در پی هم"}       # 209 Goftošenid
+  - {rule: V-018, sense: main, draft_fa: "کار «{پایه}»، پیوسته و از دو سو"}                  # 210 Goftogu
+  - {rule: V-019, sense: main, draft_fa: "کار «{پایه}» و کاری دیگر، با هم"}                  # 211 Xordoxāb
+  - {rule: V-020, sense: main, draft_fa: "خود کار «{پایه}»، یا آنچه از آن برمی‌آید"}          # 212 Sāxt
+  - {rule: V-021, sense: main, draft_fa: "«{پایه}» و وارونهٔ آن، با هم؛ همه چیز", note_en: "Budonabud; a guess"}  # 213
+  - {rule: V-043, sense: main, draft_fa: "کار «{پایه}» و کاری دیگر، با هم"}                  # 214 Suzogodāz
+  - {rule: V-044, sense: main, draft_fa: "کار «{پایه}»، پیوسته و از دو سو"}                  # 215 Kešākeš
+  - {rule: V-045, sense: main, draft_fa: "کار «{پایه}» و کاری دیگر، پیوسته و با شتاب"}       # 216 Takāpu
+  - {rule: V-046, sense: main, draft_fa: "کار «{پایه}»، پیوسته و بارها"}                     # 217 Šostošow
+  - {rule: V-047, sense: main, draft_fa: "کار «{پایه}» و کاری دیگر، با هم"}                  # 218 Rixtopāš
+  - {rule: V-049, sense: main, draft_fa: "خود کار «{پایه}»، چونان یک نام"}                   # 219 Parhiz
+  - {rule: V-079, sense: main, draft_fa: "آنچه {پایه} کاری بر آن انجام داده است"}            # 220 delpazir
+  - {rule: V-078, sense: main, draft_fa: "کسی یا چیزی که کاری را با {پایه} یا بر {پایه} انجام می‌دهد"}  # 221 soxanguy
+  - {rule: V-080, sense: main, draft_fa: "کسی که کاری را {پایه} انجام می‌دهد"}               # 222 xošnevis
+  - {rule: V-081, sense: main, draft_fa: "آنچه کاری بر آن {پایه} انجام می‌شود"}              # 223 diryāb
+  - {rule: V-016, sense: main, draft_fa: "کاری که با {پایه} انجام می‌شود، چونان یک نام"}      # 224 Čašmdāšt
+  - {rule: V-031, sense: main, draft_fa: "رویدادی که در آن کاری با {پایه} انجام می‌شود", note_en: "Širinoxorān; a guess"}  # 225

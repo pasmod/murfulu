@@ -33,6 +33,7 @@ from pathlib import Path
 from murfulu.corpus import link, wordtypes
 from murfulu.corpus.function_words import loaded as function_words
 from murfulu.corpus.ganjoor import GanjoorCorpus
+from murfulu.db.meanings import load_accepted
 from murfulu.lexicon.store import Lexicon
 from murfulu.rules.pack import loaded
 from murfulu.scoring.attestation import Index
@@ -226,6 +227,10 @@ def main(argv: list[str] | None = None) -> int:
             depth=arguments.depth,
             corpus_version=arguments.corpus_version,
             generated_at=datetime.now(UTC).isoformat(timespec="seconds"),
+            # The linguist's accepted meaning sentences (L10b). Empty when the
+            # store cannot be reached: the records then carry no meaning,
+            # never a draft.
+            sentences=load_accepted(),
         )
 
     written = job.report

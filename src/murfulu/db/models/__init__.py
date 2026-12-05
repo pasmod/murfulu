@@ -8,6 +8,7 @@ application load.
 
 from murfulu.db.base import Base
 from murfulu.db.models.corpus import CorpusVersion, CorpusVersionSource, Source
+from murfulu.db.models.meanings import MeaningSentence, MeaningSentenceDecision
 from murfulu.db.models.people import User
 from murfulu.db.models.proposals import RuleProposal, RuleProposalDecision
 from murfulu.db.models.review import (
@@ -38,6 +39,8 @@ __all__ = [
     "Base",
     "CorpusVersion",
     "CorpusVersionSource",
+    "MeaningSentence",
+    "MeaningSentenceDecision",
     "ExpertFeedback",
     "GlideRuleRow",
     "LinguistQuestion",

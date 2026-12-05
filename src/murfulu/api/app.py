@@ -15,6 +15,7 @@ from murfulu.api import (
     compound,
     feedback,
     generate,
+    meanings,
     proposals,
     rules,
     rulings,
@@ -36,6 +37,7 @@ app.include_router(bank.router)
 app.include_router(generate.router)
 app.include_router(compound.router)
 app.include_router(rulings.router)
+app.include_router(meanings.router)
 app.include_router(search.router)
 app.include_router(feedback.router)
 app.include_router(accounts.router)

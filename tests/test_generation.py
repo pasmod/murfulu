@@ -136,13 +136,39 @@ def test_forms_reached_two_ways_keep_both_paths(lexicon_snapshot: Path):
     assert any(len(form.paths) > 1 for form in result.forms)
 
 
-def test_meanings_are_attached_where_a_template_exists(lexicon_snapshot: Path):
-    """Only the Jā tag has a template so far, so most forms have no meaning."""
+def test_meanings_come_only_from_accepted_sentences(lexicon_snapshot: Path):
+    """No accepted sentence, no meaning; an accepted one reaches its forms."""
     with Lexicon.open(lexicon_snapshot) as lexicon:
-        (result,) = from_word(lexicon, PACK, "رفتن")
-    for latin, meaning in result.meanings.items():
-        assert meaning.text_fa, latin
-        assert result.meaning_of(latin) is meaning
+        (bare,) = from_word(lexicon, PACK, "رفتن")
+        (told,) = from_word(
+            lexicon,
+            PACK,
+            "رفتن",
+            sentences={"V-022": ("کسی که «{پایه}» را انجام می‌دهد",)},
+        )
+    assert not bare.meanings
+    assert told.meanings
+    for (latin, word_class), meaning in told.meanings.items():
+        assert meaning.rule_id == "V-022", latin
+        assert told.meaning_of(latin, word_class) is meaning
+    assert any(latin == "ravande" for latin, _ in told.meanings)
+
+
+def test_the_base_meaning_reaches_only_one_step_words(lexicon_snapshot: Path):
+    """L10c: «{معنای پایه}» is the dictionary word's definition.
+
+    A word built in two steps, whose base is itself built, has none to fill in.
+    """
+    sentence = {"N-048": ("ظرف «{پایه}»، یعنی {معنای پایه}",)}
+    with Lexicon.open(lexicon_snapshot) as lexicon:
+        results = from_word(lexicon, PACK, "مرد", sentences=sentence)
+    nouns = [r for r in results if r.reading.definition_fa]
+    assert nouns
+    for result in nouns:
+        (one,) = (f for f in result.forms if f.depth == 1 and f.key in result.meanings)
+        assert result.meanings[one.key].text_fa == "ظرف «مرد»، یعنی آدمی نرینه"
+        deeper = [f for f in result.forms if f.depth > 1 and f.key in result.meanings]
+        assert not deeper
 
 
 def test_a_word_read_two_ways_is_built_from_both(lexicon_snapshot: Path):
@@ -182,3 +208,22 @@ def test_the_stems_are_handed_over_only_for_a_verb(lexicon_snapshot: Path):
     with Lexicon.open(lexicon_snapshot) as lexicon:
         results = from_word(lexicon, PACK, "مرد")
     assert all(len(result.bases) == 1 for result in results)
+
+
+def test_a_meaning_belongs_to_the_word_class_its_rule_builds(
+    lexicon_snapshot: Path,
+):
+    """A sentence accepted for one rule says nothing about another class.
+
+    *raftār* is built from رفتن twice, by V-011 and by V-012, as two kinds of
+    participle. Keyed by the Latin alone, V-011's sentence reached both.
+    """
+    with Lexicon.open(lexicon_snapshot) as lexicon:
+        (result,) = from_word(
+            lexicon, PACK, "رفتن", depth=1, sentences={"V-011": ("کار «{پایه}»",)}
+        )
+    raftar = [f for f in result.forms if f.latin == "raftār"]
+    assert len({f.word_class for f in raftar}) == len(raftar) > 1
+    meant = [f for f in raftar if result.meaning_of(f.latin, f.word_class)]
+    assert len(meant) == 1
+    assert meant[0].shortest_path[-1].rule_id == "V-011"
