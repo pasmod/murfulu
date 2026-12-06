@@ -1218,3 +1218,29 @@ the backup of step 1.**
 | 7 | the pages, through an SSH tunnel to the web container, headless Chromium at 1280 and 375 px | «معناها»: 227 cards, 887 examples, exactly two with a base line («…که نام یا کارنام باشد.», «…که کنون‌کاربن باشد.»). The build page for زور, live: 84 words in 1.5 s, no meaning line, since nothing is accepted. The same page given step 6's answers in place of the live ones: کمزور and کمخوان one sentence each, no lead line; دانشگاه «یکی از این معناها:» over a list of two. No page wider than its window, no script error. Every request but a GET was blocked, and none was made |
 
 The site password was not used.
+
+## 41. The linguist's questions cleaned up by his own rules — run 2026-12-06
+
+The work of DECISIONS and FINDINGS 2026-12-06: L61, L63, L64 and L65
+withdrawn as settled by his rules 24, 18, 12, 21 and 23; L67, L67b and L68
+added; the program now joins the vocative «ای» (rule 12), leaves «az in Ruy»
+apart (rule 21) and capitalises a verse line only at the poem's start and
+after a full stop (rule 24). On the project lead's word «Ja, bereinigen»,
+relayed from HQ the same day. Committed as `872d133` on `main` and pushed,
+then `979a631` (L68's table: «بی‌تغییر» in two empty cells, seen empty on the
+phone). The server ran `8d8ee25`'s code (§40). No migration, no `.env`
+change, no data file, no corpus or search-index change. **The rollback is
+`deploy` from `8d8ee25` and restoring the backup of step 1**; the questions
+alone go back by restoring it.
+
+| step | command | what it did |
+|---|---|---|
+| — | on the Mac, before | ruff, mypy and the whole pytest suite green; `tools/public_check.py --all` clean; the gold check and `tools/behnevis_questions.py` run on the poems' documents exported from the Mac's index (FINDINGS 2026-12-06) |
+| 1 | `pg_dump` on the server | `data/backups/db-before-questions-cleanup-20261206.dump`, 859 KB, 15 tables listed by `pg_restore -l` |
+| 2 | `deploy/server.sh deploy` | api and web rebuilt and recreated, healthy (63 s) |
+| 3 | `deploy/server.sh questions`, then `--apply`, then again | dry run: 3 added (L67, L67b, L68), 2 unchanged (L62, L66), 13 kept as answered, 4 withdrawn (L61, L63, L64, L65); applied; the second dry run: 5 unchanged, nothing to do. After `979a631` and a second `deploy`: L68 reworded, applied, then 5 unchanged |
+| 4 | `deploy/server.sh check` | all checks passed, corpus v22, `lexicon-20261111`, 46 questions; the site answers 401 logged out |
+| 5 | the questions screen, through an SSH tunnel to the web container, headless Chromium at 1280 and 375 px | «۵ بی‌پاسخ», «پرسش ۱ از ۵» to «۵ از ۵»: L62, L66, L67, L67b, L68, each table drawn (a block per row on the phone), no page wider than its window. Every request but a GET was blocked, and none was made |
+| 6 | the public address, logged out | 401 on `/questions` |
+
+The site password was not used.
