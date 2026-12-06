@@ -160,6 +160,38 @@ review of the fixes found two slips in them (the draft was not offered again
 when he had corrected only the examples; two whole table words joined could
 pass as one), both fixed.
 
+## 2026-12-06 — the gold check after the clean-up: what his own rules move, and why verse falls
+
+The clean-up of the questions (DECISIONS 2026-12-06) changed the program in
+three places and his examples in eight words. Measured with
+`tools/measure_behnevis_gold.py` (model `behnevis-v22`, `lexicon-20261111`,
+the poems' documents exported from the Mac's index), before → after:
+
+| | before | after |
+|---|---:|---:|
+| all | 76.3 % (599 of 785) | 76.3 % (597 of 782) |
+| prose | 79.9 % | 80.5 % |
+| verse | 62.0 % | 59.6 % |
+| development half | 80.5 % (310 of 385) | 80.7 % (310 of 384) |
+| held-out half | 72.2 % (289 of 400) | 72.1 % (287 of 398) |
+
+- **Prose rises** because «az in Ruy» is now written apart, as rules 21 and
+  23 and his example write it, and because «Eyke» now matches his corrected
+  line. Three words fewer are compared: joins (Eyke, Eydel, Eydust).
+- **Verse falls, and that is the input, not a fault.** Rule 24 capitalises a
+  verse line only at the poem's start and after a full stop. His three poems
+  are punctuated by him; the corpus's text, which the system reads, has no
+  full stops, so six line starts he capitalises after his own «.» or «!»
+  (Čo, Šabé, Sāqi, Be twice, Saˈdiyā) are now small. Under L61's proposal they
+  were capital by the couplet's place. The cause is now kind a, owner
+  «corpus».
+- **The held-out half** (the Khayyam and Saadi poems among it) loses two
+  words net, mostly for the same reason; one Saadi word, «Eydust», is still
+  apart from his because the bank reads دوست small.
+- The record of the remaining counted question, L62, did not move
+  (`tools/behnevis_questions.py`: nothing moved, every count the Persian
+  states still holds).
+
 ## 2026-12-05 (night) — rule 226 explains a quarter of the dictionary's nouns and costs the build screen nothing; his rulings lift the gold check by correcting his examples
 
 **Rule 226, nām + nām (L28, N-145)**, measured with

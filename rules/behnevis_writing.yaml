@@ -143,6 +143,14 @@ conjunctions: [agarče, aknunke, āngāhke, ānjāke, azānke, azānjāke, azbas
   hengāmike, inke, magarinke, tājāyike, vagarne, yāinke, yāke, zirāke,
   bekojā, azkojā, ānguneke, ānčonānke, bāinvojud]
 
+# Rule 21: compound adverbs with a noun are written apart (az in Ruy, be in
+# Xāter). Rule 23's list also holds «azinruy», so where the phrase stands
+# without «ke» it is rule 21's adverb and stays apart, as both of the book's
+# examples write it («U bimār bud, az in Ruy dar Xāne mānd»); with «ke» it is
+# the conjunction «azinruyke». Settled by the two rules together, which is
+# why L65 was withdrawn (DECISIONS 2026-12-06).
+apart_phrases: [azinruy, azinru]
+
 # What a note says, for the linguist (fa) and the project lead (de).
 notes:
   ra: {fa: "«را» به واژهٔ پیش از آن پیوست", de: "«rā» an das Wort davor gehängt"}
@@ -164,7 +172,7 @@ notes:
   ezafe_pronoun: {fa: "نام پیش از جانام: é", de: "Nomen vor Pronomen: é"}
   ezafe_unmarked: {fa: "کسرهٔ اضافه از گروه واژه‌ها سنجیده شد: é (پیشنهاد ما)", de: "Ezafe aus der Wortgruppe erschlossen: é (unser Vorschlag)"}
   conjunction: {fa: "پیوندگر ترکیبی پیوسته نوشته شد؛ اگر سازه‌ها جدا کار کنند، جدا", de: "zusammengesetzte Konjunktion zusammengeschrieben; getrennt, wenn die Teile eigene Rollen haben"}
-  vocative: {fa: "«ای» ندایی: دستور ۱۲ «Eydust» پیوسته می‌نویسد، نمونه‌های دستور ۲۴ «ey Del» جدا", de: "Vokativ «ey»: Regel 12 schreibt «Eydust» zusammen, die Beispiele von Regel 24 «ey Del» getrennt"}
+  vocative: {fa: "«ای» ندایی به واژهٔ پس از آن پیوست (دستور ۱۲)", de: "Vokativ «ey» an das nächste Wort gehängt (Regel 12)"}
   # Rule 3, applied by murfulu since 2026-12-04 (behnevis/glottal.py): the
   # bank's reading has no ˈ; the spelling and the reading's vowels place it.
   glottal: {fa: "«ع» یا «ء» با «ˈ» نوشته شد (دستور ۳)", de: "ع oder ء als ˈ geschrieben (Regel 3)"}

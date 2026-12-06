@@ -5,6 +5,29 @@ Things we need answered before or during planning. Move each one to
 
 ---
 
+## Opened 2026-12-06
+
+### S63. What his rules settle that the program does not yet write
+
+The clean-up of the linguist's questions (DECISIONS 2026-12-06) found four
+places where his own rules answer the question and the fault is ours or
+karbon's, not his to rule on:
+
+1. **ئ in an Arabic word is rule 3's ˈ** (rule 2 keeps the y for Persian
+   words only): دائم Dāˈem, فائده Fāˈede, مسائل Masāˈel. 55 places in the
+   bank's readings; the reading often lacks the vowel (*dāym*), so the program
+   still leaves an open note. Needs the reading from karbon or a rule here
+   that restores the vowel.
+2. **تأثیر Taˈsir**, rule 3's own example: the reading *tāsir* has no place
+   for the ˈ. The seat cases (`glottal.py`, `seat`) stay open notes.
+3. **pāyin, qavi, šenavāyi** (L69, not asked): the program writes them with
+   a capital because the bank lacks قوی and پایین and reads شنوایی as the
+   noun. A word-class fix or karbon's bank (UPSTREAM).
+4. **The vocative joins now (rule 12), but «ای» before a word in another
+   function** is not told apart: the join needs the reading *ey* and a word
+   after it with no punctuation between. Watch the reading screen for a
+   wrong join.
+
 ## Opened 2026-12-05 (evening)
 
 ### S60. How a compound of two nouns is written in Persian
@@ -94,7 +117,8 @@ component, not a fix; the project lead chooses the order:
 
 Our proposal: 1 first (largest, and only a request), then the linguist's
 look at the written line on the reading screen, which now shows the rules'
-output; 3 only after the linguist has answered L60 and L62.
+output; 3 only after the linguist has answered L60 and L62 (L60 answered
+2026-12-05; L62 still open on 2026-12-06).
 
 ---
 

@@ -25,6 +25,18 @@
 #   (pāyin āmad, Gušé šenavāyi, Del qavi dār) are not the nām of a compound
 #   verb, so the ruling does not reach them and they stay as the book writes
 #   them (FOR_THE_LINGUIST L69).
+# - **Rule over example, applied from his own documents (2026-12-06).** His
+#   rulings of 2026-12-05 say that where a rule and his example disagree the
+#   rule holds and the example was his slip («نمونه‌هایی که برشماردی از سوی
+#   من اشتباه نوشته شده بودند»). Three questions that asked exactly that were
+#   withdrawn by the same principle, and their examples corrected the same
+#   way (`ruled` names the withdrawn question): L63, rule 18's list writes
+#   xeylí and basí (r19-046, the Hafez poem twice); L64, rule 12 joins the
+#   vocative «ای» to the next word as its own Eydust (r23-082 Eyke, Hafez
+#   Eydel, Saadi Eydust); and point 7 of L67, rule 3 writes ˈ between two
+#   vowels and after a vowel before a consonant (r19-041 Šāˈeré, Saadi
+#   Saˈdiyā). 8 words of 5 entries. L65 corrected nothing: rules 21 and 23
+#   themselves write «az in Ruy» apart, as the examples do.
 # - `fa`: the book gives the Persian of one prose example only (`persian:
 #   book`). For the rest it is **reconstructed** here (`persian:
 #   reconstructed`): ordinary unvowelled Persian, as an edited modern text
@@ -264,7 +276,9 @@ prose:
     rule: "19"
     persian: reconstructed
     fa: "سهراب، که شاعر واژه‌ها بود، نقاشی هم می‌کشید."
-    behnevis: "Sohrāb, ke Šāeré Vāžehā bud, Naqqāši ham mikešid."
+    behnevis: "Sohrāb, ke Šāˈeré Vāžehā bud, Naqqāši ham mikešid."
+    book: "Sohrāb, ke Šāeré Vāžehā bud, Naqqāši ham mikešid."
+    ruled: [L67]
   - id: r19-042
     rule: "19"
     persian: reconstructed
@@ -289,7 +303,9 @@ prose:
     rule: "19"
     persian: reconstructed
     fa: "روزی، که او را دیدم، او خیلی پریشان بود، زیرا دلنگران مادرش بود."
-    behnevis: "Ruzí, ke urā didam, u xeili parišān bud, zirā delnegarāné Mādaraš bud."
+    behnevis: "Ruzí, ke urā didam, u xeylí parišān bud, zirā delnegarāné Mādaraš bud."
+    book: "Ruzí, ke urā didam, u xeili parišān bud, zirā delnegarāné Mādaraš bud."
+    ruled: [L63]
   - id: r19-047
     rule: "19"
     persian: reconstructed
@@ -481,7 +497,9 @@ prose:
     rule: "23"
     persian: reconstructed
     fa: "ای که از مهر بی‌بهره‌ای!"
-    behnevis: "Ey ke az Mehr bibahrei!"
+    behnevis: "Eyke az Mehr bibahrei!"
+    book: "Ey ke az Mehr bibahrei!"
+    ruled: [L64]
   - id: r23-083
     rule: "23"
     persian: reconstructed
@@ -591,7 +609,8 @@ verse:
     # Hafez, ghazal 115 (Ganjoor), couplets 1–3 and 5
     document: "ganjoor:hafez:2244"
     units: [0, 1, 2, 4]
-    behnevis:
+    ruled: [L63, L64]
+    book:
       - "Deraxté Dusti benešān, ke Kāmé Del be Bār ārad;"
       - "Nahālé Došmani barkan, ke Ranjé bišomār ārad."
       - "Čo Mehmāné Xarābāti, be Ezzat bāš bā Rendān,"
@@ -599,6 +618,15 @@ verse:
       - "Šabé Sohbat qanimat dān, ke baʿd az Ruzegāré mā"
       - "basi Gardeš konad Gardun, basi Leyl o Nahār ārad."
       - "Bahāré Omr xāh, ey Del! Vagarne in Čaman har Sāl"
+      - "čo Nasrin sad Gol ārad Bār o čun Bolbol hezār ārad."
+    behnevis:
+      - "Deraxté Dusti benešān, ke Kāmé Del be Bār ārad;"
+      - "Nahālé Došmani barkan, ke Ranjé bišomār ārad."
+      - "Čo Mehmāné Xarābāti, be Ezzat bāš bā Rendān,"
+      - "ke Dardé Sar keši, Jānā, garat Masti Xomār ārad."
+      - "Šabé Sohbat qanimat dān, ke baʿd az Ruzegāré mā"
+      - "basí Gardeš konad Gardun, basí Leyl o Nahār ārad."
+      - "Bahāré Omr xāh, Eydel! Vagarne in Čaman har Sāl"
       - "čo Nasrin sad Gol ārad Bār o čun Bolbol hezār ārad."
   - id: r24-khayyam
     rule: "24"
@@ -615,7 +643,8 @@ verse:
     # Saadi, Mavaez ghazal 13 (Ganjoor), couplets 1, 2, 4 and 8
     document: "ganjoor:saadi:10463"
     units: [0, 1, 3, 7]
-    behnevis:
+    ruled: [L64, L67]
+    book:
       - "Be Jahān xorram azānam, ke Jahān xorram azust;"
       - "āšeqam bar hame Ālam, ke hame Ālam azust."
       - "Be Qanimat šomor, ey Dust, Damé Isāyé Sobh,"
@@ -623,4 +652,13 @@ verse:
       - "Be Halāvat bexoram Zahr, ke Šāhed Sāqist;"
       - "be Erādat bebaram Dard, ke Darmān ham azust."
       - "Sadiyā, gar bekanad Seylé Fanā Xāneyé Omr,"
+      - "Del qavi dār, ke Bonyādé Baqā mohkam azust."
+    behnevis:
+      - "Be Jahān xorram azānam, ke Jahān xorram azust;"
+      - "āšeqam bar hame Ālam, ke hame Ālam azust."
+      - "Be Qanimat šomor, Eydust, Damé Isāyé Sobh,"
+      - "tā Delé morde magar zende koni, kin Dam azust."
+      - "Be Halāvat bexoram Zahr, ke Šāhed Sāqist;"
+      - "be Erādat bebaram Dard, ke Darmān ham azust."
+      - "Saˈdiyā, gar bekanad Seylé Fanā Xāneyé Omr,"
       - "Del qavi dār, ke Bonyādé Baqā mohkam azust."

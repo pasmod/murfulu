@@ -95,6 +95,19 @@
 # They stay here as he answered them; the loader leaves an answered question
 # alone, and the screen shows only waiting ones.
 #
+# **Clean-up of 2026-12-06.** His rulings on L58–L60 hold the rule over
+# his example. By that principle and the rules' own words, L61 (rule 24),
+# L63 (rule 18), L64 (rule 12) and L65 (rules 21 and 23) are withdrawn, each
+# with the rule that settles it, and the program follows them. L62 (rule 2
+# and rule 17's own examples disagree) and L66 (no rule) stay. Added from
+# docs/FOR_THE_LINGUIST.md, never in the app before: L67 and L67b (rule 3's
+# ˈ where the rule names no place) and L68 (the vowel marks around ع, not
+# blocking). Not asked, because his documents answer them: L69 (rule 3 writes
+# a nām with a capital, and pāyin, qavi, šenavāyi are none), and L67's points
+# on rule 3's own examples (Taˈsir, Šāˈeré, Saˈdiyā) and on ئ in an Arabic
+# word (rule 2 keeps the y for Persian words, so rule 3's ˈ, as in Raˈis).
+# L36 and L48 were answered on the evening of 2026-12-05, both as proposed.
+#
 # **Handles.** A question split into parts keeps its number and adds a letter:
 # L17, L17b, L17c, L17d. L26 also carries L18 (`covers`), which is the same
 # question asked from the compounding side.
@@ -107,7 +120,7 @@
 
 version: 3
 written: 2026-11-12
-reworked: 2026-12-05
+reworked: 2026-12-06
 measured_against: lexicon-20261111 (karbon 1.3.2)
 
 questions:
@@ -555,40 +568,6 @@ questions:
         text_fa: نمی‌دانم و باید بیشتر بررسی کنم.
         settles: false
 
-  # L61 — Großbuchstaben im klassischen Vers ohne Satzzeichen
-  - reference: L61
-    blocks_work: true
-    question_en: >-
-      Rule 24 capitalises verse only at the start and after a full stop, but
-      classical texts have no full stops. Where do capitals go then?
-    question_fa: |
-      دستور ۲۴ در شعر نویسهٔ بزرگ را تنها در آغاز شعر و پس از نقطه می‌گذارد. شما شعرهای نمونه را در بهنویسی فارسی نقطه‌گذاری کرده‌اید، اما متن‌های کلاسیک پیکره نقطه ندارند، و در آن‌ها جز آغاز شعر جایی برای نویسهٔ بزرگ نمی‌ماند.
-
-      | آغاز بیت | جا | دستور ۲۴ بی‌نقطه | آغاز هر بیت بزرگ |
-      |---|---|---|---|
-      | چو مهمان خراباتی… | حافظ، دستور ۲۴ (پس از نقطهٔ شما) | Čo | Čo |
-      | دورِ گردون گر دو روزی… | غزل حافظ، پیکره | duré | Duré |
-      | هان مَشو نومید… | غزل حافظ، پیکره | hān | Hān |
-      | ای کریمی که از خزانهٔ غیب | دیباچهٔ گلستان، پیکره | ey | Ey |
-
-      پرسش: در شعری که نقطه ندارد، نویسهٔ بزرگ کجا می‌آید؟
-
-      پیشنهاد ما: در شعر بی‌نقطه هر بیت با نویسهٔ بزرگ آغاز شود، چون در سه شعر بهنویسی فارسی هر بیت جمله‌ای تازه است و بزرگ آمده است؛ این قاعده هیچ واژه‌ای از نمونه‌های شما در بهنویسی فارسی را دگرگون نمی‌کند و ده آغاز بیت را در متن‌های نمونه بزرگ می‌کند.
-    choices:
-      - id: couplet
-        suggested: true
-        text_fa: >-
-          در شعر بی‌نقطه هر بیت با نویسهٔ بزرگ آغاز می‌شود، و درون بیت تنها پس از نقطه‌ای که متن دارد؛ برنامه اکنون همین را به کار می‌برد.
-      - id: text_only
-        text_fa: >-
-          تنها آغاز شعر بزرگ است، تا کسی شعر را نقطه‌گذاری کند؛ ده آغاز بیت در متن‌های نمونه کوچک می‌شوند.
-      - id: half_verse
-        text_fa: >-
-          هر مصراع با نویسهٔ بزرگ آغاز می‌شود؛ شش واژه از نمونه‌های بهنویسی فارسی، مانند «ke Dardé Sar»، و ده واژه از متن‌های نمونه دگرگون می‌شوند.
-      - id: unsure
-        text_fa: نمی‌دانم و باید بیشتر بررسی کنم.
-        settles: false
-
   # L62 — Gleitlaut y zwischen zwei Vokalen am Wortende
   - reference: L62
     blocks_work: true
@@ -626,102 +605,6 @@ questions:
         text_fa: نمی‌دانم و باید بیشتر بررسی کنم.
         settles: false
 
-  # L63 — Die Wortliste von Regel 18 (basí, xeylí) gegen die Beispiele basi, xeili
-  - reference: L63
-    blocks_work: true
-    question_en: >-
-      Rule 18's list writes basí and xeylí; rule 19's example writes «xeili
-      parišān» and Hafez's poem «basi Gardeš». Does the list hold everywhere?
-    question_fa: |
-      فهرست دستور ۱۸ واژه‌هایی مانند «بسی» و «خیلی» را با -í می‌نویسد. در سه نمونه از بهنویسی فارسی این واژه‌ها با -i آمده‌اند، و هر سه پیش از واژه‌ای آمده‌اند که به آن وابسته‌اند.
-
-      | نمونه | جا | فهرست دستور ۱۸ | نمونهٔ شما در بهنویسی فارسی |
-      |---|---|---|---|
-      | او خیلی پریشان بود | دستور ۱۹ | xeylí parišān | xeili parišān |
-      | بسی گردش کند گردون | حافظ، دستور ۲۴ | basí Gardeš | basi Gardeš |
-      | بسی لیل و نهار آرد | حافظ، دستور ۲۴ | basí Leyl | basi Leyl |
-      | با کسی سخن گفتم | دستور ۲۳ | kasí Soxan | kasí Soxan |
-
-      پرسش: آیا واژه‌های فهرست دستور ۱۸ همه‌جا، پیش از واژه‌ای دیگر و در شعر نیز، با -í نوشته می‌شوند؟
-
-      پیشنهاد ما: واژه‌های فهرست همه‌جا -í بگیرند، چون فهرست خود دستور ۱۸ چنین است و برنامه آن را بی‌تجزیهٔ جمله به کار می‌برد؛ این قاعده سه واژه از نمونه‌های شما در بهنویسی فارسی را دگرگون می‌کند و هیچ واژه‌ای از چهار متن نمونه را.
-    choices:
-      - id: everywhere
-        suggested: true
-        text_fa: >-
-          واژه‌های فهرست همه‌جا -í می‌گیرند (basí Gardeš، xeylí parišān)؛ سه واژه از نمونه‌های بهنویسی فارسی دگرگون می‌شوند.
-      - id: before_word
-        text_fa: >-
-          واژهٔ فهرست پیش از واژه‌ای که به آن وابسته است -i می‌گیرد (basi Gardeš، xeyli parišān)، و جای دیگر -í؛ دو واژه از نمونه‌های بهنویسی فارسی، مانند «kasí Soxan»، و سه واژه از متن‌های نمونه دگرگون می‌شوند.
-      - id: unsure
-        text_fa: نمی‌دانم و باید بیشتر بررسی کنم.
-        settles: false
-
-  # L64 — Vokativ «ey»: zusammen oder getrennt?
-  - reference: L64
-    blocks_work: true
-    question_en: >-
-      Rule 12 joins the vocative «ای» to the next word (Eydust); the poems of
-      rule 24 and rule 23's example write it apart (ey Del, ey Dust, Ey ke).
-      Which holds?
-    question_fa: |
-      دستور ۱۲ «ای» ندایی را به واژهٔ پس از آن می‌پیوندد. در همهٔ جمله‌های نمونهٔ شما در بهنویسی فارسی «ای» جدا آمده است.
-
-      | نمونه | جا | دستور ۱۲ | نمونهٔ شما در بهنویسی فارسی |
-      |---|---|---|---|
-      | یارا، ای دوست | دستور ۱۲ | Eydust | Eydust |
-      | بهار عمر خواه، ای دل | حافظ، دستور ۲۴ | Eydel | ey Del |
-      | به غنیمت شمر، ای دوست | سعدی، دستور ۲۴ | Eydust | ey Dust |
-      | ای که از مهر بی‌بهره‌ای | دستور ۲۳ | Eyke | Ey ke |
-
-      پرسش: آیا «ای» ندایی به واژهٔ پس از خود می‌پیوندد یا جدا نوشته می‌شود؟
-
-      پیشنهاد ما: «ای» ندایی جدا نوشته شود، چون همهٔ جمله‌های نمونهٔ شما در بهنویسی فارسی چنین‌اند و «ای» همهٔ گروه پس از خود را ندا می‌دهد، نه تنها نخستین واژه را؛ این قاعده تنها نمونهٔ دستور ۱۲ را دگرگون می‌کند و هیچ واژه‌ای از چهار متن نمونه را.
-    choices:
-      - id: apart
-        suggested: true
-        text_fa: >-
-          «ای» ندایی جدا نوشته می‌شود (ey Dust)، و نمونهٔ دستور ۱۲ دگرگون می‌شود.
-      - id: joined
-        text_fa: >-
-          «ای» ندایی به واژهٔ پس از خود می‌پیوندد (Eydust)؛ سه واژه از نمونه‌های بهنویسی فارسی و سه واژه از متن‌های نمونه دگرگون می‌شوند.
-      - id: unsure
-        text_fa: نمی‌دانم و باید بیشتر بررسی کنم.
-        settles: false
-
-  # L65 — Feste Konjunktionen von Regel 23: immer zusammen?
-  - reference: L65
-    blocks_work: true
-    question_en: >-
-      Rule 23 lists «azinruy», yet the examples write «U bimār bud, az in Ruy
-      dar Xāne mānd.» apart, where it means "therefore". Is a phrase of the
-      list always joined?
-    question_fa: |
-      فهرست دستور ۲۳ پیوندگرهای ترکیبی را پیوسته می‌نویسد. در نمونه‌های شما در بهنویسی فارسی هجده عبارت از این فهرست پیوسته‌اند، اما «از این روی» دو بار جدا آمده است.
-
-      | نمونه | جا | فهرست دستور ۲۳ | نمونهٔ شما در بهنویسی فارسی |
-      |---|---|---|---|
-      | برای اینکه گرسنه بود | دستور ۱۹ | barāyeinke | barāyeinke |
-      | از آنجا که او بیمار بود | دستور ۲۳ | Azānjāke | Azānjāke |
-      | از این روی که بیمار بود | دستور ۲۳ | Azinruyke | Azinruyke |
-      | او بیمار بود، از این روی در خانه ماند | دستور ۲۳ | azinruy | az in Ruy |
-      | از این روی | دستور ۲۱ | azinruy | az in Ruy |
-
-      پرسش: آیا عبارتی از فهرست دستور ۲۳ همیشه پیوسته نوشته می‌شود، جز جایی که درنگ‌نشانی میان واژه‌هایش باشد؟
-
-      پیشنهاد ما: عبارتی از فهرست همیشه پیوسته نوشته شود، جز جایی که درنگ‌نشانی میان واژه‌هایش باشد، چون برنامه از روی واژه‌ها نمی‌داند که هر واژه نقش خود را دارد یا نه؛ این قاعده دو واژه از نمونه‌های شما در بهنویسی فارسی را دگرگون می‌کند و هیچ واژه‌ای از چهار متن نمونه را.
-    choices:
-      - id: always_joined
-        suggested: true
-        text_fa: >-
-          عبارتی از فهرست همیشه پیوسته نوشته می‌شود، جز جایی که درنگ‌نشانی میان واژه‌هایش باشد؛ دو نمونهٔ «az in Ruy» به «azinruy» درست می‌شوند.
-      - id: by_meaning
-        text_fa: >-
-          عبارت تنها جایی پیوسته است که پیوندگر باشد؛ برنامه برای هر عبارت نشان بازبینی می‌گذارد و کسی تصمیم می‌گیرد. اگر برنامه همه را جدا بنویسد، هجده واژه از نمونه‌های بهنویسی فارسی دگرگون می‌شوند.
-      - id: unsure
-        text_fa: نمی‌دانم و باید بیشتر بررسی کنم.
-        settles: false
-
   # L66 — Arabische Zitate im persischen Text
   - reference: L66
     blocks_work: true
@@ -752,10 +635,121 @@ questions:
         text_fa: نمی‌دانم و باید بیشتر بررسی کنم.
         settles: false
 
+  # L67 — Regel 3: ˈ nach einem Konsonanten und am Ende eines Kompositionsteils
+  - reference: L67
+    blocks_work: true
+    question_en: >-
+      Rule 3 writes ˈ for ع and ء between two vowels, after a vowel before a
+      consonant, and at a word's end. Is it also written after a consonant
+      (Qatˈe), and at the end of a compound's first part (Jamˈhā)?
+    question_fa: |
+      دستور ۳ «ع» و «ء» را در وام‌واژه‌های عربی در سه جایگاه با «ˈ» می‌نویسد: میان دو واکه، پس از واکه و پیش از همخوان، و در پایان واژه. «ع» و «ء» پس از همخوان، و در پایان بخش نخست واژهٔ ترکیبی، نیز آوانیده می‌شوند، اما دستور ۳ این جایگاه‌ها را نام نمی‌برد. برنامه اکنون در این جایگاه‌ها «ˈ» نمی‌نویسد و نشان بازبینی می‌گذارد. در خوانش‌های بانک واژه ۴۲۲ جایگاه چنین است.
+
+      | نمونه | جایگاه | با «ˈ» | بی «ˈ» |
+      |---|---|---|---|
+      | قطعه | پس از همخوان | Qatˈe | Qate |
+      | مسئله | پس از همخوان | Masˈale | Masale |
+      | وضعیت | پس از همخوان | Vazˈiyat | Vaziyat |
+      | نوع‌دوست | پایان بخش نخست | Nowˈdust | Nowdust |
+      | جمع‌ها | پایان بخش نخست | Jamˈhā | Jamhā |
+
+      پرسش: آیا «ع» و «ء» پس از همخوان، و در پایان بخش نخست واژهٔ ترکیبی، نیز با «ˈ» نوشته می‌شوند؟
+
+      پیشنهاد ما: آری، چون در این جایگاه‌ها نیز بست چاکنایی شنیده می‌شود، و پایان بخش نخست همانند پایان واژه است که دستور ۳ آن را نام می‌برد.
+    choices:
+      - id: write
+        suggested: true
+        text_fa: >-
+          «ع» و «ء» پس از همخوان و در پایان بخش نخست واژهٔ ترکیبی نیز با «ˈ» نوشته می‌شوند (Qatˈe، Jamˈhā).
+      - id: named_only
+        text_fa: >-
+          «ˈ» تنها در سه جایگاهی نوشته می‌شود که دستور ۳ نام می‌برد، و در این جایگاه‌ها نوشته نمی‌شود (Qate، Jamhā).
+      - id: unsure
+        text_fa: نمی‌دانم و باید بیشتر بررسی کنم.
+        settles: false
+
+  # L67b — Regel 3: ع am Anfang des zweiten Kompositionsteils
+  - reference: L67b
+    blocks_work: true
+    question_en: >-
+      Rule 3 writes no ˈ for ع at a word's start (Elm). Is the start of a
+      compound's second part a word's start (biefāfi), or inside the word
+      (biˈefāfi)?
+    question_fa: |
+      دستور ۳ «ع» را در آغاز واژه با «ˈ» نمی‌نویسد، چون آوانیده نمی‌شود، مانند Elm و Amal. در واژهٔ ترکیبی «ع» گاهی در آغاز بخش دوم می‌آید، و آنجا دیگر آغاز همهٔ واژه نیست. برنامه اکنون در این جایگاه «ˈ» نمی‌نویسد و نشان بازبینی می‌گذارد.
+
+      | نمونه | بخش دوم | مانند آغاز واژه | میان واژه |
+      |---|---|---|---|
+      | بی‌عفافی | عفاف | biefāfi | biˈefāfi |
+      | خوش‌عقیده | عقیده | xošaqide | xošˈaqide |
+      | بی‌عمل | عمل | biamal | biˈamal |
+
+      پرسش: آیا آغاز بخش دوم واژهٔ ترکیبی مانند آغاز واژه است و «ع» در آنجا «ˈ» نمی‌گیرد؟
+
+      پیشنهاد ما: آری، چون بخش دوم خود واژه‌ای است که با «ع» آغاز می‌شود، مانند Efāf و Aqide، و دستور ۳ آن را بی «ˈ» می‌نویسد.
+    choices:
+      - id: word_start
+        suggested: true
+        text_fa: >-
+          آغاز بخش دوم مانند آغاز واژه است و «ع» در آنجا «ˈ» نمی‌گیرد (biefāfi).
+      - id: inside
+        text_fa: >-
+          آغاز بخش دوم میان واژه است و «ع» در آنجا «ˈ» می‌گیرد (biˈefāfi).
+      - id: unsure
+        text_fa: نمی‌دانم و باید بیشتر بررسی کنم.
+        settles: false
+
+  # L68 — Vokalzeichen um ein stummes ع
+  - reference: L68
+    blocks_work: false
+    question_en: >-
+      The short-vowel marks around ع: where ع is silent, the vowel before it is
+      marked on the letter before (شِعر، مَعنی), no longer as a zabar on ع
+      (شعَر). Is that right?
+    question_fa: |
+      برنامه زبر، زیر و پیش را از خوانش بهنویسیِ هر واژه می‌سازد، همان‌گونه که در پاسخ به L48 پذیرفتید. بانک واژه برای «ع» گاهی واکه‌ای می‌نویسد که از آنِ «ع» نیست، مانند šear برای «شعر». تا ۴ دسامبر برنامه این واکه را زبرِ «ع» می‌گذاشت و واکهٔ راستینِ پیش از آن بی‌نشانه می‌ماند، مانند شعَر، معَشوق و دعَا: ۴۱۱ واژه در غزل‌های حافظ. اکنون برنامه از «ˈ» دستور ۳ پیروی می‌کند: «ع»ی که واکهٔ خود را ندارد نشانه نمی‌گیرد و واکهٔ پیش از آن روی حرف پیشین می‌آید، و «ع»ی که واکهٔ خود را دارد، پس از واکهٔ بلند یا پیش از حرف تشدیددار، نشانهٔ خود را می‌گیرد.
+
+      | واژه | پیش از ۴ دسامبر | اکنون | «ع» |
+      |---|---|---|---|
+      | شعر | شعَر | شِعر | بی واکهٔ خود |
+      | معشوق | معَشوق | مَعشوق | بی واکهٔ خود |
+      | دعا | دعَا | دُعا | بی واکهٔ خود |
+      | ساعت | | ساعَت | با واکهٔ خود، پس از واکهٔ بلند |
+      | معلم | | مُعَلِّم | با واکهٔ خود، پیش از تشدید |
+
+      پرسش: آیا نشانه‌گذاری پیرامون «ع» اکنون درست است؟
+
+      پیشنهاد ما: آری، چون دهخدا و معین نیز چنین نشانه می‌گذارند، و «شعَر» خوانشی را نشان می‌دهد که کسی نمی‌گوید.
+    choices:
+      - id: keep
+        suggested: true
+        text_fa: >-
+          همین‌گونه بماند: «ع»ی که واکهٔ خود را ندارد نشانه نمی‌گیرد (شِعر، مَعنی)، و «ع»ی که واکهٔ خود را دارد نشانه می‌گیرد (ساعَت).
+      - id: none_near_ain
+        text_fa: >-
+          پیرامون «ع» هیچ نشانه‌ای گذاشته نشود، نه روی «ع» و نه روی حرف پیش از آن (شعر، معنی).
+      - id: unsure
+        text_fa: نمی‌دانم و باید بیشتر بررسی کنم.
+        settles: false
+
 # Open questions in the app that the re-check of 2026-10-17 found not blocking.
 # The loader withdraws each with this reason — never deletes. The screen shows
 # «پس گرفته شد، چون …», so each reason reads after «چون».
 withdraw:
+  # Settled by his own rules under his own principle (2026-12-06). His
+  # rulings on L58–L60 (2026-12-05) hold the rule over his example, in his
+  # words on L59: «نمونه‌هایی که برشماردی از سوی من اشتباه نوشته شده بودند».
+  # L61, L63 and L64 asked exactly that, and the rule's own words answer them;
+  # L65's examples turn out to agree with rules 21 and 23. Project lead's word,
+  # 2026-12-06: withdraw what his documents answer.
+  L61: >-
+    دستور ۲۴ خود پاسخ آن را داده است: «رفتن به سطر تازه یا آغاز بیت تازه به‌تنهایی زمینه بزرگ‌نویسی نیست». پس در شعری که نقطه ندارد تنها نخستین واژهٔ شعر با نویسهٔ بزرگ نوشته می‌شود، و پس از آن تنها جایی که متن نقطه دارد، و نام‌ها مانند همیشه. برنامه اکنون همین‌گونه می‌نویسد.
+  L63: >-
+    فهرست دستور ۱۸ خود «basí» و «xeylí» را با -í می‌نویسد، و شما در پاسخ به L59 نوشته‌اید که جایی که نمونه با دستور نمی‌خواند، دستور درست است: «نمونه‌هایی که برشماردی از سوی من اشتباه نوشته شده بودند». پس واژه‌های این فهرست همه‌جا، در شعر نیز، -í می‌گیرند، و سه نمونه درست شدند: «xeylí parišān» و دو «basí» در شعر حافظ. برنامه همین را می‌نوشت.
+  L64: >-
+    دستور ۱۲ می‌گوید «ای» در کارکرد ندایی به واژه می‌پیوندد و خود «Eydust» را نمونه می‌آورد، و شما در پاسخ به L58 تا L60 هر بار دستور را بر نمونه برتری داده‌اید: «نمونه‌هایی که برشماردی از سوی من اشتباه نوشته شده بودند». پس «ای» ندایی پیوسته نوشته می‌شود، و سه نمونه درست شدند: «Eyke az Mehr bibahrei!»، «Eydel» در شعر حافظ و «Eydust» در شعر سعدی. برنامه اکنون همین‌گونه می‌نویسد.
+  L65: >-
+    دستور ۲۱ «az in Ruy» را در شمار چون‌واژه‌های ترکیبی همراه با نام آورده است که جدا نوشته می‌شوند، و دستور ۲۳ پیوندگر ترکیبی را تنها جایی پیوسته می‌نویسد که کارکرد یک پیوندگر را داشته باشد. پس نمونه‌های شما با دستورها می‌خوانند: «az in Ruy» به معنای «از این رو» جدا نوشته می‌شود و «Azinruyke» پیوسته. برنامه اکنون همین‌گونه می‌نویسد.
   # Settled by the linguist's own documents (2026-12-05): his rules of
   # 2026-12-02 (version 4), «بهنویسی فارسی» version 1, and his answers of
   # 2026-12-05. Each reason names the document that settles it, and says what

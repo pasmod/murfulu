@@ -15,6 +15,29 @@ changes if he rules the other way.
 
 ---
 
+## Where the questions stand (2026-12-06, after the clean-up)
+
+His rulings on L58–L60 hold the rule over his example («نمونه‌هایی که
+برشماردی از سوی من اشتباه نوشته شده بودند»). By that principle and the rules'
+own words the open questions were gone through again (DECISIONS 2026-12-06).
+**The app's questions screen now waits on five: L62, L66, L67, L67b, L68.**
+
+| | state | why |
+|---|---|---|
+| L36, L48 | **answered 2026-12-05 (evening)** | both «stay as they are», as proposed; nothing changes |
+| L61 | **withdrawn, settled by rule 24** | «a new couplet alone is no ground for a capital»; the program now capitalises only the poem's start and after a full stop |
+| L63 | **withdrawn, settled by rule 18's list** | basí, xeylí everywhere; three of his words corrected |
+| L64 | **withdrawn, settled by rule 12** | the vocative «ای» joins the next word (Eydust); three of his words corrected; the program now joins |
+| L65 | **withdrawn, settled by rules 21 and 23** | «az in Ruy» is rule 21's adverb, apart; «Azinruyke» is the conjunction; his examples were right, the program now agrees |
+| L62 | **open, in the app** | rule 2 and rule 17's own examples disagree (Xāneyé or Xāneé) |
+| L66 | **open, in the app** | no rule for Arabic sentences |
+| L67 | **new in the app** (points 1–2 below) | ˈ after a consonant and at a compound part's end |
+| L67b | **new in the app** (point 3 below) | ع at a compound's second part: a word's start or not |
+| L68 | **new in the app, not blocking** | the vowel marks around a silent ع |
+| L67, points 4, 6, 7 | **not asked, settled by rules 2 and 3** | ئ in an Arabic word is ˈ (Raˈis); Taˈsir; his Šāeré and Sadiyā corrected to Šāˈeré, Saˈdiyā |
+| L67, point 5 | **kept here** | which final اء is kept; for the conversation at the end |
+| L69 | **not asked, settled by rule 3** | the three words are no nām, so small, as the book writes them; the program's capital is our fault |
+
 ## Where the questions stand (2026-12-05, after version 4 and his answers)
 
 The project lead's word of 2026-12-05: we follow his documents and ask
@@ -3300,7 +3323,10 @@ only the book's wording.
 
 ## L69. Three words before a light verb that are not a nām
 
-Gathered 2026-12-05, after his answer to L60, **not a question in the app**.
+Gathered 2026-12-05, after his answer to L60. **Not asked (2026-12-06):
+rule 3 settles it** — a word is capitalised when it is a nām or used as one,
+and these three are not, so the book's small letters are right and the
+program's capital is ours (OPEN_QUESTIONS S63).
 L60 asked whether the nām part of a compound verb is capitalised and said
 eleven words of his examples would change; he answered yes, «یازده واژه …
 دگرگون می‌شوند». Eight of the eleven are a nām (*Varzeš mikonam*, *Kār
@@ -3331,7 +3357,9 @@ eight, and the gold check counts three more words as ours.
 
 ## L68. The short-vowel marks around ع
 
-Gathered 2026-12-04, **not yet a question in the app; built, unconfirmed**.
+Gathered 2026-12-04; built, unconfirmed. **In the app since 2026-12-06 as
+L68**, its questions (1) and (2) as one, not blocking; (3) follows L67b, (4)
+stays here.
 The marks on Persian words (L48) come from the reading. karbon writes ع as a
 vowel letter, its own vowel or a stand-in *a* (*šear* for شعر), and until
 2026-12-04 that *a* became a zabar on the ع while the real vowel before it
@@ -3364,7 +3392,9 @@ written.
 
 ## L67. Rule 3's ˈ: the places the rule does not name
 
-Gathered 2026-12-04, **not yet a question in the app**. Since 2026-12-04
+Gathered 2026-12-04. **Since 2026-12-06 points 1–2 are L67 and point 3 is
+L67b in the app; points 4, 6 and 7 are settled by rules 2 and 3 and not
+asked (DECISIONS 2026-12-06); point 5 stays here.** Since 2026-12-04
 murfulu writes rule 3's ˈ for ع and ء itself, from the Persian spelling and
 karbon's reading (FINDINGS 2026-12-04, DECISIONS 2026-12-04): between two
 vowels, after a vowel before a consonant, and at a word's end, nothing at a
@@ -3408,6 +3438,10 @@ in `murfulu/behnevis/glottal.py`); 4–6 decide which rule's note a word gets;
 7 changes the examples, not the code.
 
 ## L58–L66. The Behnevis rules, one problem at a time
+
+**2026-12-06:** L58–L60 answered (2026-12-05); L61, L63, L64 and L65
+withdrawn as settled by rules 24, 18, 12, 21 and 23; L62 and L66 open. The
+table below is kept as it was asked.
 
 Asked 2026-12-03 (late), **in the app** (`rules/questions_fa.yaml`), not in a
 file; loaded into the live app's store on 2026-12-04 (DEPLOY §30). They replace the nine questions that closed the sample file of

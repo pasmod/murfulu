@@ -9,7 +9,7 @@ example lines as the linguist writes them and as the system writes them.
 reads them (``MURFULU_BEHNEVIS_PATH``, ``MURFULU_LEXICON_PATH``).
 
 For each open question about a writing rule in ``rules/questions_fa.yaml``
-(L61–L65) it applies the proposed rule, and the main other option, to both
+(L62) it applies the proposed rule, and the main other option, to both
 and counts the words that would change: in the linguist's examples, the
 words the book would have to correct; in the four corpus texts, the words
 the system would write differently from now. Each count is a general test
@@ -19,7 +19,9 @@ same test the question states.
 L58, L59 and L60 were counted here until the linguist answered them on
 2026-12-05, each with our proposal; their counting went with the answer (git
 keeps it), and the book's examples are corrected by his rulings in
-``rules/behnevis_gold.yaml``.
+``rules/behnevis_gold.yaml``. L61, L63, L64 and L65 were counted here
+until 2026-12-06, when they were withdrawn as settled by his own rules 24,
+18, 12, 21 and 23 (DECISIONS 2026-12-06); their counting went the same way.
 """
 
 from __future__ import annotations
@@ -175,58 +177,6 @@ def _pairs(lines: Sequence[Line]) -> Iterator[tuple[Line, int, Token, Token | No
             yield line, i, token, following
 
 
-def verse_capitals(book: list[Line], corpus: list[Line]) -> dict[str, Any]:
-    """Verse: a capital at each couplet's start, or only after a full stop."""
-    against_book, corpus_now, corpus_strict = Count(), Count(), Count()
-    for line in book:
-        for token in line.tokens:
-            if line.verse and token.couplet_start and token.written[:1].islower():
-                against_book.add(token.written)
-    previous_stop = False
-    for line in corpus:
-        for token in line.tokens:
-            if (
-                line.verse
-                and token.couplet_start
-                and not token.text_start
-                and not previous_stop
-                and (token.latin or "")[:1].islower()
-            ):
-                # The couplet's place alone decides its capital here.
-                if token.written[:1].isupper():
-                    corpus_strict.add(token.written)
-                else:
-                    corpus_now.add(token.written)
-        previous_stop = bool(line.tokens) and bool(
-            _STOP.search(line.tokens[-1].written)
-        )
-    # A third option: every half-verse (line) starts with a capital.
-    line_book, line_corpus = Count(), Count()
-    for lines, found in ((book, line_book), (corpus, line_corpus)):
-        for line in lines:
-            first = line.tokens[0] if line.tokens else None
-            if (
-                line.verse
-                and first is not None
-                and not first.couplet_start
-                and first.written[:1].islower()
-            ):
-                found.add(first.written)
-    return {
-        "third": "a capital at each half-verse's start",
-        "third_book": line_book,
-        "third_corpus": line_corpus,
-        "proposal": "a capital at each couplet's start; after . ! ? as the text has",
-        "proposal_book": against_book,
-        "proposal_corpus": corpus_now,
-        "other": "only after a full stop the source has (none in classical texts)",
-        # Every couplet start of the book's poems follows the linguist's own
-        # full stop, so the book cannot tell the two apart.
-        "other_book": Count(),
-        "other_corpus": corpus_strict,
-    }
-
-
 _FINAL = re.compile(r"(?P<vowel>[aāeiouĀEIOU])(?P<y>y?)(?P<end>[éí])(rā)?$")
 
 
@@ -287,103 +237,9 @@ def glide(book: list[Line], corpus: list[Line]) -> dict[str, Any]:
     }
 
 
-def _listed(token: str, rules: writing.Rules) -> bool:
-    plain = _plain(token).replace("ei", "ey")
-    return plain in rules.stressed_i
-
-
-def stressed_list(book: list[Line], corpus: list[Line]) -> dict[str, Any]:
-    """Rule 18's list (basí, xeylí): everywhere, or -i before the word it qualifies."""
-    rules = writing.load()
-    against_book, before_word_book, corpus_change = Count(), Count(), Count()
-    for _, _, token, following in _pairs(book):
-        if _listed(token.written, rules):
-            if not gold.word(token.written).endswith("í"):
-                against_book.add(token.written)
-            elif following is not None and not re.search(r"[^\wˈ]$", token.written):
-                before_word_book.add(f"{token.written} {following.written}")
-    for _, _, token, following in _pairs(corpus):
-        if (
-            _listed(token.written, rules)
-            and following is not None
-            and not re.search(r"[^\wˈ]$", token.written)
-        ):
-            corpus_change.add(f"{token.written} {following.written}")
-    return {
-        "proposal": "the list everywhere: basí, xeylí",
-        "proposal_book": against_book,
-        "proposal_corpus": Count(),
-        "other": "-i where it qualifies the next word (basi Gardeš, xeili parišān)",
-        "other_book": before_word_book,
-        "other_corpus": corpus_change,
-    }
-
-
-def vocative(book: list[Line], corpus: list[Line]) -> dict[str, Any]:
-    """Rule 12: the vocative «ey» joined to the word (Eydust) or apart (ey Del)."""
-    apart_book, joined_book, apart_corpus = Count(), Count(), Count()
-    for lines, found in ((book, apart_book), (corpus, apart_corpus)):
-        for _, _, token, following in _pairs(lines):
-            if (
-                _plain(token.written) == "ey"
-                and token.spelling in (None, "ای")
-                and following is not None
-            ):
-                found.add(f"{token.written} {following.written}")
-    for _, _, token, _ in _pairs(book):
-        word = gold.word(token.written)
-        if re.match(r"^[Ee]y[A-ZĀČŠŽX]", word):
-            joined_book.add(word)
-    return {
-        "proposal": "apart, as the poems of rule 24 write it",
-        "proposal_book": joined_book,
-        "proposal_corpus": Count(),
-        "other": "joined, as rule 12 writes Eydust",
-        "other_book": apart_book,
-        "other_corpus": apart_corpus,
-    }
-
-
-def conjunctions(book: list[Line], corpus: list[Line]) -> dict[str, Any]:
-    """Rule 23: a phrase of the list joined always, or apart in its own sense."""
-    rules = writing.load()
-    apart_book, joined_book, joined_corpus = Count(), Count(), Count()
-    for line in book:
-        words = [_plain(t.written) for t in line.tokens]
-        for i in range(len(words)):
-            if words[i] in rules.conjunctions and len(words[i]) > 3:
-                joined_book.add(line.tokens[i].written)
-            for size in (2, 3, 4):
-                run = line.tokens[i : i + size]
-                if (
-                    len(run) == size
-                    and not any(
-                        _STOP.search(t.written) or t.written.endswith(",")
-                        for t in run[:-1]
-                    )
-                    and "".join(words[i : i + size]) in rules.conjunctions
-                ):
-                    apart_book.add(" ".join(t.written for t in run))
-    for _, _, token, _ in _pairs(corpus):
-        if _plain(token.written) in rules.conjunctions and " " not in token.written:
-            joined_corpus.add(token.written)
-    return {
-        "proposal": "joined always, as the list writes it, without punctuation between",
-        "proposal_book": apart_book,
-        "proposal_corpus": Count(),
-        "other": "apart where each word keeps its own sense (a person decides)",
-        "other_book": joined_book,
-        "other_corpus": joined_corpus,
-    }
-
-
 #: Question reference → the function that counts its proposal.
 PROPOSALS: dict[str, Callable[[list[Line], list[Line]], dict[str, Any]]] = {
-    "L61": verse_capitals,
     "L62": glide,
-    "L63": stressed_list,
-    "L64": vocative,
-    "L65": conjunctions,
 }
 
 

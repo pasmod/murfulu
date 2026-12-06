@@ -281,11 +281,17 @@ def annotate(
     """
     allowed = patterns(metre) if metre else frozenset()
     weigher = Metre(functions=frozenset(transcriber.functions)) if allowed else None
+    before: bool | None = None  # whether the unit before was verse
     for unit in units:
         # Verse or prose decides how و is read; a unit of unknown kind says nothing.
         verse = {"couplet": True, "half": True, "prose": False}.get(
             unit.get("kind") or ""
         )
+        poem_start = unit.get("index") == 0 or before is False
+        if verse is not None and any(
+            line.get("words") for line in unit.get("lines") or []
+        ):
+            before = verse
         for number, line in enumerate(unit.get("lines") or []):
             words = [w for w in line.get("words") or [] if w.get("s")]
             keys = [key(w["s"]) for w in words]
@@ -341,10 +347,14 @@ def annotate(
                     word["auto"]["fa_marked"] = marked
             if words:
                 # Prose: a capital where each paragraph starts (rule 3b). Verse:
-                # where each couplet starts, since classical texts have no full
-                # stops for rule 24 to go by — the proposal of question L61,
-                # unconfirmed (2026-12-03); before, only where the text started.
-                starts = number == 0
+                # only where the poem starts, as rule 24 says in so many words
+                # («رفتن به سطر تازه یا آغاز بیت تازه به‌تنهایی زمینه
+                # بزرگ‌نویسی نیست»); after that only after a full stop the
+                # text has. A poem starts with the text, or with a verse unit
+                # after prose (a poem inside the Golestan). L61 asked for a
+                # capital on every couplet and was withdrawn on 2026-12-06,
+                # settled by the rule's own words (DECISIONS 2026-12-06).
+                starts = number == 0 and (not verse or poem_start)
                 writing.annotate_line(
                     line,
                     {id(w): r.latin for w, r in zip(words, reads, strict=True)},

@@ -140,7 +140,8 @@ def classify(facts: Facts, causes: Causes | None = None) -> str:
             return "c_glottal_unwritten"
     plain_gold, plain_system = writing.plain(gold), writing.plain(system)
     if (
-        plain_system in rules.stressed_i
+        causes.asked("c_stressed_list")
+        and plain_system in rules.stressed_i
         and gold.lower().endswith("i")
         and not gold.endswith("í")
     ):
@@ -151,7 +152,11 @@ def classify(facts: Facts, causes: Causes | None = None) -> str:
         and _pronoun_joined(plain_system, plain_gold, rules)
     ):
         return "c_pronoun_apart"
-    if verdict == "joining" and plain_system in rules.conjunctions:
+    if (
+        verdict == "joining"
+        and causes.asked("c_conjunction_apart")
+        and plain_system in rules.conjunctions
+    ):
         return "c_conjunction_apart"  # the list joins it; the example does not
     small = gold[:1].islower() and system[:1].isupper()
     if verdict == "capital" and small:

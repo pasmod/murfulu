@@ -73,6 +73,8 @@ causes:
   c_stressed_list:
     kind: c
     question: L63
+    # Settled by rule 18's own list (L63 withdrawn 2026-12-06).
+    answered: 2026-12-06
     de: "Das Beispiel schreibt -i, wo die Wortliste von Regel 18 -í schreibt (basi, xeili)"
   c_pronoun_apart:
     kind: c
@@ -82,12 +84,18 @@ causes:
   c_conjunction_apart:
     kind: c
     question: L65
+    # Settled by rules 21 and 23 (L65 withdrawn 2026-12-06): the example
+    # is right, so a difference left is the system's, kind a.
+    answered: 2026-12-06
     de: "Das Beispiel schreibt eine Konjunktion aus der Liste von Regel 23 getrennt (az in Ruy für azinruy)"
   c_glottal_unwritten:
     kind: c
     # Gathered in docs/FOR_THE_LINGUIST.md L67 with rule 3's other open
     # places, for the one conversation at the end; not a question in the app.
     question: L67
+    # Point 7 of L67 is settled by rule 3's wording (2026-12-06): its two
+    # examples (Šāˈeré, Saˈdiyā) are corrected in behnevis_gold.yaml. The
+    # cause stays open for any other example that leaves the ˈ out.
     de: "Das Beispiel schreibt kein ˈ für ع oder ء, wo Regel 3 es schreibt (Sadiyā für Saˈdiyā)"
   b_counted_noun:
     kind: b
@@ -100,9 +108,17 @@ causes:
     answered: 2026-12-05
     de: "Nomen eines zusammengesetzten Verbs: die Beispiele schreiben es mal klein (kār mikonam), mal groß (Hesāb konim)"
   b_verse_capital:
-    kind: b
-    question: L61
-    de: "Großschreibung im Vers hängt an Satzzeichen, die der klassische Text nicht hat"
+    # Was kind b, question L61 (capitals in a poem without full stops). Rule
+    # 24 settles it in so many words: a new couplet alone is no ground for a
+    # capital, only the poem's start and a full stop (L61 withdrawn
+    # 2026-12-06). What is left is the input: the linguist punctuated his
+    # three poems («سجاوندی، پیشنهاد این بازنویسی است»), the corpus's text has
+    # no full stops, so the system cannot capitalise where he does. Neither
+    # his rule nor the system is at fault; the key is kept so earlier runs
+    # still read.
+    kind: a
+    owner: corpus
+    de: "Großbuchstabe nach einem Punkt, den der Linguist in seiner Fassung des Gedichts setzt und der Korpustext nicht hat (Regel 24)"
   b_glide:
     kind: b
     question: L62

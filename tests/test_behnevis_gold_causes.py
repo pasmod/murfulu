@@ -23,12 +23,21 @@ def test_the_halves_split_whole_rules_and_poems():
 
 
 def test_an_example_against_its_own_rule():
-    assert _cause("basi", "rule", "basí") == "c_stressed_list"
+    assert _cause("Šāer", "reading", "Šāˈer") == "c_glottal_unwritten"
 
 
 def test_a_rule_that_does_not_cover_the_case():
-    assert _cause("Čo", "capital", "čo", verse=True, first=True) == "b_verse_capital"
     assert _cause("Kiluí", "reading", "Kiluyí") == "b_glide"
+
+
+def test_a_full_stop_the_corpus_lacks_is_the_input_not_a_question():
+    """Rule 24 settles L61 (2026-12-06): capitals only after a full stop.
+
+    The linguist punctuated his poems; the corpus's text has no full stops,
+    so the difference is the input's, kind a.
+    """
+    assert _cause("Čo", "capital", "čo", verse=True, first=True) == "b_verse_capital"
+    assert load().kind("b_verse_capital") == "a"
 
 
 def test_an_answered_question_is_no_longer_a_cause():
@@ -47,7 +56,12 @@ def test_an_answered_question_is_no_longer_a_cause():
         _cause("qavi", "capital", "Qavi", next_spelling="دار", readings=((),))
         == "a_bank_missing"
     )
-    assert causes.asked("b_verse_capital")
+    # Withdrawn on 2026-12-06 as settled by rules 18, 21 and 23: what is left
+    # is sorted among our own kinds.
+    for cause in ("c_stressed_list", "c_conjunction_apart"):
+        assert not causes.asked(cause)
+    assert _cause("basi", "rule", "basí").startswith("a_")
+    assert causes.asked("b_glide")
 
 
 def test_ours_or_karbons():
@@ -79,5 +93,5 @@ def test_parts_split_an_ending_off_a_known_word():
     assert "a_choice" in load().causes
 
 
-def test_a_conjunction_of_the_list_written_apart():
-    assert _cause("az", "joining", "azinruy") == "c_conjunction_apart"
+def test_a_conjunction_of_the_list_written_apart_is_ours_since_rule_21():
+    assert _cause("az", "joining", "azinruy") == "a_joining"

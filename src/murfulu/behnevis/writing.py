@@ -111,6 +111,9 @@ class Rules:
     #: Where the unmarked ezafe is written (:mod:`.ezafe`): "off", "prose"
     #: or "all".
     unmarked_ezafe: str = "off"
+    #: Rule 21's compound adverbs with a noun, written apart, which rule 23's
+    #: list also holds as conjunctions: compared form.
+    apart_phrases: frozenset[str] = frozenset()
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> Rules:
@@ -136,6 +139,7 @@ class Rules:
             numerals=frozenset(raw["indefinite_cues"]["numerals"]),
             ezafe_before=frozenset(plain(p) for p in raw.get("ezafe_before", ())),
             unmarked_ezafe=str(raw.get("unmarked_ezafe", "off")),
+            apart_phrases=frozenset(plain(p) for p in raw.get("apart_phrases", ())),
         )
 
 
@@ -302,9 +306,6 @@ def _word_rules(
         vowel = piece.written[-1:] in _GLIDE_BEFORE_EZAFE
         piece.written += "yé" if vowel else "é"
         _note(piece, "17", "ezafe_unmarked", True)
-    spelling = piece.spelling or ""
-    if spelling == "ای" and base == "ey" and followed:
-        _note(piece, "12", "vocative", False)
 
 
 #: Rule 3's open places (:class:`.glottal.Place`) → the note's label.
@@ -436,7 +437,7 @@ def _conjunctions(pieces: list[Piece], rules: Rules) -> None:
             ):
                 continue
             joined = "".join(plain(pieces[j].written) for j in run)
-            if joined in rules.conjunctions:
+            if joined in rules.conjunctions and joined not in rules.apart_phrases:
                 # As the list writes it: barāyeinke, not barāyé + inke.
                 listed = rules.conjunctions[joined]
                 if pieces[i].written[:1].isupper():
@@ -466,6 +467,20 @@ def _joins(pieces: list[Piece], i: int, rules: Rules) -> None:
     piece = pieces[i]
     spelling = piece.spelling or ""
     if not piece.written or piece.latin is None:
+        return
+    if spelling == "ای" and plain(piece.latin) == "ey" and _joinable(pieces, i):
+        # Rule 12: the vocative «ای» joins the word after it, as the rule's
+        # own Eydust; the book's other examples written apart (ey Del, Ey ke)
+        # are corrected by his principle of 2026-12-05, rule over example
+        # (DECISIONS 2026-12-06). The joined word keeps the capital of a nām
+        # after it (Eydel) and is small otherwise (eyke), save where a
+        # sentence starts.
+        nxt = pieces[i + 1]
+        rest = nxt.written[:1].lower() + nxt.written[1:]
+        head = "E" if nxt.written[:1].isupper() else "e"
+        nxt.written = head + "y" + rest
+        _into(piece, nxt)
+        _note(nxt, "12", "vocative", True)
         return
     if spelling == rules.ra or spelling in rules.endings:  # rules 10, 8, 14, 20
         host = _host(pieces, i)

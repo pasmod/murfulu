@@ -57,6 +57,91 @@ Before that: «توضیح معنی‌ها را دقیق‌تر کن و مثال�
 - **Decided sentences are untouched**: the loader leaves an accepted,
   corrected or rejected sentence and its examples exactly as he left them.
 
+## 2026-12-06 — his principle applied to the open questions: four withdrawn, three added, L69 not asked
+
+The project lead's word, relayed from HQ on 2026-12-06: «Ja, bereinigen», to a
+proposal to withdraw what his own rulings settle, load the questions written
+only in FOR_THE_LINGUIST, and put it live. His standing word of 2026-12-05
+still holds: ask him nothing his documents or rulings already answer.
+
+**The principle.** His rulings on L58–L60 (2026-12-05) each held the rule
+over his example; on L59 he wrote «نام همواره در بهنویس با نویسه نخست بزرگ
+نوشته می‌شود، نمونه‌هایی که برشماردی از سوی من اشتباه نوشته شده بودند». Where
+a rule's own words decide a question, the question is withdrawn with the rule
+quoted, the program follows the rule, and his examples that disagree are
+corrected in `rules/behnevis_gold.yaml` (`book` keeps his letters, `ruled`
+names the question), as on 2026-12-05.
+
+**Withdrawn, each with the rule that settles it:**
+
+- **L61** (capitals in a poem without full stops). Rule 24 says it in so
+  many words: «رفتن به سطر تازه یا آغاز بیت تازه به‌تنهایی زمینه بزرگ‌نویسی
+  نیست». Our proposal, a capital on every couplet, was built on 2026-12-03 and
+  is taken back: a verse line now starts with a capital only where the poem
+  starts (the text's first unit, or a verse unit after prose, as a poem inside
+  the Golestan), and after a full stop the text has. On the four sample texts
+  that is the ten couplet starts L61 counted, now small. His three poems in
+  the book are punctuated by him («سجاوندی، پیشنهاد این بازنویسی است») and the
+  corpus's are not, so the gold check's verse share falls (FINDINGS); the
+  cause `b_verse_capital` is now kind a, owner «corpus»: the input's, not his
+  rule's or ours.
+- **L63** (rule 18's list, basí and xeylí, against basi and xeili). The list
+  is the rule, and «xeili» is a slip twice over (rule 1 writes ey). Three
+  words corrected: r19-046 and the Hafez poem twice. The program already
+  wrote the list.
+- **L64** (the vocative «ای», joined or apart). Rule 12: «پسوند «آ» و پیشوند
+  «ای» در کارکرد ندایی‌شان به واژه می‌پیوندند», with Eydust as its own example.
+  Our proposal was apart, against the rule, on the ground that «ای» calls the
+  whole phrase; that is our reading, and the rule is his. The program now
+  joins the vocative to the next word (`writing._joins`): capital where a nām
+  follows (Eydel), small otherwise (eyke), save at a sentence's start. Three
+  words corrected: r23-082 «Eyke az Mehr bibahrei!», Hafez «Eydel», Saadi
+  «Eydust». L64's count for the corpus texts was 3 words.
+- **L65** (rule 23's list joins azinruy; the examples write «az in Ruy»). The
+  question's premise was wrong: rule 21 lists «az in Ruy» among the compound
+  adverbs with a noun that are written apart, and rule 23 joins a compound
+  only where it works as one conjunction. His examples agree with both. The
+  program now leaves «az in ruy» and «az in ru» apart unless «ke» follows
+  (`apart_phrases` in `rules/behnevis_writing.yaml`); «Azinruyke» stays
+  joined. No example corrected.
+
+**Stay open:** L62 (the glide y before the ezafe): rule 2 writes y where the
+Persian script shows it, but rule 17's own examples write Gofteé and Xāneé,
+so two of his rules disagree and the principle does not decide. L66 (Arabic
+sentences): no rule.
+
+**Added to the app** from FOR_THE_LINGUIST, where they were written on
+2026-12-04 and never loaded: **L67** (ˈ after a consonant and at the end of a
+compound's first part, 422 places in the bank's readings), **L67b** (ع at the
+start of a compound's second part: a word's start or not, 43 places), both
+blocking; **L68** (the vowel marks around a silent ع), not blocking.
+
+**Not asked, because his documents answer them:**
+
+- **L69** (pāyin, qavi, šenavāyi before a light verb). Rule 3 capitalises a
+  word that is a nām or used as one; these are an adverb, an adjective and an
+  adjective with the indefinite -í. The book writes them small and is right;
+  the program's capital is our fault (the bank lacks قوی and پایین and reads
+  شنوایی as the noun), recorded under OPEN_QUESTIONS S63.
+- **L67, points 4, 6 and 7.** Point 7: rule 3 writes ˈ between two vowels and
+  after a vowel before a consonant, so his Šāeré and Sadiyā are corrected to
+  Šāˈeré and Saˈdiyā (r19-041, the Saadi poem). Point 6: rule 3's own example
+  writes تأثیر Taˈsir. Point 4: rule 2 keeps the glide y for Persian words
+  only («تنها برای واژه‌های فارسی است، نه در وام‌واژه‌های عربی»), so ئ in an
+  Arabic word is rule 3's ˈ, as in its own example رئیس Raˈis: Dāˈem,
+  Fāˈede. The program does not yet write 4 and 6, because the bank's readings
+  lack the vowel or the place (dāym, tāsir); that is our and karbon's work
+  (OPEN_QUESTIONS S63), not his question. Point 5 (which final اء is kept)
+  stays in FOR_THE_LINGUIST for the one conversation at the end: it touches
+  15 places and blocks nothing.
+
+**L36 and L48 were answered** on the evening of 2026-12-05 (his «دو سنجه جدا و
+همین‌گونه بمانند» and «همین اندازه بماند: واکه‌های کوتاه و تشدید، بی ساکن»),
+each as proposed; nothing changes.
+
+The app's questions screen now waits on five questions: L62, L66, L67, L67b,
+L68.
+
 ## 2026-12-05 (night) — his four answers of the evening are built: rule 226, and his examples corrected by his rulings
 
 The project lead's word in HQ, 2026-12-05: «آره، پیاده کن و ببر», for L28,

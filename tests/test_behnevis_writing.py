@@ -149,8 +149,24 @@ def test_rule_3_writes_the_glottal_stop_and_leaves_the_unclear_open():
     assert _notes(_line("پائیز=Pāyiz")) == [("2", "glide_yi", True)]
 
 
-def test_open_notes_for_the_vocative_and_a_missing_reading():
-    assert ("12", "vocative", False) in _notes(_line("ای=ey", "دل=Del"))
+def test_the_vocative_joins_the_next_word():
+    """Rule 12, as its own Eydust (withdrawn L64, 2026-12-06)."""
+    pieces = _line("ای=ey", "دل=Del")
+    assert text(pieces) == "Eydel"
+    assert ("12", "vocative", True) in _notes(pieces)
+    assert text(_line("ای=ey", "که=ke", "از=az")) == "eyke az"
+    assert text(_line("ای=ey", "که=ke", start=True)) == "Eyke"
+    # Punctuation between: nothing to join.
+    assert text(_line(("ای=ey", "،"), "دل=Del")) == "ey, Del"
+
+
+def test_rule_21s_adverb_stays_apart_and_rule_23s_conjunction_joins():
+    """«az in Ruy» is rule 21's adverb; with «ke» it is rule 23's conjunction."""
+    assert text(_line("از=az", "این=in", "روی=Ruy", "در=dar")) == "az in Ruy dar"
+    assert text(_line("از=az", "این=in", "روی=Ruy", "که=ke")) == "azinruyke"
+
+
+def test_open_note_for_a_missing_reading():
     pieces = _line("سینۀ")
     assert text(pieces) == "سینۀ" and _notes(pieces) == [("", "no_reading", False)]
 

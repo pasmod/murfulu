@@ -122,6 +122,8 @@ def load(path: Path = GOLD) -> tuple[int, list[Entry]]:
             units=tuple(item["units"]),
             unsure=frozenset(item.get("unsure", ())),
             arabic=frozenset(item.get("arabic", ())),
+            book=tuple(item["book"]) if "book" in item else None,
+            ruled=tuple(item.get("ruled", ())),
         )
         for item in raw.get("verse") or []
     ]

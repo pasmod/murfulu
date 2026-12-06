@@ -203,7 +203,8 @@ difference sorted (reading, ezafe, capital, joining, another rule, Arabic);
 `report RUN.json …` sets several runs side by side. Update the set's lines
 when a version changes its examples.
 
-**After every round of fixes, the Behnevis questions** (L58–L65 in
+**After every round of fixes, the Behnevis questions** (L62 since
+2026-12-06, when L61 and L63–L65 were withdrawn; L58–L60 answered; in
 `rules/questions_fa.yaml`) are brought up to date with one command:
 `python tools/behnevis_questions.py DOCUMENTS.json`. It runs the gold check
 and `tools/behnevis_proposals.py` on the system as it stands and sets the

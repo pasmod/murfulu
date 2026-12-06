@@ -125,9 +125,8 @@ def test_his_rulings_correct_his_examples_and_keep_the_book():
     only a capital or a join differs between them.
     """
     _, entries = gold.load()
-    ruled = [entry for entry in entries if entry.ruled]
+    ruled = [entry for entry in entries if set(entry.ruled) & {"L58", "L59", "L60"}]
     assert len(ruled) == 17
-    assert {q for entry in ruled for q in entry.ruled} == {"L58", "L59", "L60"}
     for entry in ruled:
         assert entry.book is not None and entry.book != entry.behnevis
         book, ruled_line = entry.book[0], entry.behnevis[0]
@@ -140,6 +139,29 @@ def test_his_rulings_correct_his_examples_and_keep_the_book():
     assert by_id["r23-085"].behnevis[0].startswith("Saram Dard mikonad")
     # Not the nām of a compound verb, so L60 does not reach it (L69).
     assert by_id["r22-058"].book is None
+
+
+def test_withdrawn_questions_correct_his_examples_by_his_own_rules():
+    """2026-12-06: L63, L64 and L67's point 7, settled by rules 18, 12 and 3.
+
+    8 words of 5 entries, two of them poems; ``book`` keeps his letters.
+    L65 corrects nothing: rules 21 and 23 write «az in Ruy» apart, as he did.
+    """
+    _, entries = gold.load()
+    by_id = {entry.id: entry for entry in entries}
+    later = {entry.id for entry in entries if set(entry.ruled) & {"L63", "L64", "L67"}}
+    assert later == {"r19-041", "r19-046", "r23-082", "r24-hafez", "r24-saadi"}
+    for entry_id in later:
+        assert by_id[entry_id].book is not None
+        assert by_id[entry_id].book != by_id[entry_id].behnevis
+    assert "xeylí parišān" in by_id["r19-046"].behnevis[0]
+    assert by_id["r23-082"].behnevis[0].startswith("Eyke az")
+    assert "basí Gardeš" in by_id["r24-hafez"].behnevis[5]
+    assert "Eydel!" in by_id["r24-hafez"].behnevis[6]
+    assert "Eydust," in by_id["r24-saadi"].behnevis[2]
+    assert by_id["r24-saadi"].behnevis[6].startswith("Saˈdiyā")
+    assert "Šāˈeré" in by_id["r19-041"].behnevis[0]
+    assert by_id["r23-083"].book is None  # «az in Ruy», as the rules write it
 
 
 #: The numerals a counted noun follows in his prose examples.
