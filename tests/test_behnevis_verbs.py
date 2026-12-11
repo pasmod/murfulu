@@ -60,6 +60,15 @@ def test_after_a_preposition_the_word_stays_the_noun():
     assert _settle([("به", "", "be"), ("رفت", ".", "Raft")]) == ["be", "Raft"]
 
 
+def test_a_participle_with_the_negative_or_continuous_prefix_is_one():
+    """Rule 8 joins «است» to narafte and nayāmade too; be- builds none."""
+    verbs = _verbs()
+    assert verbs.participle("رفته") and verbs.participle("نرفته")
+    assert verbs.participle("نیامده") and verbs.participle("میرفته")
+    assert not verbs.participle("برفته") and not verbs.participle("نرفت")
+    assert ("narafte", PARTICIPLE) not in verbs.forms("نرفته")  # no new reading
+
+
 def test_a_participle_before_an_auxiliary():
     assert _settle([("رفته", "", "Rafte"), ("بود", ".", "Bud")]) == ["rafte", "bud"]
 

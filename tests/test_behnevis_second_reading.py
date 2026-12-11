@@ -27,6 +27,32 @@ def test_every_difference_is_sorted_by_what_decides_it():
     assert _kind("ke Elm", "ke سینۀ") == ["unread"]
 
 
+def test_the_perfect_is_told_from_the_copula():
+    """Rule 8: rafteast is the program following it, ānst a misread old spelling."""
+    assert _kind("rafte ast", "rafteast") == ["perfect_ours"]
+    assert _kind("rafteast", "rafte ast") == ["perfect"]
+    assert _kind("narafte ast.", "narafteast.") == ["perfect_ours"]
+    assert sr.KINDS["perfect_ours"].side == sr.OURS
+    assert sr.KINDS["perfect"].side == sr.AI
+
+
+def test_a_small_letter_where_both_start_a_sentence_is_not_a_noun_question():
+    assert _kind("raft. Va goft", "raft. va goft") == ["start_capital"]
+    assert _kind("raft. va goft", "raft. Va goft") == ["start_capital_ours"]
+
+
+def test_a_word_only_the_program_wrote_is_a_difference_too():
+    found = sr.compare("Elm ast", "Elm va ast")
+    assert [(d.ai, d.ours, d.kind) for d in found.differences] == [
+        ("—", "va", "missing")
+    ]
+    assert [k for _, k in found.ours_tokens] == [None, "missing", None]
+    assert found.counts["missing"] == 1 and found.counts["same"] == 2
+    # In order among the others.
+    found = sr.compare("Elmé ast", "Elm va ast")
+    assert [d.ours for d in found.differences] == ["Elm", "va"]
+
+
 def test_an_arabic_sentence_is_the_question_not_a_rule():
     found = sr.compare("Besmellāhé rahim. Āqāzé", "Bosam rahim Āqāz", arabic_words=2)
     assert [d.kind for d in found.differences] == ["arabic", "ezafe_unwritten"]
@@ -62,4 +88,4 @@ def test_the_sample_is_filed_whole():
     assert len(data["pages"]) == 10 and len(paragraphs) == 35
     assert data["source"]["sha256"].startswith("f65c18c1")
     assert [p["arabic_words"] for p in paragraphs if p.get("question")] == [15]
-    assert all("\\u2060" not in p["ai"] for p in paragraphs)
+    assert all("\u2060" not in p["ai"] + p["fa"] for p in paragraphs)

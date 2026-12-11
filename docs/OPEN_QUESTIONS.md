@@ -11,20 +11,22 @@ Things we need answered before or during planning. Move each one to
 
 The comparison screen (`/texts/compare`, DECISIONS 2026-12-11) sorts every
 difference between the program and the sample's AI Latin. Of 1,572 words of
-the Latin, the program writes 876 the same (55.7 %; 48.3 % before this
-branch, counted the same way). What is left, by kind, with what would close
+the Latin, the program writes 875 the same (55.7 %; 758, 48.2 %, before
+this branch, counted the same way from the reading screen's own line). What is left, by kind, with what would close
 it; none is built here:
 
 | kind | words | what it is | next step |
 |---|---:|---|---|
 | reading | 257 | different vowels or letters; علم read *alam* (flag) for *Elm* 50 times, وی را *verā* for *varā*, شود *ševed* | karbon and the reading model (UPSTREAM A21) |
 | preposition | 108 | the old spelling joins «به» to the noun (بفعل) and the program reads one word (*bafal*); rule 10 writes *be Feˈl* | split a joined ب before a word the bank holds; ours, small but touches every old text |
-| capital | 75 | the two disagree whether a word is a nām (گونه *Gune*, یکی *Yekí*) | word classes; mostly karbon's bank |
+| capital | 69 | the two disagree whether a word is a nām (گونه *Gune*, یکی *Yekí*) | word classes; mostly karbon's bank |
 | ezafe not written | 59 | an ezafe the Persian does not mark | the known gap (a sentence parse), as in the gold check |
 | old form | 56 | *bovad* against today's *bud* | for the linguist: which pronunciation Behnevis writes for a classical text; not asked yet |
 | tašdid | 24 | *Ammā*, *Māddat*: the doubled consonant the reading lacks | karbon (A21) |
 | sentence start | 18 | the Latin adds full stops the Persian lacks | punctuation: «نسخه ۲»'s chapter, not machine-decided yet |
 | «ast» apart | 14 | آنست read as one word, *ānst* | the same split as «به», for «است» |
+| missing | 44 | a word in one version only: mostly the Latin's additions, and the words only the program writes (counted since the review of 2026-12-11) | read case by case; many are the Persian and the Latin not matching |
+| capital at a sentence start | 6 | both start a sentence there, one writes it small | rule 4 decides; the side with the capital follows it |
 
 Before deciding on any of these, the project lead should know the sample is
 one classical text: a fix for the old spelling (بفعل, آنست) helps every

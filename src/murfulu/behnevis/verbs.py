@@ -229,8 +229,21 @@ class Verbs:
         return any(kind == FINITE for _, kind in self.forms(spelling))
 
     def participle(self, spelling: str) -> bool:
-        """Whether the stems build a past participle of the spelling (rafte)."""
-        return any(kind == PARTICIPLE for _, kind in self.forms(spelling))
+        """Whether the stems build a past participle of the spelling (rafte).
+
+        Also with the negative or continuous prefix (narafte, nayāmade,
+        mirafte), which :meth:`forms` does not offer as a reading: rule 8's
+        «است» joins them as it joins rafte (Narafteast; 2026-12-11, after a
+        review found «نرفته است» written apart). be- builds no participle.
+        """
+        if any(kind == PARTICIPLE for _, kind in self.forms(spelling)):
+            return True
+        for _, latins, rest in self._prefixed(spelling)[1:]:
+            if latins[0].startswith("b"):
+                continue
+            if rest.endswith("ه") and self.past.get(rest[:-1]):
+                return True
+        return False
 
     def is_auxiliary(self, spelling: str) -> bool:
         """Whether the spelling is a form of an auxiliary (rule 7)."""

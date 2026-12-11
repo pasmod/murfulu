@@ -32,8 +32,12 @@ added, fifteen corrected by his own new spelling.
 
 **The Daneshnameh sample** (ten pages of «دانشنامهٔ علائی», with a Latin
 made with an AI model; `/texts/compare`). Of the Latin's 1,572 words the
-program writes 876 the same: **55.7 %, against 48.3 % before this branch**,
-counted the same way (word by word, as the gold check compares). HQ's first
+program writes 875 the same: **55.7 %, against 48.2 % (758) before this
+branch**, counted the same way (word by word, as the gold check compares),
+both sides from the reading screen's own written line. A review of the
+branch found the comparison writing without the verb stems and word
+classes; written as the screen writes, all 35 paragraphs now match it, and
+the first count (876 against 759) moved by one word on each side. HQ's first
 count, with its own tokenizer, gave 48.9 % before. The rise is mostly the
 fold of Arabic ى and ك (141 words the program had left unread). The Latin is
 not a reference; the number is agreement, not correctness. What differs
@@ -46,9 +50,16 @@ not a reference; the number is agreement, not correctness. What differs
   old spelling, not a rule.
 - **The classical pronunciation** (*bovad* against *bud*, 56 words) is
   decided by no rule of «نسخه ۲».
-- Where only a word class or the meaning decides (capital 75, the stressed
+- Where only a word class or the meaning decides (capital 69, the stressed
   -í 15, the verbal noun 12), the screen names the rule and leaves the side
   open.
+
+**The German change summary from version 12 to 13** pairs the tables by
+their header row. The tenses table gained a column «نمونه» in «نسخه ۲», so
+it is listed as one new table (1, 40 rows) and one dropped (old 2) rather
+than as a changed one; read by hand, they are the same table. A table that
+only moved is paired, and since the review of 2026-12-11 its cells are read
+against the area of its old place.
 
 ## 2026-12-05 (last) — of twelve rules with several meanings, one can be told apart by its base
 

@@ -40,6 +40,28 @@ screen, compare the Daneshnameh sample, ship nothing before his OK.
   tašdid, شود *ševed*) go to karbon (UPSTREAM A21); punctuation, the
   classical pronunciation (*bovad* against *bud*) and the old spelling that
   joins «به» and «است» to the next or last word are OPEN_QUESTIONS S64.
+- **After a review of the whole branch (Codex, 2026-12-11), eight faults
+  fixed:**
+  - One source for what the writing rules ask of the model
+    (`serve.knowing`), so the reading screen, the sample document and the
+    comparison write a line alike. The comparison and the sample had written
+    without the verb stems and the word classes: «رفته است» came out
+    *Rafte ast* there and *Rafteast* on the reading screen. The Daneshnameh
+    numbers were measured anew (FINDINGS).
+  - The perfect's «ast» joins the negative and continuous participle too
+    (Narafteast, nayāmadeast): `Verbs.participle` takes na-, nemi-, mi- and
+    hami- without offering the prefixed participle as a new reading.
+  - The comparison counts the words only the program wrote (kind «missing»,
+    marked on its side; the agreement stays a share of the AI version's
+    words, as the screen says), tells the perfect from the copula (rafteast
+    is rule 9 followed, ānst a misread old spelling), and calls a small
+    letter where both versions start a sentence a sentence start, the side
+    with the capital following rule 4.
+  - The sample document for the linguist printed version 12's rule numbers
+    and still claimed a capital on every couplet; the German change summary
+    read a moved table's areas by its new place («جمله» → «واژه‌چین» in the
+    terms table counted as touching nothing). Both corrected; the summary in
+    `docs/rule_changes/` is regenerated.
 
 ## 2026-12-05 (late night) — every undecided meaning sentence rewritten, each with its examples
 

@@ -106,9 +106,14 @@ _THEIRS = (0x1B, 0x6E, 0x3A)
 
 
 def lay_out_line(
-    line: dict[str, Any], *, verse: bool, start: bool, known: Any
+    line: dict[str, Any], *, verse: bool, start: bool, known: Any, **asked: Any
 ) -> SampleLine:
-    """One annotated line (:func:`.serve.annotate`) as the sample shows it."""
+    """One annotated line (:func:`.serve.annotate`) as the sample shows it.
+
+    ``asked`` carries the rest of what the writing rules ask of the model
+    (``verb``, ``classes``, ``participle``; :func:`.serve.knowing`), so the
+    sample writes as the reading screen does.
+    """
     every = line.get("words") or []
     pieces = writing.write(
         [
@@ -123,6 +128,7 @@ def lay_out_line(
         verse=verse,
         start=start,
         known=known,
+        **asked,
     )
     # A word joined into a neighbour hands its doubt to the word it joined.
     doubt: list[dict[str, Any] | None] = [None] * len(pieces)

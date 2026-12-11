@@ -202,6 +202,17 @@ def test_the_perfects_ast_joins_the_participle():
     assert text(line) == "Ketāb ruyé Miz ast"
 
 
+def test_the_negative_perfect_joins_its_ast_with_the_real_stems():
+    """«نرفته است» is Narafteast: the stems' own test, not a hand-made one."""
+    from murfulu.behnevis.verbs import Verbs
+
+    verbs = Verbs({"رفت": ("raft",), "آمد": ("āmad",)}, {})
+    line = _line("نرفته=narafte", ("است=ast", "."), participle=verbs.participle)
+    assert text(line) == "narafteast."
+    line = _line("نیامده=nayāmade", "است=ast", participle=verbs.participle)
+    assert text(line) == "nayāmadeast"
+
+
 def test_a_note_carries_the_number_the_current_book_writes():
     """The keys stay version 1's; «نسخه ۲» writes 3b as 4 and 10 as 11."""
     assert writing.shown("3b") == "4" and writing.shown("10") == "11"

@@ -78,6 +78,8 @@ KINDS: dict[str, Kind] = {
         Kind("preposition_ours", "9", OURS),
         Kind("bi", "9", OPEN),
         Kind("ast", "8", AI),
+        Kind("perfect", "8", AI),
+        Kind("perfect_ours", "8", OURS),
         Kind("conjunction", "23", AI),
         Kind("pronoun", "11", AI),
         Kind("verbal_noun", "6", OPEN),
@@ -85,6 +87,8 @@ KINDS: dict[str, Kind] = {
         Kind("joining", "16", OPEN),
         Kind("capital", "3b", OPEN),
         Kind("sentence_start", "3b", OPEN),
+        Kind("start_capital", "3b", AI),
+        Kind("start_capital_ours", "3b", OURS),
         Kind("stressed_i", "18", OPEN),
         Kind("stressed_i_vowel", "18", OPEN, question="L62"),
         Kind("glottal", "3", OPEN),
@@ -166,7 +170,7 @@ def kind_of(ai: list[str], ours: list[str], verdict: str) -> str:
         # One word fewer: the old spelling joined what the Latin writes apart,
         # and the program read the joined word (بفعل bafal, آنست ānst).
         if ai[-1].lower() == "ast" and _plain(ours[-1]).endswith("st"):
-            return "ast"
+            return "perfect_ours" if _perfect(ai[-2], ours[-1]) else "ast"
         if ai[0].lower() == "bi":
             return "bi"
         if ai[0].lower() in _PREPOSITIONS and ours[0].lower()[:1] == ai[0].lower()[:1]:
@@ -193,6 +197,13 @@ def kind_of(ai: list[str], ours: list[str], verdict: str) -> str:
     if _plain(a).replace("ova", "u") == _plain(o):
         return "old_form"
     return "reading"
+
+
+def _perfect(participle: str, joined: str) -> bool:
+    """Whether ``joined`` is ``participle`` + ast: rule 8's perfect (rafteast)."""
+    return _plain(participle).endswith("e") and _plain(joined) == (
+        _plain(participle) + "ast"
+    )
 
 
 def _after_vowel(word: str) -> bool:
@@ -229,10 +240,13 @@ def _joining(ai: list[str], ours: list[str]) -> str:
             and _plain(joined[0]).startswith(_plain(apart[0]))
         ):
             return "verbal_noun"
-    if "ast" in (w.lower() for w in apart[1:]) and any(
-        w.lower().endswith("st") for w in joined
-    ):
-        return "ast" if ai_apart else "joining"
+    lowered = [w.lower() for w in apart]
+    if "ast" in lowered[1:]:
+        before = apart[lowered.index("ast", 1) - 1]
+        if any(_perfect(before, w) for w in joined):
+            return "perfect_ours" if ai_apart else "perfect"
+        if any(w.lower().endswith("st") for w in joined):
+            return "ast" if ai_apart else "joining"
     if first == "bi":
         return "bi"
     if first in _PREPOSITIONS and len(apart) >= 2:
@@ -271,20 +285,61 @@ def compare(ai: str, ours: str, *, arabic_words: int = 0) -> Paragraph:
 
     ai_kind: dict[int, str] = {}
     ours_kind: dict[int, str] = {}
+    # Each difference with the place in the program's line it stands at, so
+    # the words only the program wrote fall in among them in order.
+    placed: list[tuple[float, Difference]] = []
+
+    def _at(tokens: list[int], first: int) -> float:
+        """Where a difference stands in the program's line.
+
+        A word the program did not write stands just after what the Latin's
+        earlier words were matched to.
+        """
+        if tokens:
+            return float(min(tokens))
+        earlier = [j for i in range(first) for j in written.get(i, [])]
+        return max(earlier, default=-1) + 0.5
+
     for words, tokens, verdict in groups:
         a = [found.gold[i][0] for i in words]
         o = [gold.word(found.system[j][0]) for j in tokens]
         kind = "arabic" if words[0] < arabic_words else kind_of(a, o, verdict)
-        if kind == "capital" and (
-            starts(ai_raw, places[words[0]]) != starts(ours_raw, tokens[0])
-        ):
-            kind = "sentence_start"
-        paragraph.differences.append(Difference(" ".join(a), " ".join(o) or "—", kind))
+        if kind == "capital":
+            ai_starts = starts(ai_raw, places[words[0]])
+            ours_starts = starts(ours_raw, tokens[0])
+            if ai_starts != ours_starts:
+                kind = "sentence_start"  # the two put a full stop apart
+            elif ai_starts:
+                # Both start a sentence here: one wrote it small.
+                kind = "start_capital" if a[0][:1].isupper() else "start_capital_ours"
+        placed.append(
+            (_at(tokens, words[0]), Difference(" ".join(a), " ".join(o) or "—", kind))
+        )
         paragraph.counts[kind] += len(words)
         for i in words:
             ai_kind[i] = kind
         for j in tokens:
             ours_kind.setdefault(j, kind)
+    # Words only the program wrote: the gold check marks them, but no word of
+    # the Latin is matched to them (Elm va ast against Elm ast; a review of
+    # 2026-12-11 found them left out). They count under their kind; the
+    # agreement stays a share of the Latin's words, as the screen says.
+    added: list[int] = []
+    for j, (token, verdict) in enumerate([*found.system, ("", None)]):
+        alone = bool(verdict) and not found.links[j] and bool(gold.word(token))
+        if alone and j not in ours_kind:
+            added.append(j)
+            continue
+        if not added:
+            continue
+        o = [gold.word(found.system[k][0]) for k in added]
+        kind = kind_of([], o, "rule")
+        placed.append((float(added[0]), Difference("—", " ".join(o), kind)))
+        paragraph.counts[kind] += len(added)
+        for k in added:
+            ours_kind[k] = kind
+        added = []
+    paragraph.differences = [d for _, d in sorted(placed, key=lambda one: one[0])]
     paragraph.counts["words"] = len(found.gold)
     paragraph.counts["same"] = len(found.gold) - len(ai_kind)
     # The Latin's tokens as written; a token with no letters has no word.
@@ -315,7 +370,7 @@ def write(fa: str, transcriber: Transcriber) -> str:
         for line in unit["lines"]:
             if line.get("words"):
                 laid = lay_out_line(
-                    line, verse=False, start=True, known=lambda s: s in transcriber.bank
+                    line, verse=False, start=True, **serve.knowing(transcriber)
                 )
                 out.append(laid.latin_text())
     return " ".join(out)

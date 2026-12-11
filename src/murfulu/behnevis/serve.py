@@ -360,17 +360,25 @@ def annotate(
                     {id(w): r.latin for w, r in zip(words, reads, strict=True)},
                     verse=bool(verse),
                     start=starts,
-                    known=lambda spelling: spelling in transcriber.bank,
-                    verb=lambda spelling: (
-                        transcriber.verbs is not None
-                        and transcriber.verbs.finite(spelling)
-                    ),
-                    classes=transcriber.word_classes,
-                    participle=lambda spelling: (
-                        transcriber.verbs is not None
-                        and transcriber.verbs.participle(spelling)
-                    ),
+                    **knowing(transcriber),
                 )
+
+
+def knowing(transcriber: Transcriber) -> dict[str, Any]:
+    """What the writing rules ask of the model (:func:`.writing.write`).
+
+    One place for the reading screen, the sample and the comparison with a
+    second reading, so the three write a line alike: from 2026-12-11, after
+    the comparison wrote «رفته است» as *Rafte ast* where the screen wrote
+    *Rafteast*.
+    """
+    verbs = transcriber.verbs
+    return {
+        "known": lambda spelling: spelling in transcriber.bank,
+        "verb": lambda spelling: verbs is not None and verbs.finite(spelling),
+        "classes": transcriber.word_classes,
+        "participle": lambda spelling: verbs is not None and verbs.participle(spelling),
+    }
 
 
 def _weighed(metre: Metre, reads: list[Word], allowed: frozenset[str]) -> list[Word]:

@@ -251,3 +251,9 @@ def test_tables_are_paired_by_their_header_not_their_place():
     assert diff.tables_moved == [(2, 1), (1, 2)]
     assert [(c.table, c.row, c.column) for c in diff.cells] == [(2, 2, 2)]
     assert not diff.reshaped
+    # The area map knows the old book's places: the moved terms table is
+    # still the terms (a review of 2026-12-11 found it read as nothing).
+    areas = {"tables": {1: {"areas": ["terms"]}, 2: {"areas": ["bank"]}}}
+    summary = summary_de(diff, V11, V12, areas=areas, report_name="x")
+    [line] = [one for one in summary.splitlines() if one.startswith("- Tabelle 2,")]
+    assert line.endswith("(betrifft: Grammatikbegriffe)")

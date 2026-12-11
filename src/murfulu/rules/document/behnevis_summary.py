@@ -171,8 +171,12 @@ def summary_de(
         out.append("")
     if diff.cells or diff.reshaped:
         out += ["**Tabellen:**", ""]
+        # A cell carries its table's place in the new book; the area map knows
+        # the old book's places, and «نسخه ۲» moved tables (the terms table
+        # went from 1 to 11; a review of 2026-12-11 found it read as nothing).
+        old_place = {new_at: old_at for old_at, new_at in diff.tables_moved}
         for cell in diff.cells:
-            entry = tables.get(cell.table, {})
+            entry = tables.get(old_place.get(cell.table, cell.table), {})
             where = (
                 f"Tabelle {cell.table}, {'neue ' if cell.new else ''}Zeile {cell.row}"
                 + ("" if cell.new else " gestrichen")
