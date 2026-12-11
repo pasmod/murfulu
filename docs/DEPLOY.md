@@ -1274,3 +1274,32 @@ alone go back by restoring it.
 Every request but a GET was blocked in the browser, and none was made. The
 site password was not used, so the login itself was not seen; the pages were
 read from the same web and api containers the login leads to.
+
+## 43. Old joined spellings read as two words, the shadda doubled, and L71 — run 2026-12-12
+
+The work of DECISIONS and FINDINGS 2026-12-11 (later): «به» written into the
+next word (بفعل) and «است» into the word before (آنست) are read as two words
+where the corpus counts say so, and a letter the shadda marks is written
+twice (امّا *ammā*); question L71 added. On the project lead's word «Ja,
+veröffentlichen», relayed from HQ. `main` fast-forwarded to `2eace69` and
+pushed; the server ran `b7f5fc5`'s code (§42; `10c866d` after it changed only
+the docs). No migration, no `.env` change, no corpus or search-index change.
+**One new data file**: `behnevis-counts-v22.json`, the corpus counts the v22
+model was built from, beside `behnevis-v22.json`; without it the reading
+screen splits nothing and writes as before. **The rollback is `deploy` from
+`10c866d` and restoring the backup of step 2**; the file may stay, since the
+old code does not read it.
+
+| step | command | what it did |
+|---|---|---|
+| — | on the Mac, before | ruff, mypy and the whole pytest suite green; `tools/public_check.py --all` clean; the comparison (875 → 957 of 1,572), the gold check (583 → 587 of 766) and the Golestan preface measured before and after; two Codex reviews, fourteen findings fixed |
+| 1 | `rsync` of the one file, with the options `data` uses | `data/behnevis-counts-v22.json`, 8.4 MB, sha256 `70a0e7da…` on both sides; the server's `behnevis-v22.json` checked identical (sha256 `c8320efd…`) to the Mac copy the counts were built with. Sent alone, not with `data`, because the Mac checkout that runs `data` holds the v17 files, and the v22 ones live in a second checkout |
+| 2 | `pg_dump` on the server | `data/backups/db-before-joined-spellings-20261212.dump`, 864 KB, 15 tables listed by `pg_restore -l` |
+| 3 | an `rsync -n --itemize-changes` of `deploy`, then `deploy/server.sh deploy` | the dry run would delete only `uv.lock`, an untracked file an earlier deploy carried and the build does not read; api and web rebuilt and recreated, healthy (61 s) |
+| 4 | `deploy/server.sh questions`, then `--apply`, then again | dry run: 1 added (L71), 6 unchanged, 13 kept as answered, nothing withdrawn; applied; the second dry run: 7 unchanged, nothing to do |
+| 5 | `deploy/server.sh check` | all checks passed, corpus v22, `lexicon-20261111`, 48 questions; the site answers 401 logged out; the api started once (no restart) |
+| 6 | the pages, through an SSH tunnel to the web container, headless Chromium at 375 px | `/texts/compare`: «۹۵۷ واژه از ۱٬۵۷۲» (60.9 %), «بفعل» as *be feˈl*, «آنست» as *ān ast*; `/questions`: «۷ بی‌پاسخ», L62, L66, L67, L67b, L68, L70 and L71 (L71 «در انتظار پاسخ»); every page 375 px wide |
+| 7 | the public address, logged out | 401 on `/texts/compare` and `/questions` |
+
+Every request but a GET was blocked in the browser, and none was made. The
+site password was not used.
