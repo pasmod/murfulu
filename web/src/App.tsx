@@ -13,6 +13,7 @@ import { Placeholder } from "./screens/Placeholder";
 import { Affixes } from "./screens/affixes/Affixes";
 import { Bank } from "./screens/bank/Bank";
 import { Build } from "./screens/build/Build";
+import { Compare } from "./screens/compare/Compare";
 import { Compound } from "./screens/compound/Compound";
 import { Corpus } from "./screens/corpus/Corpus";
 import { Explain } from "./screens/explain/Explain";
@@ -36,6 +37,7 @@ const BUILT: Record<string, () => React.ReactElement> = {
   "/rules": Rules,
   "/bank": Bank,
   "/texts": Texts,
+  "/texts/compare": Compare,
   "/corpus": Corpus,
   "/questions": Questions,
   "/meanings": Meanings,

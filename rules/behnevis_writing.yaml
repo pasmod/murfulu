@@ -152,7 +152,10 @@ conjunctions: [agarče, aknunke, āngāhke, ānjāke, azānke, azānjāke, azbas
   barāyeānke, barāyeinke, bāvojudeinke, biānke, čandānke, čonānče, čonānke,
   čunke, gozašteazinke, hamānke, hamānguneke, haminke, hargāhke, harzamānke,
   hengāmike, inke, magarinke, tājāyike, vagarne, yāinke, yāke, zirāke,
-  bekojā, azkojā, ānguneke, ānčonānke, bāinvojud]
+  bekojā, azkojā, ānguneke, ānčonānke, bāinvojud,
+  # Added 2026-12-11 from «نسخه ۲»'s list (rule 23), which they were missing
+  # from here: Persian writes each as two words.
+  azbas, baske, harčand, vāngahi]
 
 # Rule 21: compound adverbs with a noun are written apart (az in Ruy, be in
 # Xāter). Rule 23's list also holds «azinruy», so where the phrase stands
@@ -184,6 +187,7 @@ notes:
   ezafe_unmarked: {fa: "کسرهٔ اضافه از گروه واژه‌ها سنجیده شد: é (پیشنهاد ما)", de: "Ezafe aus der Wortgruppe erschlossen: é (unser Vorschlag)"}
   perfect: {fa: "«است» ماضی نقلی به صفت مفعولی پیوست (rafteast)", de: "«ast» des Perfekts an das Partizip gehängt (rafteast)"}
   conjunction: {fa: "پیوندگر ترکیبی پیوسته نوشته شد؛ اگر سازه‌ها جدا کار کنند، جدا", de: "zusammengesetzte Konjunktion zusammengeschrieben; getrennt, wenn die Teile eigene Rollen haben"}
+  pronoun_one: {fa: "ضمیر فهرست دستور ۱۲ یک‌جا نوشته شد (harče، hičkas)", de: "Pronomen aus der Liste von Regel 12 zusammengeschrieben (harče, hičkas)"}
   vocative: {fa: "«ای» ندایی جدا از واژهٔ پس از آن ماند", de: "Vokativ «ey» bleibt getrennt vom nächsten Wort"}
   # Rule 3, applied by murfulu since 2026-12-04 (behnevis/glottal.py): the
   # bank's reading has no ˈ; the spelling and the reading's vowels place it.

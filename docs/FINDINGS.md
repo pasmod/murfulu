@@ -5,6 +5,51 @@ Each entry: what we looked at, what we found, what it means for Murfulu.
 
 ---
 
+## 2026-12-11 — «نسخه ۲»: the gold check moves a little, and a machine's Latin of the Daneshnameh is a second reading
+
+**The gold check on «نسخه ۲»'s examples** (model v22, `lexicon-20261111`,
+poems from the index; `tools/measure_behnevis_gold.py`): the old code wrote
+582 of 766 words as he does (76.0 %; prose 80.6, verse 58.2), this branch
+590 (77.0 %; prose 81.4, verse 60.1). Development half 81.2 → 82.0 %,
+held-out half 71.2 → 72.5 %; joining differences 28 → 19. The set itself
+changed with the book (v12's 782 words → 766): three lines dropped, one
+added, fifteen corrected by his own new spelling.
+
+**What «نسخه ۲» settles and what it does not:**
+
+- It writes the perfect's «ast» joined (rafteast, gofteast, šodeast)
+  throughout, once apart (paragraph 188): followed, the one apart counted as
+  a slip (DECISIONS).
+- The ezafe after a vowel is now consistent: y after -e and -ā, none after
+  -i. **The stressed -í after a vowel is not**: Hafteí, Dāneí,
+  tāandāzeí, but Guneyí, pāreyí; Āqāyí, but Kiluí; čandtāí and čandtāyí.
+  L62 is narrowed to it.
+- Its rule 23 list holds harčand, azbas, baske and vāngahi, which our copy
+  lacked; its rule 7 writes a compound verb's infinitive as one word when it
+  is a noun (Komakkardané digaran, Azdastdādanhāyé mā).
+- Row 68 of the word-formation table holds nām + nām; -vār «worthy of» is
+  gone (L70).
+
+**The Daneshnameh sample** (ten pages of «دانشنامهٔ علائی», with a Latin
+made with an AI model; `/texts/compare`). Of the Latin's 1,572 words the
+program writes 876 the same: **55.7 %, against 48.3 % before this branch**,
+counted the same way (word by word, as the gold check compares). HQ's first
+count, with its own tokenizer, gave 48.9 % before. The rise is mostly the
+fold of Arabic ى and ك (141 words the program had left unread). The Latin is
+not a reference; the number is agreement, not correctness. What differs
+(OPEN_QUESTIONS S64 has the table):
+
+- The largest share is **readings** (257 words), led by علم read *alam*
+  for *Elm* 50 times (UPSTREAM A21), and the **old spelling** that joins
+  «به» and «است» (بفعل *bafal*, آنست *ānst*; 122 words): rule 10 and rule 9
+  decide these for the Latin, and the fault is the program's reading of the
+  old spelling, not a rule.
+- **The classical pronunciation** (*bovad* against *bud*, 56 words) is
+  decided by no rule of «نسخه ۲».
+- Where only a word class or the meaning decides (capital 75, the stressed
+  -í 15, the verbal noun 12), the screen names the rule and leaves the side
+  open.
+
 ## 2026-12-05 (last) — of twelve rules with several meanings, one can be told apart by its base
 
 Done on the project lead's ruling of S62 (DECISIONS, same date). Each of the

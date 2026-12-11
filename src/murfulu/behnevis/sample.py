@@ -226,7 +226,7 @@ def markdown(
 
     ``examples`` come first, before the texts: the linguist's own lines.
     """
-    out = ["# بهنویسیِ خودکار بر پایهٔ نسخهٔ ۱", ""]
+    out = ["# بهنویسیِ خودکار بر پایهٔ نسخهٔ ۲", ""]
     out += [*(p for para in intro for p in (para, ""))]
     for heading, paragraphs, shown in examples:
         out += [f"## {heading}", "", *(p for para in paragraphs for p in (para, ""))]
@@ -310,7 +310,7 @@ def write_docx(
             elif colour:
                 run.font.color.rgb = RGBColor(*colour)
 
-    rtl(document.add_heading(level=1), "بهنویسیِ خودکار بر پایهٔ نسخهٔ ۱")
+    rtl(document.add_heading(level=1), "بهنویسیِ خودکار بر پایهٔ نسخهٔ ۲")
     for paragraph in intro:
         rtl(document.add_paragraph(), paragraph)
     for heading, paragraphs, shown in examples:

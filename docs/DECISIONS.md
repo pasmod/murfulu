@@ -2,6 +2,45 @@
 
 Settled choices, with the reason. Append; do not rewrite history.
 
+## 2026-12-11 — «نسخه ۲» followed: what was built, what was asked, and the Daneshnameh comparison
+
+The linguist's «نسخه ۲» of 2026-12-10 (one book: script, punctuation, word
+formation; `rules/document_versions.yaml`) was taken on the project lead's
+brief through HQ: fix what is ours first, ask the rest on the questions
+screen, compare the Daneshnameh sample, ship nothing before his OK.
+
+- **The writing-rule keys stay version 12's**; the numbers «نسخه ۲» gives are
+  shown wherever a number reaches a reader (`written_as` in
+  `rules/behnevis_areas.yaml`, `writing.shown`). Renumbering the keys would
+  have rewritten every recorded note and gold entry for no gain.
+- **Built as «نسخه ۲» writes it:** the vocative «ey» apart (undoing the join
+  of 2026-12-06), the ezafe after -e and -ā with y and after -i without
+  (Xāneyé, Yārié), -émān/-étān/-éšān, ˈ for ع, capitals after ? and ! in
+  verse too, and the perfect's «ast» joined to its participle (rafteast).
+- **His rule over his example, not asked (unconfirmed):** «Nāme nevešte šode
+  ast» (paragraph 188) writes the perfect's «ast» apart where every other
+  example joins it; the gold check counts it as his slip. «Yoro» for یورو is
+  kept as he wrote it and marked unsure.
+- **Rule 23's list completed from «نسخه ۲»** (harčand, azbas, baske,
+  vāngahi), and a pronoun of rule 11's list that Persian writes as two words
+  is joined (هر چه harče, هیچ کس hičkas; به هر چه beharče, as his list
+  writes it). Both were ours: the lists said so, the program did not.
+- **Row 68 now holds nām + nām; -vār «worthy of» (N-075) is retired, not
+  deleted**, and asked as L70 with our proposal to restore it.
+- **The questions:** L62 narrowed to the -í after a vowel (the ezafe part is
+  settled), L66 given the Daneshnameh blessing, L67 his «Jamˈbandi», L70
+  new; the withdrawn reasons of L61, L63 and L64 rewritten to «نسخه ۲».
+  Four new or changed questions for him.
+- **The Daneshnameh sample's AI Latin is a second reading, not a
+  reference.** It is compared word by word on a screen of its own
+  (`/texts/compare`, `murfulu.behnevis.second_reading`), every difference
+  sorted by the writing rule or question that decides it. Its headline counts
+  agreement, never correctness, and the screen says so before any number.
+- **Left as follow-ups, not built:** the readings (علم read *alam* 53 times,
+  tašdid, شود *ševed*) go to karbon (UPSTREAM A21); punctuation, the
+  classical pronunciation (*bovad* against *bud*) and the old spelling that
+  joins «به» and «است» to the next or last word are OPEN_QUESTIONS S64.
+
 ## 2026-12-05 (late night) — every undecided meaning sentence rewritten, each with its examples
 
 The project lead's word in HQ, 2026-12-05, after eight rewritten samples:

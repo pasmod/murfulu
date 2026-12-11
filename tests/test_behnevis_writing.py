@@ -78,6 +78,21 @@ def test_a_fixed_conjunction_is_one_word_unless_punctuation_splits_it():
     assert text(_line("از=az", ("آنجا=ānjā", "،"), "که=ke")) == "az ānjā, ke"
 
 
+def test_rule_23s_list_as_nuskhe_2_writes_it():
+    """«نسخه ۲»'s list holds harčand, azbas, baske and vāngahi too."""
+    assert text(_line("هر=har", "چند=čand", "گفتم=goftam")) == "harčand goftam"
+    assert text(_line("از=az", "بس=bas", "گفت=goft")) == "azbas goft"
+
+
+def test_a_listed_pronoun_written_as_two_words_is_one():
+    """Rule 11's list writes harče and hičkas as one; a preposition then joins."""
+    pieces = _line("هر=har", "چه=če", "گفت=goft")
+    assert text(pieces) == "harče goft"
+    assert ("11", "pronoun_one", True) in _notes(pieces)
+    assert text(_line("هیچ=hič", "کس=kas", "نیامد=nayāmad")) == "hičkas nayāmad"
+    assert text(_line("به=be", "هر=har", "چه=če", "رسید=resid")) == "beharče resid"
+
+
 def test_capitals_in_prose_and_in_verse():
     prose = _line(("رفت=raft", "."), "او=u", "آمد=āmad", start=True)
     assert text(prose) == "Raft. U āmad"

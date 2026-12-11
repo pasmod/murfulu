@@ -15,6 +15,36 @@ changes if he rules the other way.
 
 ---
 
+## Where the questions stand (2026-12-11, after «نسخه ۲»)
+
+«نسخه ۲» of 2026-12-10 is one book: the script, a new punctuation chapter and
+the word-formation table, numbered anew (writing rule 3b is now 4, 4–18 are
+5–19, 19 and 24 moved into the punctuation chapter; `rules/behnevis_areas.yaml`).
+The questions screen keeps version 12's keys and shows his new numbers. Every
+waiting question was reread against it (DECISIONS 2026-12-11). **The screen
+now waits on six: L62, L66, L67, L67b, L68 and the new L70.** Four of them
+are new or changed for him: L62, L66, L67 and L70.
+
+| | state | what changed |
+|---|---|---|
+| L62 | **narrowed** | «نسخه ۲» settles the ezafe after a vowel: y after -e and -ā (Xāneyé, Gofteyé, Yārāyé), none after -i (Yārié); the program writes so. Left open: the stressed -í of rule 19 after a vowel, which his examples still write both ways (Hafteí, Dāneí, but Guneyí, pāreyí; Kiluí; čandtāí and čandtāyí). Proposal unchanged in spirit: follow the Persian spelling (ه‌ای → í, یی → yí). Counted: 2 words of the gold examples change by the proposal (Kiluí, Guneyí), 3 by the other option (Hafteí, Dāneí, Kiluí), none of the four corpus texts either way |
+| L66 | **example added** | the Daneshnameh sample's opening blessing (16 words), which his sample writes in Latin («Besmellāhé rahmāné rahim …»); the program today reads it as Persian («Bosam alle elrahmn …»). The question now says what each option makes of it |
+| L67 | **his own example cited** | the punctuation chapter writes «Jamˈbandi», a ˈ at a compound's first part's end, as our proposal does |
+| L67b, L68 | unchanged | rule numbers checked; neither changed |
+| L70 | **new, not blocking** | row 68 of the word-formation table now holds nām + nām (his answer to L28), where version 4 had -vār «worthy of» (šāhvār). Built as the document writes it; asked whether dropping it was meant. Our proposal: it was not, restore it under a new number |
+| L64 | **withdrawn reason rewritten** | «نسخه ۲» rule 13 writes the vocative «ey» apart (Ey Dust, ey Del); the program joined it 2026-12-06 to 12-10 by rule 12 of version 1 and now writes it apart again |
+| L61, L63 | withdrawn reasons cite the new places | rule 24 is in the punctuation chapter; rule 18 is 19 |
+
+**Not asked, decided by his rule over his example** (the principle of his
+answers to L58–L60, unconfirmed):
+
+- **The perfect's «ast» joins its participle**: «نسخه ۲» writes rafteast,
+  gofteast, āmadeast, šodeast, ruyideast throughout, but once «Nāme nevešte
+  šode ast» (paragraph 188 of the document). The program joins it; the gold
+  check counts the one apart as his slip.
+- **یورو** is *yuro*, but two lines of rule 19 write «Yoro». Kept as he wrote
+  it and marked unsure in the gold check, so it counts neither way.
+
 ## Where the questions stand (2026-12-06, after the clean-up)
 
 His rulings on L58–L60 hold the rule over his example («نمونه‌هایی که
@@ -3320,6 +3350,24 @@ counts as changed rather than new and dropped, and the class a rule builds;
 (5) whether the new rule builds from the present stem at all; (6) whether the
 next comparison runs by number or by content again; (7) nothing in the code,
 only the book's wording.
+
+## L70. Row 68: was dropping -vār «worthy of» meant?
+
+**Asked 2026-12-11, in the app, not blocking.** Version 4 of the
+word-formation table (2026-12-02) had -vār «worthy of» in row 68: nām + -vār
+makes a barnām, example šāhvār. «نسخه ۲» puts nām + nām there (Kārnām,
+Kārvāže), his answer to L28, and -vār «worthy of» is no longer in the table.
+-vār «having» (row 99, omidvār) and -vār «like» (row 100, divānevār) stay.
+
+**What we did meanwhile.** Followed the document: N-075 is retired with the
+date and the reason in `rules/affix_rows.yaml`, not deleted, and its meaning
+sentence is withdrawn. The program no longer builds šāhvār in that sense;
+mardvār and pedarvār can still be built by row 100, meaning «like».
+
+**Our proposal:** it was not meant; -vār «worthy of» returns under a new
+number, because šāhvār and mardvār mean something neither «like» nor
+«having» says, and it seems to have lost its place only because nām + nām
+needed a row. **If he rules the other way:** nothing to do.
 
 ## L69. Three words before a light verb that are not a nām
 

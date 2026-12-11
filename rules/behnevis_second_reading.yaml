@@ -1,0 +1,108 @@
+# The Daneshnameh sample: ten pages of «دانشنامهٔ علائی», the Persian beside a
+# Latin version made with an AI model. Written by
+# tools/import_second_reading.py; do not edit by hand.
+#
+# The Latin is NOT a reference. It is a second reading, made by a machine:
+# where it and the program differ, the book's rules decide
+# (murfulu.behnevis.second_reading, the comparison screen).
+version: 1
+source:
+  file: Daneshnameh_Behnevis_Sample_10p.docx
+  sha256: f65c18c112a7d17f50d78c6a98d8324c71965df262eb66815c980f54efbee354
+  received: '2026-12-10'
+  latin: made with an AI model; a second reading, not a reference
+pages:
+- page: 1
+  paragraphs:
+  - fa: الاهیات دانشنامهٔ علائی
+    ai: Elāhiyāté Dānešnāmeyé Alāˈi
+  - fa: ابن سینا
+    ai: Ebn Sinā
+  - fa: '[آغاز علم برین]'
+    ai: Āqāzé Elmé barin
+  - fa: بسم اللّه الرحمن الرّحیم الحمد للّه ربّ العالمین و صلواته على نبیّه محمّد و آله اجمعین آغاز علم برین
+    ai: 'Besmellāhé rahmāné rahim. Alhamdo lellāhé rabbé ālamin va Salavātohu alā Nabiyyehé Mohammad va Ālehé ajmaˈin.
+
+      Āqāzé Elmé barin'
+    question: L66
+    arabic_words: 15
+  - fa: (1) نخستین فصل اندر چندى علمهاى حکمت
+    ai: 1. Noxostin Fasl andar Čandié Elmhāyé Hekmat
+  - fa: 'هر علمى را چیزى هست که اندر آن علم از حال وى آگاهى جویند، و چیزها دو گونه است: یکى آنست که هستى وى بفعل ماست، و یکى آنست که هستى وى نه بفعل ماست.'
+    ai: 'Har Elmírā Čizí hast, ke andar ān Elm az Hālé vey Āgāhi juyand, va Čizhā do Gune ast: Yekí ān ast, ke Hastié vey be Feˈlé māst, va yekí ān ast, ke Hastié vey na be Feˈlé māst.'
+  - fa: 'مثال نخستین کردارهاى ما و مثال دوّم زمین و آسمان و حیوان و نبات. پس علمهاى حکمت دو گونه بوند:'
+    ai: 'Mesālé noxostin Kerdārhāyé mā va Mesālé dovvom Zamin va Āsemān va Heyvān va Nabāt. Pas Elmhāyé Hekmat do Gune bovand:'
+  - fa: گونه‌اى آن بود که از حال کنش ما آگاهى دهد و این را علم عملى خوانند، زیرا که فایدۀ وى آنست که بدانیم که ما را چه باید کردن تا کار این جهانى ما ساخته باشد و کار آن جهانى امیدوار بود.
+    ai: Guneyí ān bovad, ke az Hālé Konešé mā Āgāhi dahad, va inrā Elmé amali xānand, zirāke Fāyedeyé vey ān ast, ke bedānim, ke mārā če bāyad kardan, tā Kāré injahānié mā sāxte bāšad va Kāré ānjahāni omidvār bovad.
+- page: 2
+  paragraphs:
+  - fa: 'و دیگر آن بود که از حال هستى چیزهاى ما را آگاهى دهد تا جان ما صورت خویش بیابد و نیکبخت آن جهانى بود چنانکه بجاى خویش پیدا کرده آید و این را علم نظرى خوانند، و هر علمى از این دو علم سه گونه بود:'
+    ai: 'Va digar ān bovad, ke az Hālé Hastié Čizhā mārā Āgāhi dahad, tā Jāné mā Suraté xiš biyābad va nikbaxté ānjahāni bovad, čonānke be Jāyé xiš peydā karde āyad, va inrā Elmé nazari xānand. Va har Elmí az in do Elm se Gune bovad:'
+  - fa: 'امّا علم عملى سه گونه است: یکى علم تدبیر عام مردم، تا آن انبازى که ایشان را بدو نیاز است بر نظام بود، و این دو گونه است: یکى علم چگونگى شرایع، و دوّم چگونگى سیاسات، و نخستین اصل است و دوم شاخ و خلیفه.'
+    ai: 'Ammā Elmé amali se Gune ast: Yekí Elmé Tadbiré āmmé Mardom, tā ān Anbāzi, ke išānrā bedu Niyāz ast, bar Nezām bovad, va in do Gune ast: Yekí Elmé Čegunegié Šarāyeˈ va dovvom Čegunegié Siyāsāt, va noxostin Asl ast va dovvom Šāx va Xalife.'
+  - fa: و امّا علم دیگر علم تدبیر خانه است تا آن انبازى که اندر یک خانه افتد زن و شوى را و پدر و فرزند را و خداوند و رهى را بر نظام بود.
+    ai: Va ammā Elmé digar Elmé Tadbiré Xāne ast, tā ān Anbāzi, ke andar yek Xāne oftad Zan va Šuyrā va Pedar va Farzandrā va Xodāvand va Rahirā, bar Nezām bovad.
+  - fa: و سوّم علم خود است که مردم بنفس خویش چگونه باید که بود.
+    ai: Va sevvom Elmé xod ast, ke Mardom be Nafsé xiš čegune bāyad, ke bovad.
+  - fa: 'پس چون حال مردم یا بتنهایى خویش بود یا بانبازى، و انبازى یا بهم خانگان بود یا بهم‌شهریان، لاجرم علم عملى سه گونه بود: یکى علم تدبیر شهر، دیگر علم تدبیر خانه، و سوّم علم تدبیر خود.'
+    ai: 'Pas čun Hālé Mardom yā be Tanhāyié xiš bovad yā be Anbāzi, va Anbāzi yā be Hamxānegān bovad yā be Hamšahriyān, lājaram Elmé amali se Gune bovad: Yekí Elmé Tadbiré Šahr, digar Elmé Tadbiré Xāne va sevvom Elmé Tadbiré xod.'
+- page: 3
+  paragraphs:
+  - fa: 'امّا علم نظرى سه گونه است: یکى را علم برین خوانند، و علم پیشین، و علم آنچه سپس طبیعت است خوانند، و یکى را علم میانگین و علم فرهنگ و ریاضت خوانند، و علم تعلیمى خوانند، و یکى را علم طبیعى و علم زیرین خوانند. و سه‌اى این علمها از قبل آنست که چیزها از سه قسم بیرون نه‌اند:'
+    ai: 'Ammā Elmé nazari se Gune ast: Yekírā Elmé barin xānand va Elmé pišin va Elmé ānče sepasé Tabiˈat ast xānand, va yekírā Elmé miyāngin va Elmé Farhang va Riyāzat xānand va Elmé taˈlimi xānand, va yekírā Elmé tabiˈi va Elmé zirin xānand. Va Seié in Elmhā az Qebalé ān ast, ke Čizhā az se Qesm birun naand:'
+  - fa: یا هستى ایشان هیچ گونه باین مایه محسوسات و بآمیزش و جنبش اندر بسته نبود تا مر ایشان را تصوّر شاید کردن بى‌پیوند مایه و جنبش، چنانکه عقل و هستى و وحدت و علّتى و معلولى و هر چه بدین ماند که شاید که این حالها را تصوّر کنى اندر جز از محسوسات، چنانکه شاید که ایشان خود جز از محسوسات بوند.
+    ai: Yā Hastié išān hič Gune be in Māyeyé Mahsusāt va be Āmizeš va Jonbeš andar baste nabovad, tā mar išānrā Tasavvor šāyad kardan bi Peyvandé Māye va Jonbeš, čonānke Aql va Hasti va Vahdat va Ellati va Maˈluli va harče bedin mānad, ke šāyad, ke in Hālhārā Tasavvor koni andar joz az Mahsusāt, čonānke šāyad, ke išān xod joz az Mahsusāt bovand.
+- page: 4
+  paragraphs:
+  - fa: یا هستى ایشان هر چند که جدا نبود از مایۀ محسوسات و از چیزها که اندر جنبش بودند و هم ایشان را تواند جدا کردن زیرا که بحدّ ایشان حاجت نیاید که ایشان را پیوستگى بود بمایه‌اى از مایه‌هاى محسوس بعینه و بجنبش‌داران، چنانکه مثلثى و مربعى و گردى و درازى که شاید که اندر زر بود و اندر سیم و اندر چوب و اندر گل، نه چنان چون مردمى که نشاید که جز اندر یکى مایه بود. پس از این قبل را نشاید حدّ کردن مردمى را و هر چه بمردمى ماند اندر این معنى الاّ بمادّتى معیّن، و بوهم نیز از مادّت جدا نایستد، و امّا مثلّث و مربّع هر چند که موجود نبود الاّ اندر مادّتى، توان او را حدّ کردن بى‌مادّت، و اندر وهم گرفتن بى‌مادّت.
+    ai: Yā Hastié išān, harčand ke jodā nabovad az Māyeyé Mahsusāt va az Čizhā, ke andar Jonbeš budand, Vahm išānrā tavānad jodā kardan, zirāke be Haddé išān Hājat nayāyad, ke išānrā Peyvastegi bovad be Māyeyí az Māyehāyé mahsus beˈeyne va be Jonbešdārān, čonānke Mosallasi va Morabbaˈi va Gerdi va Derāzi, ke šāyad, ke andar Zar bovad va andar Sim va andar Čub va andar Gel, na čonān čun Mardomi, ke našāyad, ke joz andar yekí Māye bovad. Pas az in Qebalrā našāyad Hadd kardan Mardomirā va harče be Mardomi mānad andar in Maˈni ellā be Māddatí moˈayyan, va be Vahm niz az Māddat jodā nāyastad. Va ammā Mosallas va Morabbaˈ, harčand ke mowjud nabovad ellā andar Māddatí, tavān urā Hadd kardan bi Māddat va andar Vahm gereftan bi Māddat.
+  - fa: و یا چیزهایى بوند که هستى ایشان اندر مادّت بود و حدّ کردن و توهّم کردن ایشان بمادّت و بحال جنبش بود چنانکه مثل زدیم.
+    ai: Va yā Čizhāyí bovand, ke Hastié išān andar Māddat bovad va Haddkardan va Tavahhomkardané išān be Māddat va be Hālé Jonbeš bovad, čonānke Masal zadim.
+- page: 5
+  paragraphs:
+  - fa: 'پس آن علم که حال چیزها داند که ایشان نیازمند نه‌اند هرآینه بمادّت و حرکت، باشد که از ایشان چیزى بود که هرگز نشاید که با مادّت پیوند دارد چون: عقل و حقّ‌، چنانکه سپستر بدانى، و باشد که چیزها بوند که شاید که ایشان را آمیزش افتد با مایه و حرکت، و لیکن از طبع ایشان آن واجب نبود چون علّتى که شاید که اندر جسمى بود و شاید که وصف عقلى بود، آن علم علم برین است.'
+    ai: Pas ān Elm, ke Hālé Čizhā dānad, ke išān niyāzmand naand harāyene be Māddat va Harekat, bāšad, ke azišān Čizí bovad, ke hargez našāyad, ke bā Māddat Peyvand dārad, čun Aql va Haqq, čonānke sepastar bedāni, va bāšad, ke Čizhā bovand, ke šāyad, ke išānrā Āmizeš oftad bā Māye va Harekat, va liken az Tabˈé išān ān vājeb nabovad, čun Ellatí, ke šāyad, ke andar Jesmí bovad va šāyad, ke Vasfé aqli bovad, ān Elm Elmé barin ast.
+  - fa: و آنکه حال چیزها داند که ایشان را اندر هستى چاره نباشد از پیوند مایه و لیکن ایشان را مایۀ خاصّ معیّن نبود چنانکه شکلها و چنانکه شمار از جهت آن حالهایى که اندر علم انگارش دانند، آن علم ریاضى است.
+    ai: Va ānke Hālé Čizhā dānad, ke išānrā andar Hasti Čāre nabāšad az Peyvandé Māye, va liken išānrā Māyeyé xāssé moˈayyan nabovad, čonānke Šaklhā va čonānke Šomār az Jahaté ān Hālhāyí, ke andar Elmé Engāreš dānand, ān Elm riyāzi ast.
+  - fa: و سوّم علم طبیعى است و اندر این کتاب سخن ما و نگرش ما اندر این سه گونه علم نظرى است.
+    ai: Va sevvom Elmé tabiˈi ast, va andar in Ketāb Soxané mā va Negarešé mā andar in se Guneyé Elmé nazari ast.
+- page: 6
+  paragraphs:
+  - fa: (2) پیدا کردن موضوعات این سه علم نظرى تا موضوع این علم برین پدید آید
+    ai: 2. Peydā kardané Mowzuˈāté in se Elmé nazari, tā Mowzuˈé in Elmé barin padid āyad
+  - fa: از این سه علم نزدیکتر بمردم و باندر یافت مردم، علم طبیعى است، و لیکن تشویش اندر وى بیشتر است و موضوع این علم جسم محسوس است از آن جهت که اندر جنبش افتد و اندر گردش، و ورا پاره‌ها و کنارها بسیار است، و دیگرم علم ریاضى است و اندر وى تشویش و اختلاف کم افتد، زیرا که از جنبش و گردش دور است و موضوع وى چون بجمله گیرى «چندى» است و چون بتفصیل گیرى «اندازه و شمار» است، و علم هندسه و علم حساب و علم هیأت عالم و علم موسیقى و علم مناظر و علم اثقال و علم اکر متحرّک و علم حیل و هر چه بدین ماند از اوست.
+    ai: Az in se Elm nazdiktar be Mardom va be Andaryāfté Mardom Elmé tabiˈi ast, va liken Tašviš andar vey bištar ast. Va Mowzuˈé in Elm Jesmé mahsus ast, az ān Jahat ke andar Jonbeš oftad va andar Gardeš, va varā Pārehā va Kenārhā besyār ast. Va digarom Elmé riyāzi ast, va andar vey Tašviš va Extelāf kam oftad, zirāke az Jonbeš va Gardeš dur ast. Va Mowzuˈé vey, čun be Jomle giri, „Čandi“ ast va, čun be Tafsil giri, „Andāze va Šomār“ ast. Va Elmé Hendese va Elmé Hesāb va Elmé Heyˈaté Ālam va Elmé Musiqi va Elmé Manāzer va Elmé Asqāl va Elmé Okaré moteharrek va Elmé Hiyal va harče bedin mānad, azust.
+- page: 7
+  paragraphs:
+  - fa: و امّا علم برین، موضوع وى نه چیزیست جزئى بلکه هستى مطلق است از آن جهت که وى مطلق است، و محمولات مسائل وى آن حالها است که هستى را از قبل خود است و ورا ذاتى است، چنانکه اندر آموزش برهان گفته آمد، و امّا کدامى این حالها، ترا نموده آید که این حالها، آن حالهااند که موجود را و هستى را نه از قبل آن بود که وى چندى بود یا اندر حرکت افتاده بود، و بجمله موضوع یکى از این دو علم دیگر شده بود بلکه از جهت هستى را بود و بس، و مثال این هر سه بیاریم.
+    ai: Va ammā Elmé barin, Mowzuˈé vey na Čizist jozˈi, balke Hastié motlaq ast, az ān Jahat ke vey motlaq ast. Va Mahmulāté Masāˈelé vey ān Hālhā ast, ke Hastirā az Qebalé xod ast va varā zāti ast, čonānke andar Āmuzešé Borhān gofte āmad. Va ammā Kodāmié in Hālhā, torā nemude āyad, ke in Hālhā ān Hālhāand, ke Mowjudrā va Hastirā na az Qebalé ān bovad, ke vey Čandi bovad yā andar Harekat oftāde bovad va be Jomle Mowzuˈé yekí az in do Elmé digar šode bovad, balke az Jahaté Hastirā bovad va bas. Va Mesālé in har se beyārim.
+  - fa: امّا جفت بودن و طاق بودن و گرد بودن و سه سو بودن و دراز بودن مر هستى را نه از بهر هستى است زیرا که نخست باید که شمار بود تا جفت و طاق بود، و اندازه بود تا گرد و سه سو و دراز بود.
+    ai: Ammā Joftbudan va Tāqbudan va Gerdbudan va Sesubudan va Derāzbudan mar Hastirā na az Bahré Hasti ast, zirāke noxost bāyad, ke Šomār bovad, tā joft va tāq bovad, va Andāze bovad, tā gerd va sesu va derāz bovad.
+  - fa: امّا سپید شدن و سیاه شدن مر هستى را نه از قبل هستى است و نه از قبل شمار شدن و اندازه شدن، بلکه از قبل آنست که وى جسمى شود پذیراى گردش و جنبش.
+    ai: Ammā Sepidšodan va Siyāhšodan mar Hastirā na az Qebalé Hasti ast va na az Qebalé Šomāršodan va Andāzešodan, balke az Qebalé ān ast, ke vey Jesmí šavad pazirāyé Gardeš va Jonbeš.
+- page: 8
+  paragraphs:
+  - fa: و امّا کلّى بودن و جزئى بودن و بقوّت بودن و بفعل بودن و شاید بود بودن و هرآینگى بودن و علّت بودن و معلول بودن و جوهر بودن و عرض بودن از قبل آنست که وى هستى است، از جهت هستى را نه از جهت چندى را یا جنبش‌پذیرى را اند همچنان نیز یکى بودن و بسیار بودن و موافق بودن و مخالف بودن و هر چه بدین ماند. و اندر این علم باید که نگریده آید اندر سبب‌هایى که مر همۀ هستى را بود نه مر ریاضى را یا طبیعى را و بس، بل آن که همۀ هستى را بود و شناختن آفریدگار همۀ چیزها و یگانگى وى و پیوند همۀ چیزها بوى هم اندر این علم بود و این پاره از این علم که اندر توحید نگرد ورا خاصّ علم الهى خوانند و علم ربوبیت گویند، و اصلهاى همۀ علمها اندر این علم درست شود و این علم را بآخر آموزند هر چند بحقیقت اوّل است، و لیکن ما جهد کنیم که باوّل بیاموزانیم و لطفى بجاى آوریم تا مفهوم کنیم بنیروى خداى تعالى جلّ جلاله.
+    ai: Va ammā Kollibudan va Jozˈibudan va be Qovvat budan va be Feˈl budan va Šāyadbudbudan va Harāyengibudan va Ellatbudan va Maˈlulbudan va Jowharbudan va Arazbudan az Qebalé ān ast, ke vey Hasti ast. Az Jahaté Hastirā, na az Jahaté Čandirā yā Jonbešpazirirā and. Hamčonān niz Yekibudan va Besyārbudan va Movāfeqbudan va Moxālefbudan va harče bedin mānad. Va andar in Elm bāyad, ke negaride āyad andar Sababhāyí, ke mar hameyé Hastirā bovad, na mar Riyāzirā yā Tabiˈirā va bas, bal ān, ke hameyé Hastirā bovad. Va Šenāxtané Āfaridgāré hameyé Čizhā va Yegānegié vey va Peyvandé hameyé Čizhā bevey ham andar in Elm bovad. Va in Pāre az in Elm, ke andar Towhid negarad, varā xāss Elmé elāhi xānand va Elmé Robubiyyat guyand. Va Aslhāyé hameyé Elmhā andar in Elm dorost šavad, va in Elmrā be Āxer āmuzand, harčand be Haqiqat avval ast. Va liken mā Jahd konim, ke be Avval biyāmuzānim va Lotfí be Jāy āvarim, tā mafhum konim be Niruyé Xodāyé taˈālā jalla Jalālohu.
+- page: 9
+  paragraphs:
+  - fa: (3) باز نمودن حال هستى و افتادن وى بر چیزهاى بسیار و آغاز کردن بنمایش جوهر
+    ai: 3. Bāznemudané Hālé Hasti va Oftādané vey bar Čizhāyé besyār va Āqāz kardan be Nemāyešé Jowhar
+  - fa: 'هستى را خرد خود بشناسد بى‌حدّ و بى‌رسم، که او را حدّ نیست، که او را جنس و فصل نیست، که چیزى از وى عامّتر نیست، و ورا رسم نیست، زیرا که چیزى از وى معروف‌تر نیست. آرى باشد که نام ورا بزبانى دون زبانى بشناسند پس بتدبیرى آگاهى دهند که بدان لفظ چه خواهند مثلا اگر بتازى گفته باشند، بپارسى تفسیر وى کنند، یا اشارت کنند که وى آنست که همۀ چیزها اندر زیر وى آید، پس هستى باوّلین قسمت بر دو گونه است: یکى را جوهر خوانند و یکى را عرض.'
+    ai: 'Hastirā Xerad xod bešenāsad bi Hadd va bi Rasm, ke urā Hadd nist, ke urā Jens va Fasl nist, ke Čizí azvey āmmtar nist, va varā Rasm nist, zirāke Čizí azvey maˈruftar nist. Āri, bāšad, ke Nāmé varā be Zabāní duné Zabāní bešenāsand, pas be Tadbirí Āgāhi dahand, ke bedān Lafz če xāhand. Masalan agar be Tāzi gofte bāšand, be Pārsi Tafsiré vey konand yā Ešārat konand, ke vey ān ast, ke hameyé Čizhā andar ziré vey āyad. Pas Hasti be avvalin Qesmat bar do Gune ast: Yekírā Jowhar xānand va yekírā Araz.'
+  - fa: و عرض آن بود که هستى وى اندر چیزى دیگر ایستاده بود که آن چیز بى‌وى هستیش خود تمام بود و بفعل بود، یا بخود یا بچیزى دیگر جز وى چنانکه سپیدى اندر جامه که جامه خود هست بود بنفس خویش، یا بچیزها که بایشان هست شود و آنگاه سپیدى اندر وى ایستاده بود. سپیدى را و هر چه بوى ماند عرض خوانند، و پذیراى او را بدین جایگاه موضوع خوانند، هر چند که بموضوع بجاى دیگر چیزى دیگر خواهند.
+    ai: Va Araz ān bovad, ke Hastié vey andar Čizí digar istāde bovad, ke ān Čiz bi vey Hastiyaš xod tamām bovad va be Feˈl bovad, yā bexod yā be Čizí digar joz vey, čonānke Sepidi andar Jāme, ke Jāme xod hast bovad be Nafsé xiš yā be Čizhā, ke beišān hast šavad, va āngāh Sepidi andar vey istāde bovad. Sepidirā va harče bevey mānad Araz xānand, va Pazirāyé urā bedin Jāygāh Mowzuˈ xānand, harčand ke be Mowzuˈ be Jāyé digar Čizí digar xāhand.
+- page: 10
+  paragraphs:
+  - fa: پس هر چه عرض نبود و هستى وى اندر موضوع نبود بلکه وى حقیقتى بود و ماهیّتى که هستى آن حقیقت و ماهیّت اندر چیزى که پذیراى بود بدان صفت که گفته آمد نبود، وى جوهر بود خواهى بنفس خویش پذیراى بود و خواهى اندر پذیرایى بود که بدین صفت نبود بلکه ورا بفعل بودن حاجت بود بآن چیز که بپذیرد چنانکه سپستر درست کنیم هستى ورا، و خواهى نه پذیرا و نه اندر پذیرا چنانکه سپستر درست کنیم هستى ورا، آن چیز را جوهر خوانند، و هر پذیرایى که بپذیرفته‌اى هستى وى تمام شود و بفعل شود آن پذیرا را هیولى خوانند و مادت خوانند و بپارسى مایه خوانند و آن پذیرفته را که اندر وى بود صورت خوانند.
+    ai: Pas harče Araz nabovad va Hastié vey andar Mowzuˈ nabovad, balke vey Haqiqatí bovad va Māhiyyatí, ke Hastié ān Haqiqat va Māhiyyat andar Čizí, ke pazirāy bovad bedān Sefat, ke gofte āmad, nabovad, vey Jowhar bovad. Xāhi be Nafsé xiš pazirāy bovad va xāhi andar Pazirāyí bovad, ke bedin Sefat nabovad, balke varā be Feˈl budan Hājat bovad be ān Čiz, ke bepazirad, čonānke sepastar dorost konim Hastié varā, va xāhi na Pazirā va na andar Pazirā, čonānke sepastar dorost konim Hastié varā, ān Čizrā Jowhar xānand. Va har Pazirāyí, ke be Pazirofteyí Hastié vey tamām šavad va be Feˈl šavad, ān Pazirārā Hayulā xānand va Māddat xānand va be Pārsi Māye xānand, va ān Pazirofterā, ke andar vey bovad, Surat xānand.
+  - fa: 'و صورت جوهر بود نه عرض ازین قبل را و چرا جوهر نبود و جوهرى که بفعل قائم است بذات خویش اندر محسوسات، بوى جوهر همى‌شود و وى اصل آن جوهر است و چون عرض بود که عرض سپس جوهر بود نه اصل جوهر، پس جوهر چهارگونه است:'
+    ai: 'Va Surat Jowhar bovad, na Araz, az in Qebalrā. Va čerā Jowhar nabovad, va Jowharí, ke be Feˈl qāˈem ast be Zāté xiš andar Mahsusāt, bevey Jowhar hamišavad va vey Aslé ān Jowhar ast? Va čun Araz bovad, ke Araz sepasé Jowhar bovad, na Aslé Jowhar? Pas Jowhar čahār Gune ast:'
+  - fa: یکى هیولى، چون اصل که طبیعت آتش اندر وى است.
+    ai: Yekí Hayulā, čun Asl, ke Tabiˈaté Ātaš andar vey ast.
+  - fa: و دیگر صورت چون حقیقت آتشى و طبیعت آتشى.
+    ai: Va digar Surat, čun Haqiqaté ātaši va Tabiˈaté ātaši.
+  - fa: و سوّم مرکّب چون تن آتشى.
+    ai: Va sevvom Morakkab, čun Tané ātaši.
+  - fa: و چهارم چون جان جدا ایستاده از تن و چون عقل.
+    ai: Va čahārom čun Jāné jodāistāde az Tan va čun Aql.

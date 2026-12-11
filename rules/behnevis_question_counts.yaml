@@ -4,38 +4,26 @@
 # Do not edit by hand; run the tool again.
 L62:
   options:
-    proposal: 'as the Persian spells it: y for the ezafe and for یی, none for ای (Xāneyé, Kiluyí, Hafteí)'
+    proposal: '-í as the Persian spells it: y for یی, none for ای after ه (Kiluyí, Hafteí)'
     proposal_book:
-      n: 5
+      n: 2
       examples:
-      - Gofteé
-      - Xāneé
       - Kiluí
-      - Bāqčeé
       - Guneyí
     proposal_corpus:
       n: 0
       examples: []
-    other: y after ā, o, u only; none after e (Xāneé, Hafteí), as rule 17's example
+    other: '-í like the ezafe of «نسخه ۲»: y after every vowel but i (Hafteyí, Kiluyí)'
     other_book:
-      n: 6
+      n: 3
       examples:
+      - Hafteí
       - Kiluí
-      - Hamsāyeyé
-      - Xāneyé
-      - Guneyí
-      - Qāfeleyé
-      - Xāneyé
+      - Dāneí
     other_corpus:
-      n: 6
-      examples:
-      - Pardeyé
-      - vazifeyé
-      - xazāneyé
-      - Kolbeyé
-      - Sineyé
-      - Sineyé
+      n: 0
+      examples: []
   gold:
     b_glide:
-      development: 4
+      development: 1
       held_out: 1

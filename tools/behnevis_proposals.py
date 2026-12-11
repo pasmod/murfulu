@@ -9,7 +9,8 @@ example lines as the linguist writes them and as the system writes them.
 reads them (``MURFULU_BEHNEVIS_PATH``, ``MURFULU_LEXICON_PATH``).
 
 For each open question about a writing rule in ``rules/questions_fa.yaml``
-(L62) it applies the proposed rule, and the main other option, to both
+(L62, narrowed on 2026-12-11 to the -í after a vowel: «نسخه ۲» settled the
+ezafe) it applies the proposed rule, and the main other option, to both
 and counts the words that would change: in the linguist's examples, the
 words the book would have to correct; in the four corpus texts, the words
 the system would write differently from now. Each count is a general test
@@ -177,31 +178,31 @@ def _pairs(lines: Sequence[Line]) -> Iterator[tuple[Line, int, Token, Token | No
             yield line, i, token, following
 
 
-_FINAL = re.compile(r"(?P<vowel>[aāeiouĀEIOU])(?P<y>y?)(?P<end>[éí])(rā)?$")
+_FINAL = re.compile(r"(?P<vowel>[aāeiouĀEIOU])(?P<y>y?)(?P<end>í)(rā)?$")
 
 
-def _glide_now(word: str) -> bool:
-    """Whether a word ends as rule 17's example writes it: y after ā, o, u only."""
-    found = _FINAL.search(word)
-    if not found:
-        return True
-    wanted = found["vowel"].lower() in "āou"
-    return bool(found["y"]) == wanted
+def _glide_like_ezafe(word: str) -> bool:
+    """Whether a word's -í is written as «نسخه ۲» writes the ezafe.
 
-
-def _glide_spelled(word: str, spelling: str | None) -> bool | None:
-    """Whether a word ends as the Persian spelling says (None: cannot tell).
-
-    The ezafe after a vowel is always spoken and written with y (خانهٔ,
-    خانه‌ی: Xāneyé); the -í follows the script, as rule 2 says: یی is *yi*
-    (کیلویی: Kiluyí), ای after ه is the glottal stop, not written
-    (هفته‌ای: Hafteí).
+    y after every vowel but i (Xāneyé, Yārāyé; Yārié): the other option of
+    L62 since «نسخه ۲» settled the ezafe (2026-12-10).
     """
     found = _FINAL.search(word)
     if not found:
         return True
-    if found["end"] == "é":
-        return bool(found["y"])
+    wanted = found["vowel"].lower() != "i"
+    return bool(found["y"]) == wanted
+
+
+def _glide_spelled(word: str, spelling: str | None) -> bool | None:
+    """Whether a word's -í is written as the Persian spelling says.
+
+    None: cannot tell. As rule 2 says, یی is *yi* (کیلویی: Kiluyí), and ای
+    after ه is the glottal stop, not written (هفته‌ای: Hafteí).
+    """
+    found = _FINAL.search(word)
+    if not found:
+        return True
     if not spelling:
         return None
     if spelling.endswith("یی"):
@@ -212,7 +213,7 @@ def _glide_spelled(word: str, spelling: str | None) -> bool | None:
 
 
 def glide(book: list[Line], corpus: list[Line]) -> dict[str, Any]:
-    """Between two vowels at a word's end: as the Persian spells it, or as now."""
+    """The -í after a vowel: as the Persian spells it, or as the ezafe."""
     spelled_book, now_book, spelled_corpus = Count(), Count(), Count()
     now_corpus = Count()
     for lines, against_spelled, against_now in (
@@ -223,15 +224,15 @@ def glide(book: list[Line], corpus: list[Line]) -> dict[str, Any]:
             word = gold.word(token.written)
             if _glide_spelled(word, token.spelling) is False:
                 against_spelled.add(word)
-            if not _glide_now(word):
+            if not _glide_like_ezafe(word):
                 against_now.add(word)
     return {
-        "proposal": "as the Persian spells it: y for the ezafe and for یی, "
-        "none for ای (Xāneyé, Kiluyí, Hafteí)",
+        "proposal": "-í as the Persian spells it: y for یی, none for ای after "
+        "ه (Kiluyí, Hafteí)",
         "proposal_book": spelled_book,
         "proposal_corpus": spelled_corpus,
-        "other": "y after ā, o, u only; none after e (Xāneé, Hafteí), as "
-        "rule 17's example",
+        "other": "-í like the ezafe of «نسخه ۲»: y after every vowel but i "
+        "(Hafteyí, Kiluyí)",
         "other_book": now_book,
         "other_corpus": now_corpus,
     }

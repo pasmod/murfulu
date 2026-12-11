@@ -392,6 +392,24 @@ def test_a_text_carries_its_levels_when_the_model_is_on(
     assert sorted(auto["known"]) == ["Dal", "Del"]
 
 
+def test_the_second_reading_page_needs_the_model_and_sorts_its_differences(
+    http: TestClient, monkeypatch: pytest.MonkeyPatch
+):
+    from murfulu.behnevis import serve
+
+    monkeypatch.setattr(serve, "loaded", lambda: None)
+    assert http.get("/texts/second-reading").status_code == 503
+    monkeypatch.setattr(serve, "loaded", _toy_transcriber)
+    body = http.get("/texts/second-reading").json()
+    assert len(body["pages"]) == 10
+    assert body["totals"]["words"] > 1500
+    kinds = {kind["key"] for kind in body["kinds"]}
+    paragraph = body["pages"][0]["paragraphs"][0]
+    assert {"fa", "ai", "ours", "ai_tokens", "ours_tokens"} <= set(paragraph)
+    first = body["pages"][0]["paragraphs"]
+    assert {d["kind"] for p in first for d in p["differences"]} <= kinds
+
+
 def test_a_proposed_reading_is_listed_apart_from_the_marks(http: TestClient):
     proposal = {
         "category": "linguistic",

@@ -1357,3 +1357,27 @@ rather than a wrong one (B2).
 reading; the full list with its counts is the suggestions file beside the
 model (not in git: it quotes corpus words). Not opened; on the project
 lead's word.
+
+### A21. Readings the Daneshnameh sample shows wrong: علم, the tašdid, شود
+
+Measured 2026-12-11 on the ten Daneshnameh pages that came with «نسخه ۲»
+(`rules/behnevis_second_reading.yaml`), model v22, `lexicon-20261111`,
+against a Latin made with an AI model, which is **not a reference**: these
+are only the places where the program's reading is plainly wrong and a
+person can see why. Of the 257 words that differ in their reading:
+
+- **علم** is read *alam* (flag) 50 times where the text means *Elm*
+  (science, knowledge): the most frequent wrong word of the sample. The
+  reading of a word this common should not lose to its rarer sense.
+- **The tašdid** is missing in 24 words: اما *amā* for *ammā*, مادت *mādat*
+  for *māddat*, دوم *dovom* for *dovvom*, حد *had* for *hadd*. Behnevis
+  writes a doubled consonant twice (rule 23's own list has *ammā*); the
+  readings lack it.
+- **شود** *ševed* (5 times here) for *šavad*: already in A20 (9 of 9 marked
+  places against the bank's reading).
+- Smaller, one to eight places each: ورا *verā* for *varā*, عرض *arz* for
+  *araz*, موضوع *mvzuˈ* for *mowzuˈ*, برین *borin* for *barin*, حکمت
+  *hekmt* for *hekmat*, ریاضت *ryāzt* for *riyāzat*.
+
+Each is a reading karbon gives or the model picks; the full list per
+paragraph is on the comparison screen.

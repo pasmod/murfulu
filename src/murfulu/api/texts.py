@@ -6,6 +6,7 @@
     GET /texts/unsure                  the spellings most often left to a person
     GET /texts/unsure/{spelling}       one of them, and the readings decided for it
     GET /texts/karbon                  the readings the bank lacks, for the linguist
+    GET /texts/second-reading          the Daneshnameh sample beside a machine's Latin
     GET /texts/{document_id}?start=0   one text, word by word, with readings
 
 Thin, like every route: the work is :mod:`murfulu.search.texts`.
@@ -50,7 +51,7 @@ from fastapi import APIRouter, HTTPException, Query
 from sqlalchemy import func, or_, select
 
 from murfulu.api.auth import Caller, Store
-from murfulu.behnevis import decided, proposed
+from murfulu.behnevis import decided, proposed, second_reading
 from murfulu.behnevis import serve as behnevis
 from murfulu.behnevis.transcribe import key
 from murfulu.behnevis.vowels import vocalise, vocalise_written
@@ -401,6 +402,22 @@ def for_karbon(
         "size": size,
         "rows": page,
     }
+
+
+@router.get("/texts/second-reading")
+def second_reading_page(_who: Caller) -> dict[str, Any]:
+    """The Daneshnameh sample: the program's Behnevis beside a machine's Latin.
+
+    Ten pages of «دانشنامهٔ علائی», each paragraph in Persian, in a Latin
+    made with an AI model, and as the program writes it, with every
+    difference sorted by the writing rule or the question that decides it
+    (:mod:`murfulu.behnevis.second_reading`). The Latin is a second reading,
+    not a reference.
+    """
+    transcriber = behnevis.loaded()
+    if transcriber is None:
+        raise HTTPException(503, "the Behnevis model is not available")
+    return second_reading.cached(transcriber)
 
 
 @router.get("/texts/{document_id}")

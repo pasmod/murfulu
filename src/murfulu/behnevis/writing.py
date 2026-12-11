@@ -488,7 +488,13 @@ def _indefinite_place(pieces: list[Piece], i: int, rules: Rules) -> bool:
 
 
 def _conjunctions(pieces: list[Piece], rules: Rules) -> None:
-    """Rule 23: two to four words that make one fixed conjunction."""
+    """Rule 23: two to four words that make one fixed conjunction.
+
+    And rule 11's pronouns that Persian writes as two words (هر چه, هیچ کس):
+    the list writes them as one (harče, hičkas), and «نسخه ۲» joins a
+    preposition to them as to any pronoun (beharče). Always, so the note is
+    not left open.
+    """
     i = 0
     while i < len(pieces):
         for size in (4, 3, 2):
@@ -509,6 +515,13 @@ def _conjunctions(pieces: list[Piece], rules: Rules) -> None:
                     _into(pieces[j], pieces[i])
                 _note(pieces[i], "23", "conjunction", False)
                 i = run[-1]
+                break
+            if size == 2 and joined in rules.pronouns_always:
+                pieces[i].written += pieces[run[1]].written.lower()
+                pieces[i].after = pieces[run[1]].after
+                _into(pieces[run[1]], pieces[i])
+                _note(pieces[i], "11", "pronoun_one", True)
+                i = run[1]
                 break
         i += 1
 
