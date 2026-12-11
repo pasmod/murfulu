@@ -122,6 +122,7 @@ def lay_out_line(
                 w.get("after", ""),
                 key(w["s"]) if w.get("s") else None,
                 (w.get("auto") or {}).get("latin") if w.get("s") else None,
+                (w.get("auto") or {}).get("split") if w.get("s") else None,
             )
             for w in every
         ],

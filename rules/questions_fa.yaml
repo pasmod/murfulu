@@ -785,6 +785,44 @@ questions:
         text_fa: نمی‌دانم و باید بیشتر بررسی کنم.
         settles: false
 
+  # L71 — «به» angeschrieben: Wort der Bank mit be- oder «به» + Nomen?
+  # Found 2026-12-11 by the Daneshnameh comparison. The bank holds many old
+  # joined spellings as be- words (behaqiqat, bejāy, betafsil); the book's
+  # word-formation table writes be- words as one, rule 12 writes «به» apart
+  # from a noun. Built meanwhile: the bank's word stands, only spellings the
+  # bank lacks are split (DECISIONS 2026-12-11). Not blocking.
+  - reference: L71
+    blocks_work: false
+    question_en: >-
+      Old texts join «به» to the next word. Where the bank holds the joined
+      spelling as a be- word (بحقیقت behaqiqat, بتفصیل betafsil, بجای bejāy),
+      is it written as that one word, or as «به» and a noun (be Haqiqat)?
+    question_fa: |
+      در متن‌های کهن «به» به واژهٔ پس از خود چسبیده نوشته می‌شود: بحقیقت، بتفصیل، بجای. بانک واژه بسیاری از این نوشته‌ها را واژه‌ای یکپارچه با پیشوند ‎be-‎ دارد: behaqiqat و betafsil چون‌واژه‌اند، benām و behaqq برنام، bedun و besān پیش‌واژه. جدول واژه‌سازی نسخهٔ ۲ چنین واژه‌هایی را یکپارچه می‌نویسد (ردیف ۳: benām، bexrad؛ ردیف ۱۹: bexubi، bezudi)، و دستور ۱۲ «به» را از نام جدا می‌نویسد.
+
+      | نوشتهٔ متن | واژهٔ بانک | «به» و نام |
+      |---|---|---|
+      | بحقیقت | behaqiqat | be Haqiqat |
+      | بتفصیل | betafsil | be Tafsil |
+      | بجای او | bejāyé u | be Jāyé u |
+
+      برنامه اکنون هر جا بانک این واژه را دارد آن را یکپارچه می‌نویسد، و تنها نوشته‌هایی را جدا می‌کند که در بانک نیستند، مانند بفعل (be Feˈl). در نمونهٔ دانشنامهٔ علائی این ۹ واژه است.
+
+      پرسش: در متن کهن، چنین نوشته‌ای را یکپارچه بنویسیم یا جدا؟
+
+      پیشنهاد ما: یکپارچه، همان‌گونه که بانک واژه و جدول واژه‌سازی آن را واژه‌ای با ‎be-‎ می‌دانند.
+    choices:
+      - id: bank_word
+        suggested: true
+        text_fa: >-
+          یکپارچه، هر جا بانک واژه آن را دارد: behaqiqat، betafsil، bejāyé u. تنها نوشته‌هایی که در بانک نیستند جدا می‌شوند.
+      - id: apart
+        text_fa: >-
+          جدا: «به» و نام (be Haqiqat، be Tafsil، be Jāyé u)؛ تنها واژه‌هایی که جدول واژه‌سازی با ‎be-‎ می‌سازد یکپارچه می‌مانند (bezudi، benām).
+      - id: unsure
+        text_fa: نمی‌دانم و باید بیشتر بررسی کنم.
+        settles: false
+
 # Open questions in the app that the re-check of 2026-10-17 found not blocking.
 # The loader withdraws each with this reason — never deletes. The screen shows
 # «پس گرفته شد، چون …», so each reason reads after «چون».

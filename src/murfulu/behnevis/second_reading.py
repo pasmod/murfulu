@@ -420,19 +420,25 @@ def run(transcriber: Transcriber, path: Path = SAMPLE) -> dict[str, Any]:
     }
 
 
-#: The last run and the model it was run with.
-_LAST: list[tuple[Transcriber, dict[str, Any]]] = []
+#: The last run, the model it was run with and the corpus counts it read.
+_LAST: list[tuple[Transcriber, object, dict[str, Any]]] = []
 
 
 def cached(transcriber: Transcriber) -> dict[str, Any]:
     """:func:`run` once per loaded model: the sample does not change.
 
     Kept by the model's identity, not its value: a model is not hashable,
-    and a new one is loaded only when its file or the lexicon changes.
+    and a new one is loaded only when its file or the lexicon changes. The
+    corpus counts beside it decide which old joined spellings are split
+    (:mod:`.joined`), so they are part of the key: the comparison writes
+    as the reading screen does when they arrive or change.
     """
-    for held, found in _LAST:
-        if held is transcriber:
+    from murfulu.behnevis import serve  # here, as in write()
+
+    counts = serve.counts()
+    for held, held_counts, found in _LAST:
+        if held is transcriber and held_counts is counts:
             return found
     found = run(transcriber)
-    _LAST[:] = [(transcriber, found)]
+    _LAST[:] = [(transcriber, counts, found)]
     return found

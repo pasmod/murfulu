@@ -182,6 +182,11 @@ EOF
     # tools/import_reading_suggestions.py), made offline, not built here.
     suggest=${behnevis/behnevis-/behnevis-suggest-}
     [ -z "$behnevis" ] || [ ! -f "data/$suggest" ] || extra="$extra $suggest"
+    # And the corpus counts the model was built from (behnevis-counts-v22.json,
+    # tools/build_behnevis.py): the reading screen splits old joined spellings
+    # (بفعل, آنست) only where they say so, and splits none without them.
+    counted=${behnevis/behnevis-/behnevis-counts-}
+    [ -z "$behnevis" ] || [ ! -f "data/$counted" ] || extra="$extra $counted"
     (cd data && "${RSYNC[@]}" --info=progress2 $files $extra "$SERVER:$REMOTE_DIR/data/")
     ;;
   deploy)

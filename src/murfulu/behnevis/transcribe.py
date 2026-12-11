@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Iterable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -237,14 +237,23 @@ class Transcriber:
             verse=verse,
             first=first,
         )
+        if use_signs:
+            read = self._doubled(read)
         if self.decided is None:
             return read
         decided = self.decided.lookup(
             spelling,
             before,
             after,
-            # The word's own signs overrule a decision they rule out.
-            lambda latin: not (use_signs and harakat.fits(written, latin) is False),
+            # The word's own signs overrule a decision they rule out: a vowel
+            # sign, or a shadda the reading does not double (حدّ, not *Had*).
+            lambda latin: not (
+                use_signs
+                and (
+                    harakat.fits(written, latin) is False
+                    or harakat.doubled(written, latin) is False
+                )
+            ),
         )
         if decided is None:
             return read
@@ -391,6 +400,65 @@ class Transcriber:
         # beside the bank's *Rud*): alternatives to pick, not to propose.
         order += [(b, None) for b, _ in built]
         return Word(written, spelling, latin, confidence, source, self._unique(order))
+
+    def _doubled(self, read: Word) -> Word:
+        """The reading with the doubled letters the word's shadda marks.
+
+        Behnevis writes a doubled consonant twice (:func:`.harakat.double`), so
+        a reading that writes a marked letter once is against the text: کلّی
+        is *kolli*, not the bank's *Kali*. The readings it rules out are
+        dropped; among the bank's readings, one that doubles it comes first,
+        as sure as it is among those the shadda allows, as a vowel sign would
+        make it. A guess from the letters is mended instead (امّا *amā* →
+        *ammā*, حدّ *had* → *hadd*), or another guess taken that doubles it,
+        and keeps the guess's number: the shadda adds a letter, not certainty
+        about the vowels.
+        """
+        written = read.written
+        if read.latin is None:
+            return read
+        verdict = harakat.doubled(written, read.latin)
+        guessed = read.source in (LETTERS, INFLECTED)
+        # Readings the shadda rules out are dropped, so neither the metre nor
+        # the panel can bring one back (*amā* for امّا), whatever is chosen.
+        kept = [
+            (latin, p)
+            for latin, p in read.candidates
+            if harakat.doubled(written, latin) is not False
+        ]
+        dropped = len(kept) < len(read.candidates)
+        if verdict is False:
+            fitting = [latin for latin, _ in kept if harakat.doubled(written, latin)]
+            mended = harakat.double(written, read.latin)
+            if guessed and mended is not None:
+                latin = mended
+            elif fitting:
+                latin = fitting[0]
+            elif mended is not None:
+                latin = mended
+            else:
+                return read  # nothing doubles it: left as it was
+        elif dropped:
+            latin = read.latin  # it doubles, or does not line up with the word
+        else:
+            return read
+        confidence = read.confidence
+        if not guessed:
+            # The bank's readings, each as sure as it is among those the shadda
+            # allows, whichever the model had put first.
+            scale = sum(q for _, q in kept if q is not None)
+            if scale:
+                kept = [
+                    (one, None if q is None else min(q / scale, 1.0)) for one, q in kept
+                ]
+            sure = dict(kept).get(latin)
+            confidence = confidence if sure is None else sure
+        return replace(
+            read,
+            latin=latin,
+            confidence=confidence,
+            candidates=self._unique([(latin, confidence), *kept]),
+        )
 
     def word_classes(self, written: str, latin: str) -> tuple[str, ...]:
         """The bank's classes of this reading of a word, or none.

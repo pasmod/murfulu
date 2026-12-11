@@ -235,3 +235,127 @@ def fits(written: str, reading: str, variants: tuple[str, ...] = ()) -> bool | N
             return True
         said = False
     return said
+
+
+# -- the shadda ----------------------------------------------------------------
+#
+# Behnevis writes a doubled consonant twice: «نسخه ۲»'s own examples write
+# ammā, Xatt, bešeddat, teyyé, Ezzat, Abbās, Naqqāši (2026-12-11). So where a
+# text marks a letter with a shadda, a reading that writes it once is against
+# the text: امّا is *ammā*, not *amā*; حدّ *hadd*. The two functions below say
+# so and mend a reading; :func:`fits` and :func:`against` still read a shadda
+# only as allowing a doubled letter, so the reading screen greys nothing more
+# than before (DECISIONS 2026-12-11). The last letter's shadda counts too
+# (حدّ, خاصّ): it is no ezafe.
+
+
+def doubled(written: str, reading: str) -> bool | None:
+    """Whether the reading doubles every letter the word marks with a shadda.
+
+    None when the word carries no shadda or the reading cannot be lined up
+    with its letters; False when it can, but not with each marked letter
+    doubled (امّا *amā*), or doubled where no vowel stands before it
+    (مروّت *morvvat*); True when it can (*ammā*, *morovvat*).
+    """
+    shape = letters(written)
+    if not any(SHADDA in signs for _, signs in shape):
+        return None
+    latin = _latin(reading)
+    if not latin or not _lines_up(shape, latin, False):
+        return None
+    spans = _spans(shape, latin, "double")
+    if spans is None:
+        return False
+    lower = latin.lower()
+    for i, (_, signs) in enumerate(shape):
+        end = spans[i][1]
+        if SHADDA in signs and not _between_vowels(lower, end - 2, end):
+            return False  # *morvvat*: no vowel before the doubled letter
+    return True
+
+
+def _between_vowels(latin: str, start: int, end: int) -> bool:
+    """Whether latin[start:end] stands after a vowel, and before one or at the end."""
+    before = latin[start - 1] if start > 0 else ""
+    after = latin[end] if end < len(latin) else ""
+    return before in _VOWELS and (not after or after in _VOWELS)
+
+
+def double(written: str, reading: str) -> str | None:
+    """The reading with each letter the word marks with a shadda written twice.
+
+    None where that cannot be done plainly: the reading does not line up with
+    the letters, a marked letter stands for a vowel in it (معیّن read
+    *moain*), it would double the reading's first letter, which no word
+    does, or the doubled letter would not stand after a vowel and before one
+    or at the end (مروّت guessed *Marvat*). Case is kept (*Dovom* →
+    *Dovvom*).
+    """
+    shape = letters(written)
+    marked = [i for i, (_, signs) in enumerate(shape) if SHADDA in signs]
+    latin = _latin(reading)
+    if not marked or not latin or len(latin) != len(reading):
+        return None  # a reading with marks or spaces _latin drops: leave it
+    spans = _spans(shape, latin, "single") or _spans(shape, latin, "double")
+    if spans is None:
+        return None
+    out = reading
+    lower = latin.lower()
+    for i in sorted(marked, reverse=True):
+        start, end = spans[i]
+        letter = end - 1  # the consonant the marked letter ends in
+        if end == start or lower[letter] in _VOWELS or letter == 0:
+            return None
+        if lower[letter - 1] == lower[letter]:
+            continue  # written twice already (*allem*, however it lines up)
+        if not _between_vowels(lower, letter, end):
+            # A doubled consonant stands after a vowel, and before one or at
+            # the end: a guess like *Marvat* (مروّت) or *madti* (مدّتی) lacks
+            # the vowel, and doubling it would only make it stranger.
+            return None
+        out = out[:end] + out[letter] + out[end:]
+    return out
+
+
+@lru_cache(maxsize=65_536)
+def _spans(
+    shape: tuple[tuple[str, frozenset[str]], ...], latin: str, marked: str
+) -> tuple[tuple[int, int], ...] | None:
+    """Where each letter stands in the reading, as (start, end), or None.
+
+    ``marked`` says what a letter with a shadda must stand for: ``double``, a
+    consonant written twice; ``single``, one consonant, where :func:`double`
+    can add the second (*Dovom*'s و as *v*, not *ov*).
+    """
+    if any(letter not in LETTERS for letter, _ in shape):
+        return None
+
+    def walk(i: int, j: int) -> tuple[tuple[int, int], ...] | None:
+        if i == len(shape):
+            return () if j == len(latin) else None
+        letter, signs = shape[i]
+        for spelled in LETTERS[letter]:
+            ways = [spelled]
+            if SHADDA in signs:
+                # A marked letter ends in a consonant (*b*, or ی's *iy* in
+                # *māhiyyat*), and stands for it twice, or once to be doubled.
+                if not spelled or spelled[-1] in _VOWELS:
+                    continue
+                if marked == "double":
+                    ways = [spelled + spelled[-1]]
+            elif spelled and spelled[0] not in _VOWELS:
+                ways.append(spelled[0] + spelled)
+            for way in ways:
+                if not latin.startswith(way, j):
+                    continue
+                k = j + len(way)
+                nexts = [k]
+                if k < len(latin) and latin[k] in _UNWRITTEN:
+                    nexts.append(k + 1)
+                for n in nexts:
+                    rest = walk(i + 1, n)
+                    if rest is not None:
+                        return ((j, k), *rest)
+        return None
+
+    return walk(0, 0)

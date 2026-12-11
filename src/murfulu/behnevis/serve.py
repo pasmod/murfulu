@@ -30,11 +30,11 @@ import json
 import logging
 import os
 from dataclasses import replace
-from functools import lru_cache
+from functools import lru_cache, partial
 from pathlib import Path
 from typing import Any
 
-from murfulu.behnevis import suggest, unsure, writing
+from murfulu.behnevis import joined, suggest, unsure, writing
 from murfulu.behnevis.inflect import Inflector
 from murfulu.behnevis.metre import Metre, patterns
 from murfulu.behnevis.transcribe import (
@@ -46,7 +46,7 @@ from murfulu.behnevis.transcribe import (
     key,
     load_function_readings,
 )
-from murfulu.behnevis.verbs import Verbs, settle
+from murfulu.behnevis.verbs import CAP, Verbs, settle
 from murfulu.behnevis.vowels import vocalise_written
 from murfulu.corpus.inflection import Analyser, held_from
 from murfulu.lexicon.store import Lexicon
@@ -227,6 +227,55 @@ def suggestions() -> suggest.Suggestions | None:
     return found
 
 
+def counts_path() -> Path | None:
+    """The corpus counts beside the model (``behnevis-counts-v22.json``), if there.
+
+    ``tools/build_behnevis.py`` writes them with the model: how often the
+    corpus writes each spelling. The old joined spellings (:mod:`.joined`)
+    read them; without the file no word is split.
+    """
+    model = path()
+    if model is None:
+        return None
+    found = model.with_name(model.name.replace("behnevis-", "behnevis-counts-", 1))
+    return found if found.is_file() and found != model else None
+
+
+#: Spellings written fewer times than this are not kept: :mod:`.joined`
+#: reads a spelling that is not there as written up to :data:`.joined.UNSEEN`
+#: times, so the cut decides nothing (93,079 keyed spellings of v22's
+#: 409,955 are kept).
+_COUNTED = joined.UNSEEN + 1
+
+
+@lru_cache(maxsize=2)
+def _counts(table: str, changed: float) -> dict[str, int]:
+    del changed  # the cache key: a file replaced in place is read again
+    raw = json.loads(Path(table).read_text(encoding="utf-8"))
+    found: dict[str, int] = {}
+    for spelling, count in raw.items():
+        keyed = key(spelling)
+        found[keyed] = found.get(keyed, 0) + int(count)
+    # Cut after the spellings are keyed: سینه 3 and سینۀ 3 are one word, 6.
+    return {spelling: n for spelling, n in found.items() if n >= _COUNTED}
+
+
+def counts() -> dict[str, int] | None:
+    """How often the corpus writes each spelling, keyed as the model keys them.
+
+    None when the file is not there or cannot be read: the counts are an
+    addition, and the reading screen must not fail for them.
+    """
+    table = counts_path()
+    if table is None:
+        return None
+    try:
+        return _counts(str(table), table.stat().st_mtime)
+    except (OSError, ValueError, TypeError, AttributeError):
+        _log.warning("corpus counts unreadable, none used: %s", table, exc_info=True)
+        return None
+
+
 def metre_path() -> Path | None:
     """The metre labels beside the model, if the step is on and the file is there."""
     if os.environ.get(METRE_VARIABLE, "").strip().lower() == "off":
@@ -311,7 +360,11 @@ def annotate(
             if transcriber.verbs is not None:
                 # A verb form the bank holds only as a noun: its place decides.
                 reads = settle(words, keys, reads, transcriber.verbs, verse=bool(verse))
+            splits = _joined(words, keys, reads, transcriber, verse=verse)
             for i, (word, read) in enumerate(zip(words, reads, strict=True)):
+                if i in splits:
+                    word["auto"] = splits[i]
+                    continue
                 if read.latin is None:
                     continue
                 word["auto"] = {
@@ -357,11 +410,100 @@ def annotate(
                 starts = number == 0 and (not verse or poem_start)
                 writing.annotate_line(
                     line,
-                    {id(w): r.latin for w, r in zip(words, reads, strict=True)},
+                    {
+                        id(w): splits[i]["latin"] if i in splits else r.latin
+                        for i, (w, r) in enumerate(zip(words, reads, strict=True))
+                    },
                     verse=bool(verse),
                     start=starts,
                     **knowing(transcriber),
                 )
+
+
+def _joined(
+    words: list[dict[str, Any]],
+    keys: list[str],
+    reads: list[Word],
+    transcriber: Transcriber,
+    *,
+    verse: bool | None,
+) -> dict[int, dict[str, Any]]:
+    """The words of a line that are old joined spellings, read as two words.
+
+    بفعل is «به» + فعل, آنست آن + «است» (:mod:`.joined`). The rest is read as
+    any word is, with «به» or «است» beside it as its neighbour; the reading
+    shown is the two together (*be Feˈl*), and ``split`` tells the writing
+    rules to write them as two. The whole word's own reading is the last
+    alternative, so a reader can undo the split. How sure it is: the rest's
+    number, at most :data:`.verbs.CAP`, since the split is a rule of thumb.
+    """
+    found: dict[int, dict[str, Any]] = {}
+    held = counts()
+    for i, word in enumerate(words):
+        cut = joined.split(
+            word["fa"],
+            keys[i],
+            bank=transcriber.bank,
+            functions=transcriber.functions,
+            finite=lambda spelling: transcriber.verbs is not None
+            and transcriber.verbs.finite(spelling),
+            participle=lambda spelling: transcriber.verbs is not None
+            and transcriber.verbs.participle(spelling),
+            counts=held,
+            key=key,
+        )
+        if cut is None:
+            continue
+        rest = key(cut.rest)
+        before: str | None
+        after: str | None
+        if cut.before:
+            before = key(joined.BE[0])
+            after = keys[i + 1] if i + 1 < len(words) else None
+        else:
+            before, after = keys[i - 1] if i else None, key(joined.AST[0])
+        read = transcriber.word(
+            cut.rest, rest, before, after, verse=verse, first=i == 0 and not cut.before
+        )
+        if read.latin is None:
+            continue
+        whole = partial(_both, cut)
+        confidence = round(min(read.confidence, CAP), 3)
+        offered = [
+            [whole(latin), None if p is None else round(min(p, CAP), 3)]
+            for latin, p in read.candidates[: OFFERED - 1]
+        ]
+        if reads[i].latin is not None:
+            offered.append([reads[i].latin, None])  # the word read whole
+        found[i] = {
+            "latin": whole(read.latin),
+            "confidence": confidence,
+            "level": level(confidence),
+            "source": read.source,
+            "candidates": offered,
+            "known": list(transcriber.bank.get(keys[i], ())),
+            "bank": list(transcriber.bank.get(keys[i], ())),
+            "split": {
+                "part": cut.part,
+                "fa": cut.rest,
+                "spelling": rest,
+                "latin": read.latin,
+            },
+        }
+        marked = vocalise_written(cut.rest, read.latin)
+        if marked != cut.rest:
+            whole_fa = word["fa"]
+            found[i]["fa_marked"] = (
+                whole_fa[: len(whole_fa) - len(cut.rest)] + marked
+                if cut.before
+                else marked + whole_fa[len(cut.rest) :]
+            )
+    return found
+
+
+def _both(cut: joined.Split, latin: str) -> str:
+    """The rest's reading with «به» before it or «است» after it: *be Feˈl*."""
+    return f"{cut.part} {latin}" if cut.before else f"{latin} {cut.part}"
 
 
 def knowing(transcriber: Transcriber) -> dict[str, Any]:
@@ -378,6 +520,10 @@ def knowing(transcriber: Transcriber) -> dict[str, Any]:
         "verb": lambda spelling: verbs is not None and verbs.finite(spelling),
         "classes": transcriber.word_classes,
         "participle": lambda spelling: verbs is not None and verbs.participle(spelling),
+        "classless": lambda spelling: bool(spelling)
+        and spelling not in transcriber.bank
+        and spelling not in transcriber.functions
+        and not (verbs is not None and verbs.finite(spelling)),
     }
 
 

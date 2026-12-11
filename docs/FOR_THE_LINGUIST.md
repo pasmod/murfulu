@@ -32,6 +32,7 @@ are new or changed for him: L62, L66, L67 and L70.
 | L67 | **his own example cited** | the punctuation chapter writes «Jamˈbandi», a ˈ at a compound's first part's end, as our proposal does |
 | L67b, L68 | unchanged | rule numbers checked; neither changed |
 | L70 | **new, not blocking** | row 68 of the word-formation table now holds nām + nām (his answer to L28), where version 4 had -vār «worthy of» (šāhvār). Built as the document writes it; asked whether dropping it was meant. Our proposal: it was not, restore it under a new number |
+| L71 | **new 2026-12-11 (later), not blocking, not yet on the screen** | an old joined «به» that the bank holds as a *be-* word (بحقیقت *behaqiqat*): one word, or «به» and a noun (*be Haqiqat*)? Built as the bank's word; worded in `rules/questions_fa.yaml`, reaches the screen with the next `deploy/server.sh questions` |
 | L64 | **withdrawn reason rewritten** | «نسخه ۲» rule 13 writes the vocative «ey» apart (Ey Dust, ey Del); the program joined it 2026-12-06 to 12-10 by rule 12 of version 1 and now writes it apart again |
 | L61, L63 | withdrawn reasons cite the new places | rule 24 is in the punctuation chapter; rule 18 is 19 |
 
@@ -3350,6 +3351,25 @@ counts as changed rather than new and dropped, and the class a rule builds;
 (5) whether the new rule builds from the present stem at all; (6) whether the
 next comparison runs by number or by content again; (7) nothing in the code,
 only the book's wording.
+
+## L71. A *be-* word of the bank, or «به» and a noun?
+
+**Found 2026-12-11, not asked yet.** Old texts write «به» joined to the next
+word (بحقیقت, بجای, بتفصیل). karbon's bank holds many such spellings as words
+of their own with the prefix *be-*: *behaqiqat*, *bejāy*, *betafsil*,
+*bejomle*, *betanhāyi* (adverbs), *benām*, *behaqq* (adjectives), *bedun*,
+*besān* (prepositions). «نسخه ۲»'s word-formation table writes such words as
+one (row 3 *benām*, *bexrad*; row 19 *bexubi*, *bezudi*; *beduné* among the
+compound prepositions), and rule 12 writes the preposition apart from a noun
+(*be Haqiqat*).
+
+**The question:** in a classical text, is بحقیقت the adverb *behaqiqat* or
+«به» + حقیقت, *be Haqiqat*? And بجای before a noun: *bejāyé X* or *be Jāyé X*?
+
+**What we do meanwhile.** Where the bank holds the word, its *be-* word
+stands, written as one; only spellings the bank lacks are split (بفعل → *be
+Feˈl*). In the Daneshnameh sample this leaves 9 words the AI Latin writes
+apart (*be Haqiqat*, *be Tafsil*, *be Jāyé*).
 
 ## L70. Row 68: was dropping -vār «worthy of» meant?
 

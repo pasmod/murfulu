@@ -4514,3 +4514,42 @@ together.
 - Nothing on «معناها» is hidden: the choice changes only what a reader sees
   on the build screen, and only once he has accepted sentences.
 
+## 2026-12-11 (later) — old joined spellings are read as two words, and a shadda asks for the letter twice
+
+From the Daneshnameh comparison (FINDINGS of the same day); unconfirmed, our
+rules, not asked.
+
+- **«به» joined to the next word and «است» joined to the word before are
+  split** (`murfulu/behnevis/joined.py`): بفعل is *be Feˈl*, آنست *ān ast*,
+  بآن *beān* (rule 12 joins «به» to a pronoun). Only where the bank does not
+  hold the word whole and the corpus writes the rest alone at least five
+  times as often as the joined spelling (and 25 times, where the rest is no
+  word the bank knows). Never a word the bank holds, which is either another
+  word (بهار) or a *be-* word the book writes as one (*bezudi*, *benām*); never
+  a verb form with *be-*, a participle after it, the Arabic article, «د» and
+  a pronoun (*bedin*), a bank word and ی or ها, or a frequent bank word and a
+  pronoun (برایت). **Why the corpus:** it is the only evidence that the rest
+  is a word on its own, and it is the model's own (`behnevis-counts-<version>.json`
+  beside the model, sent by `deploy/server.sh data`); without it nothing is
+  split. **Why not the bank's *be-* words:** the book writes them as one, and
+  which a text means is the linguist's question (FOR_THE_LINGUIST L71).
+- **The split stays undoable:** the word's own reading is the last
+  alternative on the reading screen, and the split's confidence is the
+  rest's, at most the cap a rule of thumb gets (0.85).
+- **A letter the text marks with a shadda is read doubled**
+  (`harakat.doubled`, `harakat.double`, `Transcriber._doubled`): among the
+  bank's readings the one with the letter twice is chosen (حدّ *Hadd*), and a
+  guessed reading is mended (*amā* → *ammā*), only where the doubled letter
+  stands after a vowel and before one or at the end. The readings the shadda
+  rules out are dropped from the candidates, and a person's decision gives
+  way to it as it does to a vowel sign. **Why:** «نسخه ۲»
+  writes every doubled consonant twice (*ammā*, *Xatt*, *Ezzat*). `fits` and
+  `against`, which grey readings on the reading screen, still read a shadda
+  only as allowing a doubled letter (the decision of 2026-11-14 stands for
+  them).
+- **«این» or «آن» after a preposition stays apart before a numeral or a
+  word of no known class** (`writing._joins`, `knowing()["classless"]`): «از
+  این علم» is *az in Elm*, not *azin*. A word the bank lacks is mostly a noun;
+  the note stays open, since «از آن» before such a word is sometimes the
+  pronoun (two places in the Golestan preface).
+

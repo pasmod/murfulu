@@ -823,6 +823,41 @@ the spelling but not the linguist's reading or not its case:
 - a verb filed as a noun: بنگر only *Bangar*, not *bengar*; جهت without the
   preposition reading.
 
+### B18. The words the Daneshnameh comparison lacks, and four readings
+
+**Measured 2026-12-11** on the Daneshnameh sample (`/texts/compare`, 1,572
+words of an AI Latin; FINDINGS of the same day). After this branch's two
+fixes of ours, 183 of the 616 words still written differently are words the
+bank does not hold, so the program guesses their letters. The most frequent,
+with how often the sample shows them and how often the corpus writes the
+spelling (`behnevis-counts-v22.json`):
+
+| spelling | in the sample | in the corpus | the AI Latin |
+|---|---:|---:|---|
+| علم | 54 | 14,092 | Elm |
+| گونه | 10 | 4,255 | Gune |
+| جوهر | 10 | 4,535 | Jowhar |
+| قبل | 9 | 1,897 | Qabl |
+| عرض | 8 | 3,540 | Araz |
+| حال | 7 | 17,299 | Hāl |
+| فعل | 7 | 3,062 | Feˈl |
+| موضوع | 7 | 133 | Mowzuˈ |
+| جهت | 6 | 2,791 | Jahat |
+| تدبیر | 5 | 2,985 | Tadbir |
+| صورت | 4 | 11,885 | Surat |
+| اصل | 4 | 4,704 | Asl |
+| مثال, طبیعت, حرکت, نفس, حد, مادت | 3 each | 1,453–20,967 | Mesāl, Tabiˈat, Harekat, Nafs, Hadd, Māddat |
+| فصل, حکمت, نظام, تصور, عقل, علت, معین, موجود, تشویش, جزئی, مطلق, حقیقت, صفت | 2 each | 116–17,109 | |
+
+Most are common Arabic loans, as A21 and B9 found before; a word missing
+here costs its reading, its class (the capital of a nām: capital differences
+69 → 87 now that split words are compared alone) and the ezafe rules.
+
+**Readings the bank lacks for a word it holds:** ورا *varā* (bank *verā*; 8
+in the sample), برین *barin* «upon this» (bank *Berin*, *Borin*; 6), شود
+*šavad* (bank *Ševed*; 5), افتد *oftad* (5 with the verb, 4 differences).
+**A reading to check:** جنس *Janas* where the AI writes *Jens*.
+
 ### B17. The whole Dehkhoda definition, not its first 200 characters
 
 **2026-12-05, from the linguist's answer L10c**: the meaning of a base word

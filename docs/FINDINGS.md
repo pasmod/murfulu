@@ -5,6 +5,90 @@ Each entry: what we looked at, what we found, what it means for Murfulu.
 
 ---
 
+## 2026-12-11 (later) — the Daneshnameh differences sorted: what was ours, and two faults of ours fixed
+
+**Every difference of the comparison, by whose it is** (`/texts/compare`:
+the Daneshnameh sample, 1,572 words of the AI Latin; before this work the
+program wrote 875 the same, 55.7 %). The 719 differences, sorted by the
+comparison's kinds and, for «reading», by where the program's word came
+from (`before_diffs.json` of the measuring scripts, not kept):
+
+| whose | kind | words | what it is |
+|---|---|---:|---|
+| ours, fixed now | preposition | 108 | «به» joined to its noun (بفعل) read as one word, *bafal*; and 16 «از این», «از آن» joined (*azin*) before a noun the bank does not know |
+| ours, fixed now | «ast» apart | 14 | «است» joined to the word before (آنست) read *ānst* |
+| ours, fixed now | tašdid | 24 | a letter the text marks with a shadda read once: *amā* for امّا |
+| karbon: word missing | reading | 181 | the bank lacks the word, the letters are guessed: علم 54, قبل 9, عرض 8, موضوع 7, جهت 6 … (UPSTREAM B18) |
+| karbon or ours: the bank's word, read wrong | reading | 63 | ورا *verā* for *varā* (8), برین *Borin* for *barin* (6), شود *Ševed* (5), افتد *afted* (4); a few the model's choice (کم *kem*, گرد *gord*) |
+| ours, not built | ezafe not written | 59 | the known gap: a sentence parse |
+| ours, not built | capital | 69 | whether a word is a nām; mostly the words the bank lacks, which carry no class |
+| ours, not built | verbal noun | 12 | *Jowhar budan* against the Latin's *Jowharbudan* |
+| ours, not built | sentence-start capital | 6 | an independent clause after a colon (the book's line 616) |
+| rule question | old form | 56 | *bovad* against *bud*: which pronunciation for a classical text |
+| rule question | bi, stressed -í, Arabic, joining | 50 | bi 12, stressed -í 15 (+3 after a vowel), Arabic phrases 13, joining 7 |
+| the Latin's, or the alignment | sentence start, missing | 62 | full stops the Persian lacks (18); words in one version only (44) |
+| function words | reading | 13 | لیکن *liken*, the AI's *lekan*; to be read one by one |
+
+**Fixed, measured.** The comparison: 875 → 957 of 1,572 (55.7 → 60.9 %);
+preposition 108 → 40, «ast» 14 → 0, tašdid 24 → 4, missing 44 → 20. Capital
+rose 69 → 87 and verbal noun 12 → 18 because the rest of a split word is now
+compared as a word of its own, and it is mostly a word the bank lacks (فعل,
+علم), so it carries no class. The gold check (the linguist's 766 words, model
+v22, poems from the local index): 583 → 587 (76.1 → 76.6 %); development half
+294 → 294, held-out half 289 → 293; joining differences 14 → 8, all three
+lines «از این جهت», «به این خاطر», «به آن گونه», written apart as the
+linguist writes them. One other text, the Golestan preface
+(`ganjoor:saadi:41293`, 199 lines): 21 lines change; read word by word, the
+doublings (*Mannat*, *Farrāšé*, *takallof*, *Qavvat*, *Koll*) and the splits
+(*be jamāleyé*, *be tulé*, *bemā*) are right, and two are wrong: «از آن»
+before a word the bank lacks is now written *az ān* where it is the pronoun
+(«برخی از آن تهاون…», «از آن مختصر آمد»).
+
+**The rule for old joined spellings, checked outside the sample.** Over the
+corpus counts (`tools/measure_joined_spellings.py`, the 93,079 keyed
+spellings written five times or more), «به» is split off 3,390 of 13,243
+spellings that start with ب (111,317 running words), «است» 818 of 4,352 that
+end in ست (41,022). A weighted sample of 60 «به» splits had 56 plainly right
+and 4 Arabic phrases with *bi-* (بذلک, باسماء); an unweighted one 53 right, 3
+wrong (a verb with a joined pronoun: بشکنش, ببرت; بات) and 4 Arabic or
+unclear. Both samples of 30 «است» splits were right. (The samples were drawn
+one step before the last review's fixes, which moved the counts by under 1 %.)
+Known wrong splits: a verb with a joined pronoun (بگویمت, بگفتمش), بعید
+*baˈid*, بهین *behin*, بقال *baqqāl* (the bank lacks the word), «به» and
+«است» in one word (بآنست, written *be ānst*). The first version of the rule also
+split what the bank holds whole as a *be-* word (*bezudi*, *bejāy*), and
+4,115 spellings with them: بهار, برین, بدین and the imperatives (بکن, بزن).
+«نسخه ۲»'s word-formation table writes *be-* words as one (row 3 *benām*,
+row 19 *bezudi*, the compound prepositions *beduné*), so the bank's word now
+stands, and whether a text's بحقیقت is that adverb or «به» + حقیقت goes to
+the linguist (FOR_THE_LINGUIST L71): 9 of the comparison's 40 remaining
+preposition differences.
+
+**The shadda, a second look.** Doubling a guessed reading made nonsense where
+the guess lacks the vowel before the letter: مروّت *Marvat* became
+*Marvvat*, علّم *allem* *alllem*. A doubled letter now stands only after a
+vowel and before one or at the end, as in every example the book gives;
+otherwise the reading is left as it was. Not mended: a word with two marked
+letters of which the reading doubles one (عزّوجلّ *azzovajal*).
+
+**The independent review (Codex) of the change** found ten faults; fixed: a
+person's decision (حد *Had* everywhere) and the metre could still bring back
+a reading the shadda rules out, now dropped from the candidates; the number
+of the doubled reading depended on which reading the model had first; the
+fold took away the text's own «به» where it equalled the split-off one («به
+او بایشان»); counts were cut before the spellings were keyed (سینه 3 and
+سینۀ 3 are one spelling, 6), and a joined spelling not in the counts counted
+as never written, though it may have been up to four times; a sign after
+the copula hid it (آنسْت); a numeral in digits (از این ۲) did not keep «این»
+apart; the comparison's cache did not know the counts. A second review
+found four more, also fixed: a reading that does not line up with the word
+kept the ruled-out ones beside it (ایّن *in*); the verb step could still
+choose a form the shadda rules out (شدّ *šod*); only the chosen reading was
+put on the new scale, so the metre weighed it against an old number; a
+number with a mark after it (۲،, ۲٫۵) did not keep «این» apart. None of the
+fixes moved a number of the comparison, the gold check or the Golestan
+preface. Left: the two cases named above (بآنست, عزّوجلّ).
+
 ## 2026-12-11 — «نسخه ۲»: the gold check moves a little, and a machine's Latin of the Daneshnameh is a second reading
 
 **The gold check on «نسخه ۲»'s examples** (model v22, `lexicon-20261111`,

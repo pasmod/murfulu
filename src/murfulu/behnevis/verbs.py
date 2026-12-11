@@ -37,6 +37,8 @@ from typing import TYPE_CHECKING, Any
 
 import yaml
 
+from murfulu.search import harakat
+
 if TYPE_CHECKING:
     from murfulu.behnevis.inflect import Inflector
     from murfulu.behnevis.transcribe import Word
@@ -322,6 +324,12 @@ def settle(
             found = [latin for latin, kind in forms if kind == PARTICIPLE]
             participle = bool(found)
             wanted += found
+        # A shadda the form does not double rules it out (شدّ is not *šod*).
+        wanted = [
+            latin
+            for latin in wanted
+            if harakat.doubled(read.written, latin) is not False
+        ]
         if not wanted:
             continue
         same = [latin for latin in wanted if latin.lower() == read.latin.lower()]

@@ -9,6 +9,22 @@ Things we need answered before or during planning. Move each one to
 
 ### S64. What the Daneshnameh comparison leaves open, and is not built
 
+**Update 2026-12-11 (later), branch `claude/reading-errors-daneshnameh-36803f`,
+not deployed.** Three rows below were ours and are fixed: the joined «به»,
+the joined «است» and the shadda (875 → 957 of 1,572, 60.9 %; FINDINGS and
+DECISIONS of the same day). What is left of ours: the ezafe (a parse), the
+colon's capital (6), the verbal nouns (*Jowhar budan*, 18), the model's choice
+for a few bank words (کم *kem*, گرد *gord*), and «از آن» before a word the bank
+lacks, which the new rule writes apart even where it is the pronoun (two
+places in the Golestan preface). karbon's part is UPSTREAM B18 (183 words
+the bank lacks), the linguist's is L71 (a *be-* word of the bank, or «به»
+and a noun) beside the old form *bovad*. **Before the deploy:** the corpus
+counts must lie beside the model on the server (`behnevis-counts-v22.json`,
+now sent by `deploy/server.sh data` when it is in `data/`); without them the
+reading screen splits nothing and writes as before.
+
+The table as it stood before that branch:
+
 The comparison screen (`/texts/compare`, DECISIONS 2026-12-11) sorts every
 difference between the program and the sample's AI Latin. Of 1,572 words of
 the Latin, the program writes 875 the same (55.7 %; 758, 48.2 %, before

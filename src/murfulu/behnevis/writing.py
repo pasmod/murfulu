@@ -244,8 +244,13 @@ def _into(piece: Piece, into: Piece) -> None:
     piece.written, piece.after, piece.notes, piece.joined = "", "", [], []
 
 
+#: A word split in two (:mod:`.joined`): the rest's piece, the piece split
+#: off, whether that one stands before the rest, and the word as written.
+_Halves = tuple[Piece, Piece, bool, str]
+
+
 def write(
-    words: Sequence[tuple[str, str, str | None, str | None]],
+    words: Sequence[tuple[Any, ...]],
     *,
     verse: bool = False,
     start: bool = True,
@@ -254,29 +259,47 @@ def write(
     rules: Rules | None = None,
     classes: ezafe.Classes = lambda fa, latin: (),
     participle: Callable[[str], bool] = lambda spelling: False,
+    classless: Callable[[str], bool] = lambda spelling: False,
 ) -> list[Piece]:
     """A line of readings as Behnevis writes it.
 
     ``words`` are the line's parts in order: (as written, punctuation after
-    it, the spelling key or None, the transcriber's reading or None).
+    it, the spelling key or None, the transcriber's reading or None), and,
+    for an old joined spelling (:mod:`.joined`), a fifth: the split, as
+    :func:`.serve.annotate` gives it (``part``, ``fa``, ``spelling``,
+    ``latin``). Such a word is written by the rules as two words, «be» and
+    the rest or the rest and «ast», and comes back as one piece, so the
+    pieces stand one for one with ``words``.
     ``verse`` follows rule 24 for capitals, prose rule 3b; ``start`` says the
     line begins a text (verse) or a paragraph (prose). ``known`` says whether
     the bank holds a spelling, ``verb`` whether the stems build a finite verb
     form of it (both for rule 18), ``classes`` the bank's word classes of a
     word's reading (for the unmarked ezafe, :mod:`.ezafe`), ``participle``
-    whether they build a past participle of it (rule 8's *rafteast*).
+    whether they build a past participle of it (rule 8's *rafteast*),
+    ``classless`` whether a spelling has no class to tell from: no bank
+    reading, no function word, no verb form (rule 11's «این» before it).
     """
     rules = rules or load()
-    pieces = [
-        Piece(
-            fa,
-            latin,
-            latin if latin is not None else fa,
-            after.translate(_PUNCTUATION).replace(_ZWNJ, ""),
-            spelling,
-        )
-        for fa, after, spelling, latin in words
-    ]
+    pieces: list[Piece] = []
+    halves: list[_Halves] = []
+    for fa, after, spelling, latin, *more in words:
+        after = after.translate(_PUNCTUATION).replace(_ZWNJ, "")
+        cut = more[0] if more else None
+        if not cut or latin is None:
+            pieces.append(
+                Piece(fa, latin, latin if latin is not None else fa, after, spelling)
+            )
+            continue
+        rest = Piece(cut["fa"], cut["latin"], cut["latin"], after, cut["spelling"])
+        before = cut["part"] == "be"
+        split_fa = "به" if before else "است"
+        other = Piece(split_fa, cut["part"], cut["part"], "", split_fa)
+        if before:
+            pieces += [other, rest]
+        else:
+            rest.after, other.after = "", after
+            pieces += [rest, other]
+        halves.append((rest, other, before, fa))
     for piece in pieces:
         if piece.spelling is not None and piece.latin is None:
             piece.latin, piece.written = "", piece.fa
@@ -286,9 +309,40 @@ def write(
             _word_rules(pieces, i, rules, known, verb, verse=verse, classes=classes)
     _conjunctions(pieces, rules)
     for i in range(len(pieces)):
-        _joins(pieces, i, rules, participle)
+        _joins(pieces, i, rules, participle, classless)
     _capitals(pieces, verse=verse, start=start)
-    return pieces
+    return _fold(pieces, halves)
+
+
+def _fold(pieces: list[Piece], halves: list[_Halves]) -> list[Piece]:
+    """Each split word back as one piece: «be Feˈl», «ān ast», «beišān».
+
+    The piece split off is written as the rules left it: on its own (*be*
+    before a noun, *ast* the copula), or joined into the rest already (rule
+    11's *beišān*). Its notes go to the rest, which stands for the whole word.
+    """
+    if not halves:
+        return pieces
+    gone = {id(other) for _, other, _, _ in halves}
+    for rest, other, before, fa in halves:
+        for piece in pieces:
+            # By identity: a «به» of the text equals the split-off one.
+            piece.joined[:] = [one for one in piece.joined if one is not other]
+        if other.written and rest.written:
+            words = (
+                [other.written, rest.written]
+                if before
+                else [rest.written, other.written]
+            )
+            rest.written = " ".join(words)
+            rest.after = rest.after if before else other.after
+        elif other.written:
+            # The rest went into its neighbour: the split-off word stays.
+            rest.written, rest.after = other.written, other.after
+        rest.notes[:0] = [note for note in other.notes if note not in rest.notes]
+        rest.joined.extend(one for one in other.joined if one is not rest)
+        rest.fa = fa
+    return [piece for piece in pieces if id(piece) not in gone]
 
 
 def _word_rules(
@@ -541,6 +595,7 @@ def _joins(
     i: int,
     rules: Rules,
     participle: Callable[[str], bool] = lambda spelling: False,
+    classless: Callable[[str], bool] = lambda spelling: False,
 ) -> None:
     """Rules 4, 8, 10, 11, 14 and 20: words Persian writes apart, joined."""
     piece = pieces[i]
@@ -619,12 +674,26 @@ def _joins(
             alone = True
         elif following in rules.pronouns_alone:
             after = pieces[i + 2] if i + 2 < len(pieces) else None
-            # A noun's capital says it goes with one; no reading says nothing.
+            # A noun's capital says it goes with one; no reading says nothing,
+            # and neither does a word the bank has no class for: its small
+            # letter is a guess's, not a class (از این علم, علم *alam* guessed;
+            # 2026-12-11, the Daneshnameh sample).
             noun = (
                 after is not None
-                and after.latin is not None
                 and not nxt.after
-                and (not after.latin or after.written[:1].isupper())
+                and (
+                    # A numeral after it: «az in do Elm», «az in ۲ Elm».
+                    after.spelling in rules.numerals
+                    or _digits(after.fa)
+                    or (
+                        after.latin is not None
+                        and (
+                            not after.latin
+                            or after.written[:1].isupper()
+                            or classless(after.spelling or "")
+                        )
+                    )
+                )
             )
             alone = not noun
             _note(nxt, "11", "pronoun_alone", False)
@@ -634,6 +703,16 @@ def _joins(
             nxt.written = rules.markers[spelling] + nxt.written
             _into(piece, nxt)
             _note(nxt, "11", "pronoun", True)
+
+
+def _digits(fa: str) -> bool:
+    """Whether a piece is a number in digits: ۲, ۲٫۵, ۱۲۰۰، (a mark after it)."""
+    number = fa.strip().rstrip("،؛:.!?؟)»\"'")
+    return (
+        bool(number)
+        and number[0].isdigit()
+        and all(ch.isdigit() or ch in "٫٬.,/" for ch in number)
+    )
 
 
 def _capitals(pieces: list[Piece], *, verse: bool, start: bool) -> None:
@@ -714,6 +793,7 @@ def annotate_line(
     verb: Callable[[str], bool] = lambda spelling: False,
     classes: ezafe.Classes = lambda fa, latin: (),
     participle: Callable[[str], bool] = lambda spelling: False,
+    classless: Callable[[str], bool] = lambda spelling: False,
 ) -> None:
     """Write a reading screen's line (:func:`.serve.annotate`) by the rules.
 
@@ -732,6 +812,7 @@ def annotate_line(
                 w.get("after", ""),
                 key(w["s"]) if w.get("s") else None,
                 latin_of.get(id(w)),
+                (w.get("auto") or {}).get("split"),
             )
             for w in every
         ],
@@ -741,6 +822,7 @@ def annotate_line(
         verb=verb,
         classes=classes,
         participle=participle,
+        classless=classless,
     )
     labels = load().notes
     line["written"] = text(pieces)
