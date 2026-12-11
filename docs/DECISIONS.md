@@ -62,6 +62,12 @@ screen, compare the Daneshnameh sample, ship nothing before his OK.
     read a moved table's areas by its new place («جمله» → «واژه‌چین» in the
     terms table counted as touching nothing). Both corrected; the summary in
     `docs/rule_changes/` is regenerated.
+- **A Latin run of four words or more may wrap; a form never does.** Found on
+  the live site after the deploy (DEPLOY §42): L66's quoted prayer, fifteen
+  words in one Latin island that never wraps, made the page 1,005 px wide on a
+  375 px phone. A form or a short phrase (*Kārboné do*, *az va Jal*) still
+  stays on one line; a sentence breaks at its spaces and keeps its order,
+  as the island stays isolated (`web/src/text/Mixed.tsx`).
 
 ## 2026-12-05 (late night) — every undecided meaning sentence rewritten, each with its examples
 

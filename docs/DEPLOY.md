@@ -1244,3 +1244,32 @@ alone go back by restoring it.
 | 6 | the public address, logged out | 401 on `/questions` |
 
 The site password was not used.
+
+## 42. «نسخه ۲», the Daneshnameh comparison and the questions reworked for it — run 2026-12-11
+
+The work of DECISIONS and FINDINGS 2026-12-11: the writing rules of the
+linguist's «نسخه ۲» with its numbers on every screen, the new page
+`/texts/compare` (the program's Behnevis beside the AI Latin of ten
+Daneshnameh pages, every difference sorted by the rule that decides it), and
+the questions L62, L66 and L67 reworked, L70 added. On the project lead's word
+«Ja, veröffentlichen», relayed from HQ the same day. `main` fast-forwarded to
+`9db4bcd` and pushed; the server ran `96a224c`'s code (§41). No migration, no
+`.env` change, no data file, no corpus or search-index change: the sample is
+`rules/behnevis_second_reading.yaml`, carried with the code. **The rollback is
+`deploy` from `96a224c` and restoring the backup of step 1**; the questions
+alone go back by restoring it.
+
+| step | command | what it did |
+|---|---|---|
+| — | on the Mac, before | ruff, mypy, the whole pytest suite (4,431 passed) and the web's lint, typecheck and vitest green; `tools/public_check.py --all` clean; the gold check (590 of 766) and `tools/behnevis_questions.py` clean; a Codex review of the whole branch, its eight findings fixed |
+| 1 | `pg_dump` on the server | `data/backups/db-before-edition2-20261211.dump`, 862 KB, 15 tables listed by `pg_restore -l` |
+| 2 | `deploy/server.sh deploy` | api and web rebuilt and recreated, healthy (77 s) |
+| 3 | `deploy/server.sh questions`, then `--apply`, then again | dry run: 1 added (L70), 3 reworded (L62, L66, L67), 2 unchanged (L67b, L68), 13 kept as answered, nothing withdrawn; applied; the second dry run: 6 unchanged, nothing to do |
+| 4 | `deploy/server.sh check` | all checks passed, corpus v22, `lexicon-20261111`, 47 questions; the site answers 401 logged out |
+| 5 | the pages, through an SSH tunnel to the web container, headless Chromium at 375 and 1280 px | `/texts/compare`: the caveat «نسخهٔ هوش مصنوعی مرجع نیست» before the figure, «۸۷۵ واژه از ۱٬۵۷۲» (55.7 %), three columns at 1280; `/questions`: «۶ بی‌پاسخ», L62, L66, L67 and L70 in their new wording; the reading screen (Golestan, دیباچه): «دستور ۱۱» on «را» in the word panel, the API's notes carrying «نسخه ۲»'s numbers (3b as 4, 17 as 18). **L66 stood 1,005 px wide on the phone**: its quoted prayer, fifteen Latin words, could not wrap |
+| 6 | fix, `b7f5fc5`: a Latin run of four words or more may wrap; Codex review of the commit (no finding); pushed, `deploy/server.sh deploy`, `check` | every page above 375 px wide; the prayer wraps in its own order (its full stop measured right of its last word) |
+| 7 | the public address, logged out | 401 on `/texts/compare` and `/questions` |
+
+Every request but a GET was blocked in the browser, and none was made. The
+site password was not used, so the login itself was not seen; the pages were
+read from the same web and api containers the login leads to.
