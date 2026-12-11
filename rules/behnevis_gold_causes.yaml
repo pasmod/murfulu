@@ -75,12 +75,12 @@ causes:
     question: L63
     # Settled by rule 18's own list (L63 withdrawn 2026-12-06).
     answered: 2026-12-06
-    de: "Das Beispiel schreibt -i, wo die Wortliste von Regel 18 -í schreibt (basi, xeili)"
+    de: "Das Beispiel schreibt -i, wo die Wortliste von Regel 19 (vorher 18) -í schreibt (basi, xeyli)"
   c_pronoun_apart:
     kind: c
     question: L58
     answered: 2026-12-05
-    de: "Das Beispiel schreibt «be», «az» oder «barāyé» getrennt vor einem Pronomen, das Regel 11 anhängt"
+    de: "Das Beispiel schreibt «be», «az» oder «barāyé» getrennt vor einem Pronomen, das Regel 12 (vorher 11) anhängt"
   c_conjunction_apart:
     kind: c
     question: L65
@@ -101,7 +101,7 @@ causes:
     kind: b
     question: L59
     answered: 2026-12-05
-    de: "Nomen nach einem Zahlwort klein (se ruz, hezār tumān), obwohl Regel 3b Nomen großschreibt"
+    de: "Nomen nach einem Zahlwort klein (se ruz, hezār tumān), obwohl Regel 4 (vorher 3b) Nomen großschreibt"
   b_light_verb_noun:
     kind: b
     question: L60
@@ -118,11 +118,13 @@ causes:
     # still read.
     kind: a
     owner: corpus
-    de: "Großbuchstabe nach einem Punkt, den der Linguist in seiner Fassung des Gedichts setzt und der Korpustext nicht hat (Regel 24)"
+    de: "Großbuchstabe nach einem Punkt, den der Linguist in seiner Fassung des Gedichts setzt und der Korpustext nicht hat (Satzzeichen-Kapitel, vorher Regel 24)"
   b_glide:
     kind: b
     question: L62
-    de: "Zwischen zwei Vokalen mal y, mal nicht (Āqāyí, aber Kiluí; Hamsāyeyé, aber Bāqčeé)"
+    # «نسخه ۲» settles the ezafe (y after -e and -ā, none after -i: Bāqčeyé,
+    # Yārié); L62 now asks only about the indefinite -í after a vowel.
+    de: "Vor dem unbestimmten -í nach einem Vokal mal y, mal nicht (Āqāyí, aber Kiluí, Hafteí)"
   # The kind a.
   a_bank_missing:
     kind: a
@@ -139,7 +141,7 @@ causes:
   a_indefinite:
     kind: a
     owner: murfulu
-    de: "-í (Regel 18), wo nur die Bedeutung es zeigt, nicht die Stellung (Ketābí xaridam): offen gelassen"
+    de: "-í (Regel 19, vorher 18), wo nur die Bedeutung es zeigt, nicht die Stellung (Ketābí xaridam): offen gelassen"
   a_ezafe:
     kind: a
     owner: murfulu

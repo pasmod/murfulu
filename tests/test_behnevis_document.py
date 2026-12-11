@@ -137,6 +137,22 @@ def test_every_writing_rule_of_version_1_has_its_areas():
         assert entry["topic"] and set(entry["areas"]) <= known
 
 
+def test_every_writing_rule_says_how_the_current_book_numbers_it():
+    """«نسخه ۲» numbers the rules 1–26 anew.
+
+    Two moved into the punctuation chapter; every number it writes belongs to
+    one key.
+    """
+    rules = AREAS["writing_rules"]
+    written = [str(e["written_as"]) for e in rules.values() if e["written_as"]]
+    also = [str(e["also_written_as"]) for e in rules.values() if "also_written_as" in e]
+    assert sorted([*written, *also], key=int) == [str(n) for n in range(1, 27)]
+    moved = {key for key, e in rules.items() if e["written_as"] is None}
+    assert moved == {"19", "24"}
+    assert all(rules[key]["moved_to"] in AREAS["book"] for key in moved)
+    assert rules["3b"]["written_as"] == "4" and rules["18"]["written_as"] == "19"
+
+
 def test_a_renumbered_version_is_read_by_content():
     """The linguist's version 1: a paragraph became rule 1, the rest moved up."""
     glottal = "«ع» و «ء» در بهنویس با «ˈ» نوشته می‌شوند، همچون Maˈlum."

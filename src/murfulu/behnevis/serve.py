@@ -366,6 +366,10 @@ def annotate(
                         and transcriber.verbs.finite(spelling)
                     ),
                     classes=transcriber.word_classes,
+                    participle=lambda spelling: (
+                        transcriber.verbs is not None
+                        and transcriber.verbs.participle(spelling)
+                    ),
                 )
 
 

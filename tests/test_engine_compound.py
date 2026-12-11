@@ -102,7 +102,10 @@ def test_the_retired_noun_compound_builds_nothing():
 
 
 def test_two_nouns_join_with_nothing_between_them():
-    """His rule 226 (L28, answered 2026-12-05): nām + nām, as in Ketābxāne.
+    """His rule 226 (L28, answered 2026-12-05), row 68 of «نسخه ۲»: nām + nām.
+
+    As in Ketābxāne. «نسخه ۲» puts the ruling into the table as row 68, so
+    that is the number shown.
 
     The bank writes a nām with a capital, so the second noun loses its own:
     روزنامه is *Ruznāme*, not *RuzNāme*. A silent ه that a second noun
@@ -110,7 +113,7 @@ def test_two_nouns_join_with_nothing_between_them():
     """
     rule = PACK.by_id("N-145")
     assert rule.active and rule.kind == "template"
-    assert rule.source["number"] == "226"
+    assert rule.source["number"] == "68"
     assert "Ketābxāne" in rule.examples
     built = fill(rule, Word("Ruz", "روز", "nam"), Word("Nāme", "نامه", "nam"))
     assert (built.latin, built.fa, built.word_class) == ("Ruznāme", "روزنامه", "nam")

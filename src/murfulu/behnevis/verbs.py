@@ -228,6 +228,10 @@ class Verbs:
         """Whether the stems build a finite verb form of the spelling."""
         return any(kind == FINITE for _, kind in self.forms(spelling))
 
+    def participle(self, spelling: str) -> bool:
+        """Whether the stems build a past participle of the spelling (rafte)."""
+        return any(kind == PARTICIPLE for _, kind in self.forms(spelling))
+
     def is_auxiliary(self, spelling: str) -> bool:
         """Whether the spelling is a form of an auxiliary (rule 7)."""
         if spelling in self.rules.auxiliaries:

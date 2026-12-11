@@ -181,7 +181,13 @@ const AUTO: Text = {
                 known: [],
                 written: "raftand",
                 rules: [
-                  { rule: "11", what: "ending_word", done: false, fa: "پسوند است یا واژه‌ای جدا؟" },
+                  {
+                    rule: "11",
+                    shown: "12",
+                    what: "ending_word",
+                    done: false,
+                    fa: "پسوند است یا واژه‌ای جدا؟",
+                  },
                 ],
               },
             },
@@ -627,6 +633,8 @@ describe("the reading screen", () => {
     expect(item).toHaveAttribute("data-open");
     expect(item).toHaveTextContent("باز");
     expect(item).toHaveTextContent("پسوند است یا واژه‌ای جدا؟");
+    // The number «نسخه ۲» writes, not the fixed key (11).
+    expect(item).toHaveTextContent("دستور ۱۲:");
   });
 
   it("boxes a form in the written line wherever the word row boxes a word it holds", async () => {

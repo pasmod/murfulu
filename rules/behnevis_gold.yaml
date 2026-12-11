@@ -48,17 +48,29 @@
 #   copied here. The linguist's punctuation in them is the linguist's
 #   proposal (the book says so); the corpus's is Ganjoor's.
 #
+# - **«نسخه ۲» of 2026-12-10 (version 13).** The lines follow it: the rules'
+#   numbers here stay version 1's keys (rule 17 is «نسخه ۲»'s 18, rule 19's
+#   examples are now in its punctuation chapter, rule 24's poems after it).
+#   It writes the ezafe after -e with y (Gofteyé, Xāneyé), ey apart (ey Del,
+#   ey Dust, Ey ke: L64's corrections undone), ˈ (baˈd, Saˈdiyā: point 7 of
+#   L67 settled), the perfect's ast joined (āmadeast, šodeast, ruyideast),
+#   barf for Bārf, bimār small as a predicate, and twelve lines as his
+#   rulings L58–L60 and L67 wrote them, so their `book` and `ruled` are gone. Three
+#   examples are no longer in the book (Avvalin Čerāqé … twice, U Dozdi kard
+#   …) and are dropped; one new sentence of rule 18 (r18-102) is added; r18-010
+#   is now about Tumān, not Yuro.
+#
 # A new version of the book: update the lines that changed, set
 # `book_version`, and measure again; git keeps the old set.
 version: 1
-book_version: 12
+book_version: 13
 
 prose:
   - id: r17-001
     rule: "17"
     persian: reconstructed
     fa: "گفتهٔ او را شنیدم"
-    behnevis: "Gofteé urā šenidam"
+    behnevis: "Gofteyé urā šenidam"
   - id: r17-002
     rule: "17"
     persian: reconstructed
@@ -93,63 +105,51 @@ prose:
     rule: "17"
     persian: reconstructed
     fa: "خانهٔ ما"
-    behnevis: "Xāneé mā"
+    behnevis: "Xāneyé mā"
   - id: r18-009
     rule: "18"
     persian: reconstructed
     fa: "روزی دو بار ورزش می‌کنم."
     behnevis: "Ruzí do Bār Varzeš mikonam."
-    book: "Ruzí do bār varzeš mikonam."
-    ruled: [L59, L60]
   - id: r18-010
     rule: "18"
     persian: reconstructed
-    fa: "ماهی هزار یورو درآمد دارم."
-    behnevis: "Māhí hezār Yuro Darāmad dāram."
-    book: "Māhí hezār yuro darāmad dāram."
-    ruled: [L59, L60]
+    fa: "ماهی هزار تومان درآمد دارم."
+    behnevis: "Māhí hezār Tumān Darāmad dāram."
   - id: r18-011
     rule: "18"
     persian: reconstructed
     fa: "سالی یک بار به ایران می‌روم."
     behnevis: "Sālí yek Bār be Irān miravam."
-    book: "Sālí yek bār be Irān miravam."
-    ruled: [L59]
   - id: r18-012
     rule: "18"
     persian: reconstructed
     fa: "هفته‌ای سه روز کار می‌کنم."
     behnevis: "Hafteí se Ruz Kār mikonam."
-    book: "Hafteí se ruz kār mikonam."
-    ruled: [L59, L60]
   - id: r18-013
     rule: "18"
     persian: reconstructed
     fa: "کیلویی صد هزار تومان."
     behnevis: "Kiluí sad hezār Tumān."
-    book: "Kiluí sad hezār tumān."
-    ruled: [L59]
   - id: r18-014
     rule: "18"
     persian: reconstructed
     fa: "متری ده یورو."
-    behnevis: "Metrí dah Yuro."
-    book: "Metrí dah yuro."
-    ruled: [L59]
+    behnevis: "Metrí dah Yoro."
+    # یورو is *yuro*; «نسخه ۲» writes Yoro here and in the next line.
+    unsure: [Yoro]
   - id: r18-015
     rule: "18"
     persian: reconstructed
     fa: "ساعتی بیست یورو."
-    behnevis: "Sā'atí bist Yuro."
-    book: "Sā'atí bist yuro."
-    ruled: [L59]
+    behnevis: "Sāˈatí bist Yoro."
+    # یورو is *yuro*; «نسخه ۲» writes Yoro here and in the next line.
+    unsure: [Yoro]
   - id: r18-016
     rule: "18"
     persian: reconstructed
     fa: "دانه‌ای پنج هزار تومان."
     behnevis: "Dāneí panj hezār Tumān."
-    book: "Dāneí panj hezār tumān."
-    ruled: [L59]
   - id: r18-017
     rule: "18"
     persian: reconstructed
@@ -173,13 +173,13 @@ prose:
   - id: r18-021
     rule: "18"
     persian: reconstructed
-    fa: "کتابی که خریدم، گران بود."
-    behnevis: "Ketābí ke xaridam, gerān bud."
-  - id: r18-022
+    fa: "کتابی، که خریدم، گران بود."
+    behnevis: "Ketābí, ke xaridam, gerān bud."
+  - id: r18-102
     rule: "18"
     persian: reconstructed
-    fa: "اولین چراغ قرمزی که دیدید، بپیچید به راست."
-    behnevis: "Avvalin Čerāqé qermezí ke didid, bepičid be rāst."
+    fa: "گل زیبایی، که خریدم، برای توست."
+    behnevis: "Golé zibāyí, ke xaridam, barāyé tost."
   - id: r18-023
     rule: "18"
     persian: reconstructed
@@ -210,8 +210,6 @@ prose:
     persian: reconstructed
     fa: "به من بگو، تنهایی چگونه است."
     behnevis: "Beman begu, Tanhāyi čegune ast."
-    book: "Be man begu, Tanhāyi čegune ast."
-    ruled: [L58]
   - id: r18-029
     rule: "18"
     persian: book
@@ -247,11 +245,6 @@ prose:
     persian: reconstructed
     fa: "آقایی، که دیروز در بانک نوبتش را به شما داد، همسایهٔ ماست."
     behnevis: "Āqāyí, ke diruz dar Bānk Nowbatašrā bešomā dād, Hamsāyeyé māst."
-  - id: r19-036
-    rule: "19"
-    persian: reconstructed
-    fa: "اولین چراغ قرمزی، که دیدید، بپیچید به راست."
-    behnevis: "Avvalin Čerāqé qermezí, ke didid, bepičid be rāst."
   - id: r19-037
     rule: "19"
     persian: reconstructed
@@ -261,7 +254,7 @@ prose:
     rule: "19"
     persian: reconstructed
     fa: "گل رزی، که در باغچهٔ ما روییده است، خوشبوست."
-    behnevis: "Golé Rozí, ke dar Bāqčeé mā ruyide ast, xošbust."
+    behnevis: "Golé Rozí, ke dar Bāqčeyé mā ruyideast, xošbust."
   - id: r19-039
     rule: "19"
     persian: reconstructed
@@ -277,8 +270,6 @@ prose:
     persian: reconstructed
     fa: "سهراب، که شاعر واژه‌ها بود، نقاشی هم می‌کشید."
     behnevis: "Sohrāb, ke Šāˈeré Vāžehā bud, Naqqāši ham mikešid."
-    book: "Sohrāb, ke Šāeré Vāžehā bud, Naqqāši ham mikešid."
-    ruled: [L67]
   - id: r19-042
     rule: "19"
     persian: reconstructed
@@ -294,17 +285,12 @@ prose:
     persian: reconstructed
     fa: "من یک کتابی را، که یونانی بود، روی میز دیدم."
     behnevis: "Man yek Ketābírā, ke yunāni bud, ruyé Miz didam."
-  - id: r19-045
-    rule: "19"
-    persian: reconstructed
-    fa: "او دزدی کرد، برای اینکه گرسنه بود."
-    behnevis: "U Dozdi kard, barāyeinke gorosne bud."
   - id: r19-046
     rule: "19"
     persian: reconstructed
     fa: "روزی، که او را دیدم، او خیلی پریشان بود، زیرا دلنگران مادرش بود."
     behnevis: "Ruzí, ke urā didam, u xeylí parišān bud, zirā delnegarāné Mādaraš bud."
-    book: "Ruzí, ke urā didam, u xeili parišān bud, zirā delnegarāné Mādaraš bud."
+    book: "Ruzí, ke urā didam, u xeyli parišān bud, zirā delnegarāné Mādaraš bud."
     ruled: [L63]
   - id: r19-047
     rule: "19"
@@ -319,8 +305,8 @@ prose:
   - id: r19-049
     rule: "19"
     persian: reconstructed
-    fa: "هرجا، که باشم، ایران سرای من است."
-    behnevis: "Harjā, ke bāšam, Irān Sarāyé man ast."
+    fa: "هرجا که باشم، ایران سرای من است."
+    behnevis: "Harjā ke bāšam, Irān Sarāyé man ast."
   - id: r19-050
     rule: "19"
     persian: reconstructed
@@ -370,7 +356,7 @@ prose:
     rule: "23"
     persian: reconstructed
     fa: "از آنجا که او بیمار بود، به نشست نیامد."
-    behnevis: "Azānjāke u Bimār bud, be Nešast nayāmad."
+    behnevis: "Azānjāke u bimār bud, be Nešast nayāmad."
   - id: r23-060
     rule: "23"
     persian: reconstructed
@@ -422,27 +408,21 @@ prose:
     persian: reconstructed
     fa: "به هر گونه، که تو می‌پسندی، من این کار را انجام می‌دهم."
     behnevis: "Be har Gune, ke to mipasandi, man in Kārrā Anjām midaham."
-    book: "Be har Gune, ke to mipasandi, man in Kārrā anjām midaham."
-    ruled: [L60]
   - id: r23-069
     rule: "23"
     persian: reconstructed
     fa: "من این کار را به آن گونه‌ای، که تو می‌پسندی، انجام می‌دهم."
     behnevis: "Man in Kārrā be ān Guneyí, ke to mipasandi, Anjām midaham."
-    book: "Man in Kārrā be ān Guneyí, ke to mipasandi, anjām midaham."
-    ruled: [L60]
   - id: r23-070
     rule: "23"
     persian: reconstructed
     fa: "آن‌گونه که تو می‌پسندی، من این کار را انجام می‌دهم."
     behnevis: "Ānguneke to mipasandi, man in Kārrā Anjām midaham."
-    book: "Ānguneke to mipasandi, man in Kārrā anjām midaham."
-    ruled: [L60]
   - id: r23-071
     rule: "23"
     persian: reconstructed
     fa: "اینکه هستان چه گون‌هایی دارد، در متافیزیک ارسطو آمده است."
-    behnevis: "Inke Hastān če Gunhāyí dārad, dar Metāfisiké Arastu āmade ast."
+    behnevis: "Inke Hastān če Gunhāyí dārad, dar Metāfisiké Arastu āmadeast."
   - id: r23-072
     rule: "23"
     persian: reconstructed
@@ -497,9 +477,7 @@ prose:
     rule: "23"
     persian: reconstructed
     fa: "ای که از مهر بی‌بهره‌ای!"
-    behnevis: "Eyke az Mehr bibahrei!"
-    book: "Ey ke az Mehr bibahrei!"
-    ruled: [L64]
+    behnevis: "Ey ke az Mehr bibahrei!"
   - id: r23-083
     rule: "23"
     persian: reconstructed
@@ -563,16 +541,12 @@ prose:
     rule: "23"
     persian: reconstructed
     fa: "آنچنان برف بارید، که راه‌ها بسته شدند."
-    behnevis: "Ānčonān Bārf bārid, ke Rāhhā baste šodand."
-    # برف is *barf* everywhere else in the book and the bank.
-    unsure: [Bārf]
+    behnevis: "Ānčonān Barf bārid, ke Rāhhā baste šodand."
   - id: r23-095
     rule: "23"
     persian: reconstructed
     fa: "آنچنان که برف بارید، راه‌ها بسته شدند."
-    behnevis: "Ānčonānke Bārf bārid, Rāhhā baste šodand."
-    # برف is *barf* everywhere else in the book and the bank.
-    unsure: [Bārf]
+    behnevis: "Ānčonānke Barf bārid, Rāhhā baste šodand."
   - id: r23-096
     rule: "23"
     persian: reconstructed
@@ -597,7 +571,7 @@ prose:
     rule: "23"
     persian: reconstructed
     fa: "کتاب نوشته شده است."
-    behnevis: "Ketāb nevešte šode ast."
+    behnevis: "Ketāb nevešte šodeast."
   - id: r23-101
     rule: "23"
     persian: reconstructed
@@ -609,13 +583,13 @@ verse:
     # Hafez, ghazal 115 (Ganjoor), couplets 1–3 and 5
     document: "ganjoor:hafez:2244"
     units: [0, 1, 2, 4]
-    ruled: [L63, L64]
+    ruled: [L63]
     book:
       - "Deraxté Dusti benešān, ke Kāmé Del be Bār ārad;"
       - "Nahālé Došmani barkan, ke Ranjé bišomār ārad."
       - "Čo Mehmāné Xarābāti, be Ezzat bāš bā Rendān,"
       - "ke Dardé Sar keši, Jānā, garat Masti Xomār ārad."
-      - "Šabé Sohbat qanimat dān, ke baʿd az Ruzegāré mā"
+      - "Šabé Sohbat qanimat dān, ke baˈd az Ruzegāré mā"
       - "basi Gardeš konad Gardun, basi Leyl o Nahār ārad."
       - "Bahāré Omr xāh, ey Del! Vagarne in Čaman har Sāl"
       - "čo Nasrin sad Gol ārad Bār o čun Bolbol hezār ārad."
@@ -624,9 +598,9 @@ verse:
       - "Nahālé Došmani barkan, ke Ranjé bišomār ārad."
       - "Čo Mehmāné Xarābāti, be Ezzat bāš bā Rendān,"
       - "ke Dardé Sar keši, Jānā, garat Masti Xomār ārad."
-      - "Šabé Sohbat qanimat dān, ke baʿd az Ruzegāré mā"
+      - "Šabé Sohbat qanimat dān, ke baˈd az Ruzegāré mā"
       - "basí Gardeš konad Gardun, basí Leyl o Nahār ārad."
-      - "Bahāré Omr xāh, Eydel! Vagarne in Čaman har Sāl"
+      - "Bahāré Omr xāh, ey Del! Vagarne in Čaman har Sāl"
       - "čo Nasrin sad Gol ārad Bār o čun Bolbol hezār ārad."
   - id: r24-khayyam
     rule: "24"
@@ -643,20 +617,10 @@ verse:
     # Saadi, Mavaez ghazal 13 (Ganjoor), couplets 1, 2, 4 and 8
     document: "ganjoor:saadi:10463"
     units: [0, 1, 3, 7]
-    ruled: [L64, L67]
-    book:
-      - "Be Jahān xorram azānam, ke Jahān xorram azust;"
-      - "āšeqam bar hame Ālam, ke hame Ālam azust."
-      - "Be Qanimat šomor, ey Dust, Damé Isāyé Sobh,"
-      - "tā Delé morde magar zende koni, kin Dam azust."
-      - "Be Halāvat bexoram Zahr, ke Šāhed Sāqist;"
-      - "be Erādat bebaram Dard, ke Darmān ham azust."
-      - "Sadiyā, gar bekanad Seylé Fanā Xāneyé Omr,"
-      - "Del qavi dār, ke Bonyādé Baqā mohkam azust."
     behnevis:
       - "Be Jahān xorram azānam, ke Jahān xorram azust;"
       - "āšeqam bar hame Ālam, ke hame Ālam azust."
-      - "Be Qanimat šomor, Eydust, Damé Isāyé Sobh,"
+      - "Be Qanimat šomor, ey Dust, Damé Isāyé Sobh,"
       - "tā Delé morde magar zende koni, kin Dam azust."
       - "Be Halāvat bexoram Zahr, ke Šāhed Sāqist;"
       - "be Erādat bebaram Dard, ke Darmān ham azust."

@@ -216,7 +216,10 @@ def _summary_de(texts: list[SampleText], counts: dict[str, Any]) -> str:
         "## Angewandte Regeln (Anzahl Stellen)",
         "",
     ]
-    out += [f"- Regel {rule}: {n}" for rule, n in counts["applied"].items()]
+    out += [
+        f"- {writing.shown_de(rule) if rule != '–' else rule}: {n}"
+        for rule, n in counts["applied"].items()
+    ]
     out += ["", "## Offene Regelentscheidungen (Anzahl Stellen)", ""]
     reasons: Counter[str] = Counter()
     for text in texts:
@@ -224,7 +227,8 @@ def _summary_de(texts: list[SampleText], counts: dict[str, Any]) -> str:
             for note in line.notes:
                 if not note.done:
                     said = rules.notes.get(note.what, {}).get("de", note.what)
-                    reasons[f"Regel {note.rule or '–'}: {said}"] += 1
+                    head = writing.shown_de(note.rule) if note.rule else "–"
+                    reasons[f"{head}: {said}"] += 1
     out += [f"- {reason}: {n}" for reason, n in reasons.most_common()]
     if "examples" in counts:
         found = counts["examples"]

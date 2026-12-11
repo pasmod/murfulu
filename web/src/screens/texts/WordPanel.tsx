@@ -47,6 +47,7 @@ import {
 import { DefinitionText } from "../../text/Definition";
 import { Latin } from "../../text/Latin";
 import { Num } from "../../text/Num";
+import { persianDigits } from "../../text/numbers";
 import { Here } from "./Here";
 import { type Saved, inBank } from "./levels";
 import styles from "./WordPanel.module.css";
@@ -333,11 +334,7 @@ function WritingRules({ written, rules }: { written?: string; rules: WritingNote
             <li key={index} className={styles.rule} data-open={one.done ? undefined : ""}>
               <span className={styles.ruleState}>{one.done ? "انجام شد" : "باز"}</span>
               <span>
-                {one.rule ? (
-                  <>
-                    دستور <Num value={Number(one.rule)} />:{" "}
-                  </>
-                ) : null}
+                {one.rule ? <>دستور {persianDigits(one.shown || one.rule)}: </> : null}
                 {one.fa || one.what}
               </span>
             </li>

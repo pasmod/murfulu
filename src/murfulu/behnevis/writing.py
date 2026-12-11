@@ -12,7 +12,9 @@ Only what the words and their order show is applied. Where a rule needs to
 know more — whether «این» stands for a noun or goes with one, whether a
 final ی is the indefinite *-í* — the word gets an **open** note with the
 rule's number, so a person decides; a rule applied gets a note too. The
-numbers are version 1's; the second rule numbered 3 is «3b».
+numbers are version 1's, fixed as keys; the second rule numbered 3 is «3b».
+«نسخه ۲» of 2026-12-10 renumbered the rules: :func:`shown` gives the number
+the book now writes (3b is 4, 4–18 are 5–19), which is what a reader sees.
 """
 
 from __future__ import annotations
@@ -29,6 +31,8 @@ import yaml
 from murfulu.behnevis import ezafe, glottal, verbs
 
 RULES = Path(__file__).resolve().parents[3] / "rules" / "behnevis_writing.yaml"
+#: What each writing rule feeds, and the number the current book writes it as.
+AREAS = RULES.parent / "behnevis_areas.yaml"
 
 #: Persian punctuation as Behnevis writes it.
 _PUNCTUATION = str.maketrans({"،": ",", "؛": ";", "؟": "?", "٪": "%"})
@@ -38,10 +42,11 @@ _FULL_STOP = (".", "!", "?", "؟")
 _EZAFE_MARKS = ("\u0650", "\u0654", "\u06c0")
 _ZWNJ = "\u200c"
 #: Rule 17 after a vowel: the ezafe is spoken with the glide y (rule 2), and
-#: Persian writes it (خانهٔ, خانه‌ی, سبوی): *Xāneyé*, *Sabuyé*. Rule 17's own
-#: example writes *Xāneé*, rules 23 and 24 *Xāneyé*: the proposal of question
-#: L62, unconfirmed (2026-12-03); before, the y came after ā, o, u only.
-_GLIDE_BEFORE_EZAFE = ("ā", "a", "e", "i", "o", "u")
+#: Persian writes it (خانهٔ, خانه‌ی, سبوی): *Xāneyé*, *Sabuyé*. «نسخه ۲» of
+#: 2026-12-10 settles it in the rule's own examples: y after -e and -ā
+#: (*Gofteyé*, *Xāneyé*, *Yārāyé*), none after -i (*Yārié u*). Before, -i took
+#: the y too (our proposal in question L62, 2026-12-03).
+_GLIDE_BEFORE_EZAFE = ("ā", "a", "e", "o", "u")
 
 
 def plain(latin: str) -> str:
@@ -59,8 +64,60 @@ class Note:
     done: bool
 
     def as_dict(self) -> dict[str, Any]:
-        """The shape the API gives."""
-        return {"rule": self.rule, "what": self.what, "done": self.done}
+        """The shape the API gives.
+
+        ``rule`` is the fixed key, ``shown`` the number the current book writes
+        it as (:func:`shown`).
+        """
+        return {
+            "rule": self.rule,
+            "shown": shown(self.rule),
+            "what": self.what,
+            "done": self.done,
+        }
+
+
+@lru_cache(maxsize=1)
+def _areas() -> dict[str, dict[str, Any]]:
+    raw = yaml.safe_load(AREAS.read_text(encoding="utf-8"))
+    return {str(key): dict(entry) for key, entry in raw["writing_rules"].items()}
+
+
+def _written_as() -> dict[str, str]:
+    return {
+        key: str(entry["written_as"])
+        for key, entry in _areas().items()
+        if entry.get("written_as") is not None
+    }
+
+
+def moved(rule: str) -> str | None:
+    """The chapter a rule's content moved into, or None.
+
+    «نسخه ۲» no longer numbers rules 19 and 24: they are ``punctuation`` now.
+    """
+    entry = _areas().get(rule) or {}
+    return entry.get("moved_to") if entry.get("written_as") is None else None
+
+
+def shown_de(rule: str) -> str:
+    """A rule as the project lead's German reports name it.
+
+    «Regel 4 (vorher 3b)», «Satzzeichen-Kapitel (vorher Regel 24)».
+    """
+    if moved(rule):
+        return f"Satzzeichen-Kapitel (vorher Regel {rule})"
+    now = shown(rule)
+    return f"Regel {now}" + (f" (vorher {rule})" if now != rule else "")
+
+
+def shown(rule: str) -> str:
+    """A writing rule's fixed key as the current book numbers it: «3b» → «4».
+
+    A key the book no longer numbers (a rule moved into a chapter's text) is
+    given back as it is.
+    """
+    return _written_as().get(rule, rule)
 
 
 @dataclass
@@ -92,6 +149,7 @@ class Rules:
     """The lists of ``rules/behnevis_writing.yaml``."""
 
     ra: str
+    perfect_ast: str
     markers: dict[str, str]
     pronouns_always: frozenset[str]
     pronouns_alone: frozenset[str]
@@ -120,6 +178,7 @@ class Rules:
         """Read the YAML's shape."""
         return cls(
             ra=raw["ra"],
+            perfect_ast=raw.get("perfect_ast", "است"),
             markers=dict(raw["markers"]),
             pronouns_always=frozenset(plain(p) for p in raw["pronouns_always"]),
             pronouns_alone=frozenset(plain(p) for p in raw["pronouns_alone"]),
@@ -194,6 +253,7 @@ def write(
     verb: Callable[[str], bool] = lambda spelling: False,
     rules: Rules | None = None,
     classes: ezafe.Classes = lambda fa, latin: (),
+    participle: Callable[[str], bool] = lambda spelling: False,
 ) -> list[Piece]:
     """A line of readings as Behnevis writes it.
 
@@ -203,7 +263,8 @@ def write(
     line begins a text (verse) or a paragraph (prose). ``known`` says whether
     the bank holds a spelling, ``verb`` whether the stems build a finite verb
     form of it (both for rule 18), ``classes`` the bank's word classes of a
-    word's reading (for the unmarked ezafe, :mod:`.ezafe`).
+    word's reading (for the unmarked ezafe, :mod:`.ezafe`), ``participle``
+    whether they build a past participle of it (rule 8's *rafteast*).
     """
     rules = rules or load()
     pieces = [
@@ -225,7 +286,7 @@ def write(
             _word_rules(pieces, i, rules, known, verb, verse=verse, classes=classes)
     _conjunctions(pieces, rules)
     for i in range(len(pieces)):
-        _joins(pieces, i, rules)
+        _joins(pieces, i, rules, participle)
     _capitals(pieces, verse=verse, start=start)
     return pieces
 
@@ -462,25 +523,42 @@ def _host(pieces: list[Piece], i: int) -> int | None:
     return j
 
 
-def _joins(pieces: list[Piece], i: int, rules: Rules) -> None:
+def _joins(
+    pieces: list[Piece],
+    i: int,
+    rules: Rules,
+    participle: Callable[[str], bool] = lambda spelling: False,
+) -> None:
     """Rules 4, 8, 10, 11, 14 and 20: words Persian writes apart, joined."""
     piece = pieces[i]
     spelling = piece.spelling or ""
     if not piece.written or piece.latin is None:
         return
+    if spelling == rules.perfect_ast and plain(piece.latin) == "ast":
+        # Rule 8 (9 in «نسخه ۲»): «است» of the perfect is the third person's
+        # ending and joins the participle, as the rule's own rafteast and
+        # gofteast, and «نسخه ۲»'s rafteast, āmadeast, šodeast, ruyideast in
+        # rules 23 and its punctuation chapter. The copula «است» stays apart
+        # (Ketāb ruyé Miz ast). One example, «Nāme nevešte šode ast» in rule
+        # 7's, writes it apart: his slip by rule over example (unconfirmed,
+        # 2026-12-11).
+        host = _host(pieces, i)
+        if (
+            host is not None
+            and pieces[host].written.endswith("e")
+            and participle(pieces[host].spelling or "")
+        ):
+            pieces[host].written += "ast"
+            pieces[host].after = piece.after
+            _into(piece, pieces[host])
+            _note(pieces[host], "8", "perfect", True)
+        return
     if spelling == "ای" and plain(piece.latin) == "ey" and _joinable(pieces, i):
-        # Rule 12: the vocative «ای» joins the word after it, as the rule's
-        # own Eydust; the book's other examples written apart (ey Del, Ey ke)
-        # are corrected by his principle of 2026-12-05, rule over example
-        # (DECISIONS 2026-12-06). The joined word keeps the capital of a nām
-        # after it (Eydel) and is small otherwise (eyke), save where a
-        # sentence starts.
-        nxt = pieces[i + 1]
-        rest = nxt.written[:1].lower() + nxt.written[1:]
-        head = "E" if nxt.written[:1].isupper() else "e"
-        nxt.written = head + "y" + rest
-        _into(piece, nxt)
-        _note(nxt, "12", "vocative", True)
+        # Rule 12 (13 in «نسخه ۲»): the vocative «ای» is not joined to the
+        # word after it (Ey Dust, ey Del), as «نسخه ۲» says in its wording.
+        # From 2026-12-06 to 2026-12-10 it was joined (Eydust), after the
+        # rule's wording of «نسخه ۱»; the note says it was looked at.
+        _note(piece, "12", "vocative", True)
         return
     if spelling == rules.ra or spelling in rules.endings:  # rules 10, 8, 14, 20
         host = _host(pieces, i)
@@ -492,6 +570,8 @@ def _joins(pieces: list[Piece], i: int, rules: Rules) -> None:
             entry = rules.endings[spelling]
             ending, rule, what = entry["latin"], str(entry["rule"]), "ending"
             sure = not entry.get("open")
+        if ending[:1] == "é" and pieces[host].written[-1:] in _GLIDE_BEFORE_EZAFE:
+            ending = "y" + ending  # rule 20 after a vowel: Xāneyémān
         pieces[host].written += ending
         pieces[host].after = piece.after
         _into(piece, pieces[host])
@@ -544,13 +624,19 @@ def _joins(pieces: list[Piece], i: int, rules: Rules) -> None:
 
 
 def _capitals(pieces: list[Piece], *, verse: bool, start: bool) -> None:
-    """Rule 3b (prose) and rule 24 (verse): a capital where a sentence starts."""
+    """Rule 3b (4 in «نسخه ۲»): a capital where a sentence starts.
+
+    After «.», «?» and «!», in verse as in prose: «نسخه ۲» moved version 1's
+    verse rule 24 into its punctuation chapter, which says verse starts a
+    sentence "as in prose" and that a new line alone is no reason for a
+    capital. ``verse`` is kept for the callers; it no longer changes the rule.
+    """
     starts = start
     for piece in pieces:
         if piece.latin and piece.written:
             if starts and not piece.written[:1].isupper():
                 piece.written = piece.written[:1].upper() + piece.written[1:]
-                _note(piece, "24" if verse else "3b", "capital", True)
+                _note(piece, "3b", "capital", True)
             starts = False
         if piece.after.rstrip("»”\"'").endswith(_FULL_STOP) or (
             piece.latin is None and piece.written.strip().endswith(_FULL_STOP)
@@ -614,6 +700,7 @@ def annotate_line(
     known: Callable[[str], bool],
     verb: Callable[[str], bool] = lambda spelling: False,
     classes: ezafe.Classes = lambda fa, latin: (),
+    participle: Callable[[str], bool] = lambda spelling: False,
 ) -> None:
     """Write a reading screen's line (:func:`.serve.annotate`) by the rules.
 
@@ -640,6 +727,7 @@ def annotate_line(
         known=known,
         verb=verb,
         classes=classes,
+        participle=participle,
     )
     labels = load().notes
     line["written"] = text(pieces)

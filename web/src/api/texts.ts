@@ -101,8 +101,10 @@ export interface AutoReading {
 
 /** One writing rule at one word (`rules/behnevis_writing.yaml`). */
 export interface WritingNote {
-  /** The rule's number in the linguist's document; empty for no reading at all. */
+  /** The rule's fixed key (version 1's number, `3b` included); empty for no reading at all. */
   rule: string;
+  /** The number the current book («نسخه ۲») writes the rule as: what a reader sees. */
+  shown?: string;
   /** Which part of the rule: `ra`, `ezafe_unmarked`, `glottal`… */
   what: string;
   /** Applied by the program, or left open for a person to decide. */

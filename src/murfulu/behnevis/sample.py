@@ -50,7 +50,8 @@ class Mark:
             reasons.append(reason)
         for note in self.notes:
             said = rules.notes.get(note.what, {}).get("fa", note.what)
-            reasons.append(f"دستور {rule_fa(note.rule)}: {said}" if note.rule else said)
+            number = rule_fa(writing.shown(note.rule)) if note.rule else ""
+            reasons.append(f"دستور {number}: {said}" if note.rule else said)
         shown = latin(self.written) if self.written else "(پیوسته)"
         return f"«{self.fa}» ← {shown}: " + "؛ ".join(reasons)
 

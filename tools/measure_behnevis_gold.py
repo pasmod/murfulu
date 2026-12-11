@@ -34,7 +34,7 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
-from murfulu.behnevis import gold, gold_causes, gold_read, serve
+from murfulu.behnevis import gold, gold_causes, gold_read, serve, writing
 from murfulu.behnevis.transcribe import key
 
 #: Verb forms whose reading the report follows (the copula, and the most
@@ -299,7 +299,7 @@ def report(runs: Sequence[tuple[str, dict[str, Any]]]) -> str:
         "",
     ]
     out += [
-        f"- Regel {rule}: {_pct(n['share'])} ({n['same']} von {n['words']})"
+        f"- {writing.shown_de(rule)}: {_pct(n['share'])} ({n['same']} von {n['words']})"
         for rule, n in c["by_rule"].items()
     ]
     out += ["", "## Beispiele je Art (erste fünf)", ""]

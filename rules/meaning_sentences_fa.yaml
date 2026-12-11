@@ -3472,24 +3472,10 @@ sentences:
       latin: sezāvār
       gloss_fa: کسی یا چیزی که سزا دارد، یعنی شایستهٔ آن است.
 
-  # 68 -vār  (نام + -vār)
-  - rule: N-075
-    sense: main
-    draft_fa: درخور و شایستهٔ {پایه}
-    note_en: His tag Šayest. 'Like' (divānevār) is rule 100 (N-076); 'having' (omidvār) is rule 99 (N-074).
-    examples:
-    - fa: شاهوار
-      latin: šāhvār
-      gloss_fa: درخور شاه.
-      table: true
-      also:
-      - شاه‌وار
-    - fa: مردوار
-      latin: mardvār
-      gloss_fa: چنان‌که درخور مرد است.
-    - fa: پدروار
-      latin: pedarvār
-      gloss_fa: چنان‌که درخور پدر است، با مهر پدرانه.
+  # 68 -vār  (نام + -vār), N-075: «نسخه ۲» (2026-12-10) drops the row, so
+  # its sentence (درخور و شایستهٔ {پایه}: šāhvār, mardvār, pedarvār) is taken
+  # out and the loader withdraws it, without deleting it. Whether the drop was
+  # meant is question L70; if he keeps the row, it comes back from git.
 
   # 100 -vār  (نام + -vār)
   - rule: N-076

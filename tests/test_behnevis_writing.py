@@ -11,6 +11,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
+from murfulu.behnevis import writing
 from murfulu.behnevis.sample import lay_out_line
 from murfulu.behnevis.writing import Piece, annotate_line, text, write
 
@@ -81,18 +82,28 @@ def test_capitals_in_prose_and_in_verse():
     prose = _line(("رفت=raft", "."), "او=u", "آمد=āmad", start=True)
     assert text(prose) == "Raft. U āmad"
     assert [n for n in _notes(prose) if n[0] == "3b"] == [("3b", "capital", True)] * 2
-    # Classical verse: only where the poem starts and after a full stop (24).
+    # Classical verse: where the poem starts and after . ? ! as in prose; a
+    # new line alone is no reason («نسخه ۲»'s punctuation chapter, which took
+    # over version 1's rule 24).
     verse = _line("دل=del", "رفت=raft", verse=True, start=False)
     assert text(verse) == "del raft"
     verse = _line(("دل=del", "."), "رفت=raft", verse=True, start=True)
     assert text(verse) == "Del. Raft"
-    assert ("24", "capital", True) in _notes(verse)
+    assert ("3b", "capital", True) in _notes(verse)
+    # «Bahāré Omr xāh, ey Del! Vagarne …», «نسخه ۲»'s own verse example.
+    verse = _line(("دل=Del", "!"), "وگرنه=vagarne", verse=True, start=False)
+    assert text(verse) == "Del! Vagarne"
+    verse = _line(("چه=če", "?"), "خوری=xori", verse=True, start=False)
+    assert text(verse) == "če? Xori"
 
 
 def test_the_ezafe_where_the_text_marks_it():
     assert text(_line("کتابِ=Ketāb", "من=man")) == "Ketābé man"
-    # After -e too the ezafe takes the glide (the proposal of L62).
+    # «نسخه ۲»'s rule 18: the glide y after -e and -ā (Gofteyé, Xāneyé,
+    # Yārāyé), none after -i (Yārié u).
     assert text(_line("خانهٔ=Xāne", "ما=mā")) == "Xāneyé mā"
+    assert text(_line("یارای=Yārā", "او=u")) == "Yārāyé u"
+    assert text(_line("یاریِ=Yāri", "او=u")) == "Yārié u"
     assert text(_line("سبوِ=Sabu", "می=mey")) == "Sabuyé mey"
     # Unmarked, the ezafe is written only before a personal pronoun (below).
     assert text(_line("کتاب=Ketāb", "خوب=xub")) == "Ketāb xub"
@@ -149,15 +160,44 @@ def test_rule_3_writes_the_glottal_stop_and_leaves_the_unclear_open():
     assert _notes(_line("پائیز=Pāyiz")) == [("2", "glide_yi", True)]
 
 
-def test_the_vocative_joins_the_next_word():
-    """Rule 12, as its own Eydust (withdrawn L64, 2026-12-06)."""
+def test_the_vocative_stays_apart():
+    """Rule 12 (13 in «نسخه ۲»): «Yārā, Ey Dust»; joined only until 2026-12-10."""
     pieces = _line("ای=ey", "دل=Del")
-    assert text(pieces) == "Eydel"
+    assert text(pieces) == "ey Del"
     assert ("12", "vocative", True) in _notes(pieces)
-    assert text(_line("ای=ey", "که=ke", "از=az")) == "eyke az"
-    assert text(_line("ای=ey", "که=ke", start=True)) == "Eyke"
-    # Punctuation between: nothing to join.
+    assert text(_line("ای=ey", "دوست=Dust", start=True)) == "Ey Dust"
+    assert text(_line("ای=ey", "که=ke", "از=az")) == "ey ke az"
     assert text(_line(("ای=ey", "،"), "دل=Del")) == "ey, Del"
+
+
+def test_the_plural_possessive_is_written_with_e_acute():
+    """Rule 20: Ketābémān, and after a vowel Xāneyémān («نسخه ۲»)."""
+    assert text(_line("کتاب=Ketāb", "مان=mān")) == "Ketābémān"
+    assert text(_line("خانه=Xāne", "مان=mān")) == "Xāneyémān"
+
+
+def test_the_perfects_ast_joins_the_participle():
+    """Rule 8: rafteast, šodeast («نسخه ۲»); the copula stays apart."""
+    participle = {"رفته", "شده"}.__contains__
+    assert text(_line("رفته=rafte", "است=ast", participle=participle)) == "rafteast"
+    pieces = _line("نوشته=nevešte", "شده=šode", ("است=ast", "."), participle=participle)
+    assert text(pieces) == "nevešte šodeast."
+    assert ("8", "perfect", True) in _notes(pieces)
+    line = _line("کتاب=Ketāb", "روی=ruyé", "میز=Miz", "است=ast", participle=participle)
+    assert text(line) == "Ketāb ruyé Miz ast"
+
+
+def test_a_note_carries_the_number_the_current_book_writes():
+    """The keys stay version 1's; «نسخه ۲» writes 3b as 4 and 10 as 11."""
+    assert writing.shown("3b") == "4" and writing.shown("10") == "11"
+    assert writing.shown("19") == "19"  # moved into the text: the key itself
+    note = writing.Note("17", "ezafe", True)
+    assert note.as_dict() == {
+        "rule": "17",
+        "shown": "18",
+        "what": "ezafe",
+        "done": True,
+    }
 
 
 def test_rule_21s_adverb_stays_apart_and_rule_23s_conjunction_joins():
@@ -186,7 +226,13 @@ def test_a_reading_screen_line_is_written():
     assert line["written"] == "Ketābrā didam"
     assert words[1]["auto"]["written"] == ""
     assert words[0]["auto"]["rules"] == [
-        {"rule": "10", "what": "ra", "done": True, "fa": "«را» به واژهٔ پیش از آن پیوست"}
+        {
+            "rule": "10",
+            "shown": "11",
+            "what": "ra",
+            "done": True,
+            "fa": "«را» به واژهٔ پیش از آن پیوست",
+        }
     ]
     # Piece by piece for the screen: را is joined into کتاب and stands apart
     # nowhere, and the part says it holds both words.

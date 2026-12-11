@@ -1,8 +1,11 @@
 # The writing rules of the linguist's Behnevis book that the automatic
 # Behnevis applies to a line of running text (src/murfulu/behnevis/writing.py).
 #
-# Numbered as in the linguist's «نسخه ۱» of 2026-12-03 (rules/behnevis_areas.yaml
-# says what every rule feeds). The transcriber reads one Latin word per
+# Numbered as in the linguist's «نسخه ۱» of 2026-12-03, whose numbers stay the
+# fixed keys here and in the code; «نسخه ۲» of 2026-12-10 renumbered them, and
+# rules/behnevis_areas.yaml maps every key to the number the book now writes
+# (`written_as`), which is the number a reader sees (3b is now 4, 4–18 are
+# 5–19). The lists follow «نسخه ۲». The transcriber reads one Latin word per
 # Persian word; these rules then say which words are written together and
 # where a capital goes. Every list below is copied from the rule's own
 # examples; nothing is added that the book does not name, except where a
@@ -13,10 +16,16 @@
 # decide is not guessed silently: the word gets an *open* note with the rule's
 # number, for a person to decide.
 version: 1
-book_version: 12
+book_version: 13
 
 # Rule 10: «را» is joined to the end of the word before it (Ketābrā, urā).
 ra: را
+
+# Rule 8: «است» after a past participle is the perfect's third person and
+# joins it (rafteast, āmadeast, šodeast: «نسخه ۲»'s examples in rules 8 and
+# 23); the copula «است» stays apart (Ketāb ruyé Miz ast). Unconfirmed: one
+# example of rule 7 writes «nevešte šode ast» apart (2026-12-11).
+perfect_ast: است
 
 # Rule 11: «به», «از» and «برای» are joined to a pronoun, not to a noun.
 markers:
@@ -27,8 +36,8 @@ markers:
 # personal, reflexive, reciprocal and indefinite pronouns of rule 11's lists.
 # Compared without the stress accent and without case.
 pronouns_always: [man, to, u, mā, šomā, išān, vey, inhā, ānhā, inān, ānān,
-  xod, xodam, xodat, xodaš, xodemān, xodetān, xodešān, xiš, xištan,
-  yekdigar, hamdigar, kasí, čizí, yekí, digarí, baʿzí, barxí, čandí,
+  xod, xodam, xodat, xodaš, xodémān, xodétān, xodéšān, xiš, xištan,
+  yekdigar, hamdigar, kasí, čizí, yekí, digarí, baˈzí, barxí, čandí,
   harke, harče, harkodām, haryek, hičkas, hiččiz, hičkodām, hičyek]
 # Joined only when they stand for a noun («Bein Negāh kon»), apart when they
 # go with one («Be in Ketāb Negāh kon»): the demonstrative and interrogative
@@ -57,8 +66,10 @@ verb_particles:
 # Endings Persian sometimes writes apart, joined to the word before.
 # Rule 8: personal endings and the enclitic copula; a separate «است» stays
 # apart (Ketāb ruyé Miz ast). Rule 14: -hā, -tar, -tarin. Rule 20: the
-# possessive endings. `open` marks an ending that is also a word of its own
-# (تر *tar* "wet", شان *Šān* "rank", مان *mān*- "stay").
+# possessive endings, the plural ones with é (Ketābémān; after a vowel the
+# glide y as for the ezafe, Xāneyémān: «نسخه ۲»'s own examples). `open` marks
+# an ending that is also a word of its own (تر *tar* "wet", شان *Šān* "rank",
+# مان *mān*- "stay").
 endings:
   ام: {latin: am, rule: "8"}
   ایم: {latin: im, rule: "8"}
@@ -71,9 +82,9 @@ endings:
   ترین: {latin: tarin, rule: "14"}
   اش: {latin: aš, rule: "20"}
   ات: {latin: at, rule: "20"}
-  مان: {latin: mān, rule: "20", open: true}
-  تان: {latin: tān, rule: "20"}
-  شان: {latin: šān, rule: "20", open: true}
+  مان: {latin: émān, rule: "20", open: true}
+  تان: {latin: étān, rule: "20"}
+  شان: {latin: éšān, rule: "20", open: true}
 
 # Rule 13: a preposition takes the ezafe é at its end. Applied where the
 # transcriber read the preposition (lower case) and a word follows. Where it
@@ -81,7 +92,7 @@ endings:
 # preposition too (unconfirmed, 2026-12-03) and verse leaves the note open.
 prepositions: [bahré, bālāyé, barābaré, barāyé, barxelāfé, beduné, besāné,
   beyné, biruné, damé, daruné, dāxelé, donbālé, doré, gerdé, hamānandé,
-  hamrāhé, hengāmé, jeloyé, kenāré, lāyé, mānandé, miyāné, nazdé, nazidké,
+  hamrāhé, hengāmé, jeloyé, kenāré, lāyé, mānandé, miyāné, nazdé, nazdiké,
   pahluyé, pasé, pāyé, pāyiné, pirāmuné, pišé, pošté, qeyré, ruberuyé, ruyé,
   samté, saré, suyé, tahé, tarafé, tebqé, teyyé, tuyé, vāseyé, xārejé,
   xelāfé, ziré]
@@ -162,7 +173,7 @@ notes:
   ending: {fa: "پسوند جدا نوشته‌شده پیوست", de: "getrennt geschriebene Endung angehängt"}
   ending_word: {fa: "پسوند است یا واژه‌ای جدا؟", de: "Endung oder eigenes Wort?"}
   preposition: {fa: "پیش‌واژه é گرفت", de: "Präposition mit é"}
-  preposition_prose: {fa: "در نثر، واژهٔ فهرست دستور ۱۳ پیش از واژه‌ای دیگر: پیش‌واژه با é (پیشنهاد ما)", de: "Prosa: Wort aus der Liste von Regel 13 vor einem Wort: Präposition mit é (unser Vorschlag)"}
+  preposition_prose: {fa: "در نثر، واژهٔ فهرست دستور ۱۴ پیش از واژه‌ای دیگر: پیش‌واژه با é (پیشنهاد ما)", de: "Prosa: Wort aus der Liste von Regel 14 vor einem Wort: Präposition mit é (unser Vorschlag)"}
   preposition_noun: {fa: "نام است یا پیش‌واژه با é؟", de: "Nomen oder Präposition mit é?"}
   stressed: {fa: "ی ناروشنی: í", de: "unbestimmtes -í"}
   stressed_noun: {fa: "کارنام با -i یا ناروشن‌واژه با -í؟", de: "Nomen auf -i oder unbestimmtes -í?"}
@@ -171,8 +182,9 @@ notes:
   ezafe: {fa: "کسرهٔ اضافه در متن: é", de: "Ezafe im Text markiert: é"}
   ezafe_pronoun: {fa: "نام پیش از جانام: é", de: "Nomen vor Pronomen: é"}
   ezafe_unmarked: {fa: "کسرهٔ اضافه از گروه واژه‌ها سنجیده شد: é (پیشنهاد ما)", de: "Ezafe aus der Wortgruppe erschlossen: é (unser Vorschlag)"}
+  perfect: {fa: "«است» ماضی نقلی به صفت مفعولی پیوست (rafteast)", de: "«ast» des Perfekts an das Partizip gehängt (rafteast)"}
   conjunction: {fa: "پیوندگر ترکیبی پیوسته نوشته شد؛ اگر سازه‌ها جدا کار کنند، جدا", de: "zusammengesetzte Konjunktion zusammengeschrieben; getrennt, wenn die Teile eigene Rollen haben"}
-  vocative: {fa: "«ای» ندایی به واژهٔ پس از آن پیوست (دستور ۱۲)", de: "Vokativ «ey» an das nächste Wort gehängt (Regel 12)"}
+  vocative: {fa: "«ای» ندایی جدا از واژهٔ پس از آن ماند", de: "Vokativ «ey» bleibt getrennt vom nächsten Wort"}
   # Rule 3, applied by murfulu since 2026-12-04 (behnevis/glottal.py): the
   # bank's reading has no ˈ; the spelling and the reading's vowels place it.
   glottal: {fa: "«ع» یا «ء» با «ˈ» نوشته شد (دستور ۳)", de: "ع oder ء als ˈ geschrieben (Regel 3)"}

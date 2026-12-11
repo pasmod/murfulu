@@ -51,9 +51,10 @@ SUFFIX = {
     "ا": "ā",
     "ت": "at",
     "ش": "aš",
-    "مان": "emān",
-    "تان": "etān",
-    "شان": "ešān",
+    # Rule 20 writes the plural possessives with é: Ketābémān, Xāneyémān.
+    "مان": "émān",
+    "تان": "étān",
+    "شان": "éšān",
     "ست": "st",
     "است": "ast",
 }
@@ -78,7 +79,7 @@ def _join(base: str, ending: str) -> list[str]:
     """A base's reading and an ending's, joined as Persian joins them."""
     if not ending or base[-1:].lower() not in VOWELS and not base.endswith("ow"):
         return [base + ending]
-    if ending[0] not in VOWELS:
+    if ending[0].replace("é", "e") not in VOWELS:
         return [base + ending]
     if base.endswith("ow"):
         return [base[:-2] + "av" + ending, base[:-2] + "ov" + ending]

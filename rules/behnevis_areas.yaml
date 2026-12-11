@@ -28,13 +28,27 @@
 # then on: 1–26, with 3 written twice, the second told apart as "3b" (asked,
 # FOR_THE_LINGUIST L56). The drafts before it (versions 9–11) numbered the
 # same rules 1–24; `draft_numbers` maps a draft's number to version 1's.
-version: 2
+#
+# «نسخه ۲» of 2026-12-10 (version 13) numbers them anew, and the keys stay
+# version 1's. `written_as` is the number «نسخه ۲» writes, the one the app and
+# every text for a reader show (behnevis.writing.shown): 3b is 4, 4–18 are
+# 5–19, 25 is 24 (and stands again as 25, the same rule twice). Rules 19 and
+# 24 are no longer numbered: their content is now text of the punctuation
+# chapter (`moved_to`), which says verse takes capitals as prose does.
+version: 3
 numbered_from: 12
 book:
   preface: {topic: why the book and the script, areas: [none]}
   chapter_1: {topic: the grammar's terms, areas: [terms]}
   chapter_2: {topic: declension of noun and adjective, areas: [terms]}
   chapter_3: {topic: conjugation, and the tables of tenses, areas: [terms, conjugation]}
+  punctuation:
+    topic: punctuation, for prose and verse alike, with the commas of old rule 19 and the verse capitals of old rule 24 (since «نسخه ۲»)
+    areas: [reading_screen]
+    note: the reading screen writes the source's punctuation as Latin punctuation (behnevis/writing.py); the chapter's machine-decidable parts are a listed follow-up.
+  word_formation:
+    topic: the word-formation rules and their tables (since «نسخه ۲», one book with the script)
+    areas: [word_formation]
   letters:
     topic: the letter table and the letters' sounds, ع and ء written ˈ (since version 11)
     areas: [bank]
@@ -52,32 +66,32 @@ tables:
   8: {topic: what each tense expresses, areas: [terms]}
   9: {topic: the letters, Persian and Behnevis, areas: [bank]}
 writing_rules:
-  "1": {topic: ow is written as its own letter (dow, Rowšan), areas: [bank]}
-  "2": {topic: the glide y between two vowels is written, the glottal stop there is not (ruyine), areas: [bank, word_formation]}
-  "3": {topic: ع and ء are written ˈ, except at a word's start (Elm, Maˈlum, Jamˈ), areas: [bank, reading_screen]}
-  "3b": {topic: capitals at a sentence's start and on every noun, areas: [bank, reading_screen, word_formation]}
-  "4": {topic: a verb's prefixes are joined to it (mi-, hami-, bar-), areas: [reading_screen, bank]}
-  "5": {topic: be- takes the glide y before a vowel (beyāvaram), areas: [word_formation, conjugation]}
-  "6": {topic: a compound verb's parts are written apart, areas: [reading_screen]}
-  "7": {topic: auxiliaries are written apart from the verb, areas: [reading_screen]}
-  "8": {topic: personal endings and verbal prefixes are joined; a separate ast stays apart, areas: [reading_screen, conjugation]}
-  "9": {topic: a preposition is not joined to a noun, areas: [reading_screen]}
-  "10": {topic: rā is joined to the word before it, areas: [reading_screen]}
-  "11": {topic: be, barāye and az are joined to a pronoun, not to a noun, areas: [reading_screen]}
-  "12": {topic: vocative -ā and ey- are joined, areas: [reading_screen]}
-  "13": {topic: a preposition takes the ezafe é (barāyé), areas: [reading_screen, bank]}
-  "14": {topic: -tar, -tarin and plural -hā are joined, areas: [reading_screen, conjugation]}
-  "15": {topic: derivational prefixes and suffixes are joined, areas: [word_formation]}
-  "16": {topic: words with a meaning of their own are written as one, areas: [bank, word_formation]}
-  "17": {topic: the ezafe is written é, areas: [reading_screen, word_formation]}
-  "18": {topic: the stressed suffix -í (indefinite, unity, wonder, relative, vague; the old verbal -í), areas: [word_formation, reading_screen]}
-  "19": {topic: a comma before and after a dependent clause, areas: [none]}
-  "20": {topic: possessive endings are joined (Ketābam, Ketābémān), areas: [reading_screen, conjugation]}
-  "21": {topic: a compound adverb with a noun is written apart, areas: [reading_screen]}
-  "22": {topic: a preposition with an adverb is written apart, areas: [reading_screen]}
-  "23": {topic: fixed compound conjunctions are written as one (azānjāke), areas: [reading_screen]}
-  "24": {topic: capitals in classical verse, areas: [reading_screen]}
-  "25": {topic: replacements for internet domain names, areas: [none]}
-  "26": {topic: a Behnevis font with the ten special letters, areas: [none]}
+  "1": {topic: ow is written as its own letter (dow, Rowšan), areas: [bank], written_as: "1"}
+  "2": {topic: the glide y between two vowels is written, the glottal stop there is not (ruyine), areas: [bank, word_formation], written_as: "2"}
+  "3": {topic: ع and ء are written ˈ, except at a word's start (Elm, Maˈlum, Jamˈ), areas: [bank, reading_screen], written_as: "3"}
+  "3b": {topic: capitals at a sentence's start and on every noun, areas: [bank, reading_screen, word_formation], written_as: "4"}
+  "4": {topic: a verb's prefixes are joined to it (mi-, hami-, bar-), areas: [reading_screen, bank], written_as: "5"}
+  "5": {topic: be- takes the glide y before a vowel (beyāvaram), areas: [word_formation, conjugation], written_as: "6"}
+  "6": {topic: a compound verb's parts are written apart, areas: [reading_screen], written_as: "7"}
+  "7": {topic: auxiliaries are written apart from the verb, areas: [reading_screen], written_as: "8"}
+  "8": {topic: personal endings and verbal prefixes are joined; a separate ast stays apart, areas: [reading_screen, conjugation], written_as: "9"}
+  "9": {topic: a preposition is not joined to a noun, areas: [reading_screen], written_as: "10"}
+  "10": {topic: rā is joined to the word before it, areas: [reading_screen], written_as: "11"}
+  "11": {topic: be, barāye and az are joined to a pronoun, not to a noun, areas: [reading_screen], written_as: "12"}
+  "12": {topic: vocative -ā is joined; vocative ey stays apart (since «نسخه ۲»; joined before), areas: [reading_screen], written_as: "13"}
+  "13": {topic: a preposition takes the ezafe é (barāyé), areas: [reading_screen, bank], written_as: "14"}
+  "14": {topic: -tar, -tarin and plural -hā are joined, areas: [reading_screen, conjugation], written_as: "15"}
+  "15": {topic: derivational prefixes and suffixes are joined, areas: [word_formation], written_as: "16"}
+  "16": {topic: words with a meaning of their own are written as one, areas: [bank, word_formation], written_as: "17"}
+  "17": {topic: the ezafe is written é, areas: [reading_screen, word_formation], written_as: "18"}
+  "18": {topic: the stressed suffix -í (indefinite, unity, wonder, relative, vague; the old verbal -í), areas: [word_formation, reading_screen], written_as: "19"}
+  "19": {topic: a comma before and after a dependent clause, areas: [none], written_as: null, moved_to: punctuation}
+  "20": {topic: possessive endings are joined (Ketābam, Ketābémān), areas: [reading_screen, conjugation], written_as: "20"}
+  "21": {topic: a compound adverb with a noun is written apart, areas: [reading_screen], written_as: "21"}
+  "22": {topic: a preposition with an adverb is written apart, areas: [reading_screen], written_as: "22"}
+  "23": {topic: fixed compound conjunctions are written as one (azānjāke), areas: [reading_screen], written_as: "23"}
+  "24": {topic: capitals in classical verse, areas: [reading_screen], written_as: null, moved_to: punctuation}
+  "25": {topic: replacements for internet domain names, areas: [none], written_as: "24", also_written_as: "25"}
+  "26": {topic: a Behnevis font with the ten special letters, areas: [none], written_as: "26"}
 # A draft's rule number (versions 9–11) → the same rule's number in version 1.
 draft_numbers: {1: "3b", 2: "4", 3: "5", 4: "6", 5: "7", 6: "8", 7: "9", 8: "10", 9: "11", 10: "12", 11: "13", 12: "14", 13: "15", 14: "16", 15: "17", 16: "18", 17: "19", 18: "20", 19: "21", 20: "22", 21: "23", 22: "24", 23: "25", 24: "26"}
