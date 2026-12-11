@@ -1253,7 +1253,8 @@ linguist's «نسخه ۲» with its numbers on every screen, the new page
 Daneshnameh pages, every difference sorted by the rule that decides it), and
 the questions L62, L66 and L67 reworked, L70 added. On the project lead's word
 «Ja, veröffentlichen», relayed from HQ the same day. `main` fast-forwarded to
-`9db4bcd` and pushed; the server ran `96a224c`'s code (§41). No migration, no
+`9db4bcd` and pushed; the server ran `979a631`'s code (§41; `96a224c` after it
+changed only the docs). No migration, no
 `.env` change, no data file, no corpus or search-index change: the sample is
 `rules/behnevis_second_reading.yaml`, carried with the code. **The rollback is
 `deploy` from `96a224c` and restoring the backup of step 1**; the questions
