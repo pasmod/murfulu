@@ -15,6 +15,14 @@
   white-space: nowrap;
 }
 
+/* A whole Latin sentence inside Persian prose (a quoted prayer of fifteen
+   words in question L66) wraps at its spaces: kept on one line it stood
+   1,005 px wide on a 375 px phone (live, 2026-12-11). Its words keep their
+   order, as the island stays isolated. */
+.wrap {
+  white-space: normal;
+}
+
 .affix {
   color: var(--ink-soft);
 }

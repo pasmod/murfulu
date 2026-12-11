@@ -21,15 +21,33 @@ export interface LatinProps {
   children: string;
   /** An affix is written with its dash — *-ār*, *nā-* — and reads as one unit. */
   affix?: boolean;
+  /** A whole sentence may break at its spaces; a form never does. */
+  wrap?: boolean;
   className?: string;
 }
 
-export function Latin({ children, affix = false, className }: LatinProps) {
-  const classes = [styles.latin, affix ? styles.affix : "", className ?? ""]
+export function Latin({
+  children,
+  affix = false,
+  wrap = false,
+  className,
+}: LatinProps) {
+  const classes = [
+    styles.latin,
+    affix ? styles.affix : "",
+    wrap ? styles.wrap : "",
+    className ?? "",
+  ]
     .filter(Boolean)
     .join(" ");
   return (
-    <span dir="ltr" lang="fa-Latn" className={classes} data-latin="">
+    <span
+      dir="ltr"
+      lang="fa-Latn"
+      className={classes}
+      data-latin=""
+      data-wrap={wrap ? "" : undefined}
+    >
       {children}
     </span>
   );

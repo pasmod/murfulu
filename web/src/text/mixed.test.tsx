@@ -15,12 +15,20 @@ import { splitLatin } from "./latinRuns";
 
 describe("a rule's sentence", () => {
   it("sets a suffix apart, dash and all", () => {
-    render(<Mixed>{"از کنون‌کاربن با پسوند -ande کارنده‌کاربهر ساخته می‌شود"}</Mixed>);
+    render(
+      <Mixed>
+        {"از کنون‌کاربن با پسوند -ande کارنده‌کاربهر ساخته می‌شود"}
+      </Mixed>,
+    );
     expect(screen.getByText("-ande")).toHaveAttribute("dir", "ltr");
   });
 
   it("sets a prefix apart with its dash at the end", () => {
-    render(<Mixed>{"از پیشین‌کاربن با پیشوند zir- نابسودکارواژه ساخته می‌شود"}</Mixed>);
+    render(
+      <Mixed>
+        {"از پیشین‌کاربن با پیشوند zir- نابسودکارواژه ساخته می‌شود"}
+      </Mixed>,
+    );
     expect(screen.getByText("zir-")).toHaveAttribute("dir", "ltr");
   });
 
@@ -32,8 +40,22 @@ describe("a rule's sentence", () => {
     ]);
   });
 
+  it("lets a whole Latin sentence wrap, but keeps a form or a short phrase on one line", () => {
+    render(
+      <Mixed>
+        {
+          "دعای آغاز: «Besmellāhé rahmāné rahim. Alhamdo lellāhé rabbé ālamin.» و پایه Kārboné do"
+        }
+      </Mixed>,
+    );
+    expect(screen.getByText(/^Besmellāhé/)).toHaveAttribute("data-wrap");
+    expect(screen.getByText("Kārboné do")).not.toHaveAttribute("data-wrap");
+  });
+
   it("keeps a rule id whole", () => {
-    expect(splitLatin("دستور V-032 و N-098").filter((part) => part.latin)).toEqual([
+    expect(
+      splitLatin("دستور V-032 و N-098").filter((part) => part.latin),
+    ).toEqual([
       { latin: true, text: "V-032" },
       { latin: true, text: "N-098" },
     ]);
@@ -46,7 +68,9 @@ describe("a rule's sentence", () => {
   });
 
   it("keeps a quoted Behnevis sentence whole, its comma and full stop inside", () => {
-    expect(splitLatin("نمونهٔ دستور ۱۸: «Be man begu, Tanhāyi čegune ast.»")).toEqual([
+    expect(
+      splitLatin("نمونهٔ دستور ۱۸: «Be man begu, Tanhāyi čegune ast.»"),
+    ).toEqual([
       { latin: false, text: "نمونهٔ دستور ۱۸: «" },
       { latin: true, text: "Be man begu, Tanhāyi čegune ast." },
       { latin: false, text: "»" },
@@ -69,26 +93,32 @@ describe("a rule's sentence", () => {
     expect(splitLatin("alakāzamin olloqiza …")).toEqual([
       { latin: true, text: "alakāzamin olloqiza …" },
     ]);
-    expect(splitLatin("خوانش Jal … و جز آن").filter((part) => part.latin)).toEqual([
-      { latin: true, text: "Jal" },
-    ]);
+    expect(
+      splitLatin("خوانش Jal … و جز آن").filter((part) => part.latin),
+    ).toEqual([{ latin: true, text: "Jal" }]);
   });
 
   it("keeps a reading cut in its middle in one run", () => {
-    expect(splitLatin("برنامه اکنون می‌نویسد: Qāl alle azzkre … almhsanin")).toEqual([
+    expect(
+      splitLatin("برنامه اکنون می‌نویسد: Qāl alle azzkre … almhsanin"),
+    ).toEqual([
       { latin: false, text: "برنامه اکنون می‌نویسد: " },
       { latin: true, text: "Qāl alle azzkre … almhsanin" },
     ]);
   });
 
   it("keeps the mark for ع inside the word", () => {
-    expect(splitLatin("خوانش neˈmat است").filter((part) => part.latin)).toEqual([
-      { latin: true, text: "neˈmat" },
-    ]);
+    expect(splitLatin("خوانش neˈmat است").filter((part) => part.latin)).toEqual(
+      [{ latin: true, text: "neˈmat" }],
+    );
   });
 
   it("changes no character of the sentence", () => {
     const said = "هنگام برخورد ā و e واج‌میانجی می‌آید و āye ساخته می‌شود";
-    expect(splitLatin(said).map((part) => part.text).join("")).toBe(said);
+    expect(
+      splitLatin(said)
+        .map((part) => part.text)
+        .join(""),
+    ).toBe(said);
   });
 });

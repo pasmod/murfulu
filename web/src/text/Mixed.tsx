@@ -22,12 +22,25 @@ import { Fragment } from "react";
 import { Latin } from "./Latin";
 import { splitLatin } from "./latinRuns";
 
+/**
+ * From this many words a run is a sentence, not a form, and may break at its
+ * spaces (a prayer of fifteen words overflowed a phone, 2026-12-11); a form
+ * or a short phrase (*Kārboné do*, *az va Jal*) stays on one line.
+ */
+const WRAP_FROM = 4;
+
+function words(text: string): number {
+  return text.split(" ").filter((one) => /\p{L}/u.test(one)).length;
+}
+
 export function Mixed({ children }: { children: string }) {
   return (
     <>
       {splitLatin(children).map((part, index) =>
         part.latin ? (
-          <Latin key={index}>{part.text}</Latin>
+          <Latin key={index} wrap={words(part.text) >= WRAP_FROM}>
+            {part.text}
+          </Latin>
         ) : (
           <Fragment key={index}>{part.text}</Fragment>
         ),
