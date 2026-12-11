@@ -50,17 +50,25 @@ def _record(position: int, values: Sequence[str]) -> dict[str, Any]:
     return record
 
 
-def transcribe(tables: Iterable[Sequence[Sequence[str]]]) -> dict[str, list[Any]]:
+def transcribe(
+    tables: Iterable[Sequence[Sequence[str]]], *, book: bool = False
+) -> dict[str, list[Any]]:
     """Copy rule tables verbatim, given as rows of cell texts, header first.
 
     Each table is named by its header, never by its place in the document, so
     a re-saved or re-ordered document cannot shift the transcription. A table
     with any other header is an error: a changed structure has to be looked at,
-    not skipped.
+    not skipped. In the Behnevis ``book`` (:func:`is_book`), a table with no
+    header cell of a rule table is the grammar's and is passed over.
     """
     found: dict[str, list[Any]] = {}
     for rows in tables:
         header = tuple(rows[0]) if rows else ()
+        if book and not set(header) & set(HEADER):
+            # The Behnevis book (since «نسخه ۲») holds the grammar's tables
+            # too; a table that shares no header cell with a rule table is
+            # one of those. A table that shares some is still an error.
+            continue
         name = (
             TABLE_BY_HEADER.get(header[3])
             if len(header) == len(COLUMNS) and header[:3] == HEADER and not header[4]
@@ -81,24 +89,44 @@ def transcribe(tables: Iterable[Sequence[Sequence[str]]]) -> dict[str, list[Any]
     return {name: found[name] for name in TABLES}
 
 
+#: The heading of the word-formation chapter of the Behnevis book
+#: («۴-دستورهای واژه‌سازی», since «نسخه ۲» of 2026-12-10).
+_BOOK_CHAPTER = re.compile(r"^\s*[0-9۰-۹]+\s*-\s*دستورها[یﻱ]?ِ?\s*واژه")
+
+
+def is_book(paragraphs: Iterable[str]) -> bool:
+    """Whether a document is the Behnevis book with the rule tables inside.
+
+    Since «نسخه ۲» the word-formation rules are the book's chapter 4 and come
+    in no document of their own; the chapter's heading tells the book apart
+    from the separate rules document of version 4 and before.
+    """
+    return any(_BOOK_CHAPTER.match(text) for text in paragraphs)
+
+
 def read_document(path: Path) -> dict[str, Any]:
     """Transcribe one version of the rules document, cell for cell.
 
     Returns the shape of ``rules/affix_source_rows.json``: the document's name
     and sha256 and its three tables, the linguist's number kept as written
-    (``None`` where he wrote none) and blank rows kept as blank.
+    (``None`` where he wrote none) and blank rows kept as blank. Reads the
+    separate rules document and the Behnevis book alike (:func:`is_book`).
     """
     import docx  # only needed when a .docx is read
 
     document = docx.Document(str(path))
+    paragraphs = [p.text.strip() for p in document.paragraphs if p.text.strip()]
     tables = transcribe(
-        [[cell.text.strip() for cell in row.cells] for row in table.rows]
-        for table in document.tables
+        (
+            [[cell.text.strip() for cell in row.cells] for row in table.rows]
+            for table in document.tables
+        ),
+        book=is_book(paragraphs),
     )
     return {
         "source_document": path.name,
         "source_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-        "paragraphs": [p.text.strip() for p in document.paragraphs if p.text.strip()],
+        "paragraphs": paragraphs,
         "tables": tables,
     }
 

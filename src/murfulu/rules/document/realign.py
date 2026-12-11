@@ -77,12 +77,23 @@ def written_fa(change: Change, new: Version) -> str:
     return f"{head} (در نسخهٔ {fa_digits(new.number)}: {fa_digits(change.new.key)})"
 
 
+def _before_fixed(new: Version) -> bool:
+    """Whether a version was written before the numbers were fixed (2026-12-03)."""
+    return str(new.dated) < "2026-12-03"
+
+
 def note_fa(diff: DocumentDiff, new: Version, retired: Iterable[str] = ()) -> Line:
     """Why the list names two numbers for a rule."""
+    why = (
+        f"{new.fa()} پیش از قرار ۳ دسامبر دربارهٔ شماره‌های ثابت نوشته شده "
+        "است و در آن بیشتر شماره‌ها جابه‌جا شده‌اند."
+        if _before_fixed(new)
+        else f"{new.fa()} شماره‌ها را مانند نسخهٔ پیشین می‌نویسد، که با "
+        "شماره‌های ثابت یکی نیستند."
+    )
     return (
         "p",
-        f"{new.fa()} پیش از قرار ۳ دسامبر دربارهٔ شماره‌های ثابت نوشته شده "
-        "است و در آن بیشتر شماره‌ها جابه‌جا شده‌اند. از این رو دستورها با "
+        f"{why} از این رو دستورها با "
         "متنشان سنجیده شده‌اند، نه با شماره‌شان. هر دستور شمارهٔ ثابت پیشین "
         f"خود را نگه می‌دارد و شمارهٔ نسخهٔ {fa_digits(new.number)} کنار آن "
         "آمده است. دستور تازه شمارهٔ آزاد بعدی را می‌گیرد، یعنی "
@@ -138,8 +149,14 @@ def numbers_de(
 ) -> list[str]:
     """The same for the project lead, in German."""
     lines = [
-        f"{new.de()} entstand vor der Abmachung vom 3.12. über feste Nummern und "
-        "verschiebt die meisten Nummern. Das Werkzeug hat die Regeln deshalb "
+        (
+            f"{new.de()} entstand vor der Abmachung vom 3.12. über feste Nummern "
+            "und verschiebt die meisten Nummern."
+            if _before_fixed(new)
+            else f"{new.de()} schreibt die Nummern wie die Version davor, die "
+            "nicht die festen sind."
+        )
+        + " Das Werkzeug hat die Regeln deshalb "
         "nach ihrem Inhalt zugeordnet. Jede Regel behält ihre feste Nummer; die "
         f"Nummer im Dokument steht daneben. Neue Regeln bekommen ab "
         f"{next_free(diff, retired)} die nächste freie Nummer.",

@@ -4,8 +4,8 @@
  "source_sha256": "5c897ce4a071ec3f45315accf03ec5d8b5f955b417243ca18a50a06d08e35170",
  "stem_source_document": "قواعد_مصدر_و_لاتین‌نویسی_…_۲۰۲۶۰۵۱۴.docx",
  "stem_source_sha256": "0d73079e9de447b2d97706a23dc4135cb287044240c21309c2936d126423dbe7",
- "affix_source_document": "Dasturhāyeé Vāžesāzi.docx",
- "affix_source_sha256": "ade0d17bb8f212b88eafecfee51f828a1ed26aa3b0ba4c9f49d4eb7e059a8b13",
+ "affix_source_document": "Behnevisié Fārsi-2. 10.12.2026.docx",
+ "affix_source_sha256": "0ba3b29a253350d900c64ac1ae6b043b6a18facdfcd7638d6f55766e90be5a67",
  "families": {
   "verb_stems": [
    {
@@ -2306,7 +2306,8 @@
      "table": "suffixes",
      "row": "208",
      "docx_row_position": 144
-    }
+    },
+    "retired_on": "2026-12-10"
    },
    {
     "id": "N-076",
@@ -3109,7 +3110,13 @@
      "table": "ruled",
      "row": "226"
     },
-    "ruled_by": "L28"
+    "ruled_by": "L28",
+    "current_source": {
+     "document": "2026-12-10",
+     "table": "suffixes",
+     "row": "231",
+     "docx_row_position": 4
+    }
    }
   ],
   "glides": [

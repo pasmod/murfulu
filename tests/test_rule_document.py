@@ -283,3 +283,24 @@ def test_the_german_summary_counts_and_names_what_to_decide():
     )
     assert "Version 4 (2.12.2026) hat 5 Regeln" in summary
     assert "Regel 2 steht jetzt unter Nummer 7" in summary
+
+
+def test_the_book_passes_over_the_grammar_tables_but_not_a_broken_rule_table():
+    """Since «نسخه ۲» the rule tables are chapter 4 of the Behnevis book."""
+    from murfulu.rules.document.read import is_book, transcribe
+
+    header = ["Nemune", "Barsāxte", "Afzudan be"]
+    rule_tables = [
+        [[*header, name, ""], ["x", "Nām", "Nām", "a-", "1"]]
+        for name in ("Pišvand", "Pasvand", "")
+    ]
+    grammar = [["گردانش", "دستور سنتی", "نمونه"], ["a", "b", "c"]]
+    assert is_book(["متن", "۴-دستورهای واژه‌سازی", "Vāžesāzi bā Pišvand"])
+    assert not is_book(["Vāžesāzi bā Pišvand"])
+    tables = transcribe([grammar, *rule_tables], book=True)
+    assert [len(rows) for rows in tables.values()] == [1, 1, 1]
+    with pytest.raises(ValueError, match="does not know"):
+        transcribe([grammar, *rule_tables])
+    broken = [["Nemune", "Barsāxte", "x", "y", ""], ["x", "Nām", "Nām", "a-", "1"]]
+    with pytest.raises(ValueError, match="does not know"):
+        transcribe([broken, *rule_tables], book=True)

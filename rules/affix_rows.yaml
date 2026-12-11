@@ -250,11 +250,30 @@ rows:
     - {row: "205", id: N-140, new: true}
     - {row: "206", id: N-141, new: true}
     - {row: "207", id: N-064, change: "result Šāyestbarnām (برنام), was Nām; tag Šāyestan, was Nesbat"}
-    - {row: "208", id: N-075, change: "result Šāyestbarnām (برنام), was Barnām; tag Šayest, was Sezāvāri"}
+    # Dropped on «نسخه ۲»'s word: its row 68 holds noun + noun now. Followed,
+    # unconfirmed: asked whether dropping -vār was meant (L70).
+    - row: "208"
+      id: N-075
+      change: "result Šāyestbarnām (برنام), was Barnām; tag Šayest, was Sezāvāri"
+      dropped: "2026-12-10"
+      dropped_reason:
+        reason: >-
+          Row 68 of «نسخه ۲» (2026-12-10) holds noun + noun (Kārnām, Kārvāže,
+          his rule 226) where version 4 had -vār (šāhvār). Followed as the
+          document writes it; whether dropping -vār was meant is asked (L70).
+        reason_fa: >-
+          در بهنویسی فارسی نسخهٔ ۲ (۱۰ دسامبر ۲۰۲۶) ردیف ۶۸ دیگر ‎-vār (šāhvār) نیست و «نام + نام» (Kārnām، Kārvāže) در جای آن آمده است. برنامه از نسخهٔ ۲ پیروی می‌کند، و پرسیده‌ایم که آیا کنار رفتن ‎-vār خواسته بوده است.
     - {row: "209", id: N-142, new: true}
     - {row: "210", id: N-143, new: true}
     - {row: "211", id: N-144, new: true}
     - {row: "230", id: V-099, new: true, document: "2026-12-02"}
+    # «نسخه ۲» (2026-12-10) writes his rule 226 into the table as row 68, in
+    # place of -vār (fixed 208, N-075, dropped above: unconfirmed, asked in
+    # L70). The row keeps the ruled id. Its cells write noun + noun as the
+    # affix «Nām» on a Nām, which the builder would read as a suffix -nām, so
+    # it is built from the ruled cells below (`cells_from_ruling`), which say
+    # the same in the builder's terms; number and document are the row's.
+    - {row: "231", id: N-145, document: "2026-12-10", cells_from_ruling: true}
 
   # -- Vāžesāzi bi Vand (no affix, compounding) ----------------------------
   no_affix:
@@ -379,6 +398,7 @@ retired:
 # `ruling_fa` say where and how he ruled, word for word. When a later version
 # of his document carries the row in its table, the table row takes over and
 # keeps this id. Read by tools/assign_rule_ids.py and tools/build_rule_pack.py.
+# N-145 is in the table since «نسخه ۲» (row 68, fixed 231, above).
 ruled:
   - id: N-145
     number: "226"

@@ -69,6 +69,23 @@ families:
           night («we follow what he says»): 203 rules unchanged, 20 changed,
           6 dropped (fixed 115, 148–152) and one new (his 151, fixed 230,
           V-099). Change list: docs/rule_changes/changes-v3-v4.*.
+      - version: 5
+        dated: "2026-12-10"
+        received: "2026-12-10"
+        file: بهنویسی_فارسی_نسخه_۲_…_۲۰۲۶۱۲۱۰.docx
+        sent_as: Behnevisié Fārsi-2. 10.12.2026.docx
+        sha256: 0ba3b29a253350d900c64ac1ae6b043b6a18facdfcd7638d6f55766e90be5a67
+        replaces: [4]
+        transcribed_into: rules/affix_source_rows.json
+        note: >-
+          No document of its own: the three rule tables are chapter 4 of the
+          Behnevis book «نسخه ۲» (behnevis version 13, the same file), and the
+          linguist makes every later edit in that book. Read from the book's
+          chapter 4 (murfulu.rules.document.read). 224 rules, numbered as in
+          version 4: 223 unchanged, and row 68 holds noun + noun (Kārnām,
+          Kārvāže, our rule 226, N-145) where version 4 had -vār (šāhvār).
+          -vār is marked dropped, not deleted. Change list:
+          docs/rule_changes/changes-v4-v5.*.
 
   behnevis:
     title: Behnevis (until 2026-11 Vājnevisi), the transcription rules
@@ -140,6 +157,33 @@ families:
           rules 1–3, and the 24 rules before them move to 3–26 unchanged, so
           the number 3 is written twice (asked, FOR_THE_LINGUIST L56). Its
           numbers are the writing rules' fixed numbers from here on.
+      # «نسخه ۲» is one book for everything the linguist sends: the grammar
+      # (chapter 1), the Behnevis script and its 24 writing rules (chapter 2),
+      # punctuation (chapter 3, new) and the word-formation tables (chapter
+      # 4, word_formation version 5 above). The writing rules are renumbered
+      # again; the fixed numbers stay version 12's, and each rule's
+      # version-13 number is its `written_as` in rules/behnevis_areas.yaml,
+      # the number every screen shows.
+      - version: 13
+        linguist_label: نسخه ۲
+        dated: "2026-12-10"
+        received: "2026-12-10"
+        file: بهنویسی_فارسی_نسخه_۲_…_۲۰۲۶۱۲۱۰.docx
+        sent_as: Behnevisié Fārsi-2. 10.12.2026.docx
+        sha256: 0ba3b29a253350d900c64ac1ae6b043b6a18facdfcd7638d6f55766e90be5a67
+        replaces: [12]
+        note: >-
+          The linguist's version 2, sent to be applied; all future edits are
+          made on this file. 24 writing rules, renumbered (version 1's 3b →
+          4, 4–18 → 5–19, 25 → 24); rule 19 (commas around a relative
+          clause) and rule 24 (capitals in verse) move into the new
+          punctuation chapter, and two numbered paragraphs after that
+          chapter repeat rule 25 and the font proposal (26) of version 1.
+          Changes that reach the program: the vocative «ای» written apart
+          (Ey Dust), the ezafe after -e always with y (Xāneyé) and after -i
+          without (Yārié), ˈ for ʿ in every example (baˈzí), xodémān with é,
+          and a capital after ? and ! as after a full stop. Change list:
+          docs/rule_changes/behnevis-v12-v13.*.
 
   stem_rules:
     title: the stem rules and the Latin alphabet
@@ -179,5 +223,13 @@ releases:
   - pack: 0.3.1
     from: "2026-12-05"
     word_formation: {version: 4, sha256: ade0d17bb8f212b88eafecfee51f828a1ed26aa3b0ba4c9f49d4eb7e059a8b13}
+    glides: {version: 1, sha256: 5c897ce4a071ec3f45315accf03ec5d8b5f955b417243ca18a50a06d08e35170}
+    stem_rules: {version: 1, sha256: 0d73079e9de447b2d97706a23dc4135cb287044240c21309c2936d126423dbe7}
+  # The word tables of «نسخه ۲» (word_formation version 5, chapter 4 of the
+  # Behnevis book): row 68 is now his rule 226 (N-145) and -vār (N-075) is
+  # retired, unconfirmed (asked, L70).
+  - pack: 0.4.0
+    from: "2026-12-11"
+    word_formation: {version: 5, sha256: 0ba3b29a253350d900c64ac1ae6b043b6a18facdfcd7638d6f55766e90be5a67}
     glides: {version: 1, sha256: 5c897ce4a071ec3f45315accf03ec5d8b5f955b417243ca18a50a06d08e35170}
     stem_rules: {version: 1, sha256: 0d73079e9de447b2d97706a23dc4135cb287044240c21309c2936d126423dbe7}

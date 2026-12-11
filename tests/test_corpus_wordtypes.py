@@ -132,3 +132,19 @@ def test_gaps_in_the_evidence_are_reported():
     assert corpus.documents_without_century == 1
     assert corpus.get("گفتار").author_count == 0
     assert corpus.get("گفتار").first_century is None
+
+
+def test_arabic_letters_are_read_as_their_persian_ones():
+    """«ى», «ي» and «ك» are «ی» and «ک»: one word, however an edition types it.
+
+    The Dāneshnāme edition the linguist sent (2026-12-10) writes every final
+    «ی» as «ى»; before the fold, 208 of its words kept no reading at all.
+    """
+    from murfulu.behnevis.transcribe import key
+    from murfulu.corpus.wordtypes import normalise, tokenise
+
+    assert normalise("چندى") == normalise("چندی") == "چندی"
+    assert normalise("علمهاى") == "علمهای"
+    assert normalise("كتاب") == "کتاب"
+    assert tokenise("هستى وى بفعل ماست") == ["هستی", "وی", "بفعل", "ماست"]
+    assert key("دانشنامهٔ") == key("دانشنامه")

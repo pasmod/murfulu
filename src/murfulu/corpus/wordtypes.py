@@ -32,7 +32,12 @@ _WORD = re.compile(r"[ء-يٱ-ۓ‌]+")
 _MARKS = re.compile(r"[ً-ْٰـ]")
 
 #: Arabic letters that stand for Persian ones. Editions mix them freely.
-_FOLD = str.maketrans({"ي": "ی", "ك": "ک", "ة": "ه", "أ": "ا", "إ": "ا", "ؤ": "و"})
+#: «ى» (alef maksura) too since 2026-12-11: the edition of the Dāneshnāme the
+#: linguist sent writes every final «ی» with it (209 times in ten pages), and
+#: without the fold none of those words had a reading (چندى، هستى، وى).
+_FOLD = str.maketrans(
+    {"ي": "ی", "ى": "ی", "ك": "ک", "ة": "ه", "أ": "ا", "إ": "ا", "ؤ": "و"}
+)
 
 #: How many authors to keep per word. The full list is unbounded and the app
 #: shows a handful.

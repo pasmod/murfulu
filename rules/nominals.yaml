@@ -1,4 +1,4 @@
-version: 0.3.1
+version: 0.4.0
 rules:
 - id: N-001
   source:
@@ -2264,11 +2264,17 @@ rules:
   - šāhvār
   label_fa: نام + -vār
   explanation_fa: از نام با پسوند -vār برنام ساخته می‌شود
-  active: true
+  active: false
   former_source:
     table: nominals
     row: '75'
   change_2026_11_19: result Šāyestbarnām (برنام), was Barnām; tag Šayest, was Sezāvāri
+  retired_reason: Row 68 of «نسخه ۲» (2026-12-10) holds noun + noun (Kārnām, Kārvāže, his rule 226) where
+    version 4 had -vār (šāhvār). Followed as the document writes it; whether dropping -vār was meant is
+    asked (L70).
+  retired_reason_fa: در بهنویسی فارسی نسخهٔ ۲ (۱۰ دسامبر ۲۰۲۶) ردیف ۶۸ دیگر ‎-vār (šāhvār) نیست و «نام
+    + نام» (Kārnām، Kārvāže) در جای آن آمده است. برنامه از نسخهٔ ۲ پیروی می‌کند، و پرسیده‌ایم که آیا کنار
+    رفتن ‎-vār خواسته بوده است.
 - id: N-076
   source:
     document: '2026-11-19'
@@ -3233,7 +3239,7 @@ rules:
     with nothing between them are a rule of their own, his rule 226 (N-145); he did not choose to bring
     Sarāsar back.
   retired_reason_fa: نام + ā + نام (Sarāsar) نه در نسخهٔ ۱۹ نوامبر ۲۰۲۶ آمده است و نه در نسخهٔ ۲ دسامبر.
-    پیوستن دو نام بی هیچ واکه‌ای میان آن‌ها اکنون دستور ۲۲۶ است.
+    پیوستن دو نام بی هیچ واکه‌ای میان آن‌ها اکنون دستور ۶۸ است.
 - id: N-105
   source:
     document: '2026-11-19'
@@ -4402,10 +4408,11 @@ rules:
   active: true
 - id: N-145
   source:
-    document: '2026-12-05'
-    table: ruled
-    row: '226'
-    number: '226'
+    document: '2026-12-10'
+    table: suffixes
+    row: '231'
+    written_as: '68'
+    number: '68'
   kind: template
   affix: ‒
   affix_source: ‒

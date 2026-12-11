@@ -45,8 +45,8 @@ TABLE = [["فارسی", "بهنویس"], ["آ", "Ā ā"], ["", ""]]
 
 
 def _book(paragraphs: list[str], tables: list[list[list[str]]] | None = None) -> Book:
-    prose, rules = split_book(paragraphs)
-    return Book("b.docx", "0" * 64, prose, rules, tables or [TABLE])
+    prose, rules, later = split_book(paragraphs)
+    return Book("b.docx", "0" * 64, prose, rules, tables or [TABLE], later)
 
 
 def test_a_book_splits_into_prose_rules_and_examples():
@@ -172,3 +172,66 @@ def test_a_renumbered_version_is_read_by_content():
     summary = summary_de(diff, V11, V12, areas=AREAS, report_name="x")
     assert "Version 12 = «نسخه ۱»" in summary
     assert "- Regel 1 (betrifft: Wortbank (Formen aus karbon))" in summary
+
+
+# -- «نسخه ۲»: the book goes on after the writing rules ----------------------
+
+LATER = [
+    "۲-سجاوندی در بهنویسی",
+    "بست‌نشان « . »",
+    "Man be Xāne raftam.",
+    "۱. بیش‌جدا‌نشان اجزای هم‌پایه را گروه‌بندی می‌کند، همچون",
+    "۴-برای دامنه‌های اینترنتی: č (ch)",
+    "۵-برای دامنه‌های اینترنتی، بار دیگر: č (ch)",
+    "۳-دستورهای واژه‌سازی",
+    "Vāžesāzi bā Pišvand",
+]
+
+
+def test_the_rules_end_at_a_chapter_heading_and_the_count_goes_on_after_it():
+    """A short numbered paragraph below the last rule's number opens a chapter.
+
+    The punctuation chapter and the word-formation chapter are the book's later
+    text, not rules «2b» and «3b»; paragraphs that continue the rules' own
+    count (4 and 5 after 3, as «نسخه ۲» writes 25 and 26 after its
+    punctuation chapter) are still writing rules, wherever they stand.
+    """
+    prose, rules, later = split_book(HEAD + RULES + LATER)
+    assert [r.number for r in rules] == ["1", "2", "3", "4", "5"]
+    assert rules[3].text.startswith("برای دامنه‌های اینترنتی:")
+    chapters = [chapter for chapter, _ in later]
+    assert chapters[0] == "۲-سجاوندی در بهنویسی"
+    assert chapters[-1] == "۳-دستورهای واژه‌سازی"
+    assert "Vāžesāzi bā Pišvand" in [t for _, t in later]
+    assert prose[-1][1] == HEAD[-1]
+
+
+def test_a_rule_that_became_a_paragraph_of_a_later_chapter_is_to_text():
+    old = _book(HEAD + RULES)
+    new = _book(
+        HEAD
+        + RULES[:4]
+        + [
+            "۱-سجاوندی در بهنویسی",
+            "پیشوند be- پیش از واکه واج‌میانجی y می‌گیرد، همچون",
+            "beyāvaram",
+        ]
+    )
+    diff = compare_books(old, new)
+    [moved] = diff.of("to_text")
+    assert moved.number == "3" and moved.chapter == "۱-سجاوندی در بهنویسی"
+    assert all("beyāvaram" not in p.added for p in diff.prose)
+
+
+def test_tables_are_paired_by_their_header_not_their_place():
+    """«نسخه ۲» moved the terms table to the end; it is compared with itself."""
+    terms = [["دستور سنتی", "برابرنهاده"], ["اسم", "نام"]]
+    letters = [["فارسی", "بهنویس"], ["آ", "Ā ā"]]
+    old = _book(HEAD + RULES, [terms, letters])
+    moved_terms = [row[:] for row in terms]
+    moved_terms[1] = ["اسم", "نامِ"]
+    new = _book(HEAD + RULES, [letters, moved_terms])
+    diff = compare_books(old, new)
+    assert diff.tables_moved == [(2, 1), (1, 2)]
+    assert [(c.table, c.row, c.column) for c in diff.cells] == [(2, 2, 2)]
+    assert not diff.reshaped

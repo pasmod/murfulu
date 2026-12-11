@@ -392,6 +392,8 @@ def _affix_rows(
                 "change": entry.get("change"),
                 "dropped": entry.get("dropped"),
                 "shown_as": entry.get("shown_as"),
+                "cells_from_ruling": entry.get("cells_from_ruling", False),
+                "dropped_reason": entry.get("dropped_reason"),
             }
     # A row the linguist added by a ruling is built like a table row, from
     # the cells the map writes for it (rule 226, L28). Once a later version
@@ -406,6 +408,13 @@ def _affix_rows(
         }
         if ruled["id"] in by_id:
             by_id[ruled["id"]]["ruled_by"] = ruled_by
+            if by_id[ruled["id"]].get("cells_from_ruling"):
+                # The table row's cells say the rule in words the builder
+                # does not read (row 68 of «نسخه ۲»: the affix «Nām»); the
+                # ruling's cells say the same. The row's number, its place
+                # and its document stay the table's.
+                row = by_id[ruled["id"]]["record"]
+                by_id[ruled["id"]]["record"] = {**row, **ruled["record"]}
             continue
         by_id[ruled["id"]] = {
             "table": "ruled",
@@ -469,7 +478,13 @@ def _build_current(
     if current.get("ruled_by"):
         rule["ruled_by"] = current["ruled_by"]
     if current.get("dropped"):
-        rule = _retire(rule, dropped_reason(record["row"], current["dropped"]))
+        rule = _retire(
+            rule,
+            current.get("dropped_reason")
+            or dropped_reason(
+                record.get("written_as") or record["row"], current["dropped"]
+            ),
+        )
     return rule
 
 
@@ -483,7 +498,7 @@ def _retire(rule: dict[str, Any], reason: dict[str, Any]) -> dict[str, Any]:
 
 
 #: The version every generated rule file carries.
-PACK_VERSION = "0.3.1"
+PACK_VERSION = "0.4.0"
 
 #: The ``document`` a 2026-11-19 row's source carries.
 AFFIX_DOCUMENT = "2026-11-19"

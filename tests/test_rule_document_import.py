@@ -168,24 +168,24 @@ def _tool(name: str) -> ModuleType:
 
 
 def test_an_import_runs_through_the_id_register_and_the_rule_pack(tmp_path: Path):
-    """A made-up version 5 of the real document, imported all the way.
+    """A made-up version 6 of the real document, imported all the way.
 
     One rule changed, two added, two dropped: one with an August id, one with
-    an id issued on 2026-11-19. Version 4 is already in, so the new rows are
-    231 and 232 and the next ids N-146 and V-100: N-145 is his rule 226,
-    issued by a ruling on 2026-12-05 (L28), before this version.
+    an id issued on 2026-11-19. Version 5 is already in, so the new rows are
+    232 and 233 and the next ids N-146 and V-100: N-145 is his rule 226,
+    issued by a ruling on 2026-12-05 (L28) and in the table since version 5.
     """
     rules = tmp_path / "rules"
     shutil.copytree(RULES, rules)
     stored = json.loads((rules / "affix_source_rows.json").read_text(encoding="utf-8"))
 
     new = copy.deepcopy(stored)
-    new["source_document"], new["source_sha256"] = "v5.docx", "5" * 64
+    new["source_document"], new["source_sha256"] = "v6.docx", "6" * 64
     prefixes, suffixes = new["tables"]["prefixes"], new["tables"]["suffixes"]
     row_18 = next(r for r in prefixes if r["row"] == "18")
     row_18["examples"] += ", sarāqāz"
     new["tables"]["prefixes"] = [r for r in prefixes if r["row"] not in ("2", "8")]
-    for number, affix, base in (("231", "pād-", "Nām"), ("232", "-eš", "Konunkārbon")):
+    for number, affix, base in (("232", "pād-", "Nām"), ("233", "-eš", "Konunkārbon")):
         table = new["tables"]["prefixes" if affix.endswith("-") else "suffixes"]
         table.append(
             {
@@ -202,15 +202,15 @@ def test_an_import_runs_through_the_id_register_and_the_rule_pack(tmp_path: Path
 
     diff = compare(rules_of(stored), rules_of(new))
     assert diff.counts() == {"unchanged": 221, "changed": 1, "new": 2, "dropped": 2}
-    imported = merge(stored, new, diff, version=5, received="2026-12-09")
+    imported = merge(stored, new, diff, version=6, received="2026-12-19")
     register = json.loads((rules / "rule_ids.json").read_text(encoding="utf-8"))
     text, given = update_row_map(
         (rules / "affix_rows.yaml").read_text(encoding="utf-8"),
         imported,
-        received="2026-12-09",
+        received="2026-12-19",
         issued=[e["id"] for es in register["families"].values() for e in es],
     )
-    assert given == [("231", "N-146"), ("232", "V-100")]
+    assert given == [("232", "N-146"), ("233", "V-100")]
     (rules / "affix_source_rows.json").write_text(
         json.dumps(imported.dump, ensure_ascii=False, indent=1), encoding="utf-8"
     )
@@ -227,15 +227,15 @@ def test_an_import_runs_through_the_id_register_and_the_rule_pack(tmp_path: Path
     ids = {e["id"]: e for es in fresh["families"].values() for e in es}
     assert ids["N-145"]["source"]["table"] == "ruled"
     assert ids["N-146"]["source"] == {
-        "document": "2026-12-09",
+        "document": "2026-12-19",
         "table": "prefixes",
-        "row": "231",
+        "row": "232",
     }
-    assert ids["V-100"]["source"]["row"] == "232"
-    assert ids["N-003"]["retired_on"] == "2026-12-09"  # August id, row 2
+    assert ids["V-100"]["source"]["row"] == "233"
+    assert ids["N-003"]["retired_on"] == "2026-12-19"  # August id, row 2
     assert ids["N-003"]["current_source"]["row"] == "2"  # its last row, kept
-    assert ids["N-106"]["retired_on"] == "2026-12-09"  # issued 2026-11-19, row 8
-    assert ids["N-027"]["current_source"]["document"] == "2026-12-09"  # row 18
+    assert ids["N-106"]["retired_on"] == "2026-12-19"  # issued 2026-11-19, row 8
+    assert ids["N-027"]["current_source"]["document"] == "2026-12-19"  # row 18
 
     (rules / "rule_ids.json").write_text(
         json.dumps(fresh, ensure_ascii=False, indent=1), encoding="utf-8"
@@ -243,84 +243,44 @@ def test_an_import_runs_through_the_id_register_and_the_rule_pack(tmp_path: Path
     built = _tool("build_rule_pack").build(rules)
     pack = {r["id"]: r for r in built["nominals"] + built["verb_stems"]}
     assert pack["N-003"]["active"] is False
-    assert "2026-12-09" in pack["N-003"]["retired_reason"]
+    assert "2026-12-19" in pack["N-003"]["retired_reason"]
     assert pack["N-106"]["active"] is False
     assert "sarāqāz" in pack["N-027"]["examples"]
-    assert pack["N-027"]["source"]["document"] == "2026-12-09"
+    assert pack["N-027"]["source"]["document"] == "2026-12-19"
     assert pack["N-146"]["active"] is True
     assert pack["N-146"]["source"] == {
-        "document": "2026-12-09",
+        "document": "2026-12-19",
         "table": "prefixes",
-        "row": "231",
-        "number": "231",
+        "row": "232",
+        "number": "232",
     }
     assert pack["V-100"]["active"] is True
 
 
-def test_a_version_that_writes_rule_226_continues_its_ruled_id(tmp_path: Path):
-    """His rule 226 came by a ruling (L28), not in a table: N-145.
+def test_version_5_writes_rule_226_as_row_68_and_keeps_its_ruled_id():
+    """His rule 226 came by a ruling (L28), N-145; «نسخه ۲» writes it as row 68.
 
-    A made-up version 5 writes it in its table. The import offers the next id,
-    and the map is edited by hand, as docs/RULE_PACK.md says, so that row
-    continues N-145. No id changes meaning, the ruled entry stays where the id
-    was issued, and the pack builds the document's row with the ruling on it.
+    The import offered the next id; the map was edited by hand, as
+    docs/RULE_PACK.md says, so that row continues N-145. The row's cells write
+    noun + noun as the affix «Nām», so it is built from the ruling's cells
+    (``cells_from_ruling``), under the row's number. -vār, which row 68 held
+    in version 4, is retired with the reason that says so (asked, L70).
     """
-    rules = tmp_path / "rules"
-    shutil.copytree(RULES, rules)
-    stored = json.loads((rules / "affix_source_rows.json").read_text(encoding="utf-8"))
-
-    new = copy.deepcopy(stored)
-    new["source_document"], new["source_sha256"] = "v5.docx", "5" * 64
-    table = new["tables"]["no_affix"]
-    table.append(
-        {
-            "examples": "Ketābxāne, Golāb, Ruznāme, Šabnam",
-            "produces": "Nām",
-            "attaches_to": "Nām + Nām",
-            "affix": "‒",
-            "row": "231",
-            "docx_row_position": len(table) + 1,
-            "blank": False,
-        }
-    )
-    diff = compare(rules_of(stored), rules_of(new))
-    assert diff.counts()["new"] == 1
-    imported = merge(stored, new, diff, version=5, received="2026-12-09")
-    register = json.loads((rules / "rule_ids.json").read_text(encoding="utf-8"))
-    text, given = update_row_map(
-        (rules / "affix_rows.yaml").read_text(encoding="utf-8"),
-        imported,
-        received="2026-12-09",
-        issued=[e["id"] for es in register["families"].values() for e in es],
-    )
-    assert given == [("231", "N-146")]
-    [line] = [one for one in text.splitlines() if "id: N-146" in one]
-    text = text.replace(line, line.split("{")[0] + '{row: "231", id: N-145}')
-
-    assign = _tool("assign_rule_ids")
-    fresh = assign.build_register(
-        json.loads((rules / "source_rows.json").read_text(encoding="utf-8")),
-        json.loads((rules / "stem_source_rows.json").read_text(encoding="utf-8")),
-        imported.dump,
-        yaml.safe_load(text),
-    )
-    assign._check_ids_did_not_move(register, fresh)
-    ids = {e["id"]: e for es in fresh["families"].values() for e in es}
+    register = json.loads((RULES / "rule_ids.json").read_text(encoding="utf-8"))
+    ids = {e["id"]: e for es in register["families"].values() for e in es}
     assert "N-146" not in ids
     assert ids["N-145"]["source"]["table"] == "ruled"
-    assert ids["N-145"]["current_source"]["table"] == "no_affix"
+    assert ids["N-145"]["current_source"]["table"] == "suffixes"
     assert ids["N-145"]["current_source"]["row"] == "231"
 
-    (rules / "affix_source_rows.json").write_text(
-        json.dumps(imported.dump, ensure_ascii=False, indent=1), encoding="utf-8"
-    )
-    (rules / "affix_rows.yaml").write_text(text, encoding="utf-8")
-    (rules / "rule_ids.json").write_text(
-        json.dumps(fresh, ensure_ascii=False, indent=1), encoding="utf-8"
-    )
-    built = _tool("build_rule_pack").build(rules)
-    rule = next(r for r in built["nominals"] if r["id"] == "N-145")
+    built = _tool("build_rule_pack").build(RULES)
+    rules = {r["id"]: r for r in built["nominals"]}
+    rule = rules["N-145"]
     assert rule["active"] is True
     assert rule["kind"] == "template"
-    assert rule["source"]["table"] == "no_affix"
+    assert rule["source"]["number"] == "68"
+    assert rule["source"]["document"] == "2026-12-10"
     assert rule["ruled_by"]["question"] == "L28"
+    vaar = rules["N-075"]
+    assert vaar["active"] is False
+    assert "۶۸" in vaar["retired_reason_fa"] and "L70" in vaar["retired_reason"]

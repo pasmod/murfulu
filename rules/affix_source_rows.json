@@ -1,7 +1,7 @@
 {
- "source_document": "Dasturhāyeé Vāžesāzi.docx",
- "source_sha256": "ade0d17bb8f212b88eafecfee51f828a1ed26aa3b0ba4c9f49d4eb7e059a8b13",
- "received": "2026-12-02",
+ "source_document": "Behnevisié Fārsi-2. 10.12.2026.docx",
+ "source_sha256": "0ba3b29a253350d900c64ac1ae6b043b6a18facdfcd7638d6f55766e90be5a67",
+ "received": "2026-12-10",
  "note": "Verbatim transcription of the linguist's corrected affix tables. No interpretation, no rule ids. The row is the linguist's own running number, as written.",
  "headings": {
   "prefixes": "Vāžesāzi bā Pišvand",
@@ -2043,7 +2043,8 @@
     "docx_row_position": 144,
     "blank": false,
     "written_as": "68",
-    "document": "2026-12-02"
+    "document": "2026-12-02",
+    "dropped_in": "2026-12-10"
    },
    {
     "examples": "dogāne, panjgāne",
@@ -2085,6 +2086,17 @@
     "blank": false,
     "document": "2026-12-02",
     "written_as": "151"
+   },
+   {
+    "examples": "Kārnām, Kārvāže",
+    "produces": "Nām",
+    "attaches_to": "Nām",
+    "affix": "Nām",
+    "row": "231",
+    "docx_row_position": 4,
+    "blank": false,
+    "document": "2026-12-10",
+    "written_as": "68"
    }
   ],
   "no_affix": [
@@ -2284,7 +2296,13 @@
    "received": "2026-12-02",
    "source_document": "Dasturhāyeé Vāžesāzi.docx",
    "source_sha256": "ade0d17bb8f212b88eafecfee51f828a1ed26aa3b0ba4c9f49d4eb7e059a8b13"
+  },
+  {
+   "version": 5,
+   "received": "2026-12-10",
+   "source_document": "Behnevisié Fārsi-2. 10.12.2026.docx",
+   "source_sha256": "0ba3b29a253350d900c64ac1ae6b043b6a18facdfcd7638d6f55766e90be5a67"
   }
  ],
- "version": 4
+ "version": 5
 }

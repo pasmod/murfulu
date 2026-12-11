@@ -134,6 +134,9 @@ def _rule_fa(change: RuleChange, moved: Mapping[str, str], old: Version) -> str:
         return f"{head}: پیش‌تر بندی از {where} بود، بی‌شماره؛ " + "؛ ".join(
             changes_fa(change.old.body(), change.new.body(), moved)
         )
+    if change.kind == "to_text" and change.old:
+        where = _chapter_fa(change.chapter or "")
+        return f"{head}: اکنون بندی از {where} است، بی‌شماره: {quote(change.old.text)}"
     if change.kind == "new" and change.new:
         extra = len(change.new.lines)
         tail = f" (و {fa_digits(extra)} سطر نمونه)" if extra else ""
@@ -160,6 +163,8 @@ def lines_fa(
     )
     if from_text:
         counts += f"{fa_digits(len(from_text))} برآمده از متن کتاب، "
+    if diff.of("to_text"):
+        counts += f"{fa_digits(len(diff.of('to_text')))} رفته به متن کتاب، "
     counts += (
         f"و {fa_digits(len(dropped))} کنار رفته. افزون بر آن، متن کتاب در "
         f"{fa_digits(len(diff.prose))} جا و جدول‌ها در "
@@ -206,6 +211,10 @@ def lines_fa(
             [_rule_fa(c, diff.moved, old) for c in from_text],
         ),
         ("دستورهای تازه", [_rule_fa(c, diff.moved, old) for c in fresh]),
+        (
+            "دستورهایی که اکنون بندی از متن کتاب‌اند",
+            [_rule_fa(c, diff.moved, old) for c in diff.of("to_text")],
+        ),
         ("دستورهای کنار رفته", [_rule_fa(c, diff.moved, old) for c in dropped]),
         (
             "دستورهایی که بی‌تغییر، اما با شمارهٔ تازه آمده‌اند",

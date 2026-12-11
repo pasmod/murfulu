@@ -33,10 +33,27 @@ def _count_de(n: int, one: str, many: str) -> str:
     return f"{n} {one if n == 1 else many}"
 
 
+#: Words in a chapter heading that name its part of the book, first match
+#: wins. «نسخه ۲» renumbered the chapters (the script is chapter 2, the old
+#: chapters 2 and 3 are sections 1-2 and 1-3), so a heading is known by what
+#: it says before its number.
+_CHAPTER_WORDS = (
+    ("سجاوندی", "punctuation"),
+    ("واژه‌سازی", "word_formation"),
+    ("دگرش", "chapter_2"),
+    ("گردانش", "chapter_3"),
+    ("نویسان", "letters"),
+    ("بهنویسی", "letters"),
+)
+
+
 def _chapter_key(chapter: str) -> str:
     digits = re.match(r"\s*([0-9۰-۹]+)", chapter)
     if not digits:
         return "preface"
+    for word, key in _CHAPTER_WORDS:
+        if word in chapter:
+            return key
     number = digits.group(1).translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹", "0123456789"))
     return "letters" if number == "4" else f"chapter_{number}"
 
@@ -81,6 +98,8 @@ def summary_de(
     )
     total = diff.unchanged_rules + len(changed) + len(fresh) + len(from_text)
     taken = f", {len(from_text)} aus dem Buchtext übernommen" if from_text else ""
+    if diff.of("to_text"):
+        taken += f", {len(diff.of('to_text'))} in den Buchtext verschoben"
     out = [
         f"# Behnevis-Buch: {old.de()} → {new.de()}",
         "",
@@ -109,6 +128,7 @@ def summary_de(
         ("Geändert", changed),
         ("Aus dem Buchtext zu nummerierten Regeln geworden", from_text),
         ("Neu", fresh),
+        ("In den Buchtext verschoben (ein Absatz ohne Nummer)", diff.of("to_text")),
         ("Gestrichen", dropped),
     ):
         if items:
@@ -120,7 +140,7 @@ def summary_de(
                     if c.old_number and c.old_number != c.number
                     else ""
                 )
-                + f" (betrifft: {rule_areas(c.number)})"
+                + f" (betrifft: {rule_areas(c.old_number or c.number)})"
                 for c in items
             ]
             out.append("")

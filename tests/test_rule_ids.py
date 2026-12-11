@@ -160,12 +160,20 @@ def test_every_row_of_the_new_document_is_carried_by_an_id_or_repeats_one():
 
 
 def test_an_august_id_is_either_carried_or_retired():
-    """Nothing silently drops out: an id no row carries says it was retired."""
+    """Nothing silently drops out: an id no row carries says it was retired.
+
+    An id a later version drops keeps the row it last had (``current_source``)
+    beside the day it was retired: N-075 (-vār), dropped by «نسخه ۲».
+    """
     for table in ("verb_stems", "nominals"):
         for entry in REGISTER["families"][table]:
             if "reason" in entry or entry["source"].get("document"):
                 continue
-            assert ("current_source" in entry) != ("retired_on" in entry), entry
+            assert "current_source" in entry or "retired_on" in entry, entry
+            if "current_source" in entry and "retired_on" in entry:
+                assert entry["retired_on"] > entry["current_source"].get(
+                    "document", "2026-11-19"
+                ), entry
 
 
 def test_new_ids_are_appended_after_the_august_ones():
