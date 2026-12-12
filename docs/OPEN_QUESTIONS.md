@@ -9,6 +9,17 @@ Things we need answered before or during planning. Move each one to
 
 ### S64. What the Daneshnameh comparison leaves open, and is not built
 
+**Update 2026-12-12 (step 4), same branch, not deployed.** The verbal
+nouns (rule 7, 970 → 980) and a noun's capital for a word the bank lacks
+by its place (rule 3b, 980 → 993; gold check 588 → 604) are built
+(FINDINGS 2026-12-12). Recorded, not built: the four doubled consonants
+(the bank's, issues A and B of the karbon draft), the rest of the joined
+«به» (L71), and «از آن» before a word the bank lacks in the Golestan
+preface (no signal tells the pronoun from the determiner: the one tried
+broke *az in moˈāmele*). Left of the capitals: the 15 bank classes the
+other way (*Dovvom*, *Niz*, *Hast*) and guessed words in no telling place
+(*jowhar va feˈl*); of the verbal nouns, the code review's four limits.
+
 **Update 2026-12-12 (later), same branch, not deployed.** Step 3, the
 unmarked ezafe from the sentence, is built (966 → 970; the ezafes the AI
 writes and we leave unwritten 65 → 59; gold check unchanged at 588;

@@ -5,6 +5,123 @@ Each entry: what we looked at, what we found, what it means for Murfulu.
 
 ---
 
+## 2026-12-12 — the rest of the Daneshnameh differences that are ours (step 4)
+
+After step 3 the comparison (`/texts/compare`, 1,572 words, the AI Latin
+**not a reference**) stood at 970; gold check 588 (294 / 294), 594 with
+metre labels. Five rows were left; two are built (the verbal nouns and a
+noun's capital for a word the bank lacks), three are recorded.
+
+**Steps 1 to 4 together** (the AI Latin is a second reading, not a
+reference; the gold check is the linguist's examples, development and
+held-out halves):
+
+| state | comparison, of 1,572 | gold check, no metre (dev / held) | gold check, metre | Golestan preface | 16 documents |
+|---|---:|---:|---:|---|---|
+| before (`3b8c4e6`) | 957 | 587 (294 / 293) | 594 | — | — |
+| 1. bank words the corpus rejects | 962 | 587 (294 / 293) | 594 | 4 lines, all right | 46 words, all right |
+| 2. guess for missing words | 966 | 588 (294 / 294) | 594 | 38 lines, 36 closer | 368 words, mostly closer |
+| 3. ezafe from the sentence | 970 | 588 (294 / 294) | 594 | 34 é, about 31 right | 236 é, about 220 right |
+| 4a. verbal nouns | 980 | 588 (294 / 294) | 594 (the rule skips verse) | 1 line, right | 8 joins, 2 ezafes, right |
+| 4b. capital for a guessed noun | 993 | 604 (302 / 302) | 611 (17 lines better, none worse) | 61 lines, 1 lost (*be ain*) | 519 words, 59 of 60 sampled right |
+
+**Verbal nouns, built (rule 7).** The book writes a compound verb's
+infinitive as one word with a capital when it is a noun (*Komakkardané
+digaran*), its parts apart otherwise (*dur kardan*). The 18 differences are
+lists of such nouns: «اما جفت بودن و طاق بودن و گرد بودن …», «حد کردن و توهم
+کردن ایشان». `writing._verbal_nouns` joins a light verb's long infinitive
+(کردن, نمودن, بودن, شدن, گشتن, گردیدن) with the content word straight before
+it, in prose. The rules after it read the pair as one noun: the folded
+word is out of the list they see (*barāyé Komakkardan*), and the noun
+answers the class کارنام (*Komakkardané modāvem*, *Tavahhomkardané išān*).
+Not after a modal in the same clause, any form of its stem (*našāyad hadd
+kardan*, *tavān u rā hadd kardan*; Golestan's «گلستان توانم تصنیف کردن»
+joined until «توانم» counted); a comma, «که», «و» or «تا» ends the modal's
+reach, and a modal with the ezafe mark is the noun (*Tavāné Komakkardan*).
+Not after a preposition (*be Feˈl budan*), not an adjective after a noun
+(*Kār xub kardan*), never an ending (*xubtar budan*). The glottal stop is
+placed before the join (*Jamˈkardan*). Measured: comparison 970 → 980, gold
+check and the book's ezafe examples unchanged, Golestan one change
+(«اندیشه کردن که چه گویم» → *Andišekardan*, right), the 16 documents eight
+joins and two ezafes (*be maˈni-ye Talabkardan*, *Jamˈkardané māl*), all
+right.
+
+Two of the code review's cases were tried and cost more than they gave.
+Without the preposition guard *az Komakkardan xasteam* would join, but the
+comparison fell 980 → 975: the Daneshnameh's «به جوهر بودن و به عرض بودن» is
+"being as substance", the preposition's complement. Letting the modal's
+reach cross «و» (*natavān … zendāni kardan va āzād kardan*) fell to 977:
+in «شاید بود بودن و هرآینگی بودن …» «شاید» is the noun "the possible". Both
+stay as known limits, with *šāyad* "perhaps" before a verbal noun (*šāyad
+Komak kardan behtar bāšad*) and *az Lezzat Komakkardan goftam*, where the
+sentence rule reads the noun before the verb as a possible predicate.
+
+**Capitals for words the bank lacks, built (rule 3b).** Of the 93 capital
+differences, 78 were nouns the AI capitalised and we wrote small, almost all
+words the bank lacks (جوهر, فعل, حد, گونه, صورت, عقل): a guessed reading has
+no class, so no capital. Five ways to tell a noun by its place were
+measured (comparison / gold check, no metre):
+
+| rule | comparison | gold (dev / held) | gold lines worse | Golestan lines | document words |
+|---|---:|---:|---:|---:|---:|
+| none (after verbal nouns) | 980 | 588 (294 / 294) | — | — | — |
+| every word the bank lacks | 1,024 | 607 (299 / 308) | 5 | 160 | 3,933 |
+| the same, not one ending in -i | 1,028 | 596 (291 / 305) | dev falls | 150 | 3,493 |
+| after a preposition or determiner, not before a verb | 992 | 601 (300 / 301) | 0 | 58 | 456 |
+| the same, or before «را», or beside a noun across «و» | 998 | 604 (302 / 302) | 0 | 68 | 646 |
+| **the same, or before «را»** (built) | **994**, 993 after the review | **604 (302 / 302)** | **0** | **61** | **519** |
+
+Capitalising every guessed word wins most on the comparison but makes
+adjectives and verbs nouns (*Hālā Xarāb ast*, *Xošbust*, *Barkan*) and
+breaks five gold lines. The coordination signal capitalises inside Arabic
+formulas (*sallā llāhu Olye va sallam*, *Jall va Alā*, *va Qalilé min
+ˈebādi*). The built rule, `writing._guessed_nouns`: a word the bank lacks is
+a noun straight after a simple preposition or «این، آن، هر، هیچ، یک، چند»
+(*az Elm*, *in Jowhar*, *har Harfi*), or straight before «را» (*Xodārā*);
+not when a copula, finite verb or participle follows (*az ān behtar ast*),
+never a comparative, never an ordinal before its noun (*be avvalin Šahr*).
+A sample of 60 of its document changes: 59 nouns, one numeral
+(*Sadhezār*); of the 64 «را» changes, 62 nouns and two adjectives after a
+noun (*exlāq-e Zamimerā*). *nazari* and *motlaq* stay small: they follow a
+noun, not a preposition. The 15 differences the other way (*Dovvom*,
+*Karde*, *Niz*, *Hast*) are the bank's classes, recorded for karbon in
+issue B. A capital also makes the word a noun for the ezafe before a
+pronoun; for a guessed word that ezafe is left to the sentence rule, which
+knows its -i or -in (*az Moddati vey*) and a verb after the pronoun (*in
+Bār u āmad*, "this time he came"). The code review of both rules found
+these and four more, all fixed with a test: a verb prefix written apart
+before the verb (*in qermez mi šavad*), a تر that is the word's own
+(*Doxtarrā*; a comparative needs a stem the bank holds, بهتر from به), a
+marked ezafe on the first part of a verbal noun (*Lezzaté budan*), and a
+full stop standing alone or a half-space before a modal's ezafe mark.
+Leaving the guessed noun's ezafe to the sentence rule costs one ezafe on
+the comparison (994 → 993) and two right ones in the documents (*az Fazlé
+vey rasad*: the sentence rule reads a verb after the pronoun as a possible
+subject's); it is kept for one rule for all words the bank lacks.
+
+**The doubled consonant, recorded (4).** All four are the bank's: مادت
+*Māddat* and مربع(ی) *Morabbaˈi* are missing words, already in issue A of
+[upstream/daneshnameh-words.md](upstream/daneshnameh-words.md); امیدوار
+*ommidvār* and دوم *Dovom* are bank readings, now issue B rows (the bank's own
+امید is *Omid*, 13 of 13 marked places fit it; دوم fits 8 of 15). No rule
+here can know them.
+
+**The joined «به», recorded.** Most of the 40 words are the bank's *be-*
+words (L71). Of the four that looked like misses: بهمشهریان and بجنبش‌داران
+have a rest the bank lacks and the corpus writes alone only 7 times or never,
+below the split's threshold; بمردم is also the verb *bemordam* «I died», so
+the split refuses it by its rule; بزبانی is read as بزبان + ی. None has a
+general fix that would not split what should stay one word.
+
+**«از آن» in the Golestan preface, stopped.** «برخی از آن تهاون و تکاسل…» and
+«از آن مختصر آمد» are the pronoun (*azān*), but the word after «آن» is one
+the bank lacks, so the 2026-12-11 rule keeps «az ān» apart. Tried: a word the
+bank lacks straight before a finite verb is a predicate, so «آن» before it
+is the pronoun. It fixed «azān moxtasar āmad» and «āngāh azān vasf konad» but
+broke «Hāli ke az in moˈāmele bāz āmad» (*azin*), where «این» points at the
+noun: the same shape, X and a verb. Not shipped; the note stays open for a
+person.
+
 ## 2026-12-12 — the unmarked ezafe from the sentence
 
 **What was missing.** After steps 1 and 2 the comparison screen

@@ -4605,3 +4605,39 @@ rules, not asked.
   after measuring: the reflexive as a second word, and an infinitive before
   a noun.
 
+
+## 2026-12-12 — the rest of the Daneshnameh differences that are ours (step 4)
+
+- **Rule 7's verbal noun is built for prose** (`writing._verbal_nouns`,
+  `verbal_noun` in `rules/behnevis_writing.yaml`): a light verb's long
+  infinitive with a content word straight before it is one word with a
+  capital (*Joftbudan*, *Andišekardan*), never after a modal form up to three
+  words back or after a preposition. **Why:** the book's rule, and the 18
+  differences are lists of such nouns; measured +10 on the comparison, no
+  change in the gold check, every change in the Golestan preface and the 16
+  documents read right (FINDINGS 2026-12-12). The preposition guard and
+  «و» ending a modal's reach stay although the code review showed cases
+  each gets wrong (*az Komak kardan*, *natavān … va Āzādkardan*): removing
+  them cost 5 and 3 on the comparison. **Why light verbs only:** with
+  a heavy verb the word before is an object (*Ketāb xāndan*), not part of a
+  compound verb. Verse keeps its infinitives as written. Unconfirmed.
+- **A word the bank lacks gets a noun's capital where its place shows a
+  noun** (`writing._guessed_nouns`, rule 3b, `guessed_noun` in the rules
+  file): straight after a simple preposition or «این، آن، هر، هیچ، یک، چند»,
+  or straight before «را»; not before a copula, finite verb or participle,
+  never a comparative or an ordinal before its noun. **Why:** 78 of the 93
+  capital differences were such words; measured +13 on the comparison, +16
+  on the gold check (302 / 302; 594 → 611 with metre labels), no gold line
+  worse, and samples of the
+  document changes read right 59 of 60 and 62 of 64. **Why not wider:**
+  every guessed word broke five gold lines and capitalised adjectives;
+  coordination across «و» capitalised Arabic formulas (FINDINGS 2026-12-12).
+  A stopgap for the bank's missing words (UPSTREAM); unconfirmed.
+- **The doubled consonants and the joined «به» are not built here.** The
+  four doubled-consonant differences are bank data (issue A and B of the
+  karbon draft); the «به» rest is L71's, and the four spellings that looked
+  like misses each fail the split for a reason the split should keep.
+- **«از آن» before a word the bank lacks stays apart.** The one general
+  signal tried (the word before a finite verb is a predicate) fixed two
+  places and broke one of the same shape; a wrong join reads worse than an
+  open note.

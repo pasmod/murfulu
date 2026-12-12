@@ -965,6 +965,19 @@ Measured: rule pack `0.1.0`, 7 files, written and re-checked as current.
 
 ---
 
+### C5. A noun's capital for a word the bank lacks, guessed from its place (2026-12-12)
+
+**What is built here.** A reading the bank does not hold is guessed and has
+no word class, so it was written small: *az elm*, *in jowhar*. Since
+2026-12-12 `writing._guessed_nouns` gives it a noun's capital straight after
+a simple preposition or a determiner, or straight before «را». **Measured:**
+on the Daneshnameh comparison +13 words written as the AI Latin writes them
+(980 → 993), on the gold check +16 (588 → 604), no line worse. **Why it
+belongs upstream:** the capital is the bank's to give. Every word it guesses
+here is a word of B18's list (جوهر, فعل, حد, گونه, صورت, عقل) or of the
+running-word list in B12; once the bank holds them with their class, the
+guess is not needed. It should stay a fallback, not grow.
+
 ## How to use this file
 
 When something lands here, write down **what was measured**, not just what is
@@ -1447,7 +1460,12 @@ bank holds with a reading the running text does not use:
 | جسمی | *Jasmi* (نام) | *jesmi* (برنام), "bodily" | none marked |
 | گردی | *Gardi* (کارنام) | *Gerdi* (نام), "roundness" | 11 of 19 |
 | بسته | *Boste* (نام) | *baste*, the participle of بستن | none marked |
+| امیدوار | *ommidvār* | *omidvār*; the bank's own امید is *Omid* | none marked |
+| دوم | *Dovom* (نام) | *dovvom*, the ordinal | 8 of 15 |
 
+The last two are the bank's share of the four doubled-consonant
+differences in the comparison (2026-12-12, step 4); the other two, مادت
+*Māddat* and مربع *Morabbaˈ* (مربعی), are words the bank lacks, in issue A.
 برین (*barin*, بر + این) and ورا (*varā*, و + را) are in B18. Since this
 date murfulu **reads a rejected noun as the verb** where the stems build one
 and the place allows it (FINDINGS 2026-12-12): شود *šavad*, رود *ravad*,

@@ -20,7 +20,7 @@ the book now writes (3b is 4, 4–18 are 5–19), which is what a reader sees.
 from __future__ import annotations
 
 import unicodedata
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Collection, Sequence
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -178,6 +178,14 @@ class Rules:
     apart_phrases: frozenset[str] = frozenset()
     #: The lists of the unmarked ezafe's sentence rules (:class:`.ezafe.Sentence`).
     ezafe_sentence: dict[str, frozenset[str]] = field(default_factory=dict)
+    #: Rule 7's verbal noun: the light verbs' infinitives and the modals
+    #: (spellings), :func:`_verbal_nouns`.
+    light_infinitives: frozenset[str] = frozenset()
+    modals: frozenset[str] = frozenset()
+    clause_starts: frozenset[str] = frozenset()
+    #: Rule 3b for a word the bank lacks: the Latin words after which it is a
+    #: noun (with ``ezafe_sentence``'s prepositions), :func:`_guessed_nouns`.
+    noun_after: frozenset[str] = frozenset()
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> Rules:
@@ -211,6 +219,16 @@ class Rules:
                 )
                 for name, values in (raw.get("ezafe_sentence") or {}).items()
             },
+            light_infinitives=frozenset(
+                (raw.get("verbal_noun") or {}).get("light", ())
+            ),
+            modals=frozenset((raw.get("verbal_noun") or {}).get("modals", ())),
+            clause_starts=frozenset(
+                (raw.get("verbal_noun") or {}).get("clause_starts", ())
+            ),
+            noun_after=frozenset(
+                plain(word) for word in (raw.get("guessed_noun") or {}).get("after", ())
+            ),
         )
 
 
@@ -293,6 +311,7 @@ def write(
     """
     rules = rules or load()
     pieces: list[Piece] = []
+    pieces_in: list[Piece] | None = None
     halves: list[_Halves] = []
     for fa, after, spelling, latin, *more in words:
         after = after.translate(_PUNCTUATION).replace(_ZWNJ, "")
@@ -316,6 +335,18 @@ def write(
         if piece.spelling is not None and piece.latin is None:
             piece.latin, piece.written = "", piece.fa
             _note(piece, "", "no_reading", False)
+    _guessed_nouns(pieces, rules, halves, known, verb, participle, classless)
+    if not verse:
+        made = _verbal_nouns(pieces, rules, classes, classless, verb)
+        if made:
+            # The rules below read the verbal noun as the one word it now is:
+            # its first part is no longer a word between its neighbours
+            # (barāyé Komakkardan), and it is a noun (Komakkardané modāvem).
+            folded = {id(part) for part, _ in made}
+            nouns = {(inf.fa, inf.latin) for _, inf in made}
+            pieces_in = pieces
+            pieces = [piece for piece in pieces if id(piece) not in folded]
+            classes = _as_noun(classes, nouns)
     lists = rules.ezafe_sentence
     sentence = (
         ezafe.Sentence(
@@ -350,7 +381,210 @@ def write(
     for i in range(len(pieces)):
         _joins(pieces, i, rules, participle, classless)
     _capitals(pieces, verse=verse, start=start)
-    return _fold(pieces, halves)
+    return _fold(pieces_in if pieces_in is not None else pieces, halves)
+
+
+def _guessed_nouns(
+    pieces: list[Piece],
+    rules: Rules,
+    halves: list[_Halves],
+    known: Callable[[str], bool],
+    verb: Callable[[str], bool],
+    participle: Callable[[str], bool],
+    classless: Callable[[str], bool],
+) -> None:
+    """Rule 3b for a word the bank lacks: a noun's capital where its place shows one.
+
+    The bank's reading carries a noun's capital; a word it lacks has a guessed
+    reading and no class, so it was written small (*az elm*, *in jowhar*).
+    Straight after a simple preposition or a determiner (*az Elm*, *in
+    Jowhar*, *har Harfi*) or straight before «را» (*Xodārā*) it is a noun,
+    unless a copula, finite verb or participle follows, where it may be the
+    predicate (*az ān behtar ast*); never a comparative (*behtar*) or an
+    ordinal before its noun (*be avvalin Šahr*). Measured on
+    the Daneshnameh comparison, the gold check and the Golestan preface
+    (FINDINGS 2026-12-12). Unconfirmed: the place is our analysis, not the
+    book's.
+    """
+    if not rules.noun_after:
+        return
+    after = rules.noun_after | rules.ezafe_sentence.get("prepositions", frozenset())
+    copulas = rules.ezafe_sentence.get("copulas", frozenset())
+    split = {id(one) for rest, other, _, _ in halves for one in (rest, other)}
+    for i, piece in enumerate(pieces):
+        word, latin = piece.spelling or "", piece.latin or ""
+        if not word or not latin or latin != latin.lower() or id(piece) in split:
+            continue
+        if not classless(word) or participle(word):
+            continue
+        if _comparative(word, known):
+            continue
+        before = pieces[i - 1] if i else None
+        following = pieces[i + 1] if i + 1 < len(pieces) and not piece.after else None
+        placed = (
+            before is not None
+            and not before.after
+            and plain(before.latin or "") in after
+        ) or (following is not None and following.spelling == rules.ra)
+        if not placed:
+            continue
+        if following is not None:
+            spelling = following.spelling or ""
+            if (
+                spelling in copulas
+                or verb(spelling)
+                or participle(spelling)
+                or spelling in rules.verb_prefixes  # in qermez mi šavad
+            ):
+                continue
+            # -in before a noun is an ordinal's place (be avvalin Šahr): only
+            # ordinals and superlatives stand before their noun.
+            if plain(latin).endswith("in") and (
+                (following.latin or "")[:1].isupper() or classless(spelling)
+            ):
+                continue
+        piece.latin = latin[:1].upper() + latin[1:]
+        piece.written = piece.written[:1].upper() + piece.written[1:]
+        _note(piece, "3b", "guessed_noun", True)
+
+
+def _comparative(spelling: str, known: Callable[[str], bool]) -> bool:
+    """Whether a spelling is a comparative or superlative of a word the bank holds.
+
+    بهتر and بیشترین are; دختر and دفتر are not, their تر is their own.
+    """
+    for ending in ("ترین", "تر"):
+        stem = spelling.removesuffix(ending).rstrip(_ZWNJ)
+        if stem != spelling and stem and known(stem):
+            return True
+    return False
+
+
+def _guessed(piece: Piece) -> bool:
+    """Whether rule 3b gave the piece its capital.
+
+    Its ezafe before a pronoun is then the sentence rule's (:mod:`.ezafe`),
+    which knows a guessed word's -i or -in (*az Moddati vey*) and a verb after
+    the pronoun (*in Bār u āmad*).
+    """
+    return any(note.what == "guessed_noun" for note in piece.notes)
+
+
+def _verbal_nouns(
+    pieces: list[Piece],
+    rules: Rules,
+    classes: ezafe.Classes,
+    classless: Callable[[str], bool],
+    verb: Callable[[str], bool],
+) -> list[tuple[Piece, Piece]]:
+    """Rule 7: a compound verb's infinitive used as a noun, as one word.
+
+    A light verb's long infinitive (کردن, بودن, شدن …) with a content word
+    straight before it is the verbal noun (*Joftbudan va Tāqbudan*), written
+    as one word with a capital; it then takes the ezafe as any noun does
+    (*Tavahhomkardané išān*). Not after a modal up to three words back, any
+    form of its stem (توانم, نشاید, می‌باید), where the infinitive is the
+    verb's own (*našāyad hadd kardan*, *tavānam tasnif kardan*, *tavān u rā
+    hadd kardan*), and not after a preposition, whose complement the word is (*be
+    Feˈl budan*). Prose only: verse keeps its infinitives as written. Gives
+    each pair joined, the word folded in first.
+    """
+    made: list[tuple[Piece, Piece]] = []
+    if not rules.light_infinitives:
+        return made
+    prepositions = rules.ezafe_sentence.get("prepositions", frozenset())
+    for j in range(1, len(pieces)):
+        inf, part = pieces[j], pieces[j - 1]
+        word = part.spelling or ""
+        if (inf.spelling or "") not in rules.light_infinitives:
+            continue
+        if not part.latin or not inf.latin or part.after or not part.written:
+            continue
+        if any(one.spelling is not None and one.latin is None for one in (part, inf)):
+            continue
+        if verb(word) or word in rules.numerals or word in rules.light_infinitives:
+            continue
+        if word == rules.ra or word in rules.endings:  # xub tar budan
+            continue
+        if part.fa.rstrip(_ZWNJ).endswith(_EZAFE_MARKS):  # Lezzaté budan
+            continue
+        if not (
+            part.latin[:1].isupper()
+            or ezafe.content(classes(part.fa, part.latin))
+            or classless(word)
+        ):
+            continue
+        # Back to the clause's start: a comma or full stop, «که», «و» or «تا»
+        # ends the modal's reach (bāyad raft, Haddkardan …; šāyad Bud budan va
+        # Harāyengibudan, where šāyad is the noun "the possible"); a modal
+        # with the ezafe is the noun (Tavāné Komakkardan).
+        back: list[Piece] = []
+        for k in range(j - 2, -1, -1):
+            one = pieces[k]
+            if (
+                one.after
+                or (one.spelling or "") in rules.clause_starts
+                or not any(letter.isalpha() for letter in one.fa)
+            ):
+                break
+            back.insert(0, one)
+        if any(
+            _modal(one.spelling or "", rules.modals)
+            and not one.fa.rstrip(_ZWNJ).endswith(_EZAFE_MARKS)
+            for one in back
+        ):
+            continue
+        # After a preposition the word is its complement: be Feˈl budan, "being
+        # in act" (the Daneshnameh's lists; it also keeps az Komak kardan apart).
+        if back and plain(back[-1].latin or "") in prepositions:
+            continue
+        # An adjective after a noun belongs to it, marked or not: Kāré xub
+        # kardan, "doing good work".
+        if back and ezafe.adjective(classes, part):
+            head = back[-1]
+            if (
+                head.fa.rstrip(_ZWNJ).endswith(_EZAFE_MARKS)
+                or (head.latin or "")[:1].isupper()
+                or ezafe.content(classes(head.fa, head.latin or ""))
+            ):
+                continue
+        # Rule 3 reads the ˈ from the word's own letters (جمع *jamˈ*), so
+        # before the word loses them to the join.
+        _glottal(part)
+        joined = part.written[:1].upper() + part.written[1:] + inf.latin
+        inf.latin = inf.written = joined
+        _into(part, inf)
+        part.latin = ""
+        _note(inf, "7", "verbal_noun", True)
+        made.append((part, inf))
+    return made
+
+
+def _as_noun(classes: ezafe.Classes, nouns: set[tuple[str, str]]) -> ezafe.Classes:
+    """``classes``, with each verbal noun made here a کارنام: the bank has none."""
+
+    def found(fa: str, latin: str) -> Collection[str]:
+        return ("کارنام",) if (fa, latin) in nouns else classes(fa, latin)
+
+    return found
+
+
+#: What a modal may carry: a prefix before its stem, a personal ending after.
+_MODAL_PREFIXES = ("نمی", "می", "ن", "ب", "")
+_MODAL_ENDINGS = ("ند", "یم", "ید", "م", "ی", "د", "")
+
+
+def _modal(spelling: str, stems: frozenset[str]) -> bool:
+    """Whether a spelling is a form of a modal: توانم, نتوان, می‌باید, شاید."""
+    word = spelling.replace(_ZWNJ, "")
+    for prefix in _MODAL_PREFIXES:
+        if not word.startswith(prefix):
+            continue
+        rest = word[len(prefix) :]
+        for ending in _MODAL_ENDINGS:
+            if rest.endswith(ending) and rest[: len(rest) - len(ending)] in stems:
+                return True
+    return False
 
 
 def _fold(pieces: list[Piece], halves: list[_Halves]) -> list[Piece]:
@@ -441,6 +675,7 @@ def _word_rules(
         and not piece.written.endswith("é")
         and plain(pieces[i + 1].latin or "") in rules.ezafe_before
         and not _object(pieces, i + 1, rules)
+        and not _guessed(piece)
     ):
         # Rule 17 unwritten: a noun, or an adjective by the bank's classes
         # (delnegarāné to), straight before a personal pronoun.

@@ -450,6 +450,10 @@ _SENTENCE_CLASSES = {
     "Mesāl": ("نام",),
     "Xodā": ("نام",),
     "Konešé": ("نام",),
+    "joft": ("برنام",),
+    "tāq": ("برنام",),
+    "Hadd": ("نام",),
+    "Feˈl": ("نام",),
 }
 
 
@@ -540,14 +544,15 @@ def test_after_a_preposition_a_noun_takes_the_ezafe_before_a_noun():
         _sentenced("از=az", "حال=Hāl", "الشهر=Aššahr", "و=va", lacks="الشهر")
     ) == ("az Hāl Aššahr va")
     # A word the bank lacks whose reading ends in the indefinite -i or the
-    # ordinal -in: nothing (pas az moddati, be avvalin qesmat).
+    # ordinal -in: no ezafe (pas az Moddati, be avvalin qesmat); the capital
+    # is rule 3b's, after the preposition.
     assert text(
         _sentenced("از=az", "مدتی=moddati", "شهر=Šahr", "و=va", lacks="مدتی")
-    ) == ("az moddati Šahr va")
+    ) == ("az Moddati Šahr va")
     # Also before a pronoun: pas az moddati vey …
     assert text(
         _sentenced("از=az", "مدتی=moddati", "وی=vey", "و=va", lacks="مدتی")
-    ) == ("az moddati vey va")
+    ) == ("az Moddati vey va")
     assert text(
         _sentenced("به=be", "اولین=avvalin", "شهر=Šahr", "و=va", lacks="اولین")
     ) == ("be avvalin Šahr va")
@@ -573,3 +578,158 @@ def test_an_adjective_takes_the_ezafe_before_a_personal_pronoun():
     assert text(_classed("دلنگران=delnegarān", "تو=to", "هستم=hastam")) == (
         "delnegarāné to hastam"
     )
+
+
+def test_rule_7_a_compound_infinitive_used_as_a_noun_is_one_word():
+    pieces = _sentenced("جفت=joft", "بودن=budan", "و=va", "طاق=tāq", "بودن=budan")
+    assert text(pieces) == "Joftbudan va Tāqbudan"
+    assert ("7", "verbal_noun", True) in _notes(pieces)
+    # As a noun it takes the ezafe before a pronoun: Haddkardané išān.
+    assert text(_sentenced("حد=Hadd", "کردن=kardan", "ایشان=išān", "و=va")) == (
+        "Haddkardané išān va"
+    )
+    # After a modal the infinitive is the verb's own, also a word further back.
+    assert text(_sentenced("نشاید=našāyad", "حد=Hadd", "کردن=kardan")) == (
+        "našāyad Hadd kardan"
+    )
+    assert text(
+        _sentenced("توان=tavān", "او=u", "را=rā", "حد=Hadd", "کردن=kardan")
+    ) == ("tavān urā Hadd kardan")
+    # A modal with its prefix and personal ending: tavānam, nemibāyad.
+    assert text(_sentenced("توانم=tavānam", "حد=Hadd", "کردن=kardan")) == (
+        "tavānam Hadd kardan"
+    )
+    assert text(_sentenced("نمی‌باید=nemibāyad", "حد=Hadd", "کردن=kardan")) == (
+        "nemibāyad Hadd kardan"
+    )
+    # A modal further back in the clause; a modal with the ezafe is a noun.
+    assert text(
+        _sentenced(
+            "نتوان=natavān",
+            "او=u",
+            "را=rā",
+            "با=bā",
+            "این=in",
+            "حد=Hadd",
+            "کردن=kardan",
+        )
+    ) == ("natavān urā bā in Hadd kardan")
+    assert text(_sentenced("توانِ=Tavān", "حد=Hadd", "کردن=kardan")) == (
+        "Tavāné Haddkardan"
+    )
+    # An ending is no word to join: xubtar budan.
+    assert text(_sentenced("خوب=xub", "تر=tar", "بودن=budan", lacks="خوب")) == (
+        "xubtar budan"
+    )
+    # An adjective after a noun is the noun's, the ezafe marked or not.
+    adjective = {"classes": lambda fa, latin: ("برنام",) if latin == "xub" else ()}
+    assert text(_line("کارِ=Kār", "خوب=xub", "کردن=kardan", **adjective)) == (
+        "Kāré xub kardan"
+    )
+    assert text(_line("کار=Kār", "خوب=xub", "کردن=kardan", **adjective)) == (
+        "Kār xub kardan"
+    )
+    # A comma or «و» ends the modal's reach: bāyad raft, Haddkardan.
+    assert text(
+        _sentenced("باید=bāyad", ("رفت=raft", "،"), "حد=Hadd", "کردن=kardan")
+    ) == ("bāyad raft, Haddkardan")
+    # After a preposition the word is its complement: be Feˈl budan.
+    assert text(_sentenced("به=be", "فعل=Feˈl", "بودن=budan")) == "be Feˈl budan"
+    # The rules around it read it as one noun: barāyé Komakkardan, and the
+    # ezafe before an adjective, Komakkardané modāvem.
+    assert text(_sentenced("برای=barāy", "کمک=Komak", "کردن=kardan", "و=va")) == (
+        "barāyé Komakkardan va"
+    )
+    assert text(
+        _line(
+            "کمک=Komak",
+            "کردن=kardan",
+            "مداوم=modāvem",
+            "و=va",
+            classes=lambda fa, latin: ("برنام",) if latin == "modāvem" else (),
+        )
+    ) == ("Komakkardané modāvem va")
+    # Rule 3's ˈ from the first word's own letters: Jamˈkardan.
+    assert text(_sentenced("جمع=jam", "کردن=kardan", lacks="جمع")) == "Jamˈkardan"
+    # A heavy verb's infinitive is no compound: Ketāb xāndan.
+    assert text(_sentenced("کتاب=Ketāb", "خواندن=xāndan")) == "Ketāb xāndan"
+    # A function word or a verb before it: nothing.
+    assert text(_sentenced("و=va", "بودن=budan")) == "va budan"
+    assert text(_sentenced("آمد=āmad", "بودن=budan")) == "āmad budan"
+    # In verse the infinitive stays as written.
+    assert text(
+        _line(
+            "جفت=joft",
+            "بودن=budan",
+            verse=True,
+            classless=lambda spelling: spelling == "جفت",
+        )
+    ) == ("joft budan")
+
+
+def test_rule_3b_a_word_the_bank_lacks_is_a_noun_where_its_place_shows_one():
+    lacks = "علم جوهر خدا بهتر"
+    pieces = _sentenced("از=az", "علم=elm", "و=va", lacks=lacks)
+    assert text(pieces) == "az Elm va"
+    assert ("3b", "guessed_noun", True) in _notes(pieces)
+    assert text(_sentenced("این=in", "جوهر=jowhar", "و=va", lacks=lacks)) == (
+        "in Jowhar va"
+    )
+    assert text(_sentenced("خدا=xodā", "را=rā", lacks=lacks)) == "Xodārā"
+    # Before a verb it may be the predicate.
+    assert text(_sentenced("از=az", "علم=elm", "آمد=āmad", lacks=lacks)) == (
+        "az elm āmad"
+    )
+    # Punctuation between, no such word before, or a word the bank holds: small.
+    assert text(_sentenced(("از=az", "،"), "علم=elm", "و=va", lacks=lacks)) == (
+        "az, elm va"
+    )
+    assert text(_sentenced("و=va", "علم=elm", "و=va", lacks=lacks)) == "va elm va"
+    assert text(_sentenced("از=az", "نظری=nazari", "و=va")) == "az nazari va"
+
+
+def test_rule_3b_and_rule_7_leave_what_their_place_does_not_show():
+    # A guessed noun's ezafe before a pronoun is the sentence rule's: no é
+    # where a verb follows the pronoun (in Bār u āmad, "this time he came").
+    assert text(_sentenced("این=in", "بار=bār", "او=u", "آمد=āmad", lacks="بار")) == (
+        "in Bār u āmad"
+    )
+    # A verb prefix written apart still shows the verb: in qermez mišavad.
+    assert text(
+        _line(
+            "این=in",
+            "قرمز=qermez",
+            "می=mi",
+            "شود=šavad",
+            verb=lambda spelling: spelling == "شود",
+            classless=lambda spelling: spelling == "قرمز",
+        )
+    ) == ("in qermez mišavad")
+    # تر is a comparative only after a stem the bank holds: Doxtarrā.
+    assert text(_sentenced("دختر=doxtar", "را=rā", lacks="دختر")) == "Doxtarrā"
+    assert text(
+        _line(
+            "از=az",
+            "بهتر=behtar",
+            "و=va",
+            known=lambda spelling: spelling == "به",
+            classless=lambda spelling: spelling == "بهتر",
+        )
+    ) == ("az behtar va")
+    # Rule 7 keeps a marked ezafe: Lezzaté budan, "the pleasure of being".
+    assert text(_line("لذتِ=Lezzat", "بودن=budan")) == "Lezzaté budan"
+    # A full stop standing alone ends a modal's reach; a half-space before
+    # the ezafe mark still shows the modal is a noun.
+    assert text(
+        _line("باید=bāyad", "رفت=raft", ".", "کمک=Komak", "کردن=kardan")
+    ).endswith("Komakkardan")
+    assert text(
+        write(
+            [
+                ("توانِ‌", "", "توان", "Tavān"),
+                ("کمک", "", "کمک", "Komak"),
+                ("کردن", "", "کردن", "kardan"),
+            ],
+            start=False,
+        )
+    ) == ("Tavāné Komakkardan")

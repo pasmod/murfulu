@@ -168,7 +168,8 @@ def test_az_in_stays_apart_before_a_word_the_bank_does_not_know():
         ("علم", "", "علم", "alam"),
     ]
     assert text(write(words, start=False)) == "azin alam"
-    assert text(write(words, start=False, classless="علم".__eq__)) == "az in alam"
+    # Apart; the capital is rule 3b's, a noun after «این».
+    assert text(write(words, start=False, classless="علم".__eq__)) == "az in Alam"
     numeral = [("از", "", "از", "az"), ("این", "", "این", "in"), ("دو", "", "دو", "do")]
     assert text(write(numeral, start=False)) == "az in do"
 

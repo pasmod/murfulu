@@ -177,7 +177,7 @@ repository.
 
 ## Issue B — readings missing for words the bank holds
 
-> **Title:** Twelve spellings whose bank readings the editions' vowel signs reject
+> **Title:** Fourteen spellings whose bank readings the editions' vowel signs reject, or that double a consonant wrongly
 >
 > ### What we ask
 >
@@ -201,6 +201,8 @@ repository.
 > | جسمی | *Jasmi* (نام) | *jesmi* (برنام) | no marked places | "bodily"; the base جسم *Jesm* is in issue A |
 > | گردی | *Gardi* (کارنام) | *Gerdi* (نام) | 11 of 19 | "roundness", beside گرد *gerd* |
 > | بسته | *Boste* (نام) | *baste* | no marked places | the participle of بستن |
+> | امیدوار | *ommidvār* | *omidvār* | no marked places | the bank's own امید is *Omid*, and all 13 marked places of امید fit it |
+> | دوم | *Dovom* (نام) | *dovvom*, ordinal | 8 of 15 | "second": a numeral, not a nām; «نسخه ۲» writes a doubled consonant twice |
 >
 > شود and افتد are in the earlier list of verb forms held only as nouns. murfulu
 > now builds the verb from the bank's stems where the corpus rejects the noun

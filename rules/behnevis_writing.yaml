@@ -149,6 +149,28 @@ unmarked_ezafe: prose
 # noun before «این»/«آن» and a noun (Mesālé in har), a noun before a noun
 # after a preposition (az Hālé Konešé mā). Measured on the Daneshnameh
 # sample, the book's examples and sixteen classical documents; unconfirmed.
+# Rule 7: a compound verb's infinitive, used as a noun, is one word with a
+# capital (Komakkardané digaran, Azdastdādanhāyé mā; the parts of the verb
+# stay apart: dur kardan). Built for prose, 2026-12-12: a light verb's long
+# infinitive with a content word straight before it (joft budan va tāq budan
+# → Joftbudan va Tāqbudan); never after a modal, whose infinitive is the
+# verb's own (našāyad hadd kardan), nor after a preposition, whose
+# complement the word is (be Feˈl budan). Spellings. Unconfirmed.
+verbal_noun:
+  light: [کردن, نمودن, بودن, شدن, گشتن, گردیدن]
+  # The modals' stems: with a prefix (می, نمی, ن, ب) and a personal ending
+  # they are still modals (توانم, نتوان, می‌باید, شاید, خواهد).
+  modals: [توان, توانست, شای, بای, خواه]
+  # A modal's reach ends where a new clause starts: at these, or a comma.
+  clause_starts: [که, و, تا]
+
+guessed_noun:
+  # Rule 3b for a word the bank lacks (writing._guessed_nouns): a noun, with a
+  # capital, straight after these (Latin) or after ezafe_sentence's simple
+  # prepositions, or straight before «را»; not before a copula or verb, not a
+  # comparative. Our analysis, unconfirmed (DECISIONS 2026-12-12).
+  after: [in, ān, har, hič, yek, čand]
+
 ezafe_sentence:
   # Latin. Without man and mā: in Arabic phrases من and ما are min and mā.
   pronouns: [to, u, šomā, išān, vey]
@@ -207,6 +229,8 @@ notes:
   indefinite: {fa: "ی نکره یا یگانگی (í)، یا ی برنام‌ساز (i)؟", de: "-í (unbestimmt, „ein“) oder -i (Adjektiv)?"}
   ezafe: {fa: "کسرهٔ اضافه در متن: é", de: "Ezafe im Text markiert: é"}
   ezafe_pronoun: {fa: "نام پیش از جانام: é", de: "Nomen vor Pronomen: é"}
+  guessed_noun: {fa: "واژه‌ای که در بانک نیست، پس از حرف اضافه یا «این/آن/هر» یا پیش از «را»: نام، با نویسهٔ بزرگ (پیشنهاد ما)", de: "Wort, das die Bank nicht hat, nach Präposition, «این/آن/هر» oder vor «را»: Nomen, groß (unser Vorschlag)"}
+  verbal_noun: {fa: "مصدر کارواژهٔ پیوندی به جای نام: یک‌جا و با نویسهٔ بزرگ (پیشنهاد ما)", de: "Infinitiv eines zusammengesetzten Verbs als Nomen: zusammen und groß (unser Vorschlag)"}
   ezafe_unmarked: {fa: "کسرهٔ اضافه از گروه واژه‌ها سنجیده شد: é (پیشنهاد ما)", de: "Ezafe aus der Wortgruppe erschlossen: é (unser Vorschlag)"}
   perfect: {fa: "«است» ماضی نقلی به صفت مفعولی پیوست (rafteast)", de: "«ast» des Perfekts an das Partizip gehängt (rafteast)"}
   conjunction: {fa: "پیوندگر ترکیبی پیوسته نوشته شد؛ اگر سازه‌ها جدا کار کنند، جدا", de: "zusammengesetzte Konjunktion zusammengeschrieben; getrennt, wenn die Teile eigene Rollen haben"}
