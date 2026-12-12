@@ -4581,3 +4581,27 @@ rules, not asked.
 - **A word the bank lacks takes the stems' verb anywhere in prose,** where
   the corpus writes its mi- form, but never as a pronoun with the copula.
 
+## 2026-12-12 — the unmarked ezafe from the sentence (step 3)
+
+- **The unmarked ezafe is also written where the sentence shows a head**
+  (`ezafe.Sentence`, lists in `rules/behnevis_writing.yaml` under
+  `ezafe_sentence`; prose only): a word the bank lacks before a personal
+  pronoun, a noun before «این»/«آن» and a noun, and a noun before a noun
+  after a simple preposition. **Why:** the bank's classes cannot show these
+  heads, and they are the commonest unmarked ezafe of classical prose;
+  measured +4 on the comparison, 6 fewer missing ezafes there, no change in
+  the gold check, about one wrong é in twenty-five in the Golestan preface and 16
+  classical documents (FINDINGS 2026-12-12). Unconfirmed.
+- **Two nouns with no preposition before them stay without it,** since they
+  may be subject and object (*Mardomān Zabān bar Bu Sahl derāz kardand*).
+  Asked as L72, with that as our proposal. **Why:** a wrong é in a correct
+  line is worse than a missing one (2026-12-03).
+- **«تا» is no preposition for this rule; *man* and *mā* are no pronoun
+  for it.** «تا» is as often «so that»; من and ما are *min* and *mā* in
+  Arabic quotations, which the article test does not always catch.
+- **The lists are closed classes, not fixes for words:** prepositions,
+  pronouns, demonstratives, the copula's forms, quantifiers with «اما» and
+  «چرا», a name's *Bu*/*ebn* and the epithets after God's name. Dropped
+  after measuring: the reflexive as a second word, and an infinitive before
+  a noun.
+

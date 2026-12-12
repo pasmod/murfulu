@@ -3352,6 +3352,29 @@ counts as changed rather than new and dropped, and the class a rule builds;
 next comparison runs by number or by content again; (7) nothing in the code,
 only the book's wording.
 
+## L72. The unmarked ezafe between two nouns with no preposition before them
+
+**Found 2026-12-12, in the app, not blocking.** Old texts do not write the
+kasra, so the program has to see the ezafe from the sentence. From
+2026-12-12 it writes it in three places where the sentence shows a head:
+before a personal pronoun (*Hālé vey*), before «این»/«آن» and a noun
+(*Mesālé in har do*), and between two nouns after a preposition (*az Hālé
+Konešé mā*, *be Niruyé Xodā*). Two nouns with no preposition before them
+may be a subject and its object: «مردمان زبان بر بوسهل دراز کردند» is
+*Mardomān Zabān …*, not *Mardomāné Zabān*.
+
+**The question:** between two nouns with no preposition before them, should
+the program write the ezafe (*Hālé Šahr dagargun šod*) or leave it?
+
+**What we do meanwhile.** Leave it unwritten: a wrong *é* in a correct line
+is worse than a missing one (DECISIONS 2026-12-03). In the Daneshnameh
+sample the AI Latin writes 59 ezafes we still leave unwritten; this kind is
+among them.
+
+**Our proposal:** leave it unwritten. **If he rules the other way:** the
+preposition condition in `src/murfulu/behnevis/ezafe.py` is dropped, the
+verb and «را» guards stay; measured before it ships.
+
 ## L71. A *be-* word of the bank, or «به» and a noun?
 
 **Found 2026-12-11, not asked yet.** Old texts write «به» joined to the next

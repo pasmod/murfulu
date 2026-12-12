@@ -823,6 +823,48 @@ questions:
         text_fa: نمی‌دانم و باید بیشتر بررسی کنم.
         settles: false
 
+  # L72 — Unmarkierte Ezafe zwischen zwei Nomen ohne Präposition davor?
+  # Found 2026-12-12 by the Daneshnameh comparison. Built meanwhile: the
+  # ezafe from the sentence in three places (before a personal pronoun,
+  # before «این»/«آن» and a noun, after a preposition between two nouns);
+  # two nouns with no preposition before them stay without it (DECISIONS
+  # 2026-12-12). Not blocking.
+  - reference: L72
+    blocks_work: false
+    question_en: >-
+      Where the text writes no kasra, the program now writes the ezafe in
+      three places the sentence shows a head: before a personal pronoun,
+      before «این»/«آن» and a noun, and between two nouns after a
+      preposition. Two nouns with no preposition before them may be a
+      subject and an object. Should it write the ezafe there too?
+    question_fa: |
+      متن‌های کهن کسرهٔ اضافه را نمی‌نویسند، و برنامه باید از خود جمله دریابد که دو واژهٔ پشت سر هم با اضافه به هم بسته‌اند یا نه. برنامه اکنون در سه جا اضافه را می‌نویسد، چون جمله در آن‌جا نشان می‌دهد که واژهٔ نخست سرِ گروه است: پیش از ضمیر شخصی (Hālé vey)، پیش از «این» یا «آن» و یک نام (Mesālé in har do)، و پس از حرف اضافه، میان دو نام (az Hālé Konešé mā، be Niruyé Xodā).
+
+      جایی که پیش از دو نام حرف اضافه‌ای نیست، جمله دو خوانش دارد: نام نخست می‌تواند نهاد باشد و دومی مفعول.
+
+      | نوشتهٔ متن | با اضافه | بی اضافه |
+      |---|---|---|
+      | مردمان زبان بر بوسهل دراز کردند | Mardomāné Zabān | Mardomān Zabān (مردمان نهاد است، زبان مفعول) |
+      | حال شهر دگرگون شد | Hālé Šahr | Hāl Šahr |
+      | دل مرد آرام گرفت | Delé Mard | Del Mard |
+
+      برنامه اکنون در این جا اضافه نمی‌نویسد، تا در جمله‌ای مانند نمونهٔ نخست نهاد و مفعول را به هم نبندد.
+
+      پرسش: میان دو نامی که پیش از آن‌ها حرف اضافه‌ای نیست، برنامه اضافه بنویسد یا ننویسد؟
+
+      پیشنهاد ما: ننویسد، و خواننده جای آن را ببیند؛ اضافهٔ نادرست در جمله‌ای درست از اضافهٔ نانوشته زیان‌بارتر است.
+    choices:
+      - id: leave_unwritten
+        suggested: true
+        text_fa: >-
+          ننویسد: میان دو نامی که حرف اضافه پیش از آن‌ها نیست اضافه نوشته نشود (Mardomān Zabān، Hāl Šahr)؛ در سه جای دیگر همان‌گونه که هست نوشته شود.
+      - id: write
+        text_fa: >-
+          بنویسد، مگر آن‌که فعل یا «را» پس از نام دوم بیاید: Hālé Šahr، Delé Mard؛ جملهٔ نهاد و مفعول کم‌یاب‌تر است.
+      - id: unsure
+        text_fa: نمی‌دانم و باید بیشتر بررسی کنم.
+        settles: false
+
 # Open questions in the app that the re-check of 2026-10-17 found not blocking.
 # The loader withdraws each with this reason — never deletes. The screen shows
 # «پس گرفته شد، چون …», so each reason reads after «چون».

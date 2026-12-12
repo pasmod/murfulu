@@ -143,6 +143,29 @@ ezafe_before: [man, to, u, mā, šomā, išān, vey]
 # four corpus texts (tools/measure_behnevis_ezafe.py); unconfirmed.
 unmarked_ezafe: prose
 
+# Rule 17 from the sentence (src/murfulu/behnevis/ezafe.py, Sentence;
+# 2026-12-12): where the bank's classes cannot show a head, three places
+# show it — a word the bank lacks before a personal pronoun (Hālé vey), a
+# noun before «این»/«آن» and a noun (Mesālé in har), a noun before a noun
+# after a preposition (az Hālé Konešé mā). Measured on the Daneshnameh
+# sample, the book's examples and sixteen classical documents; unconfirmed.
+ezafe_sentence:
+  # Latin. Without man and mā: in Arabic phrases من and ما are min and mā.
+  pronouns: [to, u, šomā, išān, vey]
+  demonstratives: [in, ān]
+  # Latin. Not tā: it is as often «so that» as «until».
+  prepositions: [az, be, dar, andar, bar, bā, joz, bi, ze]
+  # Spellings: the copula, its imperative and endings written as a word of
+  # their own (bar Sāz Bāš).
+  copulas: [است, ست, ام, ای, ایم, اید, اند, باش]
+  # Spellings of closed classes that head no noun phrase and are no noun
+  # after one: quantifiers (be čand Jāy), and a conjunction and a question
+  # word the bank lacks or reads as a noun (ammā in, čerā in).
+  quantifiers: [چند, هر, همه, هیچ, دیگر, اما, چرا]
+  # Spellings: a name's Bu and ebn (Bu Sahl, Ali ebn Abi Tāleb), and the
+  # Arabic epithets after God's name (Haqq taˈālā, Haqq sobhānahu).
+  names: [بو, ابو, بن, ابن, تعالی, سبحانه]
+
 # Rule 23: fixed compound conjunctions are written as one (azānjāke), when
 # the words work together as one conjunction; apart when each keeps its own
 # role («Az ānjā, ke to zendegi mikoni»). Joined only where no punctuation

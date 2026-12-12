@@ -144,6 +144,10 @@ class Piece:
         return [note for note in self.notes if not note.done]
 
 
+#: The lists of ``ezafe_sentence`` written in Latin; the rest are spellings.
+_LATIN_LISTS = frozenset({"pronouns", "demonstratives", "prepositions"})
+
+
 @dataclass(frozen=True)
 class Rules:
     """The lists of ``rules/behnevis_writing.yaml``."""
@@ -172,6 +176,8 @@ class Rules:
     #: Rule 21's compound adverbs with a noun, written apart, which rule 23's
     #: list also holds as conjunctions: compared form.
     apart_phrases: frozenset[str] = frozenset()
+    #: The lists of the unmarked ezafe's sentence rules (:class:`.ezafe.Sentence`).
+    ezafe_sentence: dict[str, frozenset[str]] = field(default_factory=dict)
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> Rules:
@@ -199,6 +205,12 @@ class Rules:
             ezafe_before=frozenset(plain(p) for p in raw.get("ezafe_before", ())),
             unmarked_ezafe=str(raw.get("unmarked_ezafe", "off")),
             apart_phrases=frozenset(plain(p) for p in raw.get("apart_phrases", ())),
+            ezafe_sentence={
+                name: frozenset(
+                    plain(one) if name in _LATIN_LISTS else one for one in values
+                )
+                for name, values in (raw.get("ezafe_sentence") or {}).items()
+            },
         )
 
 
@@ -304,9 +316,36 @@ def write(
         if piece.spelling is not None and piece.latin is None:
             piece.latin, piece.written = "", piece.fa
             _note(piece, "", "no_reading", False)
+    lists = rules.ezafe_sentence
+    sentence = (
+        ezafe.Sentence(
+            classless=classless,
+            participle=participle,
+            pronouns=lists.get("pronouns", frozenset()),
+            persons=rules.ezafe_before,
+            verb_prefixes=frozenset(rules.verb_prefixes),
+            demonstratives=lists.get("demonstratives", frozenset()),
+            prepositions=lists.get("prepositions", frozenset()),
+            linking=frozenset(rules.prepositions),
+            copulas=lists.get("copulas", frozenset()),
+            quantifiers=lists.get("quantifiers", frozenset()),
+            names=lists.get("names", frozenset()),
+        )
+        if lists
+        else None
+    )
     for i, piece in enumerate(pieces):
         if piece.latin:
-            _word_rules(pieces, i, rules, known, verb, verse=verse, classes=classes)
+            _word_rules(
+                pieces,
+                i,
+                rules,
+                known,
+                verb,
+                verse=verse,
+                classes=classes,
+                sentence=sentence,
+            )
     _conjunctions(pieces, rules)
     for i in range(len(pieces)):
         _joins(pieces, i, rules, participle, classless)
@@ -354,6 +393,7 @@ def _word_rules(
     *,
     verse: bool = False,
     classes: ezafe.Classes = lambda fa, latin: (),
+    sentence: ezafe.Sentence | None = None,
 ) -> None:
     """Rules 3, 12, 13, 17 and 18: what one word's own form shows."""
     piece = pieces[i]
@@ -415,6 +455,7 @@ def _word_rules(
             verb=verb,
             ra=rules.ra,
             numerals=rules.numerals,
+            sentence=sentence,
         )
     ):
         # Rule 17 unwritten elsewhere: the phrase's classes show it.

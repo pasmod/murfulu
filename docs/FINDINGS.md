@@ -5,6 +5,71 @@ Each entry: what we looked at, what we found, what it means for Murfulu.
 
 ---
 
+## 2026-12-12 — the unmarked ezafe from the sentence
+
+**What was missing.** After steps 1 and 2 the comparison screen
+(`/texts/compare`, 1,572 words, the AI Latin **not a reference**) stood at
+966 written alike, with 65 places where the AI Latin writes an ezafe the
+text does not mark and we did not. The rule so far (`ezafe.py`, 2026-12-03)
+writes one only where the bank's classes show a noun or adjective before an
+adjective; it cannot see *Hālé vey*, *Mesālé in har do*, *az Hālé Konešé
+mā*, because the second word is a pronoun, a demonstrative or another noun.
+
+**What the sentence shows.** Five candidate rules were tried, patched in at
+run time and measured on all five sets. Kept, as `ezafe.Sentence`:
+- *a word the bank lacks before a personal pronoun* (*nešāné vey*), unless
+  a verb or «را» follows the pronoun; the old pronoun rule needs a capital,
+  which a guessed word never has;
+- *a noun before «این»/«آن» and a noun* (*Aslé ān Jowhar*);
+- *after a simple preposition, a noun before a noun* (*be Niruyé Xodā*).
+  A preposition opens a phrase, so its first noun is no subject whose
+  object follows; without one, *Mardomān Zabān bar Bu Sahl derāz kardand*
+  shows that two nouns may be subject and object (linguist question L72).
+
+Dropped: the reflexive *xiš/xod* as a second word (one wrong é, none
+gained) and an infinitive before a noun (three wrong: *kardané*,
+*gereftané*). Each guard answers a wrong é the measure showed: a verb, a
+participle, the copula or «را» after the second word (*be Pārsi tafsir vey
+konand*), the clause's end, a numeral, a quantifier or closed-class word
+(*be čand Jāy*, *ammā in*, *čerā in*), a compound preposition, a name's
+*Bu*/*ebn* and the epithets after God's name (*Haqq taˈālā*), the Arabic
+article nearby, «تا» (as often «so that»), and a word the bank lacks whose
+guess ends in the indefinite *-i* (*pas az moddati*) or the ordinal *-in*
+(*be avvalin qesmat*). A comma after the second word does not stop it: the
+phrase ends there. A review by Codex added four guards, each with a test:
+a verb prefix written apart (*dar Šahr Kār mi konad*), the copula «ام»
+and «ای» written apart, «من» and «ما» before a verb, and the *-i* guard
+also before a pronoun (*pas az moddati vey*).
+
+**Measured** (before → after):
+
+| set | before | after |
+|---|---:|---:|
+| comparison, written alike | 966 | 970 |
+| … ezafe the AI writes and we leave unwritten | 65 | 59 |
+| … ezafe we write and the AI does not | 2 | 2 |
+| gold check, no metre (dev / held) | 588 (294 / 294) | 588 (294 / 294) |
+| gold check, with metre | 594 | 594 |
+| gold, ezafe differences | 15 | 15 |
+| the book's ezafe examples (`measure_behnevis_ezafe.py`) | 4 right, 20 missing | unchanged |
+
+Read change by change: the Golestan preface, 34 new é in 20 lines, about 31
+right (*be xetāyé mankar*, *dar bahré mokāšefat*, *be Hibaté hākemān*); the
+wrong ones are a verb left out (*dar hojreyé jalis*: «در حجره جلیس
+[بود]») and «با یکی از دوستان اتفاق مبیت افتاد»
+(*Dustāné ettefāq*). The 16 classical documents, 236 new é, about 220 right
+(*dar alājé Bimāri*, *az aslé Davlat*, *dar Rāhé xodā*), 8 wrong, 8
+unclear. The wrong ones are a verb the stems do not build (*be šarābé
+Darāmad*, *az Kolbeyé barārd*, *bar Zabāné natavānestami*), Arabic without
+the article (*be anehomé Qum*, *az qālé yusof*, *yā man lāyaˈlamé in*) and
+a predicate (*Molk bi Diné bātel*).
+
+**What it means.** The rule fills the commonest unmarked ezafe of
+classical prose, after a preposition, at about one wrong é in twenty-five
+(11 of 270 read), and none in the comparison or the gold check. Its remaining errors come
+from elsewhere: verbs the stems miss and Arabic quotations, which no ezafe
+rule should have to guess.
+
 ## 2026-12-12 — the Daneshnameh differences that are ours: misread bank words and the guess for missing ones
 
 **Where this started.** The comparison screen (`/texts/compare`, ten

@@ -444,6 +444,126 @@ def test_the_unmarked_ezafe_between_a_noun_and_its_adjective():
     assert text(_classed("سگ=Sag", "سفید=sefid", verse=True)) == "Sag sefid"
 
 
+_SENTENCE_CLASSES = {
+    **_CLASSES,
+    "Hāl": ("نام",),
+    "Mesāl": ("نام",),
+    "Xodā": ("نام",),
+    "Konešé": ("نام",),
+}
+
+
+def _sentenced(*words: str | tuple[str, str], lacks: str = "") -> list[Piece]:
+    """A prose line with the sentence lists; ``lacks``: spellings the bank lacks."""
+    return _line(
+        *words,
+        classes=lambda fa, latin: _SENTENCE_CLASSES.get(latin, ()),
+        verb=lambda spelling: spelling in ("است", "آمد", "کنند"),
+        classless=lambda spelling: spelling in lacks.split(),
+    )
+
+
+def test_a_word_the_bank_lacks_takes_the_ezafe_before_a_personal_pronoun():
+    pieces = _sentenced("نشان=nešān", "وی=vey", "این=in", lacks="نشان")
+    assert text(pieces) == "nešāné vey in"
+    assert ("17", "ezafe_unmarked", True) in _notes(pieces)
+    # A verb after the pronoun: the pronoun may be the subject or object.
+    assert text(_sentenced("نشان=nešān", "وی=vey", "آمد=āmad", lacks="نشان")) == (
+        "nešān vey āmad"
+    )
+    # The bank's own word with no class to show a head: nothing.
+    assert text(_sentenced("نشان=nešān", "وی=vey", "این=in")) == "nešān vey in"
+
+
+def test_a_noun_before_this_or_that_and_a_noun_takes_the_ezafe():
+    assert text(_sentenced("مثال=Mesāl", "این=in", "شهر=Šahr", "و=va")) == (
+        "Mesālé in Šahr va"
+    )
+    # A verb after the second noun: it may be the predicate (Mesāl in Šahr ast).
+    assert text(_sentenced("مثال=Mesāl", "این=in", "شهر=Šahr", "است=ast")) == (
+        "Mesāl in Šahr ast"
+    )
+    # A numeral after the demonstrative: no noun to tie to (one the bank
+    # lacks, which would otherwise count as a noun).
+    assert text(_sentenced("مثال=Mesāl", "این=in", "دو=Do", "و=va", lacks="دو")) == (
+        "Mesāl in Do va"
+    )
+
+
+def test_after_a_preposition_a_noun_takes_the_ezafe_before_a_noun():
+    pieces = _sentenced("به=be", "نیروی=Niruy", "خدا=Xodā", "و=va", lacks="نیروی")
+    assert text(pieces) == "be Niruyé Xodā va"
+    assert text(_sentenced("از=az", "حال=Hāl", "شهر=Šahr", "و=va")) == (
+        "az Hālé Šahr va"
+    )
+    # No preposition before: the first noun may be the subject (Mardomān Zabān).
+    assert text(_sentenced("حال=Hāl", "شهر=Šahr", "و=va")) == "Hāl Šahr va"
+    # «تا» is not taken as one: it is as often «so that».
+    assert text(_sentenced("تا=tā", "حال=Hāl", "شهر=Šahr", "و=va")) == (
+        "tā Hāl Šahr va"
+    )
+    # A verb, a pronoun and a verb, or the clause's end after the second noun.
+    assert text(_sentenced("از=az", "حال=Hāl", "شهر=Šahr", "آمد=āmad")) == (
+        "az Hāl Šahr āmad"
+    )
+    assert text(
+        _sentenced("به=be", "حال=Hāl", "شهر=Šahr", "وی=vey", "کنند=konand")
+    ) == ("be Hāl Šahré vey konand")  # Šahré vey: the pronoun rule, not this one
+    assert text(_sentenced("از=az", "حال=Hāl", ("شهر=Šahr", "."), "و=va")) == (
+        "az Hāl Šahr. Va"
+    )
+    # A comma after it does not end the clause: the phrase ends there.
+    assert text(_sentenced("از=az", "حال=Hāl", ("شهر=Šahr", "،"), "و=va")) == (
+        "az Hālé Šahr, va"
+    )
+    # A quantifier, a name's «بو», an Arabic article after: nothing.
+    assert text(_sentenced("به=be", "حال=Hāl", "چند=Čand", "و=va", lacks="چند")) == (
+        "be Hāl Čand va"
+    )
+    # A quantifier heads nothing either (be čand Jāy).
+    assert text(_sentenced("به=be", "چند=Čand", "شهر=Šahr", "و=va", lacks="چند")) == (
+        "be Čand Šahr va"
+    )
+    # A verb prefix written apart starts the verb (dar Šahr Kār mi konad).
+    assert text(_sentenced("در=dar", "شهر=Šahr", "کار=Kār", "می=mi", "کند=konad")) == (
+        "dar Šahr Kār mikonad"
+    )
+    # The copula written apart, and «من» before a verb, end it too.
+    assert text(
+        _sentenced("در=dar", "شهر=Šahr", "مدیر=Modir", "ام=am", lacks="مدیر")
+    ) == ("dar Šahr Modiram")
+    assert text(
+        _sentenced("در=dar", "شهر=Šahr", "حال=Hāl", "من=man", "کنند=konand")
+    ) == ("dar Šahr Hālé man konand")
+    assert text(_sentenced("از=az", "حال=Hāl", "بو=Bu", "و=va")) == "az Hāl Bu va"
+    assert text(
+        _sentenced("از=az", "حال=Hāl", "الشهر=Aššahr", "و=va", lacks="الشهر")
+    ) == ("az Hāl Aššahr va")
+    # A word the bank lacks whose reading ends in the indefinite -i or the
+    # ordinal -in: nothing (pas az moddati, be avvalin qesmat).
+    assert text(
+        _sentenced("از=az", "مدتی=moddati", "شهر=Šahr", "و=va", lacks="مدتی")
+    ) == ("az moddati Šahr va")
+    # Also before a pronoun: pas az moddati vey …
+    assert text(
+        _sentenced("از=az", "مدتی=moddati", "وی=vey", "و=va", lacks="مدتی")
+    ) == ("az moddati vey va")
+    assert text(
+        _sentenced("به=be", "اولین=avvalin", "شهر=Šahr", "و=va", lacks="اولین")
+    ) == ("be avvalin Šahr va")
+    # In verse the unmarked ezafe stays off.
+    assert text(
+        _line(
+            "از=az",
+            "حال=Hāl",
+            "شهر=Šahr",
+            "و=va",
+            verse=True,
+            classes=lambda fa, latin: _SENTENCE_CLASSES.get(latin, ()),
+        )
+    ) == ("az Hāl Šahr va")
+
+
 def test_after_the_plural_with_its_ezafe_a_noun_may_follow():
     pieces = _classed("کتاب‌های=Ketābhāy", "واژه=Vāže")
     assert text(pieces) == "Ketābhāyé Vāže"
