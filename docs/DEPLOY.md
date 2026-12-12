@@ -1303,3 +1303,31 @@ old code does not read it.
 
 Every request but a GET was blocked in the browser, and none was made. The
 site password was not used.
+
+## 44. The program's own share of the Daneshnameh differences, steps 1–4 — run 2026-12-12
+
+The work of FINDINGS and DECISIONS 2026-12-12: a bank reading the marked
+corpus rejects gives way to the verb by place, a guess for a missing word
+keeps to shapes the bank attests, the unmarked ezafe from the sentence
+(question L72 added), the verbal noun as one word (rule 7) and a noun's
+capital for a word the bank lacks by its place (rule 3b). On the project
+lead's word «Ja, live stellen», relayed from HQ. `main` fast-forwarded to
+`2079ce2` and pushed; the server ran `3b8c4e6`'s code (§43; the commits
+after `2eace69` changed only the docs). No migration, no `.env` change, no
+data file, no corpus or search-index change. **The rollback is `deploy` from
+`3b8c4e6` and restoring the backup of step 1**; L72 alone goes back by
+restoring it.
+
+| step | command | what it did |
+|---|---|---|
+| — | on the Mac, before | ruff and the whole pytest suite green; `tools/public_check.py --all` clean; the comparison (957 → 993 of 1,572), the gold check (587 → 604 of 766; 594 → 611 with metre labels, no line worse), the Golestan preface and 16 documents measured before and after each step; Codex reviews of every step, every finding fixed or measured and recorded |
+| 1 | `pg_dump` on the server | `data/backups/db-before-step4-20261212.dump`, 864 KB, 15 tables listed by `pg_restore -l` |
+| 2 | an `rsync -n --itemize-changes` of `deploy`, then `deploy/server.sh deploy` | the dry run: only the branch's files changed, nothing deleted, and the Mac checkout's untracked `uv.lock` carried (the build does not read it); api rebuilt and recreated, healthy (76 s) |
+| 3 | `deploy/server.sh questions`, then `--apply`, then again | dry run: 1 added (L72), 7 unchanged, 13 kept as answered, nothing withdrawn; applied; the second dry run: 8 unchanged, nothing to do |
+| 4 | `deploy/server.sh check` | all checks passed, corpus v22, `lexicon-20261111`, 49 questions; the site answers 401 logged out |
+| 5 | the page, through an SSH tunnel to the web container, headless Chromium at 375 px | `/texts/compare`: «برنامه ۹۹۳ واژه از ۱٬۵۷۲» (63.2 %), *Joftbudan va Tāqbudan … Derāzbudan* in the verbal-noun paragraph; the page 375 px wide |
+| 6 | the public address, logged out | 401 on `/texts/compare` and `/questions` |
+
+Every request but a GET was blocked in the browser, and none was made. The
+site password was not used, so the login itself was not seen; the page was
+read from the same web and api containers the login leads to.
