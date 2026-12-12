@@ -36,6 +36,9 @@ Drive archive or re-deriving the same conclusions.
 - Companion repo: `~/code/karbon` — Persian → Latin, Dehkhoda lexicon, stem
   extraction. Do not modify it; it is under review with the linguist.
 - Murfulu operates on **Latin (Behnevis)** forms, never raw Arabic script.
+- Murfulu has two parts (the linguist, 2026-12-12): **Behnevis** (writing Persian
+  in Latin script) must also handle Arabic loanwords to a reasonable degree;
+  **word formation** does not deal with Arabic words at all and leaves them alone.
 - Persian grammar terms follow the project's grammar system (kārvāže, kārbon-e yek/do,
   kārnām, nām, barnām…). The table is in FINDINGS.md.
 
