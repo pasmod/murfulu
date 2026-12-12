@@ -34,7 +34,7 @@ from functools import lru_cache, partial
 from pathlib import Path
 from typing import Any
 
-from murfulu.behnevis import joined, suggest, unsure, writing
+from murfulu.behnevis import ezafe, joined, suggest, unsure, writing
 from murfulu.behnevis.inflect import Inflector
 from murfulu.behnevis.metre import Metre, patterns
 from murfulu.behnevis.transcribe import (
@@ -330,6 +330,34 @@ def annotate(
     """
     allowed = patterns(metre) if metre else frozenset()
     weigher = Metre(functions=frozenset(transcriber.functions)) if allowed else None
+    held = counts()
+
+    def in_corpus(spelling: str) -> bool:
+        """Whether the corpus counts hold a spelling; without them, none."""
+        return held is not None and spelling in held
+
+    def opens(spelling: str) -> bool:
+        """Whether a word opens a clause after «و»: a function word.
+
+        On the function-word list or the verb rules' lists, or every reading
+        the bank holds of it is a function word's class (آنگاه، هرگز، سپس:
+        :data:`.ezafe.FUNCTION`), not a noun's.
+        """
+        if spelling in transcriber.functions:
+            return True
+        rules = transcriber.verbs.rules if transcriber.verbs is not None else None
+        if rules is not None and (
+            spelling in rules.prepositions
+            or spelling in rules.determiners
+            or spelling in rules.clause_words
+            or spelling in rules.pronouns
+        ):
+            return True
+        classes = transcriber.classes.get(spelling, {})
+        return bool(classes) and all(
+            groups and set(groups) <= ezafe.FUNCTION for groups in classes.values()
+        )
+
     before: bool | None = None  # whether the unit before was verse
     for unit in units:
         # Verse or prose decides how و is read; a unit of unknown kind says nothing.
@@ -359,7 +387,17 @@ def annotate(
                 reads = _weighed(weigher, reads, allowed)
             if transcriber.verbs is not None:
                 # A verb form the bank holds only as a noun: its place decides.
-                reads = settle(words, keys, reads, transcriber.verbs, verse=bool(verse))
+                reads = settle(
+                    words,
+                    keys,
+                    reads,
+                    transcriber.verbs,
+                    verse=bool(verse),
+                    prose=verse is False,
+                    rejected=transcriber.rejected,
+                    written=in_corpus,
+                    opens=opens,
+                )
             splits = _joined(words, keys, reads, transcriber, verse=verse)
             for i, (word, read) in enumerate(zip(words, reads, strict=True)):
                 if i in splits:

@@ -26,6 +26,7 @@ from murfulu.behnevis.choice import ChoiceModel, ranked
 from murfulu.behnevis.families import Families
 from murfulu.behnevis.inflect import Inflector
 from murfulu.behnevis.letters import LetterModel
+from murfulu.behnevis.shapes import Shapes
 from murfulu.corpus.inflection import Analyser
 from murfulu.corpus.wordtypes import normalise
 from murfulu.search import harakat
@@ -71,6 +72,9 @@ JOINED_ENDINGS = {
     "ترین": "tarin",
 }
 _VOWEL_ENDS = ("ā", "a", "i", "u", "o", "Ā")
+#: How many of the letter model's guesses are tried for one whose shape the
+#: bank attests (:meth:`Transcriber._guess`); measured with 8.
+_SHAPE_GUESSES = 8
 
 
 def key(spelling: str) -> str:
@@ -151,6 +155,10 @@ class Transcriber:
     covered_prior: float = 0.9
     #: How many marked places the prior is worth.
     covered_strength: float = 2.0
+    #: When the marked corpus rejects the bank's readings (:meth:`rejected`):
+    #: at least this many marked places, and at most this share fitting one.
+    rejected_places: int = 5
+    rejected_share: float = 0.1
     #: Reads a spelling as a bank word plus an ending (``corpus/inflection.py``).
     #: The letter model learned from headwords, so it is sure of بخشم as
     #: *baxšm*, like چشم *čašm* — wrong; an inflected form is guessed but its
@@ -188,6 +196,11 @@ class Transcriber:
     #: first use.
     use_families: bool = True
     families: Families | None = None
+    #: Whether a guess from the letters must have a shape the bank's readings
+    #: attest (:mod:`.shapes`; *hekmat*, not *hekmt*); built from the bank on
+    #: first use.
+    use_shapes: bool = True
+    shapes: Shapes | None = None
     #: Spelling → reading → the bank's word classes of that reading (karbon's
     #: groups: نام، برنام، چون‌واژه …), for the unmarked ezafe (:mod:`.ezafe`).
     #: Set where the bank is read (``serve``); empty, no class is known.
@@ -200,6 +213,21 @@ class Transcriber:
             return self.inflected_cap
         fits, total = found
         return (fits + 1) / (total + 2)
+
+    def rejected(self, spelling: str) -> bool:
+        """Whether the marked corpus rejects the bank's readings of a spelling.
+
+        Its vowel signs fit none of them in at least :attr:`rejected_places`
+        marked places, and fit one in at most :attr:`rejected_share` of them:
+        شود is marked 9 times and never as the bank's noun *Ševed*, افتد 31
+        times and never as *afted*. The bank's reading is then a rare word
+        spelled like a common one (:func:`.verbs.settle` reads it as the verb
+        where its place allows). Not measured as a probability: a gate on
+        counts, checked on the texts named in FINDINGS 2026-12-12.
+        """
+        hits, misses = self.covered.get(spelling, (0, 0))
+        total = hits + misses
+        return total >= self.rejected_places and hits <= self.rejected_share * total
 
     def coverage(self, spelling: str) -> float:
         """How likely the right reading is among this spelling's candidates."""
@@ -334,7 +362,7 @@ class Transcriber:
         forms = {normalise(written).strip(ZWNJ), spelling}
         built = self._built(forms, written, use_signs)
         if not candidates:
-            guessed = self.letters.guess(spelling)
+            guessed = self._guess(spelling, written if use_signs else "")
             if guessed is None and not built:
                 return Word(written, spelling, None, 0.0, NONE)
             latin, confidence = guessed or (built[0][0], 0.0)
@@ -400,6 +428,54 @@ class Transcriber:
         # beside the bank's *Rud*): alternatives to pick, not to propose.
         order += [(b, None) for b, _ in built]
         return Word(written, spelling, latin, confidence, source, self._unique(order))
+
+    def _guess(self, spelling: str, written: str = "") -> tuple[str, float] | None:
+        """The letter model's likeliest guess whose shape the bank attests.
+
+        :mod:`.shapes`: the first guess stands where it fits, or where none of
+        the model's next guesses does; otherwise the likeliest that fits, with
+        its own (lower) probability: حکمت *hekmat*, not *hekmt*.
+
+        The text's own signs (``written``, the word as the text marks it) rank
+        above the shapes (the review of 2026-12-12): a first guess they allow
+        is not given up for one they rule out (اَبْرْبَند stays *abrband*, its
+        sukun against *abarband*), and in a word they mark with a shadda a
+        doubled letter counts once in the shape (حقّداری *haqqdāri*). Where
+        they rule out the first guess too, the shapes decide as without signs.
+        A first guess the signs merely allow is not kept for that alone:
+        sparse signs allow too much (الرَّحمن *elrahmn*).
+        """
+        first = self.letters.guess(spelling)
+        if first is None or not self.use_shapes:
+            return first
+        if self._shaped(first[0], written):
+            return first
+        allowed = not self._ruled_out(first[0], written)
+        for latin, p in self.letters.guesses(spelling, k=_SHAPE_GUESSES):
+            if allowed and self._ruled_out(latin, written):
+                continue
+            if self._shaped(latin, written):
+                return latin, p
+        return first
+
+    def _shaped(self, latin: str, written: str) -> bool:
+        """Whether the bank attests the reading's shape (:mod:`.shapes`)."""
+        if self.shapes is None:
+            self.shapes = Shapes.from_readings(
+                reading for readings in self.bank.values() for reading in readings
+            )
+        # A word the text marks with a shadda: its doubled letters count once.
+        # Not by harakat.doubled, which also rejects a double before a
+        # consonant, the seam of a compound (حقّداری *haqqdāri*).
+        return self.shapes.fits(latin, doubled=harakat.SHADDA in written)
+
+    @staticmethod
+    def _ruled_out(latin: str, written: str) -> bool:
+        """Whether the word's own signs rule the reading out, by vowel or shadda."""
+        return bool(written) and (
+            harakat.fits(written, latin) is False
+            or harakat.doubled(written, latin) is False
+        )
 
     def _doubled(self, read: Word) -> Word:
         """The reading with the doubled letters the word's shadda marks.

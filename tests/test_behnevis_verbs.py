@@ -123,3 +123,127 @@ def test_the_vocative_opens_a_clause_of_its_own():
         ]
         == "bāš"
     )
+
+
+def _settle_rejected(
+    pairs: list[tuple[str, str, str]],
+    *,
+    rejected: frozenset[str] = frozenset({"رود", "برود", "دود"}),
+    corpus: frozenset[str] = frozenset({"میرود", "میدود"}),
+    verse: bool = False,
+    prose: bool | None = None,
+    source: str = "bank",
+) -> list[str | None]:
+    """:func:`_settle` with the marked corpus rejecting the bank's readings."""
+    words: list[dict[str, Any]] = [{"fa": fa, "after": after} for fa, after, _ in pairs]
+    reads = [
+        Word(fa, fa, latin, 0.95, source, ((latin, 0.95),)) for fa, _, latin in pairs
+    ]
+    settled = settle(
+        words,
+        [fa for fa, _, _ in pairs],
+        reads,
+        Verbs({**PAST}, {**PRESENT, "دو": ("dav",)}),
+        verse=verse,
+        prose=prose,
+        rejected=rejected.__contains__,
+        written=corpus.__contains__,
+        opens=frozenset({"این", "که"}).__contains__,
+    )
+    return [w.latin for w in settled]
+
+
+def test_a_noun_reading_the_marks_reject_is_the_verb_before_and_or_a_comma():
+    """شود *Ševed*: marked 9 times and never as the noun (FINDINGS 2026-12-12)."""
+    line = [("او", "", "u"), ("رود", "", "Rud"), ("و", "", "va"), ("این", ".", "in")]
+    assert _settle_rejected(line)[1] == "ravad"
+    comma = [("او", "", "u"), ("رود", "،", "Rud"), ("که", "", "ke")]
+    assert _settle_rejected(comma)[0:2] == ["u", "ravad"]
+    # Without the marks' verdict «و» is no clause end and a comma too weak.
+    assert _settle_rejected(line, rejected=frozenset())[1] == "Rud"
+    assert _settle_rejected(comma, rejected=frozenset())[1] == "Rud"
+    # In verse the metre chose the letters; a text of unknown kind is no prose.
+    assert _settle_rejected(line, verse=True)[1] == "Rud"
+    assert _settle_rejected(line, prose=False)[1] == "Rud"
+
+
+def test_the_rejected_noun_stays_where_its_place_or_the_corpus_says_noun():
+    # After a determiner (از این روی که), alone or joined to a preposition,
+    # and after a preposition: a noun.
+    after = ("که", "", "ke")
+    assert _settle_rejected([("این", "", "in"), ("رود", "،", "Rud"), after])[1] == "Rud"
+    assert _settle_rejected([("باین", "", "bein"), ("رود", "،", "Rud"), after])[1] == (
+        "Rud"
+    )
+    assert _settle_rejected([("ازین", "", "azin"), ("رود", "،", "Rud"), after])[1] == (
+        "Rud"
+    )
+    assert _settle_rejected([("به", "", "be"), ("رود", "،", "Rud"), after])[1] == "Rud"
+    # Mid-clause, before a noun: no clause end at all.
+    assert _settle_rejected([("رود", "", "Rud"), ("آب", ".", "Āb")])[0] == "Rud"
+    # Before «و» and a noun: a list of nouns as likely (دود و خاکستر).
+    smoke = [("دود", "", "Dud"), ("و", "", "va"), ("خاکستر", ".", "Xākestar")]
+    assert _settle_rejected(smoke)[0] == "Dud"
+    # A verb the corpus never writes with mi- is no verb (سیم is no *siyam*).
+    line = [("او", "", "u"), ("رود", "", "Rud"), ("و", "", "va"), ("این", "", "in")]
+    assert _settle_rejected(line, corpus=frozenset())[1] == "Rud"
+
+
+def test_the_word_own_vowel_sign_overrules_the_verb():
+    """دُود is the noun *Dud*: its damma does not fit *davad* (the review)."""
+    line = [("او", "", "u"), ("دُود", "،", "Dud"), ("که", "", "ke")]
+    words: list[dict[str, Any]] = [{"fa": fa, "after": after} for fa, after, _ in line]
+    reads = [
+        Word(fa, key, latin, 0.95, "bank", ((latin, 0.95),))
+        for (fa, _, latin), key in zip(line, ["او", "دود", "که"], strict=True)
+    ]
+    settled = settle(
+        words,
+        ["او", "دود", "که"],
+        reads,
+        Verbs({}, {"دو": ("dav",)}),
+        verse=False,
+        rejected=frozenset({"دود"}).__contains__,
+        written=frozenset({"میدود"}).__contains__,
+    )
+    assert settled[1].latin == "Dud"
+
+
+def test_the_older_sentence_end_test_still_acts_where_the_stronger_finds_nothing():
+    """او برود.: the be- form is left out of the stronger test, not of the older."""
+    assert _settle_rejected([("او", "", "u"), ("برود", ".", "Borud")])[1] == "beravad"
+    # Before a comma the older test changes no letters (برهان is no *berahān*).
+    line = [("او", "", "u"), ("برود", "،", "Borud"), ("که", "", "ke")]
+    assert _settle_rejected(line)[1] == "Borud"
+
+
+def test_a_word_the_bank_lacks_takes_the_stems_verb_anywhere_in_prose():
+    """آید, guessed *āid* from its letters, is *āyad* mid-clause."""
+    line = [("پدید", "", "padid"), ("آید", "", "āid"), ("در", "", "dar")]
+    corpus = frozenset({"میآید"})
+    assert _settle_rejected(line, source="letters", corpus=corpus)[1] == "āyad"
+    assert _settle_rejected(line, source="letters", corpus=frozenset())[1] == "āid"
+    assert _settle_rejected(line, source="letters", corpus=corpus, prose=False)[1] == (
+        "āid"
+    )
+
+
+def test_the_forms_for_a_rejected_noun_leave_out_be_and_bare_stems():
+    verbs = _verbs()
+    assert ("beravad", FINITE) in verbs.forms("برود")
+    everything = frozenset({"میرود"}).__contains__
+    assert verbs.unprefixed_finite("برود", lambda spelling: True) == []
+    assert verbs.unprefixed_finite("نرود", everything) == ["naravad"]
+    assert verbs.unprefixed_finite("رود", everything) == ["ravad"]
+    assert verbs.unprefixed_finite("رود", lambda spelling: False) == []
+    # na- with a bare stem is an imperative (نخل is no *naxal*).
+    assert verbs.unprefixed_finite("نرو", lambda spelling: True) == []
+
+
+def test_a_word_the_bank_lacks_is_no_pronoun_with_the_copula_mid_clause():
+    """شمایی in «شمایی کلی از طرح» is *šemāyi*, an outline (the review)."""
+    verbs = _verbs()
+    assert "šomāyi" in verbs.unprefixed_finite("شمایی", lambda spelling: True)
+    assert verbs.unprefixed_finite("شمایی", lambda spelling: True, copula=False) == []
+    line = [("شمایی", "", "šemāyi"), ("کلی", "", "kolli"), ("از", "", "az")]
+    assert _settle_rejected(line, source="letters")[0] == "šemāyi"

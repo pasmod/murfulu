@@ -29,7 +29,7 @@ only on the linguist's examples (``tools/measure_behnevis_gold.py``).
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
 from functools import lru_cache
 from pathlib import Path
@@ -58,6 +58,12 @@ FINITE, STEM, PARTICIPLE = "finite", "stem", "participle"
 #: (``transcribe.LETTERS``, ``transcribe.INFLECTED``; named here, since that
 #: module imports this one).
 _GUESSED = frozenset({"letters", "inflected"})
+#: A guess from the letters alone: the bank holds no word the spelling
+#: could be read from (``transcribe.LETTERS``).
+_LETTERS = "letters"
+#: Where a reading came from when the bank gave it (``transcribe.BANK``,
+#: ``transcribe.CHOICE``).
+_BANK = frozenset({"bank", "choice"})
 
 #: Punctuation that ends a clause.
 _CLAUSE_END = set('.,;:!?،؛؟»«"')
@@ -191,14 +197,23 @@ class Verbs:
 
     def _stemmed(self, rest: str, prefix: str) -> list[tuple[str, str]]:
         """Readings of ``rest`` as a stem and an ending (and their kind)."""
-        out: list[tuple[str, str]] = []
+        return [(latin, kind) for latin, kind, _ in self._stemmed_from(rest, prefix)]
+
+    def _stemmed_from(self, rest: str, prefix: str) -> list[tuple[str, str, str]]:
+        """:meth:`_stemmed`, each with the continuous form of its stem as written.
+
+        The third form is what the corpus writes for the verb with mi-: the
+        present stem as written and -d (میشود for شود, میآید for آید), the past
+        stem as written (میرفت for رفت). Empty for a participle.
+        """
+        out: list[tuple[str, str, str]] = []
         rules = self.rules
         for ending, latin_ending in rules.past_endings.items():
             if not rest.endswith(ending):
                 continue
             stem = rest[: len(rest) - len(ending)] if ending else rest
             for base in self._stems(self.past, stem, ending):
-                out += [(one, FINITE) for one in _join(base, latin_ending)]
+                out += [(one, FINITE, "می" + stem) for one in _join(base, latin_ending)]
         for ending, latin_ending in rules.present_endings.items():
             if not ending or not rest.endswith(ending):
                 continue
@@ -208,13 +223,16 @@ class Verbs:
             if stem in rules.bare_third and ending == "د":
                 continue  # هستد is no form: hast is bare in the third person
             for base in self._stems(self.present, stem, ending):
-                out += [(one, FINITE) for one in _join(base, latin_ending)]
+                out += [
+                    (one, FINITE, "می" + stem + "د")
+                    for one in _join(base, latin_ending)
+                ]
         for base in self.present.get(rest, ()):
             kind = FINITE if rest in rules.bare_third else STEM
-            out.append((base.lower(), kind))
+            out.append((base.lower(), kind, "می" + rest + "د"))
         if rest.endswith("ه") and not prefix:
             for base in self.past.get(rest[:-1], ()):
-                out.append((base.lower() + "e", PARTICIPLE))
+                out.append((base.lower() + "e", PARTICIPLE, ""))
         return out
 
     @staticmethod
@@ -247,6 +265,36 @@ class Verbs:
                 return True
         return False
 
+    def unprefixed_finite(
+        self, spelling: str, written: Callable[[str], bool], *, copula: bool = True
+    ) -> list[str]:
+        """The finite forms built without the prefix be- (šavad, not beravad).
+
+        For a spelling whose noun reading the marked corpus rejects
+        (:func:`settle`'s ``rejected``): there the place alone, a clause's end
+        that may be only a comma or «و», picks the verb. So two more tests
+        keep out a noun's letters read as a verb: a be- form is left out
+        (برهان *berahān*, برج *beraj*), and so is a form whose verb the corpus
+        never writes with mi- (``written`` of میشود, میرفت): سیم is no
+        *siyam*, since میسید is nowhere in the corpus counts, while the bank's
+        odd stem «سی» builds it. mi-, na- and hami- forms with a personal
+        ending stay, but not a bare stem after na- (نخل is no *naxal* «do
+        not prick»); a pronoun with the copula (*toam*) needs no test, but
+        ``copula=False`` leaves it out where no clause's end stands behind
+        the form: شمایی in «شمایی کلی از طرح» is *šemāyi* «an outline», not
+        *šomāyi* «you are» (the review of 2026-12-12).
+        """
+        found: list[str] = list(self._copula(spelling)) if copula else []
+        for prefix, latins, rest in self._prefixed(spelling):
+            if any(one.startswith("b") for one in latins):
+                continue
+            for latin, kind, continuous in self._stemmed_from(rest, prefix):
+                if not continuous or not written(continuous):
+                    continue
+                if kind == FINITE:
+                    found += [one + latin for one in latins]
+        return list(dict.fromkeys(found))
+
     def is_auxiliary(self, spelling: str) -> bool:
         """Whether the spelling is a form of an auxiliary (rule 7)."""
         if spelling in self.rules.auxiliaries:
@@ -270,6 +318,42 @@ def _clause_ends(words: Sequence[dict[str, Any]], keys: Sequence[str], i: int) -
     return keys[i + 1] in load().clause_words
 
 
+def _before_and(keys: Sequence[str], i: int, opens: Callable[[str], bool]) -> bool:
+    """Whether «و» and a word that opens a clause follow word ``i``.
+
+    Classical prose chains clauses with «و» and no punctuation («درست شود و
+    این علم را بآخر آموزند»). Taken as a clause end only for a word whose
+    noun reading the marked corpus rejects (:func:`settle`), and only where
+    a function word follows «و» (این، آنگاه، اندر): before a noun it is as
+    likely a list of nouns (دود و خاکستر, Zamin o Āsemān).
+    """
+    return i + 2 < len(keys) and keys[i + 1] == "و" and opens(keys[i + 2])
+
+
+#: Prepositions and conjunctions written joined to a determiner (باین، ازین،
+#: بدان، کاین، وین): the determiner is what is left.
+_JOINED_BEFORE = ("از", "بد", "ب", "ز", "ک", "و")
+
+
+def _determiner(spelling: str, determiners: frozenset[str]) -> bool:
+    """Whether a spelling is a determiner, alone or joined after a preposition."""
+    if spelling in determiners:
+        return True
+    for prefix in _JOINED_BEFORE:
+        rest = spelling[len(prefix) :]
+        if (
+            spelling.startswith(prefix)
+            and rest
+            and (
+                rest in determiners
+                or "ا" + rest in determiners
+                or "آ" + rest in determiners
+            )
+        ):
+            return True
+    return False
+
+
 def _sentence_ends(words: Sequence[dict[str, Any]], i: int) -> bool:
     """Whether word ``i`` ends its sentence: a full stop after it, or the line's end."""
     after = words[i].get("after") or ""
@@ -283,20 +367,58 @@ def settle(
     verbs: Verbs,
     *,
     verse: bool,
+    prose: bool | None = None,
+    rejected: Callable[[str], bool] = lambda spelling: False,
+    written: Callable[[str], bool] = lambda spelling: False,
+    opens: Callable[[str], bool] = lambda spelling: False,
 ) -> list[Word]:
     """A line's readings, with each word its place makes a verb read as one.
 
     ``words`` are the line's counted words (their ``after`` holds the
     punctuation), ``keys`` their spellings as keyed, ``reads`` their readings.
+
+    ``prose`` says the text is known to be prose (a unit of kind ``prose``);
+    None takes it as ``not verse``. The two steps below act on known prose
+    only, not on a text of unknown kind (the review of 2026-12-12).
+
+    ``rejected`` says whether the marked corpus rejects the bank's readings
+    of a spelling: its vowel signs fit none of them almost everywhere they
+    are written (:meth:`.Transcriber.rejected`; شود, which the bank holds only
+    as the noun *Ševed*, is marked 9 times and never as that noun). In prose
+    such a word takes a finite form the stems build without be- at any
+    clause end, a comma or «و» included, and in other letters than the
+    bank's: the corpus has already said the bank's letters are not the
+    word's usual ones; «و» counts as the clause end only where the word
+    after it ``opens`` a clause (a function word: «شود و این علم», not «دود و
+    خاکستر»). A word the bank lacks altogether, guessed from its
+    letters, takes such a form in prose anywhere a determiner or a
+    preposition does not stand before it. ``written`` says whether the
+    corpus counts hold a spelling (:meth:`Verbs.unprefixed_finite`); without
+    the counts it holds none, and the step takes nothing.
     """
     rules = verbs.rules
+    known_prose = (not verse) if prose is None else prose
     out = list(reads)
     for i, read in enumerate(reads):
         # A guess from the letters has no class and no letters of its own
         # worth keeping: the stems' verb form is better evidence (بنشان,
         # guessed *bonšān*, is be + nešān at a verb's place).
         guessed = read.source in _GUESSED
-        if read.latin is None or not (read.latin[:1].isupper() or guessed):
+        # A determiner's word is its noun: «از این روی که», not *ravi*; so
+        # after one joined to a preposition (باین، ازین، بدان).
+        determined = bool(i) and _determiner(keys[i - 1], rules.determiners)
+        strong = (
+            known_prose
+            and not guessed
+            and read.source in _BANK
+            and not determined
+            and rejected(keys[i])
+        )
+        # A word the bank lacks altogether, guessed from its letters alone: in
+        # prose the stems' verb form stands wherever the place does not say
+        # noun (آید, guessed *āid*, is *āyad*; همیشود *hamišavad*).
+        unknown = known_prose and read.source == _LETTERS and not determined
+        if read.latin is None or not (read.latin[:1].isupper() or guessed or strong):
             continue  # only a reading of the noun's class is in question
         if i and keys[i - 1] in rules.prepositions and not words[i - 1].get("after"):
             continue  # rule 9: a preposition's word is a noun
@@ -305,7 +427,13 @@ def settle(
             continue
         wanted: list[str] = []
         participle = False
-        if _clause_ends(words, keys, i):
+        if strong and (_clause_ends(words, keys, i) or _before_and(keys, i, opens)):
+            wanted += verbs.unprefixed_finite(keys[i], written)
+        # Only a form the marks' test found may change letters before a comma.
+        by_marks = bool(wanted)
+        if not wanted and _clause_ends(words, keys, i):
+            # The older test, where the stronger one found no form (او برود.:
+            # be- forms are left out above, not here).
             wanted += [latin for latin, kind in forms if kind == FINITE]
             # A bare stem as an imperative: in verse only, and only before a
             # clause word or punctuation, not at the line's end, where the
@@ -316,6 +444,10 @@ def settle(
                 and not (i and keys[i - 1] in rules.determiners)
             ):
                 wanted += [latin for latin, kind in forms if kind == STEM]
+        elif not wanted and unknown:
+            # Anywhere in the clause: the stems' forms only, not a pronoun
+            # with the copula, which ends a clause (شمایی *šemāyi*).
+            wanted += verbs.unprefixed_finite(keys[i], written, copula=False)
         if (
             i + 1 < len(words)
             and not words[i].get("after")
@@ -324,11 +456,13 @@ def settle(
             found = [latin for latin, kind in forms if kind == PARTICIPLE]
             participle = bool(found)
             wanted += found
-        # A shadda the form does not double rules it out (شدّ is not *šod*).
+        # A shadda the form does not double rules it out (شدّ is not *šod*),
+        # and so does a vowel sign it does not fit (دُود is no *davad*).
         wanted = [
             latin
             for latin in wanted
             if harakat.doubled(read.written, latin) is not False
+            and harakat.fits(read.written, latin) is not False
         ]
         if not wanted:
             continue
@@ -341,7 +475,7 @@ def settle(
             chosen = wanted[-1] if participle else wanted[0]
         elif verse:
             continue  # the metre chose the letters; only the class may change
-        elif participle or _sentence_ends(words, i):
+        elif participle or by_marks or _sentence_ends(words, i):
             # Other letters than the noun's: only where the place is plain, a
             # sentence's end or before an auxiliary, not before a comma.
             chosen = wanted[-1] if participle else wanted[0]

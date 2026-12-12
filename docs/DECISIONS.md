@@ -4553,3 +4553,31 @@ rules, not asked.
   the note stays open, since «از آن» before such a word is sometimes the
   pronoun (two places in the Golestan preface).
 
+## 2026-12-12 — the Daneshnameh differences that are ours, steps 1 and 2
+
+- **A bank reading the marked corpus rejects may give way to the verb, in
+  prose, by place** (`verbs.settle`, `Transcriber.rejected`): rejected means
+  five or more marked places and at most a tenth of them fitting a bank
+  reading. The verb is taken at a clause end, before a comma, and before «و»
+  followed by a word that opens a clause; never after a determiner or a
+  preposition, never as a be- form or a bare stem after na-, never where the
+  corpus does not write the verb with mi-, never against the word's own
+  vowel sign or shadda. **Why:** شود, رود and افتد are verbs in running text
+  and the bank holds only a noun; the marks are the corpus's own evidence,
+  and each of the four tests answered a word that went wrong without it
+  (FINDINGS 2026-12-12). **Why not a word list:** the same test finds the 18
+  such spellings the bank has, and will find the next.
+- **«و» followed by a noun is no clause end** for that rule, which keeps
+  «دود و خاکستر» a noun list and costs some verbs before «و» and a noun
+  («گذشته بود و …»). A wrong verb reads worse than a missing one.
+- **A guess for a word the bank lacks keeps to shapes the bank attests**
+  (`shapes.py`, `Transcriber._guess`; `use_shapes`), three occurrences being
+  enough; two-consonant endings are not judged, and a double after a vowel
+  counts once where the text writes a shadda. The word's own signs come
+  first: a guess they allow is not swapped for one they rule out. **Why:**
+  measured on held-out bank words (+2.5 to +3.2 points on three splits);
+  every limit is there because the measure or a review showed a word it
+  saved.
+- **A word the bank lacks takes the stems' verb anywhere in prose,** where
+  the corpus writes its mi- form, but never as a pronoun with the copula.
+

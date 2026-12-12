@@ -9,6 +9,17 @@ Things we need answered before or during planning. Move each one to
 
 ### S64. What the Daneshnameh comparison leaves open, and is not built
 
+**Update 2026-12-12, branch `claude/daneshnameh-ours-b7f9a7`, not deployed.**
+Steps 1 and 2 of the program's own share are built: a bank reading the
+marked corpus rejects gives way to the verb by place (شود *šavad*), and a
+guess for a missing word keeps to shapes the bank attests (957 → 966 of
+1,572; gold check 587 → 588; FINDINGS 2026-12-12). The missing words are
+drafted as a karbon issue (UPSTREAM B18, A22;
+[upstream/daneshnameh-words.md](upstream/daneshnameh-words.md)), not
+posted. Left from the misreadings, with no general mechanism: the model's
+choice among the bank's own readings (کم *kem*, گرد *gord*, خرد *xord*) and
+لیکن, a function word without a reading.
+
 **Update 2026-12-11 (later), `2eace69`, live since 2026-12-12 (DEPLOY
 §43).** Three rows below were ours and are fixed: the joined «به»,
 the joined «است» and the shadda (875 → 957 of 1,572, 60.9 %; FINDINGS and

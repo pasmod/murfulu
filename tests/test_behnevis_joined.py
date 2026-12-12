@@ -333,3 +333,17 @@ def test_a_verb_form_the_shadda_rules_out_is_not_settled_on():
     words = [{"fa": "شدّ", "s": "شد", "after": "."}]
     [settled] = verbs.settle(words, ["شد"], [read], Stems(), verse=False)
     assert settled.latin == "Šadd"
+
+
+def test_the_marked_corpus_rejects_a_reading_only_on_enough_places():
+    model = Transcriber(
+        bank=bank_from([("شود", "Ševed")]),
+        letters=LetterModel.train([("خانه", "Xāne")]),
+        choice=ChoiceModel(),
+        covered={"شود": (0, 9), "رود": (1, 9), "دارد": (0, 1), "گرد": (424, 6)},
+    )
+    assert model.rejected("شود")  # 9 marked places, none fits
+    assert model.rejected("رود")  # 1 of 10: at most a tenth
+    assert not model.rejected("دارد")  # one place says too little
+    assert not model.rejected("گرد")
+    assert not model.rejected("خانه")  # never marked

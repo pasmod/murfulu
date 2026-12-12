@@ -858,6 +858,18 @@ in the sample), برین *barin* «upon this» (bank *Berin*, *Borin*; 6), شو�
 *šavad* (bank *Ševed*; 5), افتد *oftad* (5 with the verb, 4 differences).
 **A reading to check:** جنس *Janas* where the AI writes *Jens*.
 
+**2026-12-12: measured, and drafted as an issue.** The sample lacks 102
+base words, plus six of issue #9 (گونه, اول, اولین, عالم, کتاب, حساب; reviewed
+in the workshop, not released). Added to the bank in memory with the
+readings this branch proposes, the comparison goes from 966 to 1,109 of
+1,572 words (reading differences 241 → 118, capital 91 → 34); issue #9's
+rows alone take it to 977. The readings were drafted with the AI's Latin in
+view, so the number shows what the missing words cost, not that the
+readings are right. #9 holds اولین but not اول (*avval*, twice in the
+sample). The issue text, with every word, its count, a sentence and the
+proposed reading: [upstream/daneshnameh-words.md](upstream/daneshnameh-words.md),
+issue A. Not posted; on the project lead's word.
+
 ### B17. The whole Dehkhoda definition, not its first 200 characters
 
 **2026-12-05, from the linguist's answer L10c**: the meaning of a base word
@@ -1416,3 +1428,30 @@ person can see why. Of the 257 words that differ in their reading:
 
 Each is a reading karbon gives or the model picks; the full list per
 paragraph is on the comparison screen.
+
+
+### A22. Readings the editions' vowel signs reject, found while fixing the Daneshnameh misreadings
+
+Measured 2026-12-12 on `lexicon-20261111` (karbon 1.3.2) and corpus v22:
+"marked places" are the places where an edition writes the word's vowels,
+and how many of them fit any of the bank's readings. Each is a word the
+bank holds with a reading the running text does not use:
+
+| spelling | the bank has | the text needs | marked places that fit the bank |
+|---|---|---|---:|
+| برهان | *Barhān* (کارنام) | *Borhān* (نام), "proof" | 0 of 26 |
+| بلی | *Belli* (نام) | *bali*, "yes" | 0 of 56 |
+| الا | *alā* (صوت) | *ellā*, "except" | 203 of 1,794 |
+| پاره | *Pare* (نام) | *Pāre*, "piece" | none marked |
+| جنس | *Janas* (نام) | *Jens* | 0 of 1 |
+| جسمی | *Jasmi* (نام) | *jesmi* (برنام), "bodily" | none marked |
+| گردی | *Gardi* (کارنام) | *Gerdi* (نام), "roundness" | 11 of 19 |
+| بسته | *Boste* (نام) | *baste*, the participle of بستن | none marked |
+
+برین (*barin*, بر + این) and ورا (*varā*, و + را) are in B18. Since this
+date murfulu **reads a rejected noun as the verb** where the stems build one
+and the place allows it (FINDINGS 2026-12-12): شود *šavad*, رود *ravad*,
+افتد *oftad* now read right in prose. A stopgap of the kind B14 describes;
+the request stands, because a verb reading in the bank would count
+everywhere. Drafted as issue B of
+[upstream/daneshnameh-words.md](upstream/daneshnameh-words.md), not posted.

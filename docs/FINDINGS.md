@@ -5,6 +5,113 @@ Each entry: what we looked at, what we found, what it means for Murfulu.
 
 ---
 
+## 2026-12-12 — the Daneshnameh differences that are ours: misread bank words and the guess for missing ones
+
+**Where this started.** The comparison screen (`/texts/compare`, ten
+Daneshnameh pages, 1,572 words of an AI Latin that is **not a reference**)
+stood at 957 written alike; the gold check (the linguist's 766 words, model
+v22, without metre labels, the recorded basis) at 587, development half 294
+of 366, held-out half 293 of 400 (594 with metre labels). The program's own
+share of the 615 differences was sorted the day before; this entry covers
+its first two rows. Measured beside both: the Golestan preface
+(`ganjoor:saadi:41293`, 199 lines) and 16 classical documents, mostly prose
+(190 lines, 12,169 words: two each of Beyhaqi, Nasrollah Monshi, Ghazali,
+Hojviri, Baba Afzal, Varavini, Eyn-ol-Qozat and one more), read change by
+change.
+
+**1. A bank reading the marked corpus rejects becomes the verb where the
+place allows it** (`verbs.settle`, `Transcriber.rejected`). شود is *Ševed*
+in the bank, and of the 9 places where an edition of the corpus marks its
+vowels, none fits *Ševed*; رود *Rud* 0 of 54 where the text means *ravad*;
+افتد *afted* 0 of 31. A spelling counts as rejected when it has at least 5
+marked places and at most a tenth fit any bank reading: 223 spellings of the
+bank, and for 18 of them the stems build a living verb. In prose, such a
+word is read as the verb before «و» followed by a word that opens a clause,
+and before a comma, besides the clause end that already decided before. Four
+tests keep a noun a noun: a determiner before it (از این روی که, also
+joined: باین, ازین), a preposition before it, «و» followed by a noun (دود و
+خاکستر), and a verb the corpus never writes with mi- (سیم is no *siyam*:
+میسید is nowhere in the counts). Forms with be- and a bare stem after na-
+are left out (برهان is no *berahān*, نخل no *naxal*), and so is any form the
+word's own vowel sign or shadda rules out (دُود stays *Dud*). Measured: the
+comparison 957 → 962 (reading 254 → 249; five *Bud* became *bud*, now an
+«old form» difference against the Latin's *bovad*); gold check 587 → 587;
+Golestan 4 lines changed, all *Bud* → *bud* and right; the 16 documents 46
+words changed, all 46 read right on a word-by-word check.
+
+**2a. The guess for a word the bank lacks keeps to shapes the bank attests**
+(new `murfulu/behnevis/shapes.py`, `Transcriber._guess`). The letter model
+guesses one letter at a time and leaves out vowels a word needs: حکمت
+*hekmt*, موضوع *mvzu*, حیوان *hyavān*. Over every reading of the bank,
+`Shapes` counts the consonants that start a word (two or more), those that
+end one (three or more), every run of three or more consonants inside and
+every pair of vowels; a guess fits when each of its shapes occurs at least
+three times. Where the first guess does not fit, the likeliest of the model's
+next seven that fits is taken: *hekmat*, *muzu*, *hayavān*. **Held-out
+measure** on the bank's own words, the letter model learning from nine
+tenths and guessing the tenth: whole word right 54.3 → 57.5 % (203 better, 24
+worse of 5,583), and on two other splits 55.8 → 58.6 % and 54.3 → 56.8 %.
+Checking two-consonant endings too gained 0.3 points more on the bank and
+lost *lotf*, *haml* and *mahz* in the Golestan, so it is left out.
+
+**2b. A word the bank lacks takes the stems' verb anywhere in prose**, if
+the corpus writes its continuous form (آید, guessed *āid*, is *āyad*;
+همیشود *hamišavad*), but not as a pronoun with the copula, which ends a
+clause (شمایی in «شمایی کلی از طرح» is no *šomāyi* «you are»).
+
+Measured after both: the comparison 962 → 966 of 1,572 (61.5 %); the gold
+check 587 → 588 (development 294 → 294, held-out 293 → 294; 594 → 594 with
+metre labels). Golestan, 38 lines changed, read all: in 36 a guessed word
+took a vowel it lacked (*Hekmat*, *tahaffe*, *abubakr*; often closer rather
+than right, *zakr* for *zekr*) or became *āyad*; in two, *bud* before «و»
+and a noun went back to *Bud*, the cost of the «و» rule below. The 16
+documents: 368 words changed, mostly Arabic quotations. A random 45 of them, read one by one: 7 became right (*nur*,
+*fihā*, *abubakr*, *yejāz*), about 22 came closer without being right
+(*zakr* for *zekr*, *muzeˈ* for *mowzeˈ*), 15 swapped one wrong form for
+another, and 1 got worse: «گذشته بود و» before a noun went back to *Bud*,
+the cost of keeping «دود و خاکستر» a noun list (step 1, the first review).
+
+**The independent reviews (Codex), two rounds.** The first found five
+faults in step 1, all fixed: a vowel sign was ignored (دُود as *davad*);
+«و» was taken as a clause end before a list of nouns; the new branch blocked
+the older sentence-end rule (او برود.); a determiner joined to a preposition
+was not seen (باین رود); a text of unknown kind was treated as prose. Then
+the fallback rule alone could change a word's letters before a comma (برهان
+*berahān*); a form only the marks' test found may do that now. The second
+found three, all fixed: the shape ranking could take a guess the word's own
+sukun rules out (اَبْرْبَند as *abarband*), and give up a shadda's double
+before a consonant (حقّداری *haqdāri*); the unknown-word branch read a noun
+as a pronoun with the copula (*šomāyi*); and the shape test passed with an
+empty bank. The fixes were measured too: counting every doubled letter once
+made 25 words of the 16 documents worse (*tardd*, *dorrsad*), and keeping
+any first guess the signs allow made Arabic quotations worse (الرَّحمن
+*elrahmn*), so a double counts once only after a vowel in a word the text
+marks with a shadda, and only a guess the signs rule out is passed over.
+After the fixes: comparison 966, gold check 588, Golestan unchanged, 2 words
+of the 16 documents changed (one right, one neutral).
+
+**What step 1 left, with no general mechanism behind it.** The model's
+choice among the bank's own readings: کم *kem* for *kam*, بل *bol*, بدو
+*bedow*, گرد *gord*, خرد *xord*; کنند, where the same letters give *kanand*;
+دارد before «چون»; بوی as be- and *vey*; نه‌اند *nayand*. And لیکن, a
+function word missing from `rules/function_word_readings.yaml`, written
+*likn* (the AI writes *liken*): a reading for the linguist, not karbon.
+Bank faults found on the way: UPSTREAM A22.
+
+**Words the bank lacks, measured rather than estimated.** 102 base words of
+the sample are missing from the bank, plus six that karbon's issue #9 adds
+(reviewed in the workshop, not released). Adding the readings this branch
+proposes to the bank in memory and running the same comparison: 966 → 1,109
+of 1,572 (reading differences 241 → 118, capital 91 → 34); issue #9's rows
+alone: 966 → 977. The proposed readings were drafted with the AI's Latin in
+view, so the +143 shows how much of the gap is missing words, not that the
+readings are right. The issue text is drafted, not posted:
+[upstream/daneshnameh-words.md](upstream/daneshnameh-words.md). With the
+words added, 41 more words lack only an ezafe the text does not mark (65 →
+106): the next step's work.
+
+---
+
 ## 2026-12-11 (later) — the Daneshnameh differences sorted: what was ours, and two faults of ours fixed
 
 **Every difference of the comparison, by whose it is** (`/texts/compare`:
