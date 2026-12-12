@@ -9,7 +9,7 @@ Things we need answered before or during planning. Move each one to
 
 ### S64. What the Daneshnameh comparison leaves open, and is not built
 
-**Update 2026-12-12 (step 4), same branch, not deployed.** The verbal
+**Update 2026-12-12 (step 4), live since 2026-12-12 with steps 1–3 (DEPLOY §44).** The verbal
 nouns (rule 7, 970 → 980) and a noun's capital for a word the bank lacks
 by its place (rule 3b, 980 → 993; gold check 588 → 604) are built
 (FINDINGS 2026-12-12). Recorded, not built: the four doubled consonants
@@ -20,14 +20,14 @@ broke *az in moˈāmele*). Left of the capitals: the 15 bank classes the
 other way (*Dovvom*, *Niz*, *Hast*) and guessed words in no telling place
 (*jowhar va feˈl*); of the verbal nouns, the code review's four limits.
 
-**Update 2026-12-12 (later), same branch, not deployed.** Step 3, the
+**Update 2026-12-12 (later), same branch, live (DEPLOY §44).** Step 3, the
 unmarked ezafe from the sentence, is built (966 → 970; the ezafes the AI
 writes and we leave unwritten 65 → 59; gold check unchanged at 588;
 FINDINGS 2026-12-12). Left of the ezafe: two nouns with no preposition
 before them, asked as L72; and wrong é where the stems miss a verb
 (*Darāmad*, *barārd*) or an Arabic quotation lacks the article.
 
-**Update 2026-12-12, branch `claude/daneshnameh-ours-b7f9a7`, not deployed.**
+**Update 2026-12-12, branch `claude/daneshnameh-ours-b7f9a7`, live (DEPLOY §44).**
 Steps 1 and 2 of the program's own share are built: a bank reading the
 marked corpus rejects gives way to the verb by place (شود *šavad*), and a
 guess for a missing word keeps to shapes the bank attests (957 → 966 of
