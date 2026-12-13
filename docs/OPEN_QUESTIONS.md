@@ -23,8 +23,13 @@ the 681 readings the data marks Arabic, besides the وام‌واژه group. Ope
 - **The meaning sentences' examples**: 24 of 884 are marked or loanwords, 12
   of them the linguist's own table examples. Not changed until L73 is
   answered.
-- **L73 reaches the questions screen** only with the next questions load at
-  deploy.
+- **Live since 2026-12-13 (DEPLOY §45)**; L73 is on the questions screen,
+  ninth of nine waiting.
+- **The build screen's last line misleads for a word left alone**: a word
+  that builds nothing asks the corpus nothing, so the screen says «پیکره در
+  دسترس نبود» (the corpus was not available) under «این واژه عربی است».
+  The same happens for any word that builds nothing, before this change too;
+  the line should be left out when nothing was built.
 
 
 ## Opened 2026-12-11 («نسخه ۲»)

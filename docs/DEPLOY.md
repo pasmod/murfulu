@@ -1331,3 +1331,34 @@ restoring it.
 Every request but a GET was blocked in the browser, and none was made. The
 site password was not used, so the login itself was not seen; the page was
 read from the same web and api containers the login leads to.
+
+## 45. Word formation leaves Arabic words alone, and L73 — run 2026-12-13
+
+The work of FINDINGS and DECISIONS 2026-12-13: a reading the data marks
+Arabic (a letter only Arabic words use, or Dehkhoda's «از ع» tag; Dehkhoda
+calling it Old Persian lifts the letter) leaves word formation in the one
+gate, and the build, take-apart and compound screens say why; question L73
+added. On the project lead's word «Ja, live stellen», relayed from HQ. `main`
+fast-forwarded to `e7a0bed` and pushed; the server ran `2079ce2`'s code (§44;
+the commits after it to `a105942` changed only the docs). No migration (the
+store stays at 0013), no `.env` change, no data file, no corpus or
+search-index change: the derivations and word-types indexes of corpus v22
+still hold forms built from the marked readings until the next corpus build.
+**The rollback is `deploy` from `a105942` and restoring the backup of step
+1**; L73 alone goes back by restoring it.
+
+| step | command | what it did |
+|---|---|---|
+| — | on the Mac, before | ruff and the whole pytest suite green (4,518 passed), the web tests green (556), `tools/public_check.py --all` clean; before and after measured with `tools/measure_arabic_exclusion.py`; the comparison (993 of 1,572), the gold check (604 / 611 with metre labels) and the rule pack's examples (151 of 193) the same byte for byte; two Codex reviews, every finding fixed |
+| 1 | `pg_dump` on the server | `data/backups/db-before-arabic-20261213.dump`, 865 KB, 15 tables listed by `pg_restore -l`; the store at migration 0013 |
+| 2 | an `rsync -n --itemize-changes` of `deploy`, then `deploy/server.sh deploy` | the dry run: only the branch's files and the docs after §44 changed, nothing deleted; api and web rebuilt and recreated, healthy (74 s), started once, no restart |
+| 3 | `deploy/server.sh questions`, then `--apply`, then again | dry run: 1 added (L73), 8 unchanged, 13 kept as answered, nothing withdrawn; applied; the second dry run: 9 unchanged, nothing to do |
+| 4 | `deploy/server.sh check` | all checks passed, corpus v22, `lexicon-20261111`, 50 questions; the site answers 401 logged out |
+| 5 | the pages, through an SSH tunnel to the web container, headless Chromium at 375 px | `/build?word=حق‌دار`: «از حقدار ۰ واژه ساخته می‌شود» and «این واژه عربی است، و واژه‌سازی به واژه‌های عربی کاری ندارد…»; `/explain?word=حق‌دار`: *haqqdār* with the same sentence; `/questions`: «۹ بی‌پاسخ», L73 ninth of nine, «در انتظار پاسخ», «پیشنهاد ما» shown; `/texts/compare`: «برنامه ۹۹۳ واژه از ۱٬۵۷۲» (63.2 %); every page 375 px wide |
+| 6 | the public address, logged out | 401 on `/build`, `/texts/compare` and `/questions` |
+
+Every request but a GET was blocked in the browser, and none was made. The
+site password was not used, so the login itself was not seen; the pages were
+read from the same web and api containers the login leads to. The build
+screen's last line says the corpus was not available for a word that builds
+nothing (OPEN_QUESTIONS S65); it did so before for any such word.
