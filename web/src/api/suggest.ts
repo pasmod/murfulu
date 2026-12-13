@@ -24,7 +24,13 @@ export interface WordSuggestions {
 
 export function suggestWords(
   q: string,
-  options: { builds?: boolean; primary?: boolean; limit?: number } = {},
+  options: {
+    builds?: boolean;
+    /** Only words word formation may take: no Arabic word, no loanword. */
+    formation?: boolean;
+    primary?: boolean;
+    limit?: number;
+  } = {},
   signal?: AbortSignal,
 ): Promise<WordSuggestions> {
   return get<WordSuggestions>(
@@ -32,6 +38,7 @@ export function suggestWords(
     {
       q,
       builds: options.builds ? "true" : undefined,
+      formation: options.formation ? "true" : undefined,
       primary: options.primary ? "true" : undefined,
       limit: options.limit,
     },

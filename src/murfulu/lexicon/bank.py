@@ -12,6 +12,10 @@ Three rules, all in :func:`word_classes_of`:
   file's order;
 - a reading in a group that is **out of word formation** (وام‌واژه) builds
   nothing, whatever its other groups say;
+- a reading the data marks as **Arabic** (:mod:`murfulu.lexicon.arabic`)
+  builds nothing either, whatever its groups say: the linguist's ruling of
+  2026-12-12 keeps Arabic words out of word formation. This is the one place
+  word formation asks; Behnevis never does;
 - a snapshot from before the bank has no groups, and falls back to
   ``rules/lexicon_categories.yaml`` exactly as before;
 - a group may carry a ``split`` that decides each word's classes by its
@@ -40,6 +44,7 @@ from typing import Any
 
 import yaml
 
+from murfulu.lexicon import arabic
 from murfulu.lexicon.categories import (
     UnmappableCategoryError,
     default_rules_directory,
@@ -59,12 +64,22 @@ class UnknownBankGroupError(LookupError):
 
 
 class ExcludedFromWordFormationError(UnmappableCategoryError):
-    """The reading is in a group the linguist keeps out of word formation.
+    """The reading is one the linguist keeps out of word formation.
 
     A subclass of :class:`UnmappableCategoryError` on purpose: every caller
     already treats that as "builds nothing, and that is a decision", which is
-    exactly what this is.
+    exactly what this is. ``reason`` is :data:`LOANWORD` or :data:`ARABIC`.
     """
+
+    def __init__(self, message: str, reason: str) -> None:
+        super().__init__(message)
+        self.reason = reason
+
+
+#: Why a reading is out of word formation, as :func:`exclusion` names it: in a
+#: group the linguist keeps out (وام‌واژه), or marked Arabic by the data.
+LOANWORD = "loanword"
+ARABIC = "arabic"
 
 
 @dataclass(frozen=True)
@@ -259,16 +274,41 @@ def loaded() -> BankMapping:
     return load()
 
 
-def is_excluded(reading: Reading, mapping: BankMapping | None = None) -> bool:
-    """True when one of the reading's groups is out of word formation."""
-    if not reading.bank_groups:
-        return False
-    held = mapping or loaded()
-    return any(not held.group(key).in_word_formation for key in reading.bank_groups)
+def exclusion(
+    reading: Reading,
+    mapping: BankMapping | None = None,
+    words: arabic.ArabicWords | None = None,
+) -> str | None:
+    """Why the reading is out of word formation, or None when it is in.
+
+    :data:`LOANWORD` when one of its groups is out (وام‌واژه), else
+    :data:`ARABIC` when the data marks it Arabic (:mod:`murfulu.lexicon.arabic`).
+    The group comes first because it is the linguist's own filing. ``words``
+    is for a measurement of the state before the ruling; every screen passes
+    nothing.
+    """
+    if reading.bank_groups:
+        held = mapping or loaded()
+        if any(not held.group(key).in_word_formation for key in reading.bank_groups):
+            return LOANWORD
+    if arabic.mark(reading, words) is not None:
+        return ARABIC
+    return None
+
+
+def is_excluded(
+    reading: Reading,
+    mapping: BankMapping | None = None,
+    words: arabic.ArabicWords | None = None,
+) -> bool:
+    """True when the reading is out of word formation (:func:`exclusion`)."""
+    return exclusion(reading, mapping, words) is not None
 
 
 def word_classes_of(
-    reading: Reading, mapping: BankMapping | None = None
+    reading: Reading,
+    mapping: BankMapping | None = None,
+    words: arabic.ArabicWords | None = None,
 ) -> tuple[str, ...]:
     """The word classes the rules should see this reading as.
 
@@ -279,16 +319,24 @@ def word_classes_of(
     :func:`murfulu.lexicon.categories.word_classes_for`, which a snapshot
     without groups still goes through.
     """
-    if not reading.bank_groups:
-        return word_classes_for(reading.lexicon_category)
     held = mapping or loaded()
     groups = [held.group(key) for key in reading.bank_groups]
     shut = [group.key for group in groups if not group.in_word_formation]
     if shut:
         raise ExcludedFromWordFormationError(
             f"{reading.latin}: in {', '.join(shut)}, which the linguist keeps out "
-            f"of word formation"
+            f"of word formation",
+            LOANWORD,
         )
+    marked = arabic.mark(reading, words)
+    if marked is not None:
+        raise ExcludedFromWordFormationError(
+            f"{reading.latin}: an Arabic word ({marked.kind}: {marked.found}), "
+            f"which word formation leaves alone (the linguist, 2026-12-12)",
+            ARABIC,
+        )
+    if not reading.bank_groups:
+        return word_classes_for(reading.lexicon_category)
     classes: list[str] = []
     for group in groups:
         for name in group.classes_for(reading):

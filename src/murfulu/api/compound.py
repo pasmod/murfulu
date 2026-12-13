@@ -32,6 +32,7 @@ from murfulu import compounding
 from murfulu.behnevis.vowels import vocalise
 from murfulu.corpus import inflection
 from murfulu.generation import WordNotFoundError
+from murfulu.lexicon import bank
 from murfulu.lexicon.store import Lexicon
 from murfulu.rules.pack import RulePack, loaded
 from murfulu.scoring import compound_heads
@@ -449,6 +450,12 @@ def compound(
                 ),
                 "lexicon_category": result.reading.lexicon_category,
                 "bank_groups": list(result.reading.bank_groups),
+                # Why nothing is built from it, when the linguist keeps it out
+                # of word formation: "loanword" (the linguist's group وام‌واژه) or
+                # "arabic" (the data marks it Arabic; the linguist's ruling of
+                # 2026-12-12). None when it is in. The screen says this
+                # rather than that no rule fits the word.
+                "left_alone": bank.exclusion(result.reading),
                 "needs_review": result.reading.needs_review,
                 # Which dictionary entry this is: karbon's first row id. The
                 # Latin is not enough to name one — asked by *Allākolang*, the

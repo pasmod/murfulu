@@ -23,6 +23,7 @@ import { ApiError } from "../../api/client";
 import { explain as fetchExplain, type Explanation } from "../../api/explain";
 import { Latin } from "../../text/Latin";
 import { Num } from "../../text/Num";
+import { LEFT_ALONE_FA } from "../../text/leftAlone";
 import { LEXICON } from "../../text/lexicon";
 import { SCREENS } from "../../shell/screens";
 import { Suggest } from "../../suggest/Suggest";
@@ -34,9 +35,10 @@ const SCREEN = SCREENS.find((one) => one.path === "/explain")!;
 
 /**
  * Any word of the bank: a word is taken apart to see what it is made of, and
- * that is as much a question about a word that builds nothing.
+ * that is as much a question about a word that builds nothing — but not one
+ * word formation leaves alone, an Arabic word or a loanword.
  */
-const WORDS = wordSource();
+const WORDS = wordSource({ formation: true });
 
 /**
  * Whether the reader typed Persian script rather than the Behnevis.
@@ -192,7 +194,30 @@ export function Explain() {
         </section>
       ) : null}
 
-      {found && !found.rebuilt ? (
+      {/* Readings word formation leaves alone (an Arabic word, a loanword):
+          not taken apart, and named rather than counted as "no way found". */}
+      {found && found.left_alone.length > 0 ? (
+        <p className={styles.note}>
+          {(["arabic", "loanword"] as const)
+            .filter((reason) =>
+              found.left_alone.some((one) => one.reason === reason),
+            )
+            .map((reason) => (
+              <span key={reason}>
+                {found.left_alone
+                  .filter((one) => one.reason === reason)
+                  .map((one) => (
+                    <Latin key={`${one.spelling_fa} ${one.latin}`}>
+                      {one.latin}
+                    </Latin>
+                  ))}
+                : {LEFT_ALONE_FA[reason]}{" "}
+              </span>
+            ))}
+        </p>
+      ) : null}
+
+      {found && !found.rebuilt && found.analysed_as.length > 0 ? (
         <section className={styles.nothing} aria-labelledby="nothing">
           <h2 id="nothing" className={styles.resultsTitle}>
             {/*

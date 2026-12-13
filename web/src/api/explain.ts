@@ -7,6 +7,7 @@
  * because nothing can build it back.
  */
 
+import type { LeftAlone } from "../text/leftAlone";
 import { get } from "./client";
 
 export interface AnalysisStep {
@@ -62,6 +63,11 @@ export interface Explanation {
    * records for that spelling — کنار is *Kanār* or *Kenār* and both are tried.
    */
   analysed_as: string[];
+  /**
+   * Readings not taken apart: the linguist keeps them out of word formation,
+   * an Arabic word or a loanword. Word formation leaves Arabic words alone.
+   */
+  left_alone: { latin: string; spelling_fa: string; reason: LeftAlone }[];
   depth: number;
   rule_pack_version: string;
   lexicon_snapshot_id: string;
@@ -102,6 +108,7 @@ export function explain(
     return {
       ...body,
       analysed_as: body.analysed_as ?? [],
+      left_alone: body.left_alone ?? [],
       // An API that does not serve this is one that never checked, so the
       // safe default is the old behaviour: treat the answer as settled.
       settled: body.settled ?? true,

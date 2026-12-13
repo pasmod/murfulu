@@ -5,6 +5,98 @@ Each entry: what we looked at, what we found, what it means for Murfulu.
 
 ---
 
+## 2026-12-13 — word formation leaves Arabic words alone
+
+The linguist ruled on 2026-12-12 that murfulu has two parts: Behnevis
+handles Arabic loanwords, word formation does not deal with Arabic words at
+all. Measured on `lexicon-20261111` (karbon 1.3.2) and pack
+0.4.0+karnam-as-nam; the counts are readings (a spelling with two readings
+counts twice). Samples were drawn with seed 20261213 and read word by word.
+
+**Where word formation met Arabic words, before.** The gate
+`murfulu.lexicon.bank` already kept the linguist's وام‌واژه group (6,432
+readings) out of building, compounding and the corpus build. Of 40 of them
+drawn at random, 7 are Arabic, 26 have a Persian and an Arabic part
+(وظیفه‌شناس, نصیحت‌پذیری), 1 is from another language, 1 Persian (خداکشان),
+5 unclear. **Outside that group** 50,749 readings built words, and of 250 of
+them drawn at random, 27 are Arabic or mixed (10.8%, about 5,500 readings):
+6 Arabic (سفره, ماده تاریخ), 21 mixed (ملت‌پروری, پرنور, فلک‌شناس, کاهل‌قدمی).
+Three leaks went past the gate: `/explain` took apart an asked loanword (19
+of 400 sampled were "rebuilt" from another word sharing the letters, عقلانه
+from اغلان); the take-apart and compound partner boxes suggested loanwords;
+and the build screen said "no rule fits" for one. **The words the task named are
+not in the bank**: علم, حکمت, موضوع, علمی, حکمت‌آمیز and کتاب are absent,
+because karbon leaves out the headwords Dehkhoda tags Arabic, so word
+formation never took or built them, and taking apart *elmi* or *hekmatāmiz*
+found nothing before either. What it did take is the rest: حق‌دار built 29
+words in one step (*haqqdāri*), جهالت 86.
+
+**How to recognise one: what the data marks.** The bank has no origin field.
+Each signal was measured on its own sample:
+
+| signal | readings outside وام‌واژه | read by hand | used |
+|---|---:|---|---|
+| a letter only Arabic words use, ث ح ص ض ط ظ ع | 668 (ح 560, ث 112, ط 3, ع 1) | 60: 4 Arabic, 42 mixed, 3 not Arabic, 11 unclear | yes, 663 of them |
+| Dehkhoda saying the word is Old Persian (فارسی هخامنشی, پارسی باستان, ایران باستان) | 5 of the letters' 668 | 5: all Old Persian, ث for θ (ثور واهر, گاث, پرثنگا) | yes, it lifts the letters' mark |
+| Dehkhoda's «(از ع، …)» at the head of the definition | 21 (18 without a letter) | 21: all Arabic (جهالت, بدیهه, شوم) | yes |
+| «معرب» at the head | 1 | گزیت, which is Aramaic | no |
+| hamza or ة in the spelling | 43 | 30: 13 Arabic or mixed | no |
+| karbon's own segmentation test (a part not in the bank) | 3,526 | 25: 12 | no: 1.3.2 lacks آفتاب, چوب, خدا, تیغ, رزم, بانو |
+| Arabic word patterns (maCCaC, taCCiC, -at) | 128 | about a quarter | no |
+
+The three not Arabic among the letters are an Old Persian month name (ثور
+واهر), a Syriac and a Berber plant name. The code review found two more Old
+Persian words (گاث, پرثنگا); Dehkhoda says of all five that they are Old
+Persian, and that counter-mark is now read («پهلوی» is not: حیز's definition
+names it for another reason). **Recall is low**: of the 27 Arabic or mixed readings in the
+random sample, the two marks catch 3. Most Arabic words reach the bank with
+no Arabic-only letter and no tag.
+
+**Before and after** (`tools/measure_arabic_exclusion.py`; "before" is the
+same code with no marks):
+
+| | before | after |
+|---|---:|---:|
+| readings in word formation | 50,749 | 50,077 (681 marked: 663 by a letter, 18 by the tag alone; 9 built nothing before) |
+| forms in one step, every reading, one per Latin form and word class | 3,552,010 | 3,502,940 (−49,070, −1.4%); 672 readings change, none unmarked |
+| the corpus build's pool, depth 2 | 320 of its 14,089 readings are marked and built 1,342,197 forms | 0 from them (the whole pool built 51.2 M when last measured, counted by Latin form alone) |
+| compounds | verb partners 1,762; the marked readings' pairings 3,381,286 | 1,760 (طراریدن, طرازیدن out); 0 |
+| taking apart 200 words built from marked readings | 200 rebuilt, 377 accounts | 7 rebuilt, 11 accounts |
+| an asked marked word | taken apart | declined with the reason: 695 distinct Latin forms, variants included |
+| Behnevis: gold check, no metre / metre; comparison | 604 / 611; 993 of 1,572 | the same, byte for byte |
+| the rule pack's own examples rebuilt by their own rule (`tools/check_examples.py`, depth 3) | 151 of 193 | 151 of 193; the report is the same, byte for byte |
+
+The 7 still rebuilt come from a Persian base that shares the letters
+(*Hiribār* from هیر, *masin* from مس): the account is about another word, as
+for any form. **20 of the readings taken out, read by hand** (seeded, after
+the Old Persian counter-mark): 16 Arabic or mixed (ساحرانه, حساب‌گری,
+حلال‌زادگی, زحمتکشی, مدح‌خوانی), 2 from other languages (حالاس, Greek; کاثران,
+Indian), 2 unclear (the suffix ثن of Central Asian place names, مث). A first
+draw of 20 before the counter-mark read 18 Arabic or mixed, 1 Old Persian
+(خشایه ثیه), 1 unclear.
+
+**The meaning sentences' examples**: 24 of 884 are marked or loanwords. 15
+are in وام‌واژه, as before; برحق, سحرگاه and سحرگاهان are now out by their
+ح; 6 are not in the bank and only spelled with a marked letter (رقصیدن,
+عروسک, طلایی, صدم). 12 of the 24 are the linguist's own table examples,
+and some of those rest on an Arabic base (برق‌آسا, عشق‌باره, سحرگاه, عروسک):
+the linguist's own table builds on naturalised Arabic words, which is what L73 asks.
+صدم rests on صد, a Persian word spelled with ص; صد is not in the bank, and
+شصت, also Persian, is in وام‌واژه (UPSTREAM A23).
+
+**Two code reviews** (an AI reviewer, read-only) found the Old Persian
+words above, that the measurement counted forms by Latin alone and declined
+forms by reading, and that the first Behnevis test did not load Behnevis the
+way the reading screen does. All four are fixed; the Behnevis test now loads
+the transcriber from the lexicon and fails when a marked word is dropped
+there.
+
+**What it means.** Word formation now leaves out every reading the data
+marks, mixed or not, in the one gate; the screens say why. About nine in ten
+Arabic or mixed words in word formation carry no mark and stay in until
+karbon carries Dehkhoda's tag (UPSTREAM A23) or the linguist draws the line
+(L73).
+
 ## 2026-12-12 — the rest of the Daneshnameh differences that are ours (step 4)
 
 After step 3 the comparison (`/texts/compare`, 1,572 words, the AI Latin

@@ -58,7 +58,7 @@ function wordView(word: WordSuggestion, script: "fa" | "latin") {
  * `primary` to a word's first reading, for a box that finds no other.
  */
 export function wordSource(
-  options: { builds?: boolean; primary?: boolean } = {},
+  options: { builds?: boolean; formation?: boolean; primary?: boolean } = {},
 ): Source<WordItem> {
   return async (text, signal) => {
     const answer = await suggestWords(text, options, signal);

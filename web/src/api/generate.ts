@@ -10,6 +10,7 @@
  *   corpus version, which travels with the answer.
  */
 
+import type { LeftAlone } from "../text/leftAlone";
 import { get } from "./client";
 
 export interface Step {
@@ -231,6 +232,8 @@ export interface Reading {
   lexicon_category: string | null;
   /** The linguist's word-bank groups, by his names. Empty before karbon 1.3. */
   bank_groups?: string[];
+  /** Why nothing is built from it, when the linguist keeps it out. */
+  left_alone?: LeftAlone | null;
   /**
    * The dictionary's own doubt about this reading. Reported, never filtered
    * on: بلند is *Baland* flagged and *boland* clean, and the flagged one

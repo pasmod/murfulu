@@ -5,6 +5,28 @@ Things we need answered before or during planning. Move each one to
 
 ---
 
+## Opened 2026-12-13 (word formation without Arabic words)
+
+### S65. What leaving Arabic words alone leaves open
+
+**Built 2026-12-13 on branch `claude/wordformation-no-arabic-d66c4e`, not
+deployed** (FINDINGS and DECISIONS 2026-12-13). Word formation now leaves out
+the 681 readings the data marks Arabic, besides the وام‌واژه group. Open:
+
+- **About nine in ten Arabic or mixed words carry no mark** and stay in
+  word formation (سفره, ملت‌پروری). Waits for karbon's origin field
+  (UPSTREAM A23) or the linguist's line (L73).
+- **The corpus build's indexes** still hold what marked readings gave: the
+  derivations index their forms (1.3 M at depth 2 in the build pool), the
+  word-types index their word classes. Both are written only at a corpus
+  build; no live screen reads the derivations index.
+- **The meaning sentences' examples**: 24 of 884 are marked or loanwords, 12
+  of them the linguist's own table examples. Not changed until L73 is
+  answered.
+- **L73 reaches the questions screen** only with the next questions load at
+  deploy.
+
+
 ## Opened 2026-12-11 («نسخه ۲»)
 
 ### S64. What the Daneshnameh comparison leaves open, and is not built

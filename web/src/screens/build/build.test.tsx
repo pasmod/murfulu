@@ -262,6 +262,39 @@ describe("the build screen", () => {
     expect(await screen.findByText(NEEDS_REVIEW)).toBeInTheDocument();
   });
 
+  it("says an Arabic word is left alone, not that no rule fits it", async () => {
+    // The linguist's ruling of 2026-12-12. The screen said that no rule works
+    // on the word because the dictionary does not give its kind, which was
+    // never the reason.
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((url: string) =>
+        Promise.resolve(
+          String(url).includes("/rules")
+            ? answers(CLASSES)
+            : answers({
+                ...BUILT,
+                readings: [
+                  {
+                    ...BUILT.readings[0]!,
+                    count: 0,
+                    returned: 0,
+                    has_more: false,
+                    forms: [],
+                    left_alone: "arabic",
+                  },
+                ],
+              }),
+        ),
+      ),
+    );
+    renderApp(ROUTE);
+    expect(
+      await screen.findByText(/واژه‌سازی به واژه‌های عربی کاری ندارد/),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/گونهٔ آن را/)).toBeNull();
+  });
+
   it("says in a sentence what the number counts, with the reading beside it", async () => {
     // It read «از raftan ۳ واژه» and «۳ واژه»: a Latin word and two bare
     // numbers. The project lead asked on 2026-11-20 what they meant.

@@ -25,6 +25,7 @@ function evidence(level: "reading" | "spelling" | "none", docs: number) {
 const EXPLAINED: Explanation = {
   word: "Ravandegi",
   analysed_as: ["Ravandegi"],
+  left_alone: [],
   settled: true,
   searched_partially: [],
   depth: 2,
@@ -249,6 +250,30 @@ describe("when the word is written in Persian script", () => {
     renderApp("/explain?word=%DA%AF%D9%81%D8%AA%D8%A7%D8%B1");
     expect(await screen.findByText(/به بهنویس بنویسید/)).toBeInTheDocument();
     expect(screen.queryByText(/این به آن معنا نیست که واژه نادرست است/)).toBeNull();
+  });
+});
+
+describe("when the word is Arabic", () => {
+  // The linguist's ruling of 2026-12-12: word formation leaves Arabic words
+  // alone. The route names the reading instead of taking it apart, and the
+  // screen must not read that as "no way was found".
+  it("says word formation leaves it alone, and does not call it unbuildable", async () => {
+    vi.stubGlobal(
+      "fetch",
+      answers({
+        ...REFUSED,
+        word: "حق‌دار",
+        analysed_as: [],
+        left_alone: [
+          { latin: "haqqdār", spelling_fa: "حق‌دار", reason: "arabic" },
+        ],
+        affixes_tried_without_a_base: [],
+      }),
+    );
+    renderApp("/explain?word=%D8%AD%D9%82%E2%80%8C%D8%AF%D8%A7%D8%B1");
+    expect(await screen.findByText("haqqdār")).toBeInTheDocument();
+    expect(screen.getByText(/واژه‌سازی به واژه‌های عربی کاری ندارد/)).toBeInTheDocument();
+    expect(screen.queryByText(/راهی برای ساختن این واژه پیدا نشد/)).toBeNull();
   });
 });
 

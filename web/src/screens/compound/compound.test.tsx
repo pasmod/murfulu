@@ -367,6 +367,38 @@ describe("compound words", () => {
     expect(screen.queryByText(/هیچ‌یک از این ترکیب‌ها در پیکره نیامده/)).toBeNull();
   });
 
+  it("says an Arabic word is left alone, and not that the rules want another class", async () => {
+    // The linguist, 2026-12-12: word formation does not deal with Arabic
+    // words. The rules' own refusals would call حق‌دار «چیز دیگری».
+    const ARABIC: Compounds = {
+      ...ANSWER,
+      readings: [
+        {
+          ...ANSWER.readings[0]!,
+          spelling_fa: "حق‌دار",
+          latin: "haqqdār",
+          built: 0,
+          attested: 0,
+          unattested: 0,
+          returned: 0,
+          pairings: [],
+          word_classes: [],
+          slot_wants: ["barnam", "nam"],
+          left_alone: "arabic",
+          skipped: {
+            slot: "the slot rules take barnam, nam in front; this reading is nothing",
+            template: "a template joins one verb's two stems",
+          },
+        },
+      ],
+    };
+    vi.stubGlobal("fetch", answers(ARABIC));
+    renderApp("/compound?word=%D8%AD%D9%82%E2%80%8C%D8%AF%D8%A7%D8%B1");
+    expect(await screen.findByText(/این واژه عربی است/)).toBeInTheDocument();
+    expect(screen.queryByText(/در نیمهٔ نخست/)).toBeNull();
+    expect(screen.queryByText(/هر دو نیمهٔ واژه را از یک کارواژه می‌گیرند/)).toBeNull();
+  });
+
   it("asks for every word, best built first, not only the attested ones", async () => {
     // دل builds 4,652 and the corpus has 109. The other 4,543 are what the
     // project is for; the table's view switch and filter replace the two

@@ -185,6 +185,10 @@ def _as_json(reading: Reading, mapping: bank.BankMapping) -> dict[str, Any]:
         # on a snapshot from before the bank, for whatever its dictionary
         # category leaves unmapped. The same test the build screen makes.
         "in_word_formation": bool(bases_of(reading)),
+        # Why not, when the linguist keeps it out: "loanword" or "arabic"
+        # (murfulu.lexicon.bank.exclusion). None when it is in, or when it
+        # is out only because its group feeds no rule.
+        "left_alone": bank.exclusion(reading, mapping),
         "needs_review": reading.needs_review,
         "definition_fa": reading.definition_fa,
         "definition_truncated": reading.definition_truncated,

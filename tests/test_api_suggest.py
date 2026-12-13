@@ -47,10 +47,14 @@ ROWS = [
          past_fa="رفت", past="raft", present_fa="رو", present="row"),
     _row(7, "کار", "Kār", "اسم ذات", variants='["kor"]'),
     _row(8, "دلار", "dolār", "وام‌واژه"),
+    # Spelled with ح: Arabic, whatever its group (rules/arabic_words.yaml).
+    _row(9, "سرحد", "Sarhad", "اسم ذات"),
+    # An interjection: feeds no rule, but word formation does not keep it out.
+    _row(10, "سرا", "sarā", "صوت"),
 ]  # fmt: skip
 
 GROUPS = {1: ["نام"], 2: ["نام"], 3: ["نام"], 4: ["نام"], 5: ["نام"]}
-GROUPS |= {6: ["نابسودکارواژه"], 7: ["نام"], 8: ["وام‌واژه"]}
+GROUPS |= {6: ["نابسودکارواژه"], 7: ["نام"], 8: ["وام‌واژه"], 9: ["نام"], 10: ["صوت"]}
 
 
 @pytest.fixture
@@ -130,6 +134,22 @@ def test_builds_leaves_out_a_word_that_feeds_no_rule(client: TestClient) -> None
     assert "دلار" in [one["value"] for one in _words(client, "دل")]
     assert "دلار" not in [one["value"] for one in _words(client, "دل", builds=True)]
     assert [one["value"] for one in _words(client, "raf", builds=True)] == ["raftan"]
+
+
+def test_formation_leaves_out_an_arabic_word_and_a_loanword(client: TestClient) -> None:
+    # The take-apart box and the compound's second word: any word, but none
+    # word formation leaves alone (the linguist, 2026-12-12).
+    every = [one["value"] for one in _words(client, "سر")]
+    assert {"سرحد", "سرا"} <= set(every)
+    taken = [one["value"] for one in _words(client, "سر", formation=True)]
+    assert "سرحد" not in taken
+    # A word that feeds no rule is still a word to take apart.
+    assert "سرا" in taken
+    assert "دلار" not in [one["value"] for one in _words(client, "دل", formation=True)]
+    latin = [one["value"] for one in _words(client, "sar", formation=True)]
+    assert "Sarhad" not in latin
+    # The build box asks more: the word must feed a rule.
+    assert "سرا" not in [one["value"] for one in _words(client, "سر", builds=True)]
 
 
 def test_the_answer_is_capped(client: TestClient) -> None:

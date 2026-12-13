@@ -1473,3 +1473,40 @@ and the place allows it (FINDINGS 2026-12-12): شود *šavad*, رود *ravad*,
 the request stands, because a verb reading in the bank would count
 everywhere. Drafted as issue B of
 [upstream/daneshnameh-words.md](upstream/daneshnameh-words.md), not posted.
+
+### A23. The bank has no origin field, and Arabic words reach every group unmarked
+
+Measured 2026-12-13 on `lexicon-20261111` (karbon 1.3.2), for the linguist's
+ruling of 2026-12-12 that word formation leaves Arabic words alone (FINDINGS
+2026-12-13; `tools/measure_arabic_exclusion.py`). murfulu reads a word's
+origin only from the group وام‌واژه, and that group is uneven:
+
+- **Dehkhoda's tag is not carried.** Headwords Dehkhoda tags «ع» or «معرب»
+  are left out of the bank (علم, حکمت, موضوع, کتاب are absent; see also B9),
+  and for the words kept, the tag survives only inside the definition text:
+  21 readings outside وام‌واژه begin with «(از ع، …)», all 21 Arabic
+  (جهالت, بدیهه, شوم, زیاد).
+- **Arabic words reach the other groups.** Of 250 readings outside وام‌واژه
+  drawn at random, 27 are Arabic or have an Arabic part (سفره, ملت‌پروری,
+  پرنور, فلک‌شناس, محمودسیرت). Neither the spelling nor the tag catches 24 of
+  them.
+- **The letter test stops at nouns and at five letters.** 668 readings in
+  other groups are spelled with ث ح ص ض ط ظ ع (ح 560, ث 112, ط 3, ع 1):
+  adjectives, adverbs, compounds, two verbs (طراریدن, طرازیدن). Of 60 drawn
+  at random, 46 are Arabic or have an Arabic part, 3 are not Arabic (an Old
+  Persian month name, a Syriac and a Berber plant name), 11 unclear.
+- **Persian words sit in وام‌واژه.** شصت *šast* (sixty), and compounds whose
+  parts are Persian: خداپرست, خداوندگار, خداکشان (خدا is not in 1.3.2), زودرس,
+  دیریاب, دیرجوش (زود and دیر are; the reason was not traced). Four of them
+  are the linguist's own table examples in murfulu's meaning sentences, and
+  word formation cannot build or take them apart. آفتاب, چوب, تیغ, رزم and
+  بانو are missing from 1.3.2 altogether.
+
+**Built here meanwhile.** `rules/arabic_words.yaml` reads two marks off the
+data: the seven letters on every reading, and Dehkhoda's tag at the head of
+the definition. A stopgap for an origin field; no word list.
+
+**The request.** (1) Carry Dehkhoda's origin tag as a field on every reading,
+and keep the tagged headwords as readings marked by it, so that a compound's
+Arabic part can be found; (2) refile the Persian words above out of
+وام‌واژه. Not opened; on the project lead's word.

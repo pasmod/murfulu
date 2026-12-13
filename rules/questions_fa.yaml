@@ -119,6 +119,12 @@
 # meant. It answers no waiting question in full. L64's reason is rewritten:
 # «نسخه ۲» writes the vocative apart, and so does the program again.
 #
+# **Word formation and Arabic words, 2026-12-13: L73.** The linguist ruled on
+# 2026-12-12 that word formation does not deal with Arabic words at all. The
+# program now leaves out what the data marks Arabic (rules/arabic_words.yaml);
+# L73 asks where the line runs for a word with a Persian and an Arabic part,
+# for a naturalised Arabic word, and for one no mark catches. Not blocking.
+#
 # **Handles.** A question split into parts keeps its number and adds a letter:
 # L17, L17b, L17c, L17d. L26 also carries L18 (`covers`), which is the same
 # question asked from the compounding side.
@@ -131,7 +137,7 @@
 
 version: 3
 written: 2026-11-12
-reworked: 2026-12-11
+reworked: 2026-12-13
 measured_against: lexicon-20261111 (karbon 1.3.2)
 
 questions:
@@ -861,6 +867,56 @@ questions:
       - id: write
         text_fa: >-
           بنویسد، مگر آن‌که فعل یا «را» پس از نام دوم بیاید: Hālé Šahr، Delé Mard؛ جملهٔ نهاد و مفعول کم‌یاب‌تر است.
+      - id: unsure
+        text_fa: نمی‌دانم و باید بیشتر بررسی کنم.
+        settles: false
+
+  # L73 — Word formation and Arabic words: which words count as Arabic?
+  # The linguist's ruling of 2026-12-12: word formation does not deal with
+  # Arabic words at all. The bank has no origin field, so the program takes
+  # out only what the data marks (rules/arabic_words.yaml): the loanword
+  # group, a letter only Arabic words use, Dehkhoda's «از ع» tag. Built
+  # meanwhile: a word with a Persian and an Arabic part is out when a mark
+  # catches it; an Arabic word no mark catches stays in (DECISIONS
+  # 2026-12-13, FINDINGS 2026-12-13). Not blocking.
+  - reference: L73
+    blocks_work: false
+    question_en: >-
+      Word formation now leaves out what the data marks Arabic: the loanword
+      group, a letter only Arabic words use (ث ح ص ض ط ظ ع) and Dehkhoda's
+      «از ع» tag. A word with a Persian and an Arabic part (حق‌دار,
+      خوش‌قریحگی) is out when a mark catches it; an Arabic or mixed word no
+      mark catches (سفره, ملت‌پروری) stays in. Is that the line the ruling means?
+    question_fa: |
+      شما در ۱۲ دسامبر روشن کردید که واژه‌سازی به واژه‌های عربی کاری ندارد: از آن‌ها واژه نمی‌سازد و آن‌ها را نمی‌شکافد، و تنها بهنویسی باید آن‌ها را درست بنویسد. بانک واژه خاستگاه هیچ واژه‌ای را نمی‌نویسد، پس برنامه واژهٔ عربی را تنها از سه نشانه می‌شناسد و هیچ فهرستی را از پیش خود نمی‌سازد:
+
+      - گروه «وام‌واژه» در بانک واژهٔ شما (۶٬۴۳۲ واژه)، که پیش از این هم در واژه‌سازی نبود؛
+      - یکی از حرف‌هایی که فارسی تنها در واژه‌های عربی می‌نویسد: ث، ح، ص، ض، ط، ظ و ع (۶۶۳ واژهٔ دیگر)؛
+      - برچسب «از ع» در آغاز معنی دهخدا، مانند جهالت و بدیهه (۱۸ واژهٔ دیگر).
+
+      برنامه اکنون همهٔ این واژه‌ها را از واژه‌سازی کنار می‌گذارد. دو گونه واژه را این نشانه‌ها به‌روشنی جدا نمی‌کنند:
+
+      | گونه | نمونه | اکنون |
+      |---|---|---|
+      | دورگه، با یک پارهٔ فارسی و یک پارهٔ عربی | حق‌دار، خوش‌قریحگی، حکیمانه | کنار می‌رود، اگر نشانه‌ای آن را بگیرد |
+      | عربی یا دورگه، بی هیچ نشانه | سفره، ملت‌پروری، پرنور، فلک‌شناس | در واژه‌سازی می‌ماند |
+
+      از ۶۰ واژه‌ای که حرف‌ها گرفتند، ۴۲ دورگه بودند و ۴ سراسر عربی. گروه «وام‌واژه»ی خود شما هم بیشتر دورگه دارد: از ۴۰ واژه‌ای که از آن برداشتیم ۲۶ دورگه بودند، مانند وظیفه‌شناس، نصیحت‌پذیری و شاعرپروری. جدول واژه‌سازی شما نیز چند نمونه با پایهٔ عربی دارد، مانند برق‌آسا، عشق‌باره، سحرگاه و عروسک. از ۲۵۰ واژه‌ای که به‌تصادف از واژه‌های درون واژه‌سازی برداشتیم ۲۷ عربی یا دورگه بودند، و نشانه‌ها تنها ۳ تا از آن‌ها را گرفتند: بیشتر واژه‌های عربی بی هیچ نشانه‌ای در بانک آمده‌اند. واژه‌های رایجی مانند علم، حکمت، موضوع و کتاب اصلاً در بانک نیستند، چون پایگاه کربن واژه‌هایی را که دهخدا عربی نامیده کنار گذاشته است.
+
+      پرسش: کدام واژه‌ها را عربی بشماریم و از واژه‌سازی کنار بگذاریم؟
+
+      پیشنهاد ما: هر واژه‌ای که پارهٔ عربی دارد، دورگه یا نه، کنار برود، همان‌گونه که گروه «وام‌واژه»ی شما می‌کند؛ و واژه‌ای که نشانه‌ای ندارد بماند تا پایگاه کربن برچسب دهخدا را به بانک بیاورد، چون حدس زدن از ریخت واژه در سنجش ما بیش از نیمی از بار نادرست بود.
+    choices:
+      - id: any_arabic_part
+        suggested: true
+        text_fa: >-
+          هر واژه‌ای که پارهٔ عربی دارد کنار برود، دورگه یا نه، پس حق‌دار و حکیمانه هم. واژه‌ای که نشانه‌ای ندارد (سفره، ملت‌پروری) در واژه‌سازی بماند تا برچسب دهخدا به بانک بیاید.
+      - id: whole_arabic_only
+        text_fa: >-
+          تنها واژه‌ای که سراسر عربی است کنار برود (جهالت، بدیهه). واژهٔ دورگه‌ای که فارسی آن را ساخته است (حق‌دار، حکیمانه، وظیفه‌شناس) واژهٔ فارسی است و در واژه‌سازی بماند، و دورگه‌های گروه «وام‌واژه» هم به واژه‌سازی برگردند.
+      - id: naturalised_stay
+        text_fa: >-
+          واژه‌های عربی جاافتاده‌ای که فارسی آن‌ها را از آن خود کرده است (سفره، حالی، حکیمانه) فارسی شمرده شوند و در واژه‌سازی بمانند، و تنها واژه‌هایی کنار بروند که هنوز بیگانه می‌نمایند. فهرست واژه‌های جاافتاده را من می‌دهم.
       - id: unsure
         text_fa: نمی‌دانم و باید بیشتر بررسی کنم.
         settles: false

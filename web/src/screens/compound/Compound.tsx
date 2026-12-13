@@ -43,14 +43,18 @@ import { Suggest } from "../../suggest/Suggest";
 import { wordSource } from "../../suggest/sources";
 import { CompoundTable } from "./CompoundTable";
 import styles from "./Compound.module.css";
+import { LEFT_ALONE_FA } from "../../text/leftAlone";
 
 const SCREEN = SCREENS.find((one) => one.path === "/compound")!;
 
 /** Only words the rules build from: a compound needs a word that takes part. */
 const BUILDS = wordSource({ builds: true });
 
-/** Any word of the dictionary can be the second half the reader names. */
-const ANY = wordSource();
+/**
+ * Any word of the dictionary can be the second half the reader names, but
+ * not one word formation leaves alone: an Arabic word or a loanword.
+ */
+const ANY = wordSource({ formation: true });
 
 /** Nouns that make compounds. Checked against the API, never guessed. */
 const EXAMPLES = ["دل", "آب", "سر", "دست", "کار"];
@@ -404,7 +408,9 @@ export function Compound() {
                   <Num value={reading.attested} /> تای آن‌ها در پیکره آمده است.
                 </>
               ) : (
-                `هیچ دستوری «${reading.spelling_fa}» و «${pairedWith}» را به هم نمی‌پیوندد.`
+                `هیچ دستوری «${reading.spelling_fa}» و «${pairedWith}» را به هم نمی‌پیوندد.${
+                  reading.left_alone ? ` ${LEFT_ALONE_FA[reading.left_alone]}` : ""
+                }`
               )}
             </p>
           ) : reading.built > 0 ? (
@@ -417,10 +423,13 @@ export function Compound() {
           ) : (
             <p className={styles.counts}>
               با این واژه هیچ ترکیبی ساخته نشد.
+              {reading.left_alone ? ` ${LEFT_ALONE_FA[reading.left_alone]}` : null}
             </p>
           )}
 
-          {Object.keys(reading.skipped).map((kind) => (
+          {/* A word word formation leaves alone has one reason, said above;
+              the rules' own refusals would call it «چیز دیگری». */}
+          {(reading.left_alone ? [] : Object.keys(reading.skipped)).map((kind) => (
             <p key={kind} className={styles.skipped}>
               {/* **Said with an example, not with a term.** It read «الگوهای
                   دو-بُنی بر این واژه کار نمی‌کنند: آنها هر دو بُن را از یک

@@ -13,6 +13,7 @@
  * has every right to see.
  */
 
+import type { LeftAlone } from "../text/leftAlone";
 import { get } from "./client";
 import type { FormScore } from "./generate";
 
@@ -101,6 +102,8 @@ export interface CompoundReading {
   lexicon_category: string | null;
   /** The linguist's word-bank groups, by his names. Empty before karbon 1.3. */
   bank_groups?: string[];
+  /** Why nothing is built from it, when the linguist keeps it out. */
+  left_alone?: LeftAlone | null;
   needs_review: boolean;
   /**
    * Which dictionary entry this is (karbon's first row id). The Latin cannot

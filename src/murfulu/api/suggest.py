@@ -41,6 +41,7 @@ from fastapi import APIRouter, HTTPException, Query
 
 from murfulu.api import bank as bank_api
 from murfulu.generation import bases_of
+from murfulu.lexicon.bank import is_excluded
 from murfulu.search import suggest as texts_suggest
 from murfulu.search.indices import connect
 
@@ -99,26 +100,44 @@ def _current() -> WordIndex:
 
 
 class _Builds:
-    """Whether a reading feeds a rule, asked once per reading."""
+    """Whether a reading may be offered, asked once per reading.
 
-    def __init__(self, shelf: bank_api.Shelf) -> None:
+    ``builds``: it feeds a rule (the build box, the compound's first word).
+    ``formation`` alone: the linguist does not keep it out of word formation —
+    no Arabic word, no loanword — though it may feed no rule (the take-apart
+    box, the compound's second word). Neither: every word (bank, search).
+    """
+
+    def __init__(
+        self, shelf: bank_api.Shelf, builds: bool = True, formation: bool = False
+    ) -> None:
         self.shelf = shelf
+        self.builds = builds
+        self.formation = formation
         self.known: dict[int, bool] = {}
+
+    @property
+    def filters(self) -> bool:
+        return self.builds or self.formation
 
     def __call__(self, at: int) -> bool:
         if at not in self.known:
-            self.known[at] = bool(bases_of(self.shelf.entries[at].reading))
+            reading = self.shelf.entries[at].reading
+            if self.builds:
+                self.known[at] = bool(bases_of(reading))
+            else:
+                self.known[at] = not is_excluded(reading)
         return self.known[at]
 
 
 def _persian(
-    index: WordIndex, query: str, limit: int, builds: bool
+    index: WordIndex, query: str, limit: int, builds: bool, formation: bool = False
 ) -> list[dict[str, Any]]:
     letters = bank_api._plain(query)
     if not letters:
         return []
     shelf = index.shelf
-    feeds = _Builds(shelf)
+    feeds = _Builds(shelf, builds, formation)
     start = bisect.bisect_left(index.persian, (letters, -1))
     starting = []
     for plain, at in index.persian[start:]:
@@ -135,7 +154,7 @@ def _persian(
             spelling = shelf.entries[at].reading.spelling_fa
             if spelling not in chosen and len(chosen) >= limit:
                 return
-            if not builds or feeds(at):
+            if not feeds.filters or feeds(at):
                 chosen.setdefault(spelling, []).append(at)
 
     take(starting)
@@ -160,13 +179,18 @@ def _persian(
 
 
 def _latin(
-    index: WordIndex, query: str, limit: int, builds: bool, primary: bool = False
+    index: WordIndex,
+    query: str,
+    limit: int,
+    builds: bool,
+    primary: bool = False,
+    formation: bool = False,
 ) -> list[dict[str, Any]]:
     wanted = fold_latin(query.strip())
     if not wanted:
         return []
     shelf = index.shelf
-    feeds = _Builds(shelf)
+    feeds = _Builds(shelf, builds, formation)
     chosen: dict[str, list[int]] = {}
 
     def take(form: str, at: int) -> bool:
@@ -175,7 +199,7 @@ def _latin(
             return False
         if primary and shelf.entries[at].reading.latin != form:
             return True
-        if not builds or feeds(at):
+        if not feeds.filters or feeds(at):
             chosen.setdefault(form, []).append(at)
         return True
 
@@ -208,14 +232,18 @@ def _latin(
 
 
 def suggest_words(
-    query: str, limit: int = 8, builds: bool = False, primary: bool = False
+    query: str,
+    limit: int = 8,
+    builds: bool = False,
+    primary: bool = False,
+    formation: bool = False,
 ) -> list[dict[str, Any]]:
     """Words of the bank that start with, then hold, what was typed."""
     index = _current()
     query = query.strip()
     if _is_persian(query):
-        return _persian(index, query, limit, builds)
-    return _latin(index, query, limit, builds, primary)
+        return _persian(index, query, limit, builds, formation)
+    return _latin(index, query, limit, builds, primary, formation)
 
 
 @router.get("/suggest/words")
@@ -223,13 +251,17 @@ def words(
     q: str = Query(..., min_length=1, max_length=60, description="Persian or Latin"),
     limit: int = Query(8, ge=1, le=MAX_LIMIT),
     builds: bool = Query(False, description="only words the rules build from"),
+    formation: bool = Query(
+        False,
+        description="only words word formation may take: no Arabic word, no loanword",
+    ),
     primary: bool = Query(
         False,
         description="Latin: only a word's first reading, which /search matches",
     ),
 ) -> dict[str, Any]:
     """Up to ``limit`` words of the bank for what was typed so far."""
-    found = suggest_words(q, limit, builds, primary)
+    found = suggest_words(q, limit, builds, primary, formation)
     return {
         "q": q,
         "script": "fa" if _is_persian(q) else "latin",

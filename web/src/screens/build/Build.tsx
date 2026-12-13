@@ -61,6 +61,7 @@ import {
 } from "./scoring";
 import { Info } from "../../text/Info";
 import { WordInput } from "./WordInput";
+import { LEFT_ALONE_FA } from "../../text/leftAlone";
 
 const SCREEN = SCREENS.find((one) => one.path === "/build")!;
 
@@ -605,8 +606,14 @@ export function Build() {
 
           {reading.count === 0 ? (
             <p className={styles.note}>
-              هیچ دستوری روی این واژه کار نمی‌کند: {LEXICON} گونهٔ آن را ننوشته
-              است.
+              {reading.left_alone ? (
+                LEFT_ALONE_FA[reading.left_alone]
+              ) : (
+                <>
+                  هیچ دستوری روی این واژه کار نمی‌کند: {LEXICON} گونهٔ آن را
+                  ننوشته است.
+                </>
+              )}
             </p>
           ) : null}
 

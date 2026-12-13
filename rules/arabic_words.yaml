@@ -1,0 +1,68 @@
+# Which words of the bank are Arabic, so word formation leaves them alone.
+#
+# **The ruling** (the linguist, 2026-12-12): murfulu has two parts. Behnevis
+# (writing Persian in Latin script) handles Arabic loanwords to a reasonable
+# degree; word formation does not deal with Arabic words at all and leaves
+# them alone. Read by murfulu.lexicon.arabic, asked through
+# murfulu.lexicon.bank — the one gate every word-formation path goes through
+# (build, compound, take apart, the build boxes' suggestions, the corpus
+# build's derivations). Behnevis never asks it.
+#
+# **What the data marks, and nothing more.** karbon's bank has no origin
+# field. Three marks are in it, each measured on a sample read word by word
+# (FINDINGS 2026-12-13):
+#
+# 1. the linguist's group وام‌واژه — `in_word_formation: false` in
+#    bank_groups.yaml, unchanged and not repeated here. 6,432 readings; of 40
+#    drawn at random, 33 are Arabic or carry an Arabic part.
+# 2. a letter Persian writes only in Arabic words (below). karbon routes a
+#    noun spelled with ص ض ط ظ ع to وام‌واژه already (its rule B); ث and ح are
+#    added here, on the same ground. 668 readings outside that group, 663
+#    after the Old Persian words below; of 60
+#    drawn at random, 46 Arabic or with an Arabic part, 3 not Arabic (an Old
+#    Persian month name, a Syriac and a Berber plant name), 11 unclear.
+# 3. Dehkhoda's own tag «از ع» (from Arabic) leading the definition
+#    (below). 21 readings outside that group, all 21 Arabic; 18 of them have
+#    none of the letters.
+#
+# **What it does not see.** Of 250 readings word formation used, drawn at
+# random, 27 are Arabic or carry an Arabic part (ملت‌پروری, پرنور, سفره), and
+# these marks catch 3 of them: most Arabic words reach the bank without an
+# Arabic-only letter and without a tag. They are not guessed here; the
+# question is L73 (FOR_THE_LINGUIST), and karbon's side UPSTREAM A23.
+#
+# **A word with a Persian part and an Arabic part** (حق‌دار, مدحت‌سرایی) is
+# out with the rest when a mark catches it, as the linguist's own وام‌واژه
+# group keeps such words out (two thirds of that group are such words). Ours,
+# unconfirmed: L73 asks it.
+
+version: 1.0.0
+measured_against: lexicon-20261111 (karbon 1.3.2)
+
+# Persian writes these letters only in words from Arabic. ذ, ق and غ are not
+# here: Persian's own words use them (گذشتن, دروغ, قاشق).
+letters:
+  grounding: ours
+  note: >-
+    ص ض ط ظ ع are karbon's own loanword letters (rule B of its noun
+    extraction); ث and ح ours, measured.
+  set: [ث, ح, ص, ض, ط, ظ, ع]
+
+# Dehkhoda's tag at the head of the definition: «(از ع، مص)», «(ع، اِ)».
+# Only at the head: «(ع)» after a prophet's name, or «(ع اِ)» in front of a
+# second sense, says nothing about the headword. «(معرب …)» is not taken: at
+# the head of گزیت it names the Arabic form of a word that is not Arabic.
+dehkhoda_tag:
+  grounding: source
+  pattern: '^\s*\((?:از\s+)?ع\s*[،,)]'
+
+# Dehkhoda says the word is Old Persian, where ث writes the θ of an Old
+# Persian word: ثور واهر «بفارسی هخامنشی», پرثنگا «در پارسی باستان», خشایه
+# ثیه, ثای گرچیش, گاث (cited from «ایران باستان»). Such a word is not marked by
+# its letters; Dehkhoda's «از ع» tag still marks. Measured: of the 686
+# readings the letters and the tag mark, these five carry it, all Old
+# Persian. «پهلوی» is not taken: حیز's definition names it to say the letter
+# is rare there, not that the word is Pahlavi.
+old_persian:
+  grounding: source
+  pattern: '(?:پارسی|فارسی)\s*(?:باستان|قدیم|هخامنشی)|ایران باستان'

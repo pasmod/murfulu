@@ -31,6 +31,7 @@ from murfulu.behnevis.vowels import vocalise
 from murfulu.engine.affix import Step
 from murfulu.engine.dedupe import GroupedForm
 from murfulu.engine.meaning import Meaning
+from murfulu.lexicon import bank
 from murfulu.lexicon.store import Lexicon
 from murfulu.rules.pack import Rule, RulePack, loaded
 from murfulu.scoring import inflected, stored
@@ -411,26 +412,65 @@ def _in_behnevis_please(word: str) -> str:
     )
 
 
-def _behnevis_forms(word: str) -> list[str]:
-    """Every Behnevis reading the lexicon records for a Persian spelling.
+def _left_alone(reading: Any, reason: str) -> dict[str, Any]:
+    """One reading word formation does not take apart, and why."""
+    return {
+        "latin": reading.latin,
+        "spelling_fa": reading.spelling_fa,
+        "bank_groups": list(reading.bank_groups),
+        "reason": reason,
+    }
+
+
+def _behnevis_forms(word: str) -> tuple[list[str], list[dict[str, Any]]]:
+    """The Behnevis readings to take apart, and the readings left alone.
 
     **Looked up, never transliterated.** Reading Persian script into Behnevis
     without diacritics was measured at 5.8% correct, so a guess here would put
     a wrong base under a real chain of rules and the answer would look exactly
     as confident as a right one. The dictionary either knows the spelling or
     it does not.
+
+    **A reading the linguist keeps out of word formation is not taken apart**
+    (an Arabic word, a loanword: :func:`murfulu.lexicon.bank.exclusion`). Its
+    Latin could still be rebuilt from some Persian base spelled otherwise —
+    عقلانه *aqlāne* from اغلان — and that account would be about another word.
     """
     try:
         with Lexicon.open() as lexicon:
             readings = lexicon.by_spelling(word) or lexicon.by_normalized_spelling(word)
     except Exception:  # noqa: BLE001 - a lookup that fails is not an answer
-        return []
+        return [], []
     found: list[str] = []
+    alone: list[dict[str, Any]] = []
     for reading in readings:
+        reason = bank.exclusion(reading)
+        if reason is not None:
+            alone.append(_left_alone(reading, reason))
+            continue
         for latin in reading.all_latin:
             if latin and latin not in found:
                 found.append(latin)
-    return found
+    return found, alone
+
+
+def _latin_left_alone(word: str) -> list[dict[str, Any]]:
+    """The bank's readings of a Latin form, when every one is left alone.
+
+    A Latin form the bank does not hold, or holds once as a word in word
+    formation, is taken apart as before: the letters alone do not say which
+    word was meant. Only when the bank knows the form solely as words the
+    linguist keeps out does the route decline, and name them.
+    """
+    try:
+        with Lexicon.open() as lexicon:
+            readings = lexicon.by_latin(word)
+    except Exception:  # noqa: BLE001 - a lookup that fails is not an answer
+        return []
+    reasons = [(reading, bank.exclusion(reading)) for reading in readings]
+    if not reasons or any(reason is None for _, reason in reasons):
+        return []
+    return [_left_alone(reading, reason) for reading, reason in reasons if reason]
 
 
 def _merged(word: str, results: list[tuple[str, Any]]) -> Any:
@@ -519,9 +559,13 @@ def _take_apart(word: str, depth: int) -> dict[str, Any]:
     from murfulu import analysis
 
     asked_in_persian = bool(_PERSIAN_SCRIPT.search(word))
-    forms = _behnevis_forms(word) if asked_in_persian else [word]
-    if asked_in_persian and not forms:
-        raise HTTPException(400, _in_behnevis_please(word))
+    if asked_in_persian:
+        forms, left_alone = _behnevis_forms(word)
+        if not forms and not left_alone:
+            raise HTTPException(400, _in_behnevis_please(word))
+    else:
+        left_alone = _latin_left_alone(word)
+        forms = [] if left_alone else [word]
 
     pack = loaded()
     results: list[tuple[str, Any]] = []
@@ -545,6 +589,11 @@ def _take_apart(word: str, depth: int) -> dict[str, Any]:
         # `word` unless the caller wrote Persian, in which case it is every
         # reading the dictionary records for that spelling.
         "analysed_as": forms,
+        # The readings not taken apart because the linguist keeps them out of
+        # word formation: an Arabic word or a loanword (`reason`). Word
+        # formation leaves Arabic words alone (the linguist's ruling of 2026-12-12); the
+        # screen names them instead of reporting that nothing rebuilt them.
+        "left_alone": left_alone,
         "depth": depth,
         "rule_pack_version": pack.version,
         "lexicon_snapshot_id": snapshot,
@@ -877,6 +926,12 @@ def generate(
                 ),
                 "lexicon_category": result.reading.lexicon_category,
                 "bank_groups": list(result.reading.bank_groups),
+                # Why nothing is built from it, when the linguist keeps it out
+                # of word formation: "loanword" (the linguist's group وام‌واژه) or
+                # "arabic" (the data marks it Arabic; the linguist's ruling of
+                # 2026-12-12). None when it is in. The screen says this
+                # rather than that no rule fits the word.
+                "left_alone": bank.exclusion(result.reading),
                 # The dictionary's own doubt about this reading. 31.5% of the
                 # snapshot's active rows carry it, and it was being dropped
                 # here — so the screen built 2,612 words from بلند's flagged

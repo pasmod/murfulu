@@ -3352,6 +3352,44 @@ counts as changed rather than new and dropped, and the class a rule builds;
 next comparison runs by number or by content again; (7) nothing in the code,
 only the book's wording.
 
+## L73. Which words count as Arabic, so word formation leaves them alone?
+
+**Asked 2026-12-13, in `rules/questions_fa.yaml`, not blocking; reaches the
+screen with the next questions load.** The ruling of 2026-12-12: word
+formation does not deal with Arabic words at all, Behnevis handles them. The
+bank has no origin field, so the program leaves out only what the data marks
+(`rules/arabic_words.yaml`, FINDINGS 2026-12-13): the وام‌واژه group (6,432
+readings, out before), a letter only Arabic words use, ث ح ص ض ط ظ ع (663
+more, Old Persian words Dehkhoda names as such left in), and Dehkhoda's «از ع» at the head of the definition (18 more:
+جهالت, بدیهه, شوم). Three kinds of word the marks do not settle:
+
+- **a word with a Persian and an Arabic part** (حق‌دار, خوش‌قریحگی,
+  حکیمانه): out when a mark catches it. Of 60 words the letters caught, 42
+  are such words and 4 wholly Arabic; the linguist's own وام‌واژه group holds them too
+  (26 of 40 sampled: وظیفه‌شناس, نصیحت‌پذیری, شاعرپروری);
+- **an Arabic or mixed word no mark catches** (سفره, ملت‌پروری, پرنور,
+  فلک‌شناس): stays in. Of 250 readings drawn from word formation, 27 are
+  Arabic or mixed and the marks catch 3;
+- **a naturalised Arabic word**: the linguist's own table builds on some (برق‌آسا,
+  عشق‌باره, سحرگاه, عروسک). Their bases are not in the bank, so the program
+  did not build them before either; سحرگاه and سحرگاهان are bank words and
+  now out by their ح.
+
+**The question:** which words count as Arabic and stay out of word formation?
+
+**What we do meanwhile.** Every marked word is out, mixed or not; an
+unmarked one stays in. No word list and no guess from the word's shape:
+the two guesses measured were wrong more often than right (karbon's
+segmentation 48% right, Arabic patterns about 25%).
+
+**Our proposal:** out when it has an Arabic part, as the وام‌واژه group
+does, and unmarked words stay in until karbon carries Dehkhoda's tag
+(UPSTREAM A23). **If the ruling goes the other way:** *whole Arabic only* needs a way to
+tell a mixed word from a wholly Arabic one, which the data does not give (a
+karbon request, A23), and the وام‌واژه group's mixed words are the
+linguist's to refile; *naturalised stay* needs the linguist's list, which becomes a list of
+exceptions in `rules/arabic_words.yaml`.
+
 ## L72. The unmarked ezafe between two nouns with no preposition before them
 
 **Found 2026-12-12, in the app, not blocking.** Old texts do not write the

@@ -4641,3 +4641,59 @@ rules, not asked.
   signal tried (the word before a finite verb is a predicate) fixed two
   places and broke one of the same shape; a wrong join reads worse than an
   open note.
+
+
+## 2026-12-13 — word formation leaves Arabic words alone
+
+The linguist's ruling of 2026-12-12: murfulu has two parts; Behnevis handles
+Arabic loanwords, word formation does not deal with Arabic words at all
+(FINDINGS 2026-12-13).
+
+- **One gate, one file.** `murfulu.lexicon.bank` (`exclusion`,
+  `is_excluded`, `word_classes_of`) now keeps out a reading the data marks
+  Arabic, besides the linguist's وام‌واژه group; the marks are in
+  `rules/arabic_words.yaml`, read by `murfulu.lexicon.arabic`. Every
+  word-formation path already went through that gate (building, compounding,
+  taking apart, the corpus build's derivations), so nothing else had to learn
+  about Arabic. **Why:** the task asked for one general place, and a second
+  check elsewhere would drift from it. Behnevis reads a reading's groups
+  directly and never asks the gate: the gold check and the comparison are
+  unchanged to the byte.
+- **Only what the data marks: the letters ث ح ص ض ط ظ ع and Dehkhoda's «از
+  ع» at the head of the definition.** **Why:** the bank has no origin field,
+  and a hand-made word list was ruled out from the start. Both marks were read word by
+  word: the letters 46 of 60 Arabic or mixed, 3 not Arabic; the tag 21 of
+  21. **One mark the other way, also Dehkhoda's**: a definition saying the
+  word is Old Persian lifts the letters' mark (ثور واهر, گاث, پرثنگا: ث for
+  θ), 5 readings, all Old Persian; found by the code review. **Not used**,
+  because each was wrong more often than right: karbon's own
+  segmentation test (48% on 25), Arabic word patterns (about 25%), the
+  hamza and ة (13 of 30), and «معرب» at the head (گزیت is Aramaic).
+- **A mixed word (a Persian and an Arabic part) is out when a mark catches
+  it** (حق‌دار, خوش‌قریحگی, حکیمانه). **Why:** the conservative reading of
+  "not at all", and the linguist's own وام‌واژه group does the same (26 of 40
+  sampled are mixed). Ours, unconfirmed; asked as L73.
+- **An Arabic word no mark catches stays in** (سفره, ملت‌پروری; about nine in
+  ten of the Arabic or mixed words in word formation). **Why:** no guess from
+  the word's shape; the request for Dehkhoda's tag as a field is UPSTREAM
+  A23, the line itself L73.
+- **The routes say why.** `/generate`, `/compound` and `/bank` carry
+  `left_alone` (`"arabic"` or `"loanword"`); `/explain` declines a word
+  whose every reading is out and names it in `left_alone`, rather than
+  rebuilding it from another word that shares its letters (عقلانه from
+  اغلان). A Latin form is declined only when every bank reading of it is
+  out: the letters alone do not say which word was meant. The build screen
+  says the word is Arabic instead of "no rule fits it"; the take-apart and
+  compound screens say it too. **Why:** an empty answer read as a gap in the
+  rules.
+- **The take-apart box and the compound partner box suggest only words word
+  formation may take** (`/suggest/words?formation=true`). The build box keeps
+  `builds=true`, which asks more (the word must feed a rule).
+- **The meaning sentences' examples are not changed.** 24 of 884 are
+  marked, 12 of them the linguist's own table examples: some on an Arabic
+  base (برق‌آسا, سحرگاه, عروسک), which is evidence for L73, others Persian
+  words karbon files as loanwords (خداپرست, دیریاب; UPSTREAM A23). Neither
+  is ours to replace.
+- **The corpus build's derivations and word-types indexes** change only at
+  the next corpus build, which goes through the same gate; no live screen
+  reads the derivations index.
