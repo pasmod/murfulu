@@ -4743,4 +4743,4 @@ not added (FINDINGS 2026-12-13 *later*).
   L74. **Why:** a rule that cannot tell the readings apart from the
   sentence would only move the error.
 - **Ours, unconfirmed by the linguist**: every rule and every new function
-  reading (L74). Not deployed; the branch waits for the project lead.
+  reading (L74). Live since 2026-12-14 (DEPLOY §46).

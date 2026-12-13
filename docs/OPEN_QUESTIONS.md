@@ -9,8 +9,9 @@ Things we need answered before or during planning. Move each one to
 
 ### S66. What the sentence rules leave open
 
-**Built 2026-12-13 on branch `claude/reading-choice-rules-359def`, not
-deployed** (FINDINGS and DECISIONS 2026-12-13 *later*). Open:
+**Built 2026-12-13, live since 2026-12-14 (DEPLOY §46)** (FINDINGS and
+DECISIONS 2026-12-13 *later*); L74 and L74b are on the questions screen,
+tenth and eleventh of eleven. Open:
 
 - **The counts never see a reading the bank holds twice by case.** A marked
   place is counted only where the signs leave exactly one reading, so

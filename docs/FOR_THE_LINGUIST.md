@@ -3355,8 +3355,8 @@ only the book's wording.
 ## L74. Short, frequent words read by their sentence: are the readings right?
 
 **Asked 2026-12-13, in `rules/questions_fa.yaml` (L74 and L74b), not
-blocking; reaches the screen with the next questions load, after the
-branch is deployed.** The reading model chose among a word's readings by
+blocking; on the questions screen since 2026-12-14 (DEPLOY §46), tenth and
+eleventh of eleven.** The reading model chose among a word's readings by
 the corpus's marked places, mostly verse and old prose, and so read modern
 prose the classical way: «دیروز با که و کی رفتی؟», the book's own example,
 came out with *Ki*. Fixed rules over the sentence now decide a few such

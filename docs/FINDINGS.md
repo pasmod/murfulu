@@ -16,7 +16,7 @@ words, development and held-out halves), the Daneshnameh comparison (1,572
 words; the AI Latin is a second reading, **not a reference**), the Golestan
 preface (199 lines) and 16 documents of old prose (12,161 words: Beyhaqi,
 Kalila, the Kimiya, the Kashf al-Mahjub, Baba Afzal, the Marzbannameh, the
-Tamhidat, the Asrar al-Towhid). Branch `claude/reading-choice-rules-359def`.
+Tamhidat, the Asrar al-Towhid). Live since 2026-12-14 (DEPLOY §46).
 
 **Why the counts go wrong for these words.** The model counts the corpus's
 "answers": places where the text's vowel signs leave exactly one of the

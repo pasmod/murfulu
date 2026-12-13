@@ -1362,3 +1362,32 @@ site password was not used, so the login itself was not seen; the pages were
 read from the same web and api containers the login leads to. The build
 screen's last line says the corpus was not available for a word that builds
 nothing (OPEN_QUESTIONS S65); it did so before for any such word.
+
+## 46. Short, frequent words read by their sentence, and L74 — run 2026-12-14
+
+The work of FINDINGS and DECISIONS 2026-12-13 *later*: fixed rules over the
+sentence decide کی, کم, چرا, درد, جهان, کند and کنند before the reading
+model's counts (`rules/sentence_readings.yaml`), eleven function words take
+the marked corpus's reading, and کردن's forms come first among what the
+stems build; questions L74 and L74b added. On the project lead's word «Ja,
+live stellen», relayed from HQ. `main` fast-forwarded to `eee6bc0` and
+pushed; the server ran `e7a0bed`'s code (§45; `de4da48` changed only the
+docs). No migration (the store stays at 0013), no `.env` change, no data
+file, no corpus or search-index change. **The rollback is `deploy` from
+`de4da48` and restoring the backup of step 1**; L74 and L74b alone go back
+by restoring it.
+
+| step | command | what it did |
+|---|---|---|
+| — | on the Mac, before | ruff green and the whole pytest suite green on `eee6bc0` (4,535 passed, in the branch's worktree, which has no `.env`; run in the Mac checkout, its `.env` points the tests at the real data and they stall, so that run was stopped — the tree is the same commit); `tools/public_check.py --all` clean in the Mac checkout; the comparison (993 → 1,011 of 1,572), the gold check (604 → 611; 611 → 618 with metre labels), the Golestan preface and 16 documents measured after each group, 170 changed words read; two Codex reviews, findings fixed or recorded as limits. Web code unchanged |
+| 1 | `pg_dump` on the server | `data/backups/db-before-sentence-20261214.dump`, 866 KB, 15 tables listed by `pg_restore -l`; the store at migration 0013 |
+| 2 | an `rsync -n --itemize-changes` of `deploy`, then `deploy/server.sh deploy` | the dry run: only the branch's files and `docs/DEPLOY.md` (§45) changed, nothing deleted; api and web images built, api recreated, healthy (62 s in all), started once, no restart; web unchanged and not recreated |
+| 3 | `deploy/server.sh questions`, then `--apply`, then again | dry run: 2 added (L74, L74b), 9 unchanged, 13 kept as answered, nothing withdrawn; applied; the second dry run: 11 unchanged, nothing to do |
+| 4 | `deploy/server.sh check` | all checks passed, corpus v22, `lexicon-20261111`, 52 questions; the site answers 401 logged out |
+| 5 | the server's own reading model, in the api container | «دیروز با که و کی رفتی؟» → *diruz bā ke va key rafti* (*key* from the sentence rule); «سرم درد می‌کند» → *Dard*; «ندانست چه کند» → *konad*. No screen takes a free line, so this is the model the reading screen uses, not the screen |
+| 6 | the pages, through an SSH tunnel to the web container, headless Chromium at 375 px | `/texts/compare`: «برنامه ۱٬۰۱۱ واژه از ۱٬۵۷۲» (64.3 %); `/questions`: «۱۱ بی‌پاسخ», L74 tenth and L74b eleventh of eleven, «در انتظار پاسخ», «پیشنهاد ما» shown, the question's table as stacked rows; every page 375 px wide |
+| 7 | the public address, logged out | 401 on `/texts/compare` and `/questions` |
+
+Every request but a GET was blocked in the browser, and none was made. The
+site password was not used, so the login itself was not seen; the pages were
+read from the same web and api containers the login leads to.
