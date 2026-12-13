@@ -5,6 +5,36 @@ Things we need answered before or during planning. Move each one to
 
 ---
 
+## Opened 2026-12-13 (sentence rules for short, frequent words)
+
+### S66. What the sentence rules leave open
+
+**Built 2026-12-13 on branch `claude/reading-choice-rules-359def`, not
+deployed** (FINDINGS and DECISIONS 2026-12-13 *later*). Open:
+
+- **The counts never see a reading the bank holds twice by case.** A marked
+  place is counted only where the signs leave exactly one reading, so
+  *Dam*/*dam*, *Kam*/*kam*, *Bal*/*bal*, *Jahān*/*jahān* are never counted
+  and the rare rival wins: دم *Dom* (0.62) though Ganjoor's marks give *Dam*
+  274 to 76 in verse. The fix is in the model build
+  (`tools/build_behnevis.py`): count such a place for the lower-case
+  reading, or for the pair. Needs a rebuild of the model, which this task
+  excluded; it would also settle کم in verse and بل without a rule.
+  Measure before and after on the four sets.
+- **Words only the meaning decides** (مرد, بد, رفتن, خرد, سخن) keep the
+  counts until the linguist answers L74b. If the answer is a list of modern
+  prose readings, it ships only after a measurement on text it was not
+  made from.
+- **The limits the rules cannot see** («لباسش را کند», «کی قباد» in verse,
+  «نمی‌دانم کی به دیدنم می‌آیی», «بدو» as the imperative): FINDINGS 2026-12-13
+  *later*; the linguist's side is L74.
+- **The rules' confidence, 0.8, is not measured.** A measured number needs
+  unmarked text with a reading per word, which the reading screen's
+  confirmed picks will give over time.
+- **The code review was one review of all five groups, then one of the
+  fixes**, not one per group as the task asked; the groups were measured
+  one at a time.
+
 ## Opened 2026-12-13 (word formation without Arabic words)
 
 ### S65. What leaving Arabic words alone leaves open

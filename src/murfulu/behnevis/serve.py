@@ -37,6 +37,7 @@ from typing import Any
 from murfulu.behnevis import ezafe, joined, suggest, unsure, writing
 from murfulu.behnevis.inflect import Inflector
 from murfulu.behnevis.metre import Metre, patterns
+from murfulu.behnevis.sentence import Place, laid
 from murfulu.behnevis.transcribe import (
     DECIDED,
     Transcriber,
@@ -372,6 +373,13 @@ def annotate(
         for number, line in enumerate(unit.get("lines") or []):
             words = [w for w in line.get("words") or [] if w.get("s")]
             keys = [key(w["s"]) for w in words]
+            # The line as the sentence rules read it (:mod:`.sentence`).
+            # Punctuation written as a word of its own is folded into the
+            # word before it.
+            line_laid = laid(
+                (w["fa"], key(w["s"]) if w.get("s") else None, w.get("after") or "")
+                for w in line.get("words") or []
+            )
             reads: list[Word] = [
                 transcriber.word(
                     word["fa"],
@@ -380,6 +388,7 @@ def annotate(
                     keys[i + 1] if i + 1 < len(words) else None,
                     verse=verse,
                     first=i == 0,
+                    place=Place.of(line_laid, i, verse),
                 )
                 for i, word in enumerate(words)
             ]
@@ -398,7 +407,9 @@ def annotate(
                     written=in_corpus,
                     opens=opens,
                 )
-            splits = _joined(words, keys, reads, transcriber, verse=verse)
+            splits = _joined(
+                words, keys, reads, transcriber, verse=verse, laid=line_laid
+            )
             for i, (word, read) in enumerate(zip(words, reads, strict=True)):
                 if i in splits:
                     word["auto"] = splits[i]
@@ -465,6 +476,7 @@ def _joined(
     transcriber: Transcriber,
     *,
     verse: bool | None,
+    laid: list[tuple[str, str, str]] | None = None,
 ) -> dict[int, dict[str, Any]]:
     """The words of a line that are old joined spellings, read as two words.
 
@@ -500,8 +512,21 @@ def _joined(
             after = keys[i + 1] if i + 1 < len(words) else None
         else:
             before, after = keys[i - 1] if i else None, key(joined.AST[0])
+        place = (
+            None
+            if laid is None
+            else Place.of(laid, i, verse).split(
+                cut.rest, rest, before=before if cut.before else None
+            )
+        )
         read = transcriber.word(
-            cut.rest, rest, before, after, verse=verse, first=i == 0 and not cut.before
+            cut.rest,
+            rest,
+            before,
+            after,
+            verse=verse,
+            first=i == 0 and not cut.before,
+            place=place,
         )
         if read.latin is None:
             continue

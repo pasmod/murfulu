@@ -96,3 +96,26 @@ readings:
   # Rule 23's own list writes the conjunction *vagarne*; the bank holds
   # *vagarna* (docs/UPSTREAM.md). The book's form, until karbon settles it.
   وگرنه: {latin: vagarne}
+  # Added 2026-12-13, ours and unconfirmed (FINDINGS 2026-12-13 later, L74): a preposition or
+  # conjunction joined to a pronoun or demonstrative, as ازین، کز، وز and زان
+  # above, and three conjunctions. The bank holds them as rare content words,
+  # or with their capital first in a tie, or not at all, and the model's
+  # counts chose those: برین as *Borin* (a melon slice; *barin* is not in the
+  # bank), بدو as *bedow* ("fast runner") where it is *bedu* («به او»), بل as
+  # *bol* ("fool") where it is *bal* ("rather"), کو as *kow*, زین and وین as
+  # the nouns *Zin* and *Vin*, نیز as the noun *Niz*. Marked places in Ganjoor
+  # (all of them, not a sample): بل *bal* 527 of 535, برین *barin* 7 of 7.
+  # بدو is *bedow* in modern speech ("run!") and the Arabic *badv* («در بدو
+  # ورود») in modern prose; neither is common in running text, and the latter
+  # is not in the bank.
+  برین: {latin: barin}
+  بدو: {latin: bedu, also: [bedow]}
+  بل: {latin: bal}
+  کو: {latin: ku}
+  زین: {latin: zin}
+  وین: {latin: vin}
+  زو: {latin: zu}
+  نیز: {latin: niz}
+  لیک: {latin: lik}
+  لیکن: {latin: liken}
+  اما: {latin: ammā}

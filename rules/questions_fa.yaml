@@ -125,6 +125,13 @@
 # L73 asks where the line runs for a word with a Persian and an Arabic part,
 # for a naturalised Arabic word, and for one no mark catches. Not blocking.
 #
+# **Reading short, frequent words by their sentence, 2026-12-13: L74, L74b.**
+# The reading model read modern prose the classical way (کی *Ki*, کم *kem*,
+# کند *kond*). Fixed sentence rules now decide a few such words before the
+# counts (rules/sentence_readings.yaml); L74 asks whether their readings are
+# right and how old prose's «کی» for «که» is written. L74b asks for the
+# modern prose reading of five words only the meaning decides. Not blocking.
+#
 # **Handles.** A question split into parts keeps its number and adds a letter:
 # L17, L17b, L17c, L17d. L26 also carries L18 (`covers`), which is the same
 # question asked from the compounding side.
@@ -917,6 +924,112 @@ questions:
       - id: naturalised_stay
         text_fa: >-
           واژه‌های عربی جاافتاده‌ای که فارسی آن‌ها را از آن خود کرده است (سفره، حالی، حکیمانه) فارسی شمرده شوند و در واژه‌سازی بمانند، و تنها واژه‌هایی کنار بروند که هنوز بیگانه می‌نمایند. فهرست واژه‌های جاافتاده را من می‌دهم.
+      - id: unsure
+        text_fa: نمی‌دانم و باید بیشتر بررسی کنم.
+        settles: false
+
+  # L74 — Reading short, frequent words by their sentence.
+  # The reading model chose among a word's bank readings by the corpus's
+  # marked places, mostly verse and old prose, and so read modern prose the
+  # classical way («کی» as *Ki* where «دیروز با که و کی رفتی؟» needs *key*).
+  # Built 2026-12-13: fixed rules over the word's place in its sentence,
+  # asked before the counts (rules/sentence_readings.yaml), and eleven
+  # function words with the marked corpus's reading
+  # (rules/function_word_readings.yaml). Unconfirmed (DECISIONS 2026-12-13,
+  # FINDINGS 2026-12-13). Not blocking.
+  - reference: L74
+    blocks_work: false
+    question_en: >-
+      For a few short, frequent words the program now decides the reading by
+      fixed rules over the sentence before the counts: کی key/ki, کم kam in
+      prose, چرا čerā, درد Dard before its verb in prose, جهان Jahān in
+      prose, کند/کنند konad/konand except in an adjective's place; and eleven
+      function words (بل bal, بدو bedu, نیز niz …). Are these readings right,
+      and is old prose's «کی» for «که» written ki?
+    question_fa: |
+      برنامه هر واژه‌ای را که بانک واژه بیش از یک خوانش برایش دارد تا امروز از روی شمارش برمی‌گزید: در متن‌های گنجور جاهایی را می‌شمرد که اِعراب متن تنها یک خوانش را باز می‌گذارد. این جاها بیشتر در شعر و نثر کهن‌اند، پس برنامه در نثر امروز گاهی خوانش کهن را برمی‌گزید. برای نمونه در جملهٔ «دیروز با که و کی رفتی؟» از کتاب بهنویسی فارسی شما، «کی» را Ki می‌خواند، نه key.
+
+      اکنون برنامه برای چند واژهٔ کوتاه و پرکاربرد، پیش از شمارش، از دستورهای ثابتی پیروی می‌کند. هیچ دستوری برای جملهٔ خاصی نوشته نشده است. هر دستور تنها به جای واژه در جمله نگاه می‌کند: آیا جمله پرسشی است، شعر است یا نثر، و چه واژه‌ای پیش یا پس از آن آمده است. اِعرابی که در خود متن آمده (مانند «کِی») و تصمیمی که کسی در برنامه برای واژه گرفته است همچنان بر هر دستوری چیره‌اند.
+
+      | واژه | خوانش‌های بانک | دستور | نمونه |
+      |---|---|---|---|
+      | کی | Kay، Ki، ki، key | پس از «تا» و «تا به»، در جملهٔ پرسشی، در شعر، و در نثر پیش از کارواژه: key. در نثر پس از «با»، «به»، «برای»، «پیش» و «نزد»: ki. در دیگر جاهای نثر: ki | دیروز با که و کی رفتی؟ ← key؛ با کی رفتی؟ ← ki |
+      | کم | Kam، kam، kem، Kom | در نثر: kam. در شعر، شمارش | وقت کم است ← kam |
+      | چرا | Čarā، čerā | در جملهٔ پرسشی: čerā. در جاهای دیگر هم čerā، مگر پس از پیش‌واژه، واژه‌ای مانند «این» و «آن» یا کسرهٔ اضافه | نمی‌دانم چرا رفت ← čerā؛ در چرا ← Čarā |
+      | درد | Dard، Dord، Derad | در نثر، پیش از کارواژه: Dard. در شعر، شمارش | سرم درد می‌کند ← Dard |
+      | جهان | Jahān، jahān، jehān | در نثر، و در شعر پس از پیش‌واژه یا «این» و «آن»: Jahān | در این جهان ← Jahān |
+      | کند، کنند | kond، kand، Kanand | konad و konand از «کردن»، مگر پس از پیش‌واژه، «این» و «آن»، کسرهٔ اضافه یا پیش از «است» و «شد» | در وی نظر نکند ← nakonad؛ این چاقو کند است ← kond |
+
+      یازده واژهٔ دستوری را هم به فهرست واژه‌های دستوری افزودیم، هر کدام با خوانشی که در جاهای اِعراب‌دار گنجور بیشتر آمده است: برین barin، بدو bedu، بل bal، کو ku، زین zin، وین vin، زو zu، نیز niz، لیک lik، لیکن liken و اما ammā. برای نمونه «بل» در ۵۲۷ جا از ۵۳۵ جای اِعراب‌دار bal است.
+
+      در سنجش ما این دستورها از ۱٬۵۷۲ واژهٔ سنجش با دانشنامه ۱۸ واژه و از نمونه‌های کتاب بهنویسی فارسی شما ۷ واژه را درست کردند. در دیباچهٔ گلستان و شانزده متن نثر کهن گنجور ۱۷۰ واژه دگرگون شد؛ همه را یکایک خواندیم و هیچ‌کدام نادرست نشده بود.
+
+      چند جا را دستورها از روی جمله جدا نمی‌کنند:
+
+      - در نثر کهن، مانند اسرار التوحید، «کی» گاهی همان «که» است به املای کهن («ائمهٔ کبار کی شموس آسمان دین‌اند»)، و برنامه آن را ki می‌نویسد.
+      - در «نمی‌دانم کی به دیدنم می‌آیی» «کی» به معنای «چه وقت» است، ولی چون کارواژه بی‌درنگ پس از آن نیامده، برنامه آن را ki می‌نویسد.
+      - در شعر، «کی» پیش از نام شاهان («کی قباد»، «کی آرش»، نزدیک به ۷۰ جا در گنجور) لقب است و Kay، ولی دستورِ شعر آن را key می‌نویسد؛ پیش از این دستور هم برنامه آن را Ki می‌نوشت.
+      - «کند» در «او لباسش را کند» و «کنند» در «باید چاه کنند» از «کندن» است، ولی برنامه آن‌ها را از «کردن» می‌خواند.
+      - «بدو» در «بدو تا جا نمانی» فرمانِ «دویدن» است و در «بدو ورود» واژه‌ای عربی، ولی برنامه همیشه bedu می‌نویسد.
+
+      پرسش: آیا این خوانش‌ها درست‌اند، و «کی»ِ نثر کهن که به جای «که» آمده چگونه نوشته شود؟
+
+      پیشنهاد ما: دستورها و خوانش‌ها همین‌گونه بمانند، و «کی»ِ نثر کهن ki نوشته شود، چون املای متن تلفظ زمان خود را نشان می‌دهد. جاهایی که دستورها جدا نمی‌کنند کم‌شمارند، و خواننده می‌تواند آن‌ها را در برنامه درست کند.
+    choices:
+      - id: as_built
+        suggested: true
+        text_fa: >-
+          دستورها و خوانش‌ها درست‌اند و همین‌گونه بمانند، و «کی»ِ نثر کهن که به جای «که» آمده ki نوشته شود.
+      - id: old_ki_as_ke
+        text_fa: >-
+          دستورها و خوانش‌ها درست‌اند، ولی «کی»ِ نثر کهن که به جای «که» آمده ke نوشته شود، همان‌گونه که «که» را می‌نویسیم.
+      - id: some_wrong
+        text_fa: >-
+          یک یا چند دستور یا خوانش نادرست است. در کادر می‌نویسم کدام، و به جای آن چه باید نوشته شود.
+      - id: unsure
+        text_fa: نمی‌دانم و باید بیشتر بررسی کنم.
+        settles: false
+
+  # L74b — Frequent words only the meaning decides, in modern prose.
+  # For these the sentence does not tell the readings apart, so the counts
+  # still decide, and they pick the reading verse and old prose need.
+  # Proposed: the linguist names the reading of modern prose, verse keeps the
+  # counts. Not built: a word list must come from the linguist, not from our
+  # test sample, and is measured on unseen text before it ships. Not blocking.
+  - reference: L74b
+    blocks_work: false
+    question_en: >-
+      For some frequent words only the meaning decides: مرد Mard/mord, بد
+      bad/Bod, رفتن raftan/roftan, خرد Xerad/xord, سخن Soxan/Saxon. The
+      counts, mostly from verse, pick the rarer reading in modern prose.
+      Should prose take the reading we propose, and verse keep the counts?
+    question_fa: |
+      برای چند واژهٔ پرکاربرد دیگر، جای واژه در جمله خوانش را روشن نمی‌کند و تنها معنا آن را روشن می‌کند. برنامه برای این واژه‌ها هنوز از شمارش پیروی می‌کند، و چون جاهای اِعراب‌دار بیشتر در شعر و نثر کهن‌اند، در نثر امروز خوانشی را برمی‌گزیند که امروز کم‌کاربردتر است:
+
+      | واژه | خوانش‌های بانک | برنامه اکنون | پیشنهاد ما برای نثر |
+      |---|---|---|---|
+      | مرد | Mard، mord | mord | Mard؛ و mord آنجا که کارواژهٔ پایان جمله است (پدرش پارسال مرد) |
+      | بد | Bod، bad | Bod | bad |
+      | رفتن | roftan، raftan | roftan | raftan |
+      | خرد | Xerad، xord، Xard | xord | Xerad؛ و xord پیش از «کردن» و «شدن» (خرد کرد) |
+      | سخن | Soxan، Saxon، Soxon، Saxan | Saxon | Soxan |
+
+      در شعر شمارش درست‌تر است: «بُد» به معنای «بود» و «دُرد» در شعر بسیار آمده‌اند، و شاعر گاهی «سَخُن» می‌خواند.
+
+      پرسش: برنامه در نثر این واژه‌ها را چگونه بخواند؟
+
+      پیشنهاد ما: در نثر خوانش ستون آخر به کار رود و در شعر شمارش بماند. این فهرستی کوتاه است که شما آن را تأیید می‌کنید، نه فهرستی که ما از روی نمونه‌های سنجش ساخته باشیم، و پیش از به کار بستن، آن را روی متن‌هایی می‌سنجیم که در ساختنش دیده نشده‌اند.
+    choices:
+      - id: prose_defaults
+        suggested: true
+        text_fa: >-
+          در نثر خوانش‌های پیشنهادی به کار رود و در شعر شمارش بماند.
+      - id: counts_marked_unsure
+        text_fa: >-
+          در نثر هم شمارش بماند، ولی برنامه این واژه‌ها را «نامطمئن» نشان دهد تا خواننده آن‌ها را ببیند و درست کند.
+      - id: other_readings
+        text_fa: >-
+          برای برخی از این واژه‌ها خوانش دیگری درست است. در کادر می‌نویسم کدام.
       - id: unsure
         text_fa: نمی‌دانم و باید بیشتر بررسی کنم.
         settles: false

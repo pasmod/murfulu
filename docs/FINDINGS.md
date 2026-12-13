@@ -5,6 +5,153 @@ Each entry: what we looked at, what we found, what it means for Murfulu.
 
 ---
 
+## 2026-12-13 (later) — short, frequent words read by their sentence, not the counts
+
+The reading model read modern prose the classical way: «دیروز با که و کی
+رفتی؟» (the book's own example, gold r23-076) came out with «کی» as *Ki*,
+not *key*. The project lead decided on 2026-12-13 to fix this with fixed
+sentence rules for short, frequent ambiguous words. Measured with model
+`behnevis-v22` and `lexicon-20261111` on the gold check (the book's 766
+words, development and held-out halves), the Daneshnameh comparison (1,572
+words; the AI Latin is a second reading, **not a reference**), the Golestan
+preface (199 lines) and 16 documents of old prose (12,161 words: Beyhaqi,
+Kalila, the Kimiya, the Kashf al-Mahjub, Baba Afzal, the Marzbannameh, the
+Tamhidat, the Asrar al-Towhid). Branch `claude/reading-choice-rules-359def`.
+
+**Why the counts go wrong for these words.** The model counts the corpus's
+"answers": places where the text's vowel signs leave exactly one of the
+bank's readings. Three things bend those counts:
+
+- **The marked places are mostly verse and old prose**, and editions mark
+  the reading a reader would not expect: «کَند» of کندن, «دُرد» the lees,
+  «چَرا» the grazing. So the counts learn the rare reading.
+- **A reading the bank holds twice, with and without a capital, is never
+  counted.** The bank holds *Dam*/*dam*, *Kam*/*kam*, *Bal*/*bal*,
+  *Jahān*/*jahān*; a sign cannot tell the two apart, so no place ever
+  leaves one, and the reading of every unmarked place goes uncounted while
+  its rare rival (*Dom*, *kem*, *bol*, *jehān*) is counted. Ganjoor's marks
+  (probe of 2026-12-13): دم *Dam*/*dam* 274 against *Dom* 76 in verse and 17
+  against 8 in prose, yet the model chose *Dom* (0.62); کم *kam* 116 against
+  *kem* 21, all 21 in verse, yet the model chose *kem*; بل *bal* 527 of 535.
+  **The fix belongs in the model build** (`tools/build_behnevis.py`: count a
+  place for a pair that differs only by case as the lower-case reading), and
+  is not made here: the task excluded retraining (OPEN_QUESTIONS S66).
+- **Where nothing is counted, the tie goes to the alphabet**, and capitals
+  sort first: «کی» was *Ki*, «زین» *Zin*, «نیز» *Niz*.
+
+**The cases**, ranked by how often the corpus writes the spelling
+(`behnevis-counts-v22.json`); "chose" is the model before this work:
+
+| spelling | in the corpus | the bank's readings | chose | modern prose needs | built |
+|---|---:|---|---|---|---|
+| کند | 60,713 | *kond*, *kand* (+ stems: *konad*, *kanad*) | *kond* | *konad* | rule |
+| جهان | 50,827 | *Jahān*, *jahān*, *jehān* | *jehān* | *Jahān* | rule |
+| سخن | 29,570 | *Soxan*, *Saxon*, *Soxon*, *Saxan* | *Saxon* | *Soxan* | asked, L74b |
+| کی | 26,081 | *Kay*, *Ki*, *ki*, *key*, *keey* | *Ki* | *key* (when), *ki* (whom) | rule |
+| دم | 21,962 | *Dam*, *dam*, *Dom* | *Dom* | *Dam* | model build |
+| درد | 20,635 | *Dard*, *Dord*, *Derad* | *Dord* | *Dard* | rule (prose, before a verb) |
+| زین | 19,575 | *Zin*, *zin* | *Zin* | *zin* (از این) | function word |
+| بد | 19,182 | *Bod*, *bad* | *Bod* | *bad* | asked, L74b |
+| گرد | 18,175 | *Gerd*, *Gard*, *gard*, *gord* | *Gerd* | *gerd* (round), *Gard* (dust) | bank gap, UPSTREAM B19 |
+| مرد | 17,985 | *Mard*, *mord* | *mord* | *Mard* | asked, L74b |
+| نیز | 15,122 | *Niz*, *niz* | *Niz* | *niz* | function word |
+| چرا | 14,887 | *Čarā*, *čerā* | *Čarā* | *čerā* | rule |
+| کو | 13,472 | *kow*, *ku* | *kow* | *ku* | function word |
+| کم | 13,124 | *Kam*, *kam*, *kem*, *Kom* | *kem* | *kam* | rule (prose) |
+| اما | 12,085 | — | *amā* | *ammā* | function word |
+| کنند | 11,684 | *Kanand* (+ stems) | *Kanand* | *konand* | rule |
+| بدو | 10,912 | *bedow*, *bedu* | *bedow* | *bedu* (to him) | function word |
+| خرد | 9,421 | *xord*, *Xerad*, *Xard* | *xord* | *Xerad*; *xord* before کردن | asked, L74b |
+| برین, لیکن, لیک, وین, زو, بل | 2,336–6,169 | *Borin*/*Berin*, … | *Borin*, *likn*, … | *barin*, *liken*, *lik*, *vin*, *zu*, *bal* | function word |
+| رفتن | 3,886 | *roftan*, *raftan* | *roftan* | *raftan* | asked, L74b |
+
+**What was built.** (1) Eleven function words in
+`rules/function_word_readings.yaml` with the marked corpus's reading. (2)
+`rules/sentence_readings.yaml` and `murfulu.behnevis.sentence`: rules that
+name a spelling, a reading and conditions over the sentence (a question,
+verse or prose, the word before, a verb or a copula after, an ezafe mark
+before). The model asks them after the word's own signs and before its
+counts; a person's decision still stands over them. (3) Among the readings
+the stems build for a «کن» form, کردن's come first (*mikonad* before
+*mikand*).
+
+**Each group, measured before the next** (the code-review fixes are the
+last row):
+
+| state | comparison, of 1,572 | gold check, no metre (dev / held) | gold check, metre | Golestan preface | 16 documents |
+|---|---:|---:|---:|---|---|
+| before (`de4da48`) | 993 | 604 (302 / 302) | 611 | — | — |
+| 1. eleven function words | 1,007 | 604 (302 / 302) | 611 | 4 words, all right | 80 words, 79 right, 1 neither |
+| 2. کی | 1,007 | 605 (302 / 303) | 612 | none | 16 words, all right |
+| 3. کم in prose, چرا | 1,009 | 605 (302 / 303) | 612 | 1 word, right | 3 words, right |
+| 4. کند, کنند, می‌کند | 1,011 | 608 (302 / 306) | 615 | 9 words, right | 46 words, right |
+| 5. درد, جهان | 1,011 | 611 (302 / 309) | 618 | 1 word, right | 9 words, right |
+| 6. code-review fixes | 1,011 | 611 (302 / 309) | 618 | none | 1 word, right |
+
+All 170 changed words were read one by one (15 in the Golestan, 155 in
+the documents); none got worse. The one "neither" is «اندر بدو», the Arabic *badv*, which
+the bank lacks: *bedow* became *bedu*, both wrong. The comparison's new
+differences after groups 1 and 3 were the aligner regrouping around newly
+matching words, not wrong readings. Prose words the same as the AI Latin
+84.5% → 85.5%, verse 57.0% → 57.6%; gold lines fully right 41 → 43.
+
+**The held-out half is not clean evidence here.** All seven gold gains fell
+in the held-out half, and three rules were written with held-out lines in
+view: «کی» in a question is the task's own example (r23-076), and the «درد»
+and «جهان» lines were among the differences read. The independent evidence
+is the Ganjoor marked places and the two old-prose sets, which no rule was
+written from. **How each rule agrees with the editions' marked places**
+(the places where Ganjoor's signs leave a reading, run through the rules as
+if unmarked; marked places favour the rare reading, so this is a floor):
+
+| rule | marked places where it speaks | agrees | the others |
+|---|---:|---:|---|
+| «کی» *key* in verse | 180 | 180 | — |
+| «کی» in prose | 15 | 5 | 10 are the Arabic «کَیْ» in Quran quotations |
+| «کم» *kam* in prose | 69 | 68 | 1 *Kom* |
+| «کند» *konad* | 122 | 94 | 28 are کندن (*kand*, *kanad*) |
+| «کنند» *konand* | 3 | 2 | 1 *kanand* |
+| «چرا» *čerā* | 3 | 0 | all 3 the noun «چَرا» in verse |
+| «درد» *Dard* in prose before a verb | 1 | 0 | the lees; of 25 unmarked prose places before a verb, read by hand, 23 are *Dard* |
+| «جهان» *Jahān* | 2 | 2 | — |
+
+**The code review (Codex, one review of the engine and all five groups,
+then one of the fixes)** found twelve points. Fixed, each with a test: a
+rule no longer revives a reading the word's signs rule out (چُرا, کَند); a
+word with an ending after a half-space is no verb (کند‌تر *kondtar*, not
+*konadtar*); punctuation written apart («این ، چرا») ends the clause; a
+kasra written before a shadda (حسِّ کند) is an ezafe; a colon no longer ends
+a question; «کند» before a copula is the adjective (این چاقو کند است); «کی»
+after با/به/برای/پیش/نزد in prose is *ki* (با کی رفتی؟); «چرا» in a
+question is *čerā* even after a determiner; and, found here, «چه» and
+«همه» before «کند» are pronouns (چه کند *konad*). **Known limits, not
+fixed**, because only the meaning tells them apart: «لباسش را کند» and «چاه
+کنند» are کندن; «نمی‌دانم کی به دیدنم می‌آیی» is "when" with words between
+«کی» and its verb, so the prose default writes *ki*; «کی» before a king's
+name in verse («کی قباد», about 70 places in Ganjoor) is the title *Kay*,
+and the verse rule writes *key* (before the rules the model wrote *Ki*);
+«بدو» as the imperative or the Arabic *badv*; «این شراب درد دارد»
+(*Dord*); the participle «جهان» in prose («خندان و جهان آمد»); «چرا» as a
+subject noun in prose. The ones a linguist can settle are in L74. **The
+second review, of the fixes**, found four more, all fixed with tests and
+measured again (no number and no word changed): Latin text or a number
+with no Persian spelling («Python 3.12») was read as punctuation, so its
+full stop ended the question; «چرا» in a question after a preposition
+(«گله را به چرا بردی؟») is the noun; «چه کند» before a copula («این قطار چه
+کند است!») is the adjective; and the copula list now holds the plural and
+perfect forms (هستند, شده). It judged the limits above honestly recorded,
+and noted that *badv* could be had from «در بدو …» once the bank holds it
+(UPSTREAM B19).
+
+**Not built, and why.** دم, کم in verse, بل and جهان's counts need the
+model build's case fix (above). مرد, بد, رفتن, خرد and سخن: the sentence
+does not tell their readings apart, only the meaning does; a default
+reading for modern prose is a word list, which must come from the
+linguist, not from our test sample (L74b). گرد: the bank lacks the
+adjective *gerd* (UPSTREAM B19). چشم and مه: the bank lacks *Čašm* and
+*Mah* (B19). کرده and شده: the bank's nouns (*Karde*, *Šadde*) against the
+participles, a matter for the verb rules (`verbs.settle`), not these.
+
 ## 2026-12-13 — word formation leaves Arabic words alone
 
 The linguist ruled on 2026-12-12 that murfulu has two parts: Behnevis

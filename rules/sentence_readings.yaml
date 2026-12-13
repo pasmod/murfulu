@@ -1,0 +1,171 @@
+# Sentence rules: where the sentence, not the counts, decides a frequent
+# word's reading (src/murfulu/behnevis/sentence.py).
+#
+# The reading model chooses among the bank's readings by counting what the
+# marked corpus chose. That corpus is mostly classical verse, and editions
+# mark a word where its reading is the unusual one, so for a few short,
+# frequent spellings the counts favour a reading the sentence plainly rules
+# out. Each rule names a spelling, a reading, and the conditions over the
+# sentence under which it holds; a spelling's rules are tried in order and
+# the first that holds decides. The word's own vowel signs come first (a
+# reading they rule out is no candidate), and a person's decision for the
+# spelling (src/murfulu/behnevis/decided.py) stands over any rule.
+#
+# Conditions (all of `when` must hold, none of `unless`):
+#   question           the word's sentence ends with «؟» or «?»
+#   verse / prose      the text's kind; a text of unknown kind is neither
+#   clause_start       the word opens its line or follows punctuation
+#   before_verb        the next word, with no punctuation between, is a
+#                      finite verb the stems build (not a function word)
+#   before_copula      the next word is one of `copulas` below (کند است)
+#   after_ezafe        the word before carries the ezafe's mark (تیغِ کند)
+#   after_preposition  the word before is a preposition of
+#   after_determiner   or a determiner of rules/behnevis_verbs.yaml
+# `after` lists the words one of which must stand straight before it.
+# `built: true` lets the reading be a verb form the stems build, not only the
+# bank's; such a rule does not speak for a word with an ending written after
+# a half-space (کند‌تر is *kondtar*), which is no finite verb. Punctuation
+# written apart («این ، چرا») counts as written after the word before it, and
+# no rule speaks where the word's own signs fit none of its readings.
+#
+# **Every rule is this project's, unconfirmed by the linguist** (L74). Each
+# was measured before it was kept: the numbers are in docs/FINDINGS.md
+# (2026-12-13), beside the share of the corpus's marked places it gets right.
+# `confidence` is not a measured probability; it sets the level the reading
+# screen shows (0.8 is the middle level, as for و's verse rule).
+version: 1
+rules:
+  # «کی». The bank holds *Kay* (a king), *Ki* (a capital variant), *ki*
+  # ("who", and the old spelling of «که»), *key* ("when") and *keey* («که
+  # ای»). The marked corpus never narrows it to one reading, so the counts
+  # fell back on a tie and the alphabet: *Ki*, a noun, everywhere. In verse
+  # editions write «کِی» for the old pronunciation of "when" («تا کِی», «کِی
+  # بگیرد عبرت»), and of the corpus's 196 marked places nearly all are
+  # "when". In prose «کی» is "when" in a question and before its verb, and
+  # elsewhere the old spelling of «که» (Mohammad ebn Monavvar: «ائمهٔ کبار
+  # کی شموس آسمان دین‌اند») or "who".
+  # Straight after a preposition (با کی، به کی، برای کی) prose «کی» is
+  # "whom"; «تا کی» and «تا به کی» are "until when", and «از کی» is both
+  # ("since when", "from whom"), so it is left to the next rules.
+  - spellings: [کی]
+    reading: key
+    after: [تا, تا به]
+    why: «تا کی»، «تا به کی» is "until when"
+  - spellings: [کی]
+    reading: ki
+    when: [prose]
+    after: [با, به, برای, پیش, نزد]
+    why: in prose, after a preposition «کی» is "whom" (با کی رفتی؟)
+  - spellings: [کی]
+    reading: key
+    when: [question]
+    why: in a question «کی» asks "when" (دیروز با که و کی رفتی؟)
+  - spellings: [کی]
+    reading: key
+    when: [verse]
+    why: in verse «کی» is almost always "when" (editions mark it «کِی»)
+  - spellings: [کی]
+    reading: key
+    when: [prose, before_verb]
+    why: straight before its verb «کی» is "when" (… و کی آمدی که …)
+  - spellings: [کی]
+    reading: ki
+    when: [prose]
+    why: elsewhere in prose «کی» is "who", or the old spelling of «که»
+  # «کم». The bank holds *kam* ("little, less"), the nouns *Kam* and *Kom*,
+  # and *kem*, the verse contraction «که مرا» / «که‌ام». Editions mark *kem*
+  # where it occurs, so the counts chose it. Of the corpus's marked places,
+  # all 21 *kem* are in verse; in prose the marks give *kam* 68 times and the
+  # Arabic *kom* once.
+  - spellings: [کم]
+    reading: kam
+    when: [prose]
+    why: in prose «کم» is "little, less"; *kem* («که مرا») is a verse form
+  # «چرا». The bank holds *čerā* ("why") and the noun *Čarā* ("grazing"); the
+  # corpus marks «چَرا» where it is the noun, so the counts chose it. The
+  # noun stands where a noun's place is: after a preposition, a determiner or
+  # a word with the ezafe's mark (در چرا، چرای گله).
+  # In a question it is "why" even after a determiner («این چرا خراب
+  # است؟»), but not after a preposition («گله را به چرا بردی؟»).
+  - spellings: [چرا]
+    reading: čerā
+    when: [question]
+    unless: [after_preposition, after_ezafe]
+    why: in a question «چرا» asks "why" (این چرا خراب است؟)
+  - spellings: [چرا]
+    reading: čerā
+    unless: [after_preposition, after_determiner, after_ezafe]
+    why: «چرا» is "why" except in a noun's place (در چرا)
+  # The present forms of «کردن». «کن» is the present stem of کردن ("do") and
+  # of کندن ("dig"), and «کند» is also کندن's past (*kand*), the adjective
+  # *kond* ("blunt") and a noun. The bank holds only the noun and the
+  # adjective of «کند» and the noun *Kanand* of «کنند»; the stems build the
+  # verbs, the past first. So «کند» came out *kond* and «می‌کند» *mikand*
+  # ("was digging"). Of the corpus's marked «کند», 98 fit *konad* and 2 only
+  # *kond*; 24 are کندن's (*kanad*, *kand*), where editions mark the rare
+  # verb. A form of «کند»/«کنند» is the verb except in a noun's or an
+  # adjective's place: after a preposition or a determiner, or after a word
+  # with the ezafe's mark (تیغِ کند), or before a copula (این چاقو کند است,
+  # کند شد): there it is the adjective *kond*. «چه» and «همه» are determiners before a
+  # noun but pronouns before a verb (چه کند، هر چه کنند، همه کنند), so straight
+  # before «کند» they leave it the verb, unless a copula follows (این قطار چه
+  # کند است!).
+  - spellings: [کند]
+    reading: konad
+    built: true
+    after: [چه, همه]
+    unless: [before_copula]
+    why: after the pronouns «چه» and «همه» «کند» is the verb (چه کند)
+  - spellings: [کنند]
+    reading: konand
+    built: true
+    after: [چه, همه]
+    unless: [before_copula]
+    why: after the pronouns «چه» and «همه» «کنند» is the verb (چه کنند)
+  - spellings: [کند]
+    reading: konad
+    built: true
+    unless: [after_preposition, after_determiner, after_ezafe, before_copula]
+    why: «کند» is کردن's "does", except in a noun's or adjective's place
+  - spellings: [کنند]
+    reading: konand
+    built: true
+    unless: [after_preposition, after_determiner, after_ezafe, before_copula]
+    why: «کنند» is کردن's "they do", except in a noun's place
+  # «درد». The bank holds *Dard* ("pain"), *Dord* ("dregs", the wine's lees
+  # of the poets) and the rare *Derad*. Editions mark «دُرد» where it occurs,
+  # 276 times in verse against *Dard*'s 65, so the counts chose *Dord* even
+  # in «سرم درد می‌کند». In prose, straight before its verb (درد می‌کند،
+  # درد دارد، درد گرفت), «درد» is the pain. In verse the dregs too take a
+  # verb («سیل اگر دُرد کند در قدحش»), so verse is left to the counts.
+  - spellings: [درد]
+    reading: Dard
+    when: [prose, before_verb]
+    why: in prose, «درد» before its verb is "pain" (سرم درد می‌کند)
+  # «جهان». The bank holds the noun *Jahān* ("world") and the participle
+  # *jahān*/*jehān* ("leaping", a verse word: «جهان چون درخش»). Two marked
+  # places chose *jehān*, so the counts did. In prose, and after a
+  # preposition or a determiner in verse too (به جهان، در این جهان), it is the
+  # world.
+  - spellings: [جهان]
+    reading: Jahān
+    when: [prose]
+    why: in prose «جهان» is "the world"
+  - spellings: [جهان]
+    reading: Jahān
+    when: [after_preposition]
+    why: after a preposition «جهان» is a noun, "the world" (به جهان)
+  - spellings: [جهان]
+    reading: Jahān
+    when: [after_determiner]
+    why: after a determiner «جهان» is a noun, "the world" (این جهان)
+# Present stems shared by a light verb and a rare one: among the readings the
+# stems build, the light verb's come first (می‌کند *mikonad*, نکند *nakonad*,
+# not *mikand*, *nakand* of کندن).
+stems:
+  کن: kon
+# The copula and «شدن»'s common forms, which an adjective stands before
+# (کند است، کند شد) and a finite verb does not.
+copulas: [است, نیست, هست, هستم, هستی, هستیم, هستید, هستند, نیستم, نیستی, نیستیم,
+  نیستید, نیستند, بود, نبود, بودند, باشد, نباشد, باشند, شد, نشد, شدند, شده,
+  نشده, شود, نشود, شوند, می‌شود, می‌شوند, گشت, گشته, گردد, گردید, گردیده]

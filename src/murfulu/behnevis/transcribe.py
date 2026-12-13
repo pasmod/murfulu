@@ -26,6 +26,9 @@ from murfulu.behnevis.choice import ChoiceModel, ranked
 from murfulu.behnevis.families import Families
 from murfulu.behnevis.inflect import Inflector
 from murfulu.behnevis.letters import LetterModel
+from murfulu.behnevis.sentence import Place, laid
+from murfulu.behnevis.sentence import Rules as SentenceRules
+from murfulu.behnevis.sentence import load as load_sentence_rules
 from murfulu.behnevis.shapes import Shapes
 from murfulu.corpus.inflection import Analyser
 from murfulu.corpus.wordtypes import normalise
@@ -43,6 +46,9 @@ INFLECTED = "inflected"
 #: A reading a person decided for every like place of the spelling
 #: (:mod:`.decided`).
 DECIDED = "decided"
+#: A reading a sentence rule gave (:mod:`.sentence`): the sentence decided it,
+#: not the counts.
+SENTENCE = "sentence"
 
 RULES = Path(__file__).resolve().parents[3] / "rules" / "function_word_readings.yaml"
 
@@ -205,6 +211,10 @@ class Transcriber:
     #: groups: نام، برنام، چون‌واژه …), for the unmarked ezafe (:mod:`.ezafe`).
     #: Set where the bank is read (``serve``); empty, no class is known.
     classes: dict[str, dict[str, tuple[str, ...]]] = field(default_factory=dict)
+    #: Where the sentence decides a frequent word's reading before the counts
+    #: (:mod:`.sentence`, ``rules/sentence_readings.yaml``). A word read
+    #: without its place (``place=None``) is read by the counts alone.
+    sentence: SentenceRules | None = field(default_factory=load_sentence_rules)
 
     def fitted(self, kind: str) -> float:
         """The measured share of a pattern family's built readings that fit."""
@@ -246,11 +256,15 @@ class Transcriber:
         use_signs: bool = True,
         verse: bool | None = None,
         first: bool = False,
+        place: Place | None = None,
     ) -> Word:
         """Read one word between its neighbours, all three keyed by :func:`key`.
 
         ``use_signs=False`` reads the word as if it carried no vowel signs:
         how the model is measured against the signs it would otherwise use.
+
+        ``place`` is the word's line (:class:`.sentence.Place`), for the
+        sentence rules; without it they are not asked.
 
         A reading a person decided for this place (:mod:`.decided`) comes
         first, unless the word's own signs rule it out; the model's other
@@ -264,6 +278,7 @@ class Transcriber:
             use_signs=use_signs,
             verse=verse,
             first=first,
+            place=place,
         )
         if use_signs:
             read = self._doubled(read)
@@ -307,6 +322,7 @@ class Transcriber:
         use_signs: bool = True,
         verse: bool | None = None,
         first: bool = False,
+        place: Place | None = None,
     ) -> Word:
         """The model's own reading, before any decision (:meth:`word`)."""
         joined = self._joined(
@@ -317,6 +333,7 @@ class Transcriber:
             use_signs=use_signs,
             verse=verse,
             first=first,
+            place=place,
         )
         if joined is not None:
             return joined
@@ -361,6 +378,7 @@ class Transcriber:
         # The analyser keeps half-spaces (بی‌کسان); the key drops them.
         forms = {normalise(written).strip(ZWNJ), spelling}
         built = self._built(forms, written, use_signs)
+        built = self._light_first(spelling, built)
         if not candidates:
             guessed = self._guess(spelling, written if use_signs else "")
             if guessed is None and not built:
@@ -417,6 +435,15 @@ class Transcriber:
         chosen = self.choose(
             spelling, candidates, before, after, function[0] if function else None
         )
+        # Where the signs fit none of the readings (coverage 0) no rule speaks:
+        # a person decides.
+        ruled = (
+            self._by_sentence(place, candidates, built, chosen, coverage)
+            if coverage > 0
+            else None
+        )
+        if ruled is not None:
+            return Word(written, spelling, *ruled)
         order: list[tuple[str, float | None]] = [(c, p * coverage) for c, p in chosen]
         latin, best = order[0]
         confidence = best or 0.0
@@ -428,6 +455,78 @@ class Transcriber:
         # beside the bank's *Rud*): alternatives to pick, not to propose.
         order += [(b, None) for b, _ in built]
         return Word(written, spelling, latin, confidence, source, self._unique(order))
+
+    def _by_sentence(
+        self,
+        place: Place | None,
+        candidates: list[str],
+        built: list[tuple[str, str]],
+        chosen: list[tuple[str, float]],
+        coverage: float,
+    ) -> tuple[str, float, str, tuple[tuple[str, float | None], ...]] | None:
+        """A sentence rule's reading, where one holds at the word's place.
+
+        Asked after the word's own signs have narrowed its readings and before
+        the counts decide (:mod:`.sentence`); ``built`` holds only what the
+        stems build that the signs allow (:meth:`_built`). The model's other
+        readings follow the rule's, with the numbers the counts give them, so
+        a person sees what the rule overruled; then what the stems build.
+        """
+        if place is None or self.sentence is None:
+            return None
+        if place.keys[place.index] not in self.sentence:
+            return None
+        rules = self.verbs.rules if self.verbs is not None else None
+        rule = self.sentence.decide(
+            place,
+            candidates,
+            [b for b, _ in built],
+            verb=self._verb,
+            prepositions=rules.prepositions if rules is not None else (),
+            determiners=rules.determiners if rules is not None else (),
+        )
+        if rule is None:
+            return None
+        sure = rule.confidence
+        order: list[tuple[str, float | None]] = [(rule.reading, sure)]
+        order += [(c, p * coverage * (1 - sure)) for c, p in chosen]
+        order += [(b, None) for b, _ in built]
+        return rule.reading, sure, SENTENCE, self._unique(order)
+
+    def _light_first(
+        self, spelling: str, built: list[tuple[str, str]]
+    ) -> list[tuple[str, str]]:
+        """The stems' readings with a light verb's forms first.
+
+        Only the spelling's verb forms move, among themselves (می‌کند
+        *mikonad* before *mikand* of کندن: :meth:`.sentence.Rules.preferred`);
+        a reading of another kind keeps its place (کنارها is no verb of کن).
+        """
+        if self.sentence is None or self.verbs is None or not built:
+            return built
+        verbal = {latin for latin, _ in self.verbs.forms(spelling)}
+        moved = [b for b, _ in built if b in verbal]
+        ordered = iter(self.sentence.preferred(spelling, moved))
+        kinds = dict(built)
+        out: list[tuple[str, str]] = []
+        for latin, kind in built:
+            if latin in verbal:
+                latin = next(ordered)
+                kind = kinds[latin]
+            out.append((latin, kind))
+        return out
+
+    def _verb(self, spelling: str) -> bool:
+        """Whether a spelling reads as a finite verb, for the sentence rules.
+
+        The stems build a finite form of it, and it is no function word: «در»
+        is the preposition, not the imperative of دریدن.
+        """
+        return (
+            self.verbs is not None
+            and spelling not in self.functions
+            and self.verbs.finite(spelling)
+        )
 
     def _guess(self, spelling: str, written: str = "") -> tuple[str, float] | None:
         """The letter model's likeliest guess whose shape the bank attests.
@@ -595,6 +694,7 @@ class Transcriber:
         use_signs: bool,
         verse: bool | None,
         first: bool,
+        place: Place | None = None,
     ) -> Word | None:
         """A word and an ending the text writes after a half-space, read apart.
 
@@ -614,6 +714,9 @@ class Transcriber:
             use_signs=use_signs,
             verse=verse,
             first=first,
+            place=None
+            if place is None
+            else place.replaced(head, key(head), ended=True),
         )
         if base.latin is None:
             return None
@@ -680,7 +783,12 @@ class Transcriber:
         self, text: str, *, use_signs: bool = True, verse: bool | None = None
     ) -> list[Word]:
         """Every counted word of a line, with the words beside it as context."""
-        counted = [(t.fa, key(t.spelling)) for t in tokens(text) if t.spelling]
+        every = tokens(text)
+        found = [t for t in every if t.spelling]
+        counted = [(t.fa, key(t.spelling or "")) for t in found]
+        words = laid(
+            (t.fa, key(t.spelling) if t.spelling else None, t.after) for t in every
+        )
         return [
             self.word(
                 written,
@@ -690,6 +798,7 @@ class Transcriber:
                 use_signs=use_signs,
                 verse=verse,
                 first=i == 0,
+                place=Place.of(words, i, verse),
             )
             for i, (written, spelling) in enumerate(counted)
         ]

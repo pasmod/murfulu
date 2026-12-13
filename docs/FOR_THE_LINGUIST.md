@@ -3352,6 +3352,51 @@ counts as changed rather than new and dropped, and the class a rule builds;
 next comparison runs by number or by content again; (7) nothing in the code,
 only the book's wording.
 
+## L74. Short, frequent words read by their sentence: are the readings right?
+
+**Asked 2026-12-13, in `rules/questions_fa.yaml` (L74 and L74b), not
+blocking; reaches the screen with the next questions load, after the
+branch is deployed.** The reading model chose among a word's readings by
+the corpus's marked places, mostly verse and old prose, and so read modern
+prose the classical way: «دیروز با که و کی رفتی؟», the book's own example,
+came out with *Ki*. Fixed rules over the sentence now decide a few such
+words before the counts (`rules/sentence_readings.yaml`; FINDINGS and
+DECISIONS 2026-12-13 *later*):
+
+- «کی» *key* after «تا»/«تا به», in a question, in verse, and in prose
+  straight before its verb; *ki* in prose after با/به/برای/پیش/نزد and
+  elsewhere in prose;
+- «کم» *kam* in prose; «چرا» *čerā* in a question, and elsewhere except
+  after a preposition, a determiner or an ezafe mark; «درد» *Dard* in prose
+  before its verb; «جهان» *Jahān* in prose and after a preposition or a
+  determiner; «کند»/«کنند» *konad*/*konand* except in an adjective's or a
+  noun's place (after a preposition, a determiner or an ezafe mark, or
+  before a copula);
+- eleven function words: برین *barin*, بدو *bedu*, بل *bal*, کو *ku*, زین
+  *zin*, وین *vin*, زو *zu*, نیز *niz*, لیک *lik*, لیکن *liken*, اما *ammā*.
+
+They set right 18 of the comparison's 1,572 words and 7 of the book's 766;
+all 170 words they changed in the Golestan preface and 16 documents of old
+prose were read one by one, and none got worse.
+
+**L74, the question:** are these readings right, and how is old prose's
+«کی» for «که» written (Asrar al-Towhid: «ائمهٔ کبار کی شموس آسمان
+دین‌اند»)? **Our proposal:** as built, and *ki*, since the old spelling
+shows the pronunciation of its time. The question names what the rules
+cannot see: «نمی‌دانم کی به دیدنم می‌آیی» (*ki* for *key*), «کی قباد» in
+verse (*key* for the title *Kay*), «لباسش را کند» (کندن), «بدو» as the
+imperative or the Arabic *badv*. **If the ruling goes the other way:** a
+wrong reading is one line in the rules file; *ke* for the old «کی» is one
+rule with a condition the sentence can test, or none if only the text's age
+tells it.
+
+**L74b, the question:** for five words only the meaning decides, which
+reading does modern prose take? **Our proposal:** مرد *Mard* (*mord* as the
+sentence's last verb), بد *bad*, رفتن *raftan*, خرد *Xerad* (*xord* before
+کردن/شدن), سخن *Soxan*; verse keeps the counts. The model now writes *mord*,
+*Bod*, *roftan*, *xord* and *Saxon*. A list from the linguist is built only
+after a measurement on text it was not made from.
+
 ## L73. Which words count as Arabic, so word formation leaves them alone?
 
 **Asked 2026-12-13, in `rules/questions_fa.yaml`, not blocking; reaches the

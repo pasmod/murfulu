@@ -4697,3 +4697,50 @@ Arabic loanwords, word formation does not deal with Arabic words at all
 - **The corpus build's derivations and word-types indexes** change only at
   the next corpus build, which goes through the same gate; no live screen
   reads the derivations index.
+
+## 2026-12-13 (later) — short, frequent words read by their sentence, before the counts
+
+The project lead's decision of 2026-12-13: where a short, frequent word has
+several readings and the counts pick the classical one in modern prose, a
+fixed rule over the sentence decides; more modern vowel-marked texts are
+not added (FINDINGS 2026-12-13 *later*).
+
+- **One file of rules, asked in one place.** `rules/sentence_readings.yaml`,
+  read by `murfulu.behnevis.sentence`; `Transcriber._read` asks it after the
+  word's own signs have narrowed the readings and before the counts choose.
+  **Why:** the task asked for one place the reading model asks before its
+  counts, and the signs are the text's own evidence, stronger than any rule.
+- **The order: a person's decision, the word's signs, a sentence rule, the
+  counts.** A decision (`decided.py`) stands over a rule; a rule may pick
+  only a reading the signs leave open, and none speaks where the signs fit
+  no reading. In verse the metre still weighs the rule's reading like any
+  other (`serve._weighed`). **Why:** a rule is a general guess about the
+  sentence, and each of these knows more about the one word.
+- **Rules are general statements over the sentence, never a list of places.**
+  A condition is a question mark, verse or prose, the word before (a
+  preposition, a determiner, an ezafe mark, a named word such as «تا»), a
+  verb or a copula after. **Why:** the task forbade a word list for the test
+  sample, and a condition can be checked against the marked corpus, which no
+  rule was written from (the agreement table in FINDINGS).
+- **A rule's confidence is 0.8, not measured.** It sets the level the
+  reading screen shows, the middle one, as for و's verse rule; the source
+  is `sentence`, and the screen lists what the rule overruled with the
+  counts' numbers. **Why:** the marked places favour the rare reading, so
+  their agreement is a floor, not a probability.
+- **Eleven function words with the marked corpus's reading** (برین *barin*,
+  بدو *bedu*, بل *bal*, کو *ku*, زین *zin*, وین *vin*, زو *zu*, نیز *niz*,
+  لیک *lik*, لیکن *liken*, اما *ammā*). **Why:** each is a function word the
+  bank reads as a noun or not at all, or holds twice by case so that the
+  alphabet chose the capital; L41's list is the place for them.
+- **Among the readings the stems build for a «کن» form, کردن's come first.**
+  **Why:** کردن is the commonest verb of the language, کندن a rare one; the
+  stems built the past of کندن first (*mikand*).
+- **What stays wrong, on purpose.** Words only the meaning decides (مرد,
+  بد, رفتن, خرد, سخن) keep the counts until the linguist names a modern
+  prose reading (L74b); the case pairs the counts never see (دم, کم in
+  verse) wait for the model build (OPEN_QUESTIONS S66); the limits the code
+  review found and the rules cannot see are listed in FINDINGS and asked in
+  L74. **Why:** a rule that cannot tell the readings apart from the
+  sentence would only move the error.
+- **Ours, unconfirmed by the linguist**: every rule and every new function
+  reading (L74). Not deployed; the branch waits for the project lead.

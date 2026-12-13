@@ -870,6 +870,23 @@ sample). The issue text, with every word, its count, a sentence and the
 proposed reading: [upstream/daneshnameh-words.md](upstream/daneshnameh-words.md),
 issue A. Not posted; on the project lead's word.
 
+### B19. Four frequent readings the bank lacks, found by the sentence rules
+
+**Measured 2026-12-13** (FINDINGS 2026-12-13 *later*), `lexicon-20261111`,
+corpus counts from `behnevis-counts-v22.json`. Each spelling is in the bank,
+but not with the reading modern prose needs most, so no rule of ours can
+choose it:
+
+| spelling | in the corpus | the bank has | lacks |
+|---|---:|---|---|
+| چشم | 49,619 | *češm* (one row filed as نام and صوت, see above), *Čašom* | *Čašm*, the noun "eye" |
+| گرد | 18,175 | *Gerd*, *Gard*, *gard*, *gord* | *gerd*, the adjective and adverb "round, around" (گرد آمدند، میز گرد) |
+| مه | 12,869 | *Me*, *Meh*, *ma*, *meh* | *Mah*, "moon" (verse: «مه و خورشید») |
+| بدو | 10,912 | *bedow*, *bedu* | *badv*, the Arabic "beginning" (در بدو ورود); Behnevis must write Arabic loans |
+
+The function word برین *barin* (bank *Berin*, *Borin*) is in B18 and now in
+`rules/function_word_readings.yaml`. Not sent; on the project lead's word.
+
 ### B17. The whole Dehkhoda definition, not its first 200 characters
 
 **2026-12-05, from the linguist's answer L10c**: the meaning of a base word
