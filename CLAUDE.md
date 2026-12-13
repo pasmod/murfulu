@@ -17,6 +17,8 @@ carries the domain knowledge and is kept current.
   upstream in batches, on the project lead's word — never opened unasked.
 - `docs/FOR_THE_LINGUIST.md` — questions only the linguist can settle, gathered
   for one conversation at the end rather than asked one at a time.
+- `docs/BACKLOG.md` — known work for later; started only on the project
+  lead's word, removed when done or dropped.
 
 **The working rule when we disagree with upstream or lack a ruling:** build
 what we believe is right *now*, mark it unconfirmed, and record it in the file
