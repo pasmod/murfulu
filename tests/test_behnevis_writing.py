@@ -58,6 +58,17 @@ def test_a_marker_joins_a_pronoun_not_a_noun():
     assert text(_line("از=az", "آن=ān", "سینۀ")) == "az ān سینۀ"
 
 
+def test_a_marker_joins_a_pronoun_with_the_copula():
+    """«نسخه ۲»: «ke hame Ālam azust», «xorram azānam», but «barāyé tost»."""
+    assert text(_line("از=az", "اوست=ust")) == "azust"
+    assert text(_line("از=az", "آنم=ānam", "که=ke")) == "azānam ke"
+    assert text(_line("به=be", "توست=tost")) == "betost"
+    # The book writes «barāyé tost» apart, in its rule 19.
+    assert text(_line("برای=barāy", "توست=tost")) == "barāyé tost"
+    # The same letters read as another word stay apart.
+    assert text(_line("از=az", "ماست=Māst")) == "az Māst"
+
+
 def test_a_verb_prefix_joins_the_verb():
     assert text(_line("می=mi", "رود=ravad")) == "miravad"
     # Before a capital the reading is a noun: «می» may be wine.
@@ -686,6 +697,18 @@ def test_rule_3b_a_word_the_bank_lacks_is_a_noun_where_its_place_shows_one():
     )
     assert text(_sentenced("و=va", "علم=elm", "و=va", lacks=lacks)) == "va elm va"
     assert text(_sentenced("از=az", "نظری=nazari", "و=va")) == "az nazari va"
+
+
+def test_rule_3b_keeps_the_noun_before_a_pronoun_with_the_copula():
+    """«در قید اینم»: after the preposition a noun, *inam* is its predicate."""
+    pieces = _line(
+        "در=dar",
+        "قید=qaid",
+        "اینم=inam",
+        classless=lambda spelling: spelling == "قید",
+        verb=lambda spelling: spelling in ("اینم", "آمد"),
+    )
+    assert text(pieces) == "dar Qaid inam"
 
 
 def test_rule_3b_and_rule_7_leave_what_their_place_does_not_show():

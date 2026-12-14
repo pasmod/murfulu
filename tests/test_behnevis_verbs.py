@@ -116,6 +116,64 @@ def test_a_pronoun_and_the_copula_at_a_clause_end():
     assert _settle([("ماست", "", "Māst"), ("خوب", ".", "xub")])[0] == "Māst"
 
 
+def _settle_guessed(
+    pairs: list[tuple[str, str, str]], *, verse: bool = False
+) -> list[str | None]:
+    """As :func:`_settle`, every reading a guess: the bank holds none of the words."""
+    words: list[dict[str, Any]] = [{"fa": fa, "after": after} for fa, after, _ in pairs]
+    reads = [
+        Word(fa, fa, latin, 0.4, "inflected", ((latin, 0.4),)) for fa, _, latin in pairs
+    ]
+    keys = [fa.replace("أ", "ا") for fa, _, _ in pairs]
+    settled = settle(words, keys, reads, _verbs(), verse=verse)
+    return [w.latin for w in settled]
+
+
+def test_a_pronoun_and_the_copula_after_a_preposition_and_inside_a_clause():
+    """Rules 9 and 12 of «نسخه ۲»: *azust*, *azānam*; the copula is no noun."""
+    for verse in (False, True):
+        after = [("از", "", "az"), ("اوست", ".", "Avsat")]
+        assert _settle_guessed(after, verse=verse)[1] == "ust"
+        assert _settle_guessed([("از", "", "az"), ("آنم", "", "Ānam")])[1] == "ānam"
+        inside = [("اوست", "", "Avsat"), ("خدای", "", "Xodāy"), ("ما", "", "mā")]
+        assert _settle_guessed(inside, verse=verse)[0] == "ust"
+    inside = [("تویی", "", "Tuyi"), ("یار", "", "Yār"), ("من", "", "man")]
+    assert _settle_guessed(inside)[0] == "toyi"
+    assert _settle_guessed([("آنند", "", "ānend"), ("که", "", "ke")])[0] == "ānand"
+
+
+def test_where_the_letters_may_be_another_word_the_copula_is_not_taken():
+    # The bank's own word stays: yoghurt, unless the clause ends there.
+    assert _settle([("از", "", "az"), ("ماست", "", "Māst"), ("خوب", "", "xub")])[1] == (
+        "Māst"
+    )
+    # -i is also a noun's: an outline, not "you are"; nor is «با توای یار» toi.
+    outline = [("شمایی", "", "šemāyi"), ("کلی", "", "kolli"), ("از", "", "az")]
+    assert _settle_guessed(outline)[0] == "šemāyi"
+    call = [("توای", "", "tavāy"), ("یار", "", "Yār"), ("من", "", "man")]
+    assert _settle_guessed(call)[0] == "tavāy"
+    # «بزم از منی و از تویی», «هر تویی ز کمسان‌باف»: you-ness, a layer.
+    for before in (
+        [("از", "", "az")],
+        [("هر", "", "har")],
+        [("منی", "", "Mani"), ("و", "", "o")],
+    ):
+        noun = [*before, ("تویی", "", "Tuyi"), ("گفت", "", "goft"), ("او", "", "u")]
+        assert _settle_guessed(noun, verse=True)[len(before)] == "Tuyi"
+    # A verb the stems build is no pronoun: تواند is *tavānad*.
+    verbs = Verbs(PAST, {**PRESENT, "توان": ("tavān",)})
+    assert verbs.pronoun_copula("تواند") is None
+    assert verbs.pronoun_copula("اوست") == "ust"
+    # توأم «twin, together»: written with a hamza, or in prose before «با».
+    for pairs in (
+        [("توأم", "", "tavām"), ("شدند", "", "šodand"), ("و", "", "va")],
+        [("توام", "", "tavām"), ("با", "", "bā"), ("او", "", "u")],
+    ):
+        assert _settle_guessed(pairs)[0] == "tavām"
+    lover = [("توام", "", "tavām"), ("با", "", "bā"), ("او", "", "u")]
+    assert _settle_guessed(lover, verse=True)[0] == "toam"
+
+
 def test_the_vocative_opens_a_clause_of_its_own():
     assert (
         _settle([("باش", "", "Bāš"), ("ای", "", "ey"), ("دل", "", "Del")], verse=True)[

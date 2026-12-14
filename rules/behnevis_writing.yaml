@@ -32,6 +32,9 @@ markers:
   به: be
   از: az
   برای: barāyé
+# A pronoun with the copula (ust, ānam) is a pronoun too: «azust», «azānam» in
+# the book's Saadi. Not after «برای»: the book writes «barāyé tost» (rule 19).
+markers_before_copula: [به, از]
 # Pronouns these markers are always joined to (beman, azxod, bekasí): the
 # personal, reflexive, reciprocal and indefinite pronouns of rule 11's lists.
 # Compared without the stress accent and without case.

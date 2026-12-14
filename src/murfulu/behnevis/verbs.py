@@ -20,6 +20,10 @@ then reads a line and takes a word as a verb only where its place says so:
 - and in both cases **no preposition stands right before it**: a word after
   به or از is its noun (rule 9).
 
+A **pronoun with the copula** (اوست *ust*, آنم *ānam*) is no noun, so where the
+bank holds no word under its letters it is read so anywhere, after a
+preposition too (:meth:`Verbs.pronoun_copula`; 2026-12-14).
+
 Where the noun's reading has the verb's letters (*Bud*, *bud*), only the
 capital goes. Where it does not (*Dārem*, *dāram*), prose takes the verb's
 reading; verse keeps the letters the metre chose. A word changed here keeps
@@ -30,7 +34,7 @@ only on the linguist's examples (``tools/measure_behnevis_gold.py``).
 from __future__ import annotations
 
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -90,6 +94,11 @@ class Conjugation:
     pronouns: dict[str, str]
     copula_after_consonant: dict[str, str]
     copula_after_vowel: dict[str, str]
+    demonstratives: dict[str, str] = field(default_factory=dict)
+    copula_i_anywhere: frozenset[str] = frozenset()
+    copula_not_before: dict[str, frozenset[str]] = field(default_factory=dict)
+    copula_i_not_after: frozenset[str] = frozenset()
+    copula_i_paired: frozenset[str] = frozenset()
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> Conjugation:
@@ -107,7 +116,31 @@ class Conjugation:
             pronouns=dict(raw["pronouns"]),
             copula_after_consonant=dict(raw["copula_after_consonant"]),
             copula_after_vowel=dict(raw["copula_after_vowel"]),
+            demonstratives=dict(raw.get("demonstratives", {})),
+            copula_i_anywhere=frozenset(raw.get("copula_i_anywhere", ())),
+            copula_not_before={
+                k: frozenset(v) for k, v in raw.get("copula_not_before", {}).items()
+            },
+            copula_i_not_after=frozenset(raw.get("copula_i_not_after", ())),
+            copula_i_paired=frozenset(raw.get("copula_i_paired", ())),
         )
+
+    def with_copula(self, spelling: str) -> list[str]:
+        """Readings of a spelling as a pronoun and the copula (*toam*, *ānam*)."""
+        out: list[str] = []
+        for pronoun, latin in (*self.pronouns.items(), *self.demonstratives.items()):
+            if not spelling.startswith(pronoun):
+                continue
+            endings = (
+                self.copula_after_vowel
+                if latin[-1:] in _VOWELS
+                else self.copula_after_consonant
+            )
+            ending = endings.get(spelling[len(pronoun) :])
+            if ending is None or (pronoun in self.demonstratives and ending == "i"):
+                continue
+            out.append(latin + ending)
+        return out
 
 
 @lru_cache(maxsize=1)
@@ -157,7 +190,7 @@ class Verbs:
         return self._forms[spelling]
 
     def _build(self, spelling: str) -> tuple[tuple[str, str], ...]:
-        found: dict[str, str] = dict.fromkeys(self._copula(spelling), FINITE)
+        found: dict[str, str] = dict.fromkeys(self.rules.with_copula(spelling), FINITE)
         for prefix, latin_prefixes, rest in self._prefixed(spelling):
             for latin, kind in self._stemmed(rest, prefix):
                 for one in latin_prefixes:
@@ -166,21 +199,22 @@ class Verbs:
                     found.setdefault(full, FINITE if one and kind == STEM else kind)
         return tuple(found.items())
 
-    def _copula(self, spelling: str) -> list[str]:
-        """Readings of a spelling as a personal pronoun and the copula (*toam*)."""
-        out: list[str] = []
-        for pronoun, latin in self.rules.pronouns.items():
-            if not spelling.startswith(pronoun):
-                continue
-            endings = (
-                self.rules.copula_after_vowel
-                if latin[-1:] in _VOWELS
-                else self.rules.copula_after_consonant
-            )
-            ending = endings.get(spelling[len(pronoun) :])
-            if ending is not None:
-                out.append(latin + ending)
-        return out
+    def pronoun_copula(self, spelling: str) -> str | None:
+        """The pronoun with the copula a spelling is wherever it stands, or None.
+
+        *ust*, *toam*, *ānam*: no noun and no verb, so neither a preposition
+        before it nor the middle of a clause speaks against it (rules 9 and 12
+        of «نسخه ۲»: *azust*, *azānam*). None where the letters may be another
+        word: the stems build a verb of them (تواند *tavānad*), or the form
+        ends in *-i*, which a noun's ی also gives (شمایی *šemāyi* "an outline"),
+        unless the rules file names it (تویی).
+        """
+        readings = self.rules.with_copula(spelling)
+        if len(readings) != 1 or len(self.forms(spelling)) > 1:
+            return None
+        if readings[0].endswith("i") and spelling not in self.rules.copula_i_anywhere:
+            return None
+        return readings[0]
 
     def _prefixed(self, spelling: str) -> list[tuple[str, tuple[str, ...], str]]:
         """(the prefix as written, its readings, what is left) for each prefix."""
@@ -284,7 +318,7 @@ class Verbs:
         the form: شمایی in «شمایی کلی از طرح» is *šemāyi* «an outline», not
         *šomāyi* «you are» (the review of 2026-12-12).
         """
-        found: list[str] = list(self._copula(spelling)) if copula else []
+        found: list[str] = list(self.rules.with_copula(spelling)) if copula else []
         for prefix, latins, rest in self._prefixed(spelling):
             if any(one.startswith("b") for one in latins):
                 continue
@@ -420,6 +454,11 @@ def settle(
         unknown = known_prose and read.source == _LETTERS and not determined
         if read.latin is None or not (read.latin[:1].isupper() or guessed or strong):
             continue  # only a reading of the noun's class is in question
+        if guessed and _pronoun_stands(keys, i, read.written, verbs, verse=verse):
+            # Neither noun nor verb: a pronoun with the copula, which the bank
+            # does not hold (از اوست *azust*), wherever it stands.
+            out[i] = _read_as(read, verbs.pronoun_copula(keys[i]) or read.latin)
+            continue
         if i and keys[i - 1] in rules.prepositions and not words[i - 1].get("after"):
             continue  # rule 9: a preposition's word is a noun
         forms = verbs.forms(keys[i])
@@ -481,12 +520,49 @@ def settle(
             chosen = wanted[-1] if participle else wanted[0]
         else:
             continue
-        confidence = min(read.confidence, CAP)
-        others = tuple((c, p) for c, p in read.candidates if c != chosen)
-        out[i] = replace(
-            read,
-            latin=chosen,
-            confidence=confidence,
-            candidates=((chosen, confidence), *others),
-        )
+        out[i] = _read_as(read, chosen)
     return out
+
+
+#: The hamza over ا: توأم is the loanword *towˈam* "together", not *toam*.
+_HAMZA = ("أ", "\u0654")
+
+
+def _pronoun_stands(
+    keys: Sequence[str], i: int, written: str, verbs: Verbs, *, verse: bool
+) -> bool:
+    """Whether word ``i`` is a pronoun with the copula, by its letters alone.
+
+    Not where the word as written rules it out (a hamza, a vowel sign that
+    does not fit), nor, in prose, before a word the rules file names («توام
+    با», together with). A form in *-i* (تویی) is the noun where the word
+    before says so: «از تویی» of you-ness, «هر تویی» every layer.
+    """
+    rules = verbs.rules
+    latin = verbs.pronoun_copula(keys[i])
+    if latin is None or any(sign in written for sign in _HAMZA):
+        return False
+    if latin.endswith("i") and i:
+        before = keys[i - 1]
+        if before in rules.prepositions or before in rules.copula_i_not_after:
+            return False
+        if before == "و" and i > 1 and keys[i - 2] in rules.copula_i_paired:
+            return False
+    if harakat.fits(written, latin) is False or (
+        harakat.doubled(written, latin) is False
+    ):
+        return False
+    following = keys[i + 1] if i + 1 < len(keys) else None
+    return verse or following not in rules.copula_not_before.get(keys[i], frozenset())
+
+
+def _read_as(read: Word, latin: str) -> Word:
+    """The word read as ``latin``, as sure as before but at most :data:`CAP`."""
+    confidence = min(read.confidence, CAP)
+    others = tuple((c, p) for c, p in read.candidates if c != latin)
+    return replace(
+        read,
+        latin=latin,
+        confidence=confidence,
+        candidates=((latin, confidence), *others),
+    )

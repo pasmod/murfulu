@@ -186,6 +186,8 @@ class Rules:
     #: Rule 3b for a word the bank lacks: the Latin words after which it is a
     #: noun (with ``ezafe_sentence``'s prepositions), :func:`_guessed_nouns`.
     noun_after: frozenset[str] = frozenset()
+    #: Rule 11 before a pronoun with the copula (*azust*): the markers joined.
+    markers_before_copula: frozenset[str] = frozenset()
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> Rules:
@@ -229,6 +231,7 @@ class Rules:
             noun_after=frozenset(
                 plain(word) for word in (raw.get("guessed_noun") or {}).get("after", ())
             ),
+            markers_before_copula=frozenset(raw.get("markers_before_copula", ())),
         )
 
 
@@ -432,7 +435,8 @@ def _guessed_nouns(
             spelling = following.spelling or ""
             if (
                 spelling in copulas
-                or verb(spelling)
+                # A pronoun with the copula is no verb here: dar Qaid inam.
+                or (verb(spelling) and not verbs.load().with_copula(spelling))
                 or participle(spelling)
                 or spelling in rules.verb_prefixes  # in qermez mi šavad
             ):
@@ -946,7 +950,10 @@ def _joins(
         _into(piece, nxt)
         _note(nxt, "4", "particle", False)
     elif spelling in rules.markers:  # rule 11
-        if following in rules.pronouns_always:
+        if following in rules.pronouns_always or (
+            spelling in rules.markers_before_copula
+            and nxt.latin in verbs.load().with_copula(nxt.spelling or "")
+        ):
             alone = True
         elif following in rules.pronouns_alone:
             after = pieces[i + 2] if i + 2 < len(pieces) else None

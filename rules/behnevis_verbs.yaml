@@ -66,6 +66,22 @@ determiners: [هر, این, آن, یک, دو, سه, چند, همه, همان, ه
 # after a vowel its alef, or the glide ی (توام *toam*, تویی *toyi*, ماییم
 # *māyim*). The y is written where the Persian writes ی (question L62).
 pronouns: {من: man, تو: to, او: u, ما: mā, شما: šomā, ایشان: išān}
+# The demonstratives with the copula's bare ending (rule 8's own example «Man
+# ānam, ke …», and «xorram azānam» of the book's Saadi). Not with -i (آنی is
+# also "momentary") and not with «است», which stands apart (آنست *ān ast*).
+demonstratives: {آن: ān, این: in}
+# A pronoun with the copula is no noun and no verb, so where the bank holds no
+# word under its letters it is read so anywhere in the clause, after a
+# preposition too (*azust*, Verbs.pronoun_copula). Two limits: a form in -i,
+# whose ی may be a noun's (شمایی "an outline", توای «to, ey»), except these,
+copula_i_anywhere: [تویی]
+# unless the word before says noun: a preposition, one of these, or «و» after
+# a pronoun with the same ی («از منی و تویی», of me-ness and you-ness; «هر
+# تویی», every layer).
+copula_i_not_after: [هر, یک, هیچ, چند]
+copula_i_paired: [منی, مایی]
+# and in prose not before these words: «توام با» is the loanword towˈam.
+copula_not_before: {توام: [با]}
 copula_after_consonant: {م: am, ی: i, یم: im, ید: id, ند: and}
 copula_after_vowel: {ام: am, ای: i, یی: yi, ست: st, است: ast, ایم: im,
   ییم: yim, اید: id, یید: yid, اند: and}
