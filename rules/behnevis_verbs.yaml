@@ -58,6 +58,12 @@ prepositions: [به, از, در, با, بر, بی, برای, بهر, جز, ان�
 # end, and not after one of these, which a noun follows.
 determiners: [هر, این, آن, یک, دو, سه, چند, همه, همان, همین, چه, کدام, فلان]
 
+# After a preposition and a determiner a bank noun that could only be the bare
+# present («به چه کاری؟», verbs._phrase_noun) stays the noun in prose, since
+# prose writes the present with می. Not these, which need none: «تو از این
+# داری؟».
+present_without_mi: [داری, باشی, خواهی]
+
 # The copula written on to a personal pronoun (rule 8's -am, -i, -ast, -im,
 # -id, -and; the book's «Man delnegarāné toam», «Hamsāyeyé māst»): at a
 # clause's end the spelling is the pronoun and the copula, not a noun the bank

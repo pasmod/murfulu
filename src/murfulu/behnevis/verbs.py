@@ -99,6 +99,7 @@ class Conjugation:
     copula_not_before: dict[str, frozenset[str]] = field(default_factory=dict)
     copula_i_not_after: frozenset[str] = frozenset()
     copula_i_paired: frozenset[str] = frozenset()
+    present_without_mi: frozenset[str] = frozenset()
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> Conjugation:
@@ -123,6 +124,7 @@ class Conjugation:
             },
             copula_i_not_after=frozenset(raw.get("copula_i_not_after", ())),
             copula_i_paired=frozenset(raw.get("copula_i_paired", ())),
+            present_without_mi=frozenset(raw.get("present_without_mi", ())),
         )
 
     def with_copula(self, spelling: str) -> list[str]:
@@ -461,6 +463,8 @@ def settle(
             continue
         if i and keys[i - 1] in rules.prepositions and not words[i - 1].get("after"):
             continue  # rule 9: a preposition's word is a noun
+        if known_prose and not guessed and _phrase_noun(words, keys, i, verbs):
+            continue  # rules 12 and 21: be če Kāri, az in Ruy
         forms = verbs.forms(keys[i])
         if not forms:
             continue
@@ -522,6 +526,43 @@ def settle(
             continue
         out[i] = _read_as(read, chosen)
     return out
+
+
+def _phrase_noun(
+    words: Sequence[dict[str, Any]], keys: Sequence[str], i: int, verbs: Verbs
+) -> bool:
+    """Whether word ``i`` closes a preposition's phrase: به چه کاری, از این روی.
+
+    After a preposition and a determiner, apart or joined (باین کاری), a noun
+    of the bank whose only verb reading is the bare present's second person
+    (*kāri* "you sow", *ravi* "you go"), which prose hardly writes without
+    می, stays the noun. Any other form may be the verb there, as it mostly is
+    in old prose (برتر از آن نیست, بعد از آن رفت), and so may the few that
+    need no می (``present_without_mi``: داری).
+    """
+    if not i or words[i - 1].get("after"):
+        return False
+    if keys[i] in verbs.rules.present_without_mi:
+        return False
+    determiners = verbs.rules.determiners
+    if keys[i - 1] in determiners:
+        if (
+            i < 2
+            or keys[i - 2] not in verbs.rules.prepositions
+            or words[i - 2].get("after")
+        ):
+            return False
+    elif keys[i - 1].startswith(("و", "ک")) or not _determiner(
+        keys[i - 1], determiners
+    ):
+        return False  # وین and کین hold a conjunction, no preposition
+    finite = [latin for latin, kind in verbs.forms(keys[i]) if kind == FINITE]
+    # رفتی, بخوانی: without the ی a form of its own, so no bare present.
+    return (
+        bool(finite)
+        and all(latin.endswith("i") for latin in finite)
+        and not verbs.finite(keys[i][:-1])
+    )
 
 
 #: The hamza over ا: توأم is the loanword *towˈam* "together", not *toam*.

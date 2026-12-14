@@ -129,6 +129,31 @@ def _settle_guessed(
     return [w.latin for w in settled]
 
 
+def test_after_a_preposition_and_a_determiner_the_noun_stays_in_prose():
+    """Rules 12 and 21 of «نسخه ۲»: «be če Kāri?», «az in Ruy»."""
+    for before in (
+        [("از", "", "az"), ("این", "", "in")],
+        [("به", "", "be"), ("چه", "", "če")],
+        [("ازین", "", "azin")],
+    ):
+        assert _settle([*before, ("روی", "؟", "Ruy")])[-1] == "Ruy"
+        # Verse keeps the verb, which stands there as often (ز چه روی).
+        assert _settle([*before, ("داری", "", "Dāri")], verse=True)[-1] == "dāri"
+        # A form that needs no می in prose is the verb: «بعد از آن رفت».
+        assert _settle([*before, ("رفت", ".", "Raft")])[-1] == "raft"
+        assert _settle([*before, ("بودی", ".", "Budi")])[-1] == "budi"
+        # So is one that never takes می: «تو از این داری؟».
+        assert _settle([*before, ("داری", "؟", "Dāri")])[-1] == "dāri"
+    # Without the preposition, or after punctuation, nothing says noun; وین is
+    # «و این».
+    for before in (
+        [("چه", "", "če")],
+        [("وین", "", "vin")],
+        [("از", "", "az"), ("این", "،", "in")],
+    ):
+        assert _settle([*before, ("روی", "؟", "Ruy")])[-1] == "ravi"
+
+
 def test_a_pronoun_and_the_copula_after_a_preposition_and_inside_a_clause():
     """Rules 9 and 12 of «نسخه ۲»: *azust*, *azānam*; the copula is no noun."""
     for verse in (False, True):
