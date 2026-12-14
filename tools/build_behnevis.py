@@ -10,8 +10,10 @@ none of them in git (they are derived from karbon's data, NOTICE):
                                 among several readings, and how often a single
                                 bank reading agrees with the text's signs
 ``behnevis-answered-v17.jsonl`` every place where the text's own signs leave
-                                exactly one of a spelling's readings — what the
-                                choice model learns from and is measured on
+                                one of a spelling's readings (one listed with
+                                and without a capital counts as one:
+                                ``choice.left_by_signs``) — what the choice
+                                model learns from and is measured on
 ``behnevis-counts-v17.json``    each spelling's count in the corpus, so the
                                 evaluation weighs words as text weighs them
 ``behnevis-proposals.jsonl``    read if present: readings picked on the reading
@@ -37,7 +39,7 @@ from pathlib import Path
 
 from elasticsearch.helpers import scan
 
-from murfulu.behnevis.choice import Answered, ChoiceModel
+from murfulu.behnevis.choice import Answered, ChoiceModel, left_by_signs
 from murfulu.behnevis.decided import Decided, decisions_from
 from murfulu.behnevis.folds import MAX_SIGNED_SHARE
 from murfulu.behnevis.inflect import Inflector
@@ -150,27 +152,17 @@ def main(argv: list[str] | None = None) -> int:
                         if not candidates:
                             continue
                         verdicts = [harakat.fits(written, c) for c in candidates]
-                        confirmed = [
-                            c for c, v in zip(candidates, verdicts, strict=True) if v
-                        ]
                         tally = covered.setdefault(spelling, [0, 0])
-                        if confirmed:
+                        if any(verdicts):
                             tally[0] += 1
                         elif all(v is False for v in verdicts):
                             tally[1] += 1
-                        # Answered only when the signs confirm one reading and
-                        # rule every other out; one they cannot judge leaves
-                        # the question open.
-                        others_out = all(
-                            v is False
-                            for c, v in zip(candidates, verdicts, strict=True)
-                            if c not in confirmed
-                        )
-                        if len(candidates) >= 2 and len(confirmed) == 1 and others_out:
+                        reading = left_by_signs(candidates, verdicts)
+                        if reading is not None:
                             answered.append(
                                 Answered(
                                     spelling,
-                                    confirmed[0],
+                                    reading,
                                     before,
                                     after,
                                     source.get("author") or "",

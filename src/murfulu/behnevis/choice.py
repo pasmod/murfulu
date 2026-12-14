@@ -3,8 +3,10 @@
 The bank reads ترک three ways — *Tark*, *Tarak*, *tork* — and the letters do
 not say which a line needs. But 1.65 % of the corpus's words carry vowel signs
 (the editions'), and where the signs leave exactly one of the readings, the
-corpus has answered the question: «تُرکِ شیرازی» is *tork*. Those answers,
-14,341 of them in corpus v17's Persian lines, are what this model counts:
+corpus has answered the question: «تُرکِ شیرازی» is *tork*. A reading the bank
+lists twice, with and without a capital (*Dam*, *dam*), is one reading to the
+signs (:func:`left_by_signs`). Those answers, 18,791 of them in corpus v22's
+Persian lines, are what this model counts:
 
 - how often each reading was the answer for the spelling;
 - how often, **after the same word**, and **before the same word** — a
@@ -35,9 +37,46 @@ def ranked(probs: dict[str, float]) -> list[tuple[str, float]]:
     return sorted(probs.items(), key=lambda kv: (-kv[1], kv[0]))
 
 
+def left_by_signs(
+    candidates: Sequence[str], verdicts: Sequence[bool | None]
+) -> str | None:
+    """The one reading a marked word's own signs leave, or None.
+
+    ``verdicts`` says for each candidate whether the signs confirm it, rule it
+    out or cannot judge it (:func:`murfulu.search.harakat.fits`). The place is
+    answered only where they confirm one reading and rule every other out; a
+    reading they cannot judge leaves the question open.
+
+    **Readings that differ only by a capital count as one.** The bank holds
+    دم as the noun *Dam* and the verb stem *dam*, beside *Dom*. No sign tells
+    the first two apart, so until 2026-12-14 «دَم» left two readings, was not
+    counted, and the rarer *Dom* won unopposed: 213 places against 74. The
+    place is counted for the one of the two the model writes where nothing
+    else decides (:func:`ranked`: the alphabetically first, the capital): a
+    marked زَن says the sound, and must not turn the noun *Zan* into *zan*.
+    A person's pick between the two is counted apart and still decides in
+    its place.
+
+    A word whose every candidate sounds the same (*Kuh*, *kuh*) was never in
+    question, and is not counted.
+    """
+    confirmed = [c for c, v in zip(candidates, verdicts, strict=True) if v]
+    if len({c.lower() for c in candidates}) < 2:
+        return None
+    if len({c.lower() for c in confirmed}) != 1:
+        return None
+    if any(
+        v is not False
+        for c, v in zip(candidates, verdicts, strict=True)
+        if c not in confirmed
+    ):
+        return None
+    return min(confirmed)
+
+
 @dataclass(frozen=True)
 class Answered:
-    """One place where the text's own signs leave exactly one reading."""
+    """One place where the text's own signs leave one reading."""
 
     spelling: str
     reading: str

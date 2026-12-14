@@ -6,50 +6,50 @@ Made by `tools/evaluate_behnevis.py`; the model by `tools/build_behnevis.py`.
 
 | source | share of running words |
 |---|---:|
-| function | 28.8% |
-| bank | 24.3% |
-| letters | 22.4% |
-| choice | 13.9% |
-| inflected | 10.7% |
-| none | 0.1% |
+| function | 31.5% |
+| bank | 24.1% |
+| letters | 22.2% |
+| choice | 11.8% |
+| inflected | 10.5% |
+| none | 0.0% |
 
 ## 1. Marked words, poets held out (21,899 words, signs hidden)
 
 | threshold | words at or above | of those right |
 |---:|---:|---:|
-| 0.00 | 100% | 40.7% |
-| 0.50 | 44% | 54.2% |
-| 0.60 | 35% | 57.8% |
-| 0.70 | 31% | 60.2% |
-| 0.80 | 25% | 61.9% |
-| 0.90 | 20% | 63.5% |
-| 0.95 | 9% | 70.4% |
+| 0.00 | 100% | 43.2% |
+| 0.50 | 42% | 57.0% |
+| 0.60 | 33% | 59.5% |
+| 0.70 | 28% | 60.9% |
+| 0.80 | 22% | 62.5% |
+| 0.90 | 18% | 63.4% |
+| 0.95 | 6% | 71.7% |
 
 By source, all confidences:
 
 | source | words | right |
 |---|---:|---:|
-| bank | 3,588 | 38.4% |
-| choice | 3,930 | 60.1% |
-| function | 1,039 | 42.1% |
-| inflected | 2,478 | 51.7% |
-| letters | 10,862 | 31.9% |
-| none | 2 | 0.0% |
+| bank | 3,619 | 38.4% |
+| choice | 3,863 | 68.6% |
+| function | 1,170 | 41.1% |
+| inflected | 2,412 | 51.7% |
+| letters | 10,835 | 34.0% |
 
-## 1b. Several readings: the choice alone, poets held out (2,318)
+## 1b. Several readings: the choice alone, poets held out (2,702)
 
 Places where the text's signs leave one of the bank's readings; the model
-chooses without the signs. Right means it chose that one.
+chooses without the signs. Right means it chose that one, a capital aside:
+the signs say the sound only.
 
 | threshold | places at or above | of those right |
 |---:|---:|---:|
-| 0.00 | 100% | 81.2% |
-| 0.50 | 93% | 83.0% |
-| 0.60 | 83% | 86.9% |
-| 0.70 | 74% | 89.7% |
-| 0.80 | 64% | 91.9% |
-| 0.90 | 51% | 93.7% |
-| 0.95 | 37% | 96.8% |
+| 0.00 | 100% | 77.6% |
+| 0.50 | 85% | 83.5% |
+| 0.60 | 67% | 87.6% |
+| 0.70 | 52% | 91.3% |
+| 0.80 | 40% | 93.8% |
+| 0.90 | 29% | 95.7% |
+| 0.95 | 15% | 96.2% |
 
 ## 2. Unknown words: the letter model on held-out bank words (5,507)
 
@@ -74,12 +74,12 @@ by hand they take 104 hours.
 
 | threshold | taken as read | checked by a person | hours for Hafez |
 |---:|---:|---:|---:|
-| 0.50 | 71% | 29% | 20 |
+| 0.50 | 72% | 28% | 19 |
 | 0.60 | 67% | 33% | 23 |
 | 0.70 | 63% | 37% | 25 |
 | 0.80 | 57% | 43% | 30 |
-| 0.90 | 53% | 47% | 32 |
-| 0.95 | 14% | 86% | 60 |
+| 0.90 | 54% | 46% | 32 |
+| 0.95 | 12% | 88% | 61 |
 
 ## 4. With what certainty
 
@@ -102,21 +102,21 @@ function word, whose confidence is assumed.
 
 | threshold | places | units | accuracy | 95 % sure of | 95 % sure, all ten |
 |---:|---:|---:|---:|---:|---:|
-| 0.50 | 2,165 | 37 | 83.0% | 81.0% | 79.6% |
-| 0.60 | 1,923 | 35 | 86.9% | 85.2% | 83.7% |
-| 0.70 | 1,726 | 34 | 89.7% | 88.0% | 86.6% |
-| 0.80 | 1,492 | 33 | 91.9% | 89.8% | 88.2% |
-| 0.85 | 1,423 | 32 | 92.7% | 91.1% | 90.0% |
-| 0.90 | 1,183 | 32 | 93.7% | 92.5% | 91.7% |
-| 0.93 | 1,027 | 31 | 94.4% | 93.0% | 92.2% |
-| 0.95 | 851 | 26 | 96.8% | 95.3% | 94.3% |
-| 0.97 | 614 | 25 | 97.6% | 95.8% | 94.5% |
-| 0.99 | 319 | 21 | 99.1% | 97.6% | 96.5% |
+| 0.50 | 2,287 | 36 | 83.5% | 81.2% | 79.8% |
+| 0.60 | 1,803 | 35 | 87.6% | 86.0% | 85.3% |
+| 0.70 | 1,414 | 31 | 91.3% | 89.6% | 88.6% |
+| 0.80 | 1,093 | 28 | 93.8% | 91.4% | 89.7% |
+| 0.85 | 949 | 26 | 94.2% | 91.7% | 90.2% |
+| 0.90 | 773 | 25 | 95.7% | 93.7% | 92.5% |
+| 0.93 | 527 | 23 | 95.8% | 93.1% | 91.1% |
+| 0.95 | 394 | 19 | 96.2% | 93.5% | 91.6% |
+| 0.97 | 229 | 15 | 99.6% | 97.9% | 96.8% |
+| 0.99 | 122 | 10 | 100.0% | 74.1% | 58.9% |
 
 | target | lowest threshold that proves it (all ten) | places left |
 |---:|---:|---:|
-| 90% | 0.90 | 51% |
-| 95% | 0.99 | 14% |
+| 90% | 0.85 | 35% |
+| 95% | 0.97 | 8% |
 | 98% | not reached | — |
 | 99% | not reached | — |
 
@@ -146,7 +146,7 @@ function word, whose confidence is assumed.
 
 Tested once, so no correction for searching is needed.
 
-- Several readings: at least 85.6% right.
+- Several readings: at least 88.0% right.
 - Unknown words: at least 81.4% right.
 
 **100 % cannot be proven by any test.** With every answer right the bound

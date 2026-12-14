@@ -5,6 +5,137 @@ Each entry: what we looked at, what we found, what it means for Murfulu.
 
 ---
 
+## 2026-12-14 — the reading model counts a reading the bank lists twice (backlog item 1)
+
+On the project lead's word the reading model was rebuilt so that a reading
+the bank lists twice, with and without a capital, is counted. «دم» now comes
+out as *Dam* in prose and in verse, not *Dom*. **On the branch
+`claude/reading-model-duplicates-c1c160`, not live**; item 1 is taken off
+BACKLOG.md with this entry. No rule, no bank entry and no override changed.
+
+**The cause.** The build counts a vowel-marked place only where the signs
+leave exactly one of the bank's readings. The bank lists 491 of its 55,858
+spellings with a reading that stands there twice by case: دم is *Dam* (the
+noun), *dam* (the present stem of دمیدن) and *Dom* (the tail). No sign tells
+the first two apart, so «دَم» always left two and was thrown away, while
+«دُم» left one and was counted. The corpus marks دم 213 times as *dam* and 74
+times as *dom*; the model saw only the 74.
+
+**The fix** (`choice.left_by_signs`, used by `tools/build_behnevis.py`):
+readings that differ only by case count as one, and the place is counted for
+the capital (why the capital: DECISIONS 2026-12-14). Places the model learns
+from: 14,212 → 18,791. A rebuild with the old code changes no word in any of
+the sets below, so every change is the fix's.
+
+**Measured before and after** (model `behnevis-v22`, `lexicon-20261111`):
+
+| measure | before | after |
+|---|---:|---:|
+| gold check, the linguist's 766 words | 611 (302 / 309) | **613** (302 / 311) |
+| gold check with metre labels | 618 | **620** |
+| Daneshnameh comparison, of 1,572 (a second reading, not a reference) | 1,011 | 1,011 |
+| Golestan preface, 199 lines | — | 7 words change: 5 better, 1 mixed, 1 unclear |
+| 16 documents of old prose, 12,161 words | — | 23 words change: 10 better, 1 worse, 12 unclear |
+| marked words of poets held out, signs hidden, 21,899 | 42.1 % right | **43.2 %** |
+| of those, the words with several readings, 3,863 | 62.5 % right | **68.6 %** |
+
+In brackets: development and held-out half. The last two rows are the only
+independent evidence: the model is built without one poet in five and read
+on that poet's marked words (`data/behnevis-eval-v22.md`). Both gold gains lie
+in the held-out half, but that half is no longer unseen (BACKLOG item 6).
+
+**Every changed word of the first four sets, judged** (by this session, not
+by the linguist; "sound" means the vowels are now right and only the capital
+is not):
+
+| where | word | before → after | verdict |
+|---|---|---|---|
+| gold, Saadi | که جهان خرم | *jehān* → *Jahān* | better: as the linguist writes it |
+| gold, Saadi | کاین دم از اوست | *Dom* → *Dam* | better: as the linguist writes it |
+| gold, Saadi | دم عیسی صبح | *Dom* → *Dam* | better; his is *Damé*, the ezafe is still missing |
+| comparison, p7.1 | گرد | *gord* → *Gard* | unclear: the AI Latin has *gerd* "round", which the bank lacks (UPSTREAM B19); wrong before and after |
+| Golestan | خدای جهان آفرین | *jehān* → *Jahān* | better |
+| Golestan | هر دم از عمر; دم بر نیارم; دم فرو بستن; به گفتار، دم | *Dom* → *Dam*, four times | better |
+| Golestan | از گلستان من ببر ورقی | *Babr* → *Bebar* | mixed: "take", no longer "tiger", but a verb with a capital |
+| Golestan | Arabic هو | *Hav* → *How* | unclear: it is *huva*, which the bank lacks |
+| Tamhidat | دم نزنی | *Dom* → *Dam* | better |
+| Tamhidat | کم‌زنان; کم نزنی | *kem* → *Kam*, twice | better sound |
+| Tamhidat | آشنا گردد | *Āšenā* → *Āšnā* | better |
+| Tamhidat | پیش خدای تعالی برند؛ | *barand* → *borand* | **worse**: "they take", not "they cut" |
+| Tamhidat | Arabic لم, twice; أن ینظر | *Lemm* → *Lam*; *en* → *An* | better sound |
+| Tamhidat | Arabic هو, ten times | *Hav* → *How* | unclear, as above |
+| Baba Afzal | کم و از | *kem* → *Kam* | better sound |
+| Asrar al-Towhid | در گرد مرکب او | *Gerd* → *Gard* | better: the dust |
+| Nasrollah Monshi | آن کش خرد نه | *koš* → *Keš* | better sound («که‌ش») |
+| Beyhaqi | Arabic هو | *Hav* → *How* | unclear, as above |
+| Beyhaqi | علی ان | *en* → *An* | unclear, Arabic |
+
+**A wider look, because the four sets are small.** 4,000 documents drawn at
+random from corpus v22 (762,445 words, three quarters of them verse): 3,144
+words change, 0.4 %. They belong to 45 spellings; every spelling was judged,
+from a random part of its places (column *read*). By that reading about 85 %
+of the changed words get better, 9 % worse, and 6 % cannot be called.
+
+| spelling | words | before → after | read | verdict |
+|---|---:|---|---:|---|
+| جهان, جهانست | 934 | *jehān* → *Jahān* | 26 | better |
+| دم, دمست, دمها | 638 | *Dom* → *Dam* | 54 | better; the tail is lost (below) |
+| کم | 333 | *kem* → *Kam* | 40 | better sound; as an adverb it wants *kam* |
+| کش | 170 | *koš* → *Keš* | 40 | about 34 better («که‌ش», پرده‌کش), 3 worse (شیرکش *-koš*), 3 unclear |
+| خم | 153 | *Xam* → *Xom* | 50 | **even**: 23 the wine jar, 24 the curl or bend, 3 unclear |
+| لم, ان (nearly all Arabic) | 132 | *Lemm* → *Lam*; *en* → *An* | 132 | 124 better sound (*lam*, *an*, *anna*), 5 worse (*in*, *inna*: «ان صدوکم بکسر الف»), 3 unclear |
+| هو (Arabic) | 120 | *Hav* → *How* | 25 | unclear: *huva*, which the bank lacks; wrong before and after |
+| پری | 106 | *Pori* → *Pari* | 30 | 28 better (the fairy), 2 worse ("full") |
+| گرد | 98 | *Gerd*, *gord* → *Gard* | 50 | 37 better (dust), 9 worse (round, around, the hero), 4 unclear |
+| آشنا | 89 | *Āšenā* → *Āšnā* | 14 | better |
+| مو | 84 | *Mu* → *Mow* | 14 | **worse**: the hair, not the vine |
+| برند | 68 | *barand* → *borand* | 40 | **worse** in 38 ("they carry"), 2 unclear |
+| ببر | 59 | *Babr* → *Bebar* | 59 | 35 better ("take", "cut off"), 5 worse (the tiger), 19 unclear («به بر») |
+| زه; ابا; لنگ; گند | 89 | *Zah* → *Zeh*; *Ebā* → *Abā*; *Leng* → *Lang*; *Gond* → *Gand* | 51 | better |
+| شوی | 21 | *Šavi* → *Šuy* | 21 | even: 10 the husband, 10 the verb «شوی», 1 unclear |
+| گنگ | 14 | *Gang* → *Gong* | 14 | 4 better ("mute"), 10 worse (the Ganges) |
+| کره; دله | 5 | *Korre* → *Kare*; *Dale* → *Dele* | 5 | worse (the foal; the thief) |
+| ترنگ; سخت, تخت; بردار; چت | 10 | *Torang* → *Tarang*; *Sexat* → *Saxt*; *Bardār* → *Bordār*; *Čat* → *Čet* | 10 | better |
+| پله; کشست; لر | 6 | — | 6 | unclear |
+| 10 neighbours | 15 | the writing only | 15 | the word beside a changed one gains or loses an ezafe or a join; no reading changes |
+
+**What gets worse, and why it is not a fault of the counting.**
+
+- **برند**: the corpus marks «بُرند» 17 times and the bank's *Barand* 7 times,
+  because editions mark the reading a reader would not expect. That is the
+  bias recorded on 2026-12-13; the recount lets it through for one more word.
+- **مو**: a single marked place («مَو», the vine) is now counted and outweighs
+  the bank's word families (282 words on *Mu-*, 30 on *Mow-*), because a
+  spelling's families weigh no more than its answers.
+- **دم as the tail**: «سگ دم تکان داد» was *Dom* by luck and is now *Dam*, as
+  every دم is. Only the meaning tells the two apart.
+
+**The remedy for مو and برند exists already**: a reader's decision on the
+reading screen ("everywhere"), which the next build learns. Tried on a copy
+of the model with مو *Mu* and برند *Barand* decided: both lose their
+regression, the gold check, the comparison and the Golestan stay exactly the
+same, and in the 16 documents only the worse word above goes back. The two
+decisions are a reader's to make, not this session's (OPEN_QUESTIONS S67).
+
+**How the linguist writes دم.** The backlog says "reads *dam*"; the sound is
+meant. The book's own examples write the noun with a capital (*Damé Isāyé
+Sobh*, *kin Dam azust*), rule 4, and so does the model now: «هر دم از راه
+رسید» *Har Dam az Rāh resid*.
+
+**The evaluation tool** (`tools/evaluate_behnevis.py`, section 1b) now
+compares an edition's place by sound, since the capital counted for it is
+ours; a person's pick is still compared letter for letter. Section 1b's
+places went from 2,254 to 2,702, so its share (79.9 % → 77.6 %) compares two
+different sets and says nothing about the fix; the two rows in the table
+above are on the same words.
+
+**Checks.** The whole pytest suite and ruff pass. mypy reports one error, in
+`writing.py:349`, which is there without this change too. Two independent
+reviews (Codex): the first led to the sound comparison above, the test for a
+person's pick and the wider sample; the second to the corrected Arabic row.
+
+---
+
 ## 2026-12-13 (later) — short, frequent words read by their sentence, not the counts
 
 The reading model read modern prose the classical way: «دیروز با که و کی

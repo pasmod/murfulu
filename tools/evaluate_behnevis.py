@@ -242,7 +242,15 @@ def main(argv: list[str] | None = None) -> int:
         best = fold.choose(
             a.spelling, candidates, a.before, a.after, function[0] if function else None
         )[0]
-        choice_only.append((best[1], best[0] == a.reading, a.author))
+        # An edition's signs say the sound and never the capital (Dam and dam
+        # are counted as the capital, choice.left_by_signs); a person's pick
+        # says both.
+        right = (
+            best[0] == a.reading
+            if a.by_person
+            else best[0].lower() == a.reading.lower()
+        )
+        choice_only.append((best[1], right, a.author))
 
     # 2. unknown words: letters, one bank word in ten held out ------------------
     # Split by the letters the model sees, so از دست and ازدست fall together.
@@ -313,7 +321,8 @@ def main(argv: list[str] | None = None) -> int:
         f"({len(choice_only):,})",
         "",
         "Places where the text's signs leave one of the bank's readings; the model",
-        "chooses without the signs. Right means it chose that one.",
+        "chooses without the signs. Right means it chose that one, a capital aside:",
+        "the signs say the sound only.",
         "",
         "| threshold | places at or above | of those right |",
         "|---:|---:|---:|",

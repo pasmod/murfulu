@@ -5,6 +5,36 @@ Things we need answered before or during planning. Move each one to
 
 ---
 
+## Opened 2026-12-14 (the recounted reading model)
+
+### S67. What the recounted reading model leaves open
+
+Built on `claude/reading-model-duplicates-c1c160`, not live (FINDINGS and
+DECISIONS 2026-12-14). Open:
+
+- **Merge and deploy: the project lead's decision.** The model file is not in
+  git, so the deploy is code and data: fetch the readers' picks and decisions
+  (`deploy/server.sh proposals`; the copy on the Mac is empty), build
+  `behnevis-v22` on the Mac with them (docs/ENGINEERING.md, *Automatic
+  Behnevis*), measure again, send the one file `data/behnevis-v22.json`.
+  **The rollback is the model file that is live now** (sha256 `c8320efd…`);
+  keep a copy before sending. The list of unsure spellings was measured with
+  the old model and is out of date for the words that change, دم first.
+- **Two decisions for a reader, best before that build**: مو *Mu* and برند
+  *Barand*, each "everywhere" on the reading screen. Without them the new
+  model writes *Mow* and *Borand*; both were right before. Tried on a copy:
+  with them nothing else changes.
+- **Thin evidence outweighs the bank's word families.** One or two marked
+  places decide a spelling even against hundreds of words built on the other
+  reading. Live today, read without neighbours: جنگ *Jong* (2 places, against
+  44 words on *Jang-*), ابر *abar* (2 against 33), زور *zavar* (2 against 43),
+  فر *Fer* (1 against 553), خو *Xow* (1 against 241). Weighing the families as
+  at least three answers would repair these, and would spoil زنده and دریغ;
+  it needs its own measurement on the four sets.
+- **خم, شوی, گنگ, گرد and دم (the tail) are even or lose a sense**: the counts
+  give one sound per spelling where the neighbours say nothing. Only the
+  sentence or the meaning tells the jar from the curl.
+
 ## Opened 2026-12-13 (sentence rules for short, frequent words)
 
 ### S66. What the sentence rules leave open
@@ -13,15 +43,8 @@ Things we need answered before or during planning. Move each one to
 DECISIONS 2026-12-13 *later*); L74 and L74b are on the questions screen,
 tenth and eleventh of eleven. Open:
 
-- **The counts never see a reading the bank holds twice by case.** A marked
-  place is counted only where the signs leave exactly one reading, so
-  *Dam*/*dam*, *Kam*/*kam*, *Bal*/*bal*, *Jahān*/*jahān* are never counted
-  and the rare rival wins: دم *Dom* (0.62) though Ganjoor's marks give *Dam*
-  274 to 76 in verse. The fix is in the model build
-  (`tools/build_behnevis.py`): count such a place for the lower-case
-  reading, or for the pair. Needs a rebuild of the model, which this task
-  excluded; it would also settle کم in verse and بل without a rule.
-  Measure before and after on the four sets.
+- **Settled 2026-12-14:** the counts now see a reading the bank holds twice by
+  case (FINDINGS 2026-12-14; what that leaves open is S67).
 - **Words only the meaning decides** (مرد, بد, رفتن, خرد, سخن) keep the
   counts until the linguist answers L74b. If the answer is a list of modern
   prose readings, it ships only after a measurement on text it was not

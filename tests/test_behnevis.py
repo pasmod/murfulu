@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from murfulu.behnevis.choice import Answered, ChoiceModel, ranked
+from murfulu.behnevis.choice import Answered, ChoiceModel, left_by_signs, ranked
 from murfulu.behnevis.letters import LetterModel, align, shape
 from murfulu.behnevis.transcribe import (
     BANK,
@@ -198,6 +198,69 @@ def test_a_reading_the_signs_cannot_judge_is_not_confirmed_by_them():
 
 def test_a_tie_goes_to_the_alphabetically_first_reading():
     assert ranked({"tork": 0.5, "Tark": 0.5})[0][0] == "Tark"
+
+
+def _left(written: str, candidates: list[str]) -> str | None:
+    """What the build counts for a marked word among these readings."""
+    from murfulu.search import harakat
+
+    return left_by_signs(candidates, [harakat.fits(written, c) for c in candidates])
+
+
+def test_a_reading_listed_with_and_without_a_capital_is_counted_once():
+    # The bank holds دم as *Dam* (the noun), *dam* (the verb stem) and *Dom*.
+    assert _left("دَم", ["Dom", "Dam", "dam"]) == "Dam"
+    assert _left("دُم", ["Dom", "Dam", "dam"]) == "Dom"
+    # The order the bank lists them in decides nothing, nor does a capital
+    # that stands on a letter outside ASCII.
+    assert _left("دَم", ["dam", "Dam", "Dom"]) == "Dam"
+    assert _left("شَش", ["šaš", "Šaš", "Šoš"]) == "Šaš"
+
+
+def test_signs_that_leave_two_sounds_or_have_nothing_to_choose_count_nothing():
+    # Two sounds fit (کَلک: the lam and the kaf carry no sign).
+    assert _left("کَلک", ["Kalak", "kalek", "Kolk"]) is None
+    # One sound only, however it is listed: the word was never in question.
+    assert _left("کَم", ["Kam", "kam"]) is None
+    assert _left("کَم", ["kam"]) is None
+    # No reading fits, and no sign at all.
+    assert _left("دِم", ["Dom", "Dam", "dam"]) is None
+    assert _left("دم", ["Dom", "Dam", "dam"]) is None
+    # A reading the signs cannot judge leaves the question open.
+    assert left_by_signs(["Dam", "dam", "Dom"], [True, True, None]) is None
+
+
+def test_the_common_sound_wins_over_its_rarer_rival_once_it_is_counted():
+    bank = ["Dom", "Dam", "dam"]
+    places = ["دَم"] * 6 + ["دُم"] * 2
+    read = [_left(written, bank) for written in places]
+    model = ChoiceModel.train(Answered("دم", r) for r in read if r is not None)
+    assert ranked(model.probabilities("دم", bank))[0][0] == "Dam"
+
+
+def test_counting_the_sound_leaves_the_noun_its_capital():
+    # زَن says nothing about the capital. Where nothing else decides, the
+    # noun *Zan* is written, counted or not, and not the verb stem *zan*.
+    bank = ["Zan", "zan", "Zon"]
+    assert _left("زَن", bank) == "Zan"
+    for model in (ChoiceModel(), ChoiceModel.train([Answered("زن", "Zan")] * 3)):
+        assert ranked(model.probabilities("زن", bank))[0][0] == "Zan"
+
+
+def test_a_persons_pick_still_decides_the_capital_in_its_place():
+    # Six marked places say the sound; one pick between the same words says
+    # which of the two it is there. Elsewhere one pick alone does not outweigh
+    # them, as with any other reading; three do.
+    bank = ["Zan", "zan", "Zon"]
+    marked = [Answered("زن", "Zan", "پیر", "گفت")] * 6
+    pick = Answered("زن", "zan", "دست", "ای", by_person=True)
+    model = ChoiceModel.train([*marked, pick])
+    there = model.probabilities("زن", bank, "دست", "ای")
+    assert ranked(there)[0][0] == "zan"
+    elsewhere = model.probabilities("زن", bank, "آن", "آمد")
+    assert ranked(elsewhere)[0][0] == "Zan"
+    often = ChoiceModel.train([*marked, pick, pick, pick])
+    assert ranked(often.probabilities("زن", bank, "آن", "آمد"))[0][0] == "zan"
 
 
 def test_a_function_word_keeps_its_prior_whatever_its_marked_places_say():

@@ -4,21 +4,12 @@ Opened 2026-12-14 by the project lead. Work that is known and wanted, but not
 now. Nothing here is started without the project lead's word; when an item is
 taken up it moves into a session's brief, and its result goes into
 FINDINGS.md and DECISIONS.md as usual. Remove an item when it is done or
-dropped, with one line in FINDINGS.md saying which.
+dropped, with one line in FINDINGS.md saying which. The numbers stay as they were
+given, so a gap is an item that is done (1: FINDINGS 2026-12-14).
 
 Figures are as of the live state of 2026-12-14 (`main` eee6bc0): the gold
 check writes 611 of the linguist's 766 example words as he does (618 with
 metre), and the Daneshnameh comparison has 1,011 of 1,572 words alike.
-
-## 1. Rebuild the reading model so a reading listed twice is counted
-
-The reading model never counts a reading the bank lists twice, once with a
-capital and once without (*Dam* and *dam*). The rarer rival therefore wins:
-دم comes out as *Dom*, and verse کم goes wrong the same way. The fix is a
-rebuild of the reading model, not a sentence rule; it was left out of the
-sentence-rules work on purpose (FINDINGS 2026-12-13, later).
-*Done when:* دم reads *dam* in prose, and the gold check, the comparison and
-the Golestan preface are measured before and after with no regression.
 
 ## 2. More modern vowel-marked text for the reading model
 

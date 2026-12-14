@@ -4744,3 +4744,33 @@ not added (FINDINGS 2026-12-13 *later*).
   sentence would only move the error.
 - **Ours, unconfirmed by the linguist**: every rule and every new function
   reading (L74). Live since 2026-12-14 (DEPLOY §46).
+
+## 2026-12-14 — a reading listed twice by case is counted once, for the capital
+
+Backlog item 1, on the project lead's word. Built and measured on a branch;
+merge and deploy are the project lead's decision (FINDINGS 2026-12-14).
+
+- **The place is counted for the pair, and recorded for the capital.** The
+  signs say the sound and not the case, so some twin has to carry the count.
+  Three ways were built and measured on the same text: the capital
+  (comparison 1,011, gold check 613, 620 with metre), the small letter (1,009,
+  611, 618) and whichever the bank's word class names (1,011, 612, 619). The
+  entry of 2026-12-13 in FINDINGS had proposed the small letter; it turns
+  *Zan*, *Tan* and *Taxt* into *zan*, *tan* and *taxt*, because the count then
+  outweighs the tie that used to leave a noun its capital.
+- **The capital is what the model writes anyway where nothing else decides**
+  (`ranked`: a tie goes to the alphabetically first, and capitals sort
+  first). So the counts change which sound is written, and a word whose sound
+  was already right keeps its case.
+- **A person's pick still decides between the twins**: in its own place one
+  pick of *zan* stands, elsewhere one pick alone no longer turns every زن
+  into *zan*, as it did while the marked places were not counted. That is how
+  a pick of any other reading already worked. A test holds both.
+- **No floor under thin evidence.** One marked place «مَو» turns the hair into
+  the vine. Weighing a spelling's word families as at least two answers would
+  undo that and repair فر, خو and پهن, but also turn زنده to *zande* and دریغ
+  to *dariq*; it changes words this task is not about, so it is left as an
+  open question (S67) and not built.
+- **No sentence rule for برند**, though it would be the same remedy as for
+  «کند»: the linguist is about to revise the rules, and the brief excluded
+  rule changes. A reader's decision on the reading screen does it without one.
