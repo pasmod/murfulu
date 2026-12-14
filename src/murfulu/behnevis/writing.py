@@ -376,8 +376,10 @@ def write(
             # The rules below read the verbal noun as the one word it now is:
             # its first part is no longer a word between its neighbours
             # (barāyé Komakkardan), and it is a noun (Komakkardané modāvem).
+            # Each has its reading, the joined one; the condition says so to
+            # the type checker and leaves none out.
             folded = {id(part) for part, _ in made}
-            nouns = {(inf.fa, inf.latin) for _, inf in made}
+            nouns = {(inf.fa, inf.latin) for _, inf in made if inf.latin is not None}
             pieces_in = pieces
             pieces = [piece for piece in pieces if id(piece) not in folded]
             classes = _as_noun(classes, nouns)
