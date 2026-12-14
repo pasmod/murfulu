@@ -5,6 +5,94 @@ Each entry: what we looked at, what we found, what it means for Murfulu.
 
 ---
 
+## 2026-12-14 (later) — seven small fixes to the sentence rules: gold check 613 → 632 of 766
+
+On the project lead's word the seven fixes of
+[BEHNEVIS_REMAINING_CAUSES.md](BEHNEVIS_REMAINING_CAUSES.md) (backlog item 7)
+were built one at a time. Each rests on a rule the linguist's rule book
+version 2 already states; none needed a ruling it does not contain, and none
+was rejected. **On the branch `claude/reading-model-duplicates-c1c160`, not
+merged and not live** (the steps: DEPLOY §47).
+
+**Measured after each fix**, on the model of backlog item 1 (the entry below);
+metre labels off unless the column says so. The sample is the 4,000 random
+documents of the entry below, 767,220 words as the program splits them now.
+
+| | fix (rule of version 2) | gold check, of 766 | with metre | Daneshnameh, of 1,572 | sample: words changed |
+|---|---|---:|---:|---:|---:|
+| – | before | 613 | 620 | 1,011 | – |
+| 1 | a pronoun with the copula is read so wherever it stands: از اوست *azust*, از آنم *azānam* (9, 12) | 620 | 627 | 1,012 | 649 |
+| 2 | the plural «های» before another word is *-hāyé* (18) | 621 | 628 | 1,013 | 821 |
+| 3 | after a preposition and «چه», «این», «آن» a noun stays a noun: به چه کاری *be če Kāri* (12, 21) | 626 | 633 | 1,013 | 0 |
+| 4 | after «هیچ» a noun's ی is the indefinite: هیچ پولی *hič Pulí* (19) | 628 | 635 | 1,013 | 50 |
+| 5 | the plural and ی, «هایی», is *-hāyí*: چه گون‌هایی *če Gunhāyí* (19) | 629 | 636 | 1,014 | 23 |
+| 6 | «از آن», a personal pronoun and the copula is belonging: *az āné man hastand* (12, 18) | 631 | 638 | 1,014 | 12 (6 places) |
+| 7 | «گذشته از این» with nothing after it: *gozašteazin* (23) | **632** | **639** | **1,014** | 0 |
+
+By halves: the development half 302 → 306, the held-out half 311 → 326. **The
+15 words on the held-out half are no clean evidence**: the analysis listed
+them one by one before the fixes were written. What supports the fixes is the
+rule each rests on and the sample, not the 632.
+
+**Every changed word of the gold check is now as the linguist writes it**:
+*Dasturhāyé*; *tost*; *az āné* (2 words); *Az in Ruy* (2; the capital of *Az*
+still differs, the line is a phrase); *Gunhāyí*; *be če Kāri?* (3); *Pulí*
+(twice); *gozašteazin*; in Saadi *azānam* and *azust* five times. No line of
+the gold check gets worse. Nothing is left there of the differences in
+joining.
+
+**Daneshnameh**, seven places change, none worse: *azust*, *Čizhāyí* and *Čizhāyé*
+now agree with the second reading. *Elmhāyé* (twice) and *Aslhāyé* get their
+*é* and still differ in a vowel (*alamehāyé*, *aslehāyé*). For one «چیزهای»
+the second reading has *Čizhā* without the ezafe; ours now has the *é* rule 18
+asks for.
+
+**Golestan preface, five words, all better**: *toyi* (was *Tuyi*), *tost* (was
+*Tusat*), *Gofthāyé*, *Lālhāyé*, *Mivehāyé*.
+
+**16 documents of old prose, 20 words**: 19 better (14 times the missing *é*,
+as *xeymehāyé*, *Farmānhāyé*, *Soxanhāyé*; *azust*, *ust* three times, *toyi*
+for the written *Avsat* and *Tuyí*), and به کتاب *be Ketāb*, a capital that
+follows from fix 1. The vowels that were wrong stay wrong (*dallhāyé*).
+
+**The sample, 1,552 words in 658 forms.** Read by this session, not by the
+linguist; the complete list is a working file outside the repository.
+
+| fix | read | verdict |
+|---|---:|---|
+| 1 | 50 of 649 | all better: 44 the pronoun or the «از» before it, 6 a noun beside it that gains its capital (به اقبال اوست *Eqbāl*) |
+| 2 | 60 of 821, and the rare forms | the 60 all want the *é*, or are «تر» after it, no longer a suffix; in the whole list about 4 are wrong: old spellings where the ی is "a" (دیدهای زین، لقمهای چرب، خردهای جگر) or no plural (درهای گوی) |
+| 4 | 50 of 50 | 47 better; دیدستی, an old verb form, is **worse** (*Didastí*); زردشتیی and «هیچ زمینی» unclear |
+| 5 | 23 of 23 | 21 better; هیهایی and «تورهایی اش» unclear |
+| 6 | 6 of 6 places | all better |
+
+**Found on the way.**
+
+- The analysis had counted 18 words at most; it is 19, because «توست» in
+  r18-102 (*Tusat* → *tost*) belongs to fix 1 too.
+- Fix 4 needed more than the analysis proposed. The bank does not say whether
+  the ی of موسیقی, خویشاوندی or مادری is part of the word. So the ی is the
+  indefinite only with evidence: the bank has the word without it as a noun
+  and nothing else, or the bank has neither and the corpus writes the word
+  oftener without it (مشکل beside مشکلی). A word the bank holds whole stays as
+  it was. That leaves «هیچ کاری» and «هیچ مردی» without their *-í*: a miss, not
+  an error made.
+- Nothing in the sample shows fixes 3 and 7 at work; they rest on the book's
+  own examples and the tests.
+
+**Where the rules still go wrong** (named by the reviews, rare in the sample):
+bare presents without «می» after a determiner («از آن خوانی یا از این؟»); a
+noun that governs «از» and is not on the list before «از آن اوست»; a place
+name not on the list after «هیچ» (هیچ بروجردی); «بچه‌هایی» as "you are the
+children" in a sentence that neither asks nor has «تو».
+
+**Checks.** The whole pytest suite passes on the final state and passed after
+each fix (6 and 7 together); ruff passes; mypy reports the one error it reported before
+(`_as_noun` in `writing.py`). Codex reviewed every fix and then the seven
+together: its findings are corrected, each with a test, or stand in the list
+above; the last two corrections were tested and measured (no word changes in
+any set) but not reviewed again.
+
 ## 2026-12-14 — the reading model counts a reading the bank lists twice (backlog item 1)
 
 On the project lead's word the reading model was rebuilt so that a reading

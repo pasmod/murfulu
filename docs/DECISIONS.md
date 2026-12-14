@@ -4774,3 +4774,30 @@ merge and deploy are the project lead's decision (FINDINGS 2026-12-14).
 - **No sentence rule for برند**, though it would be the same remedy as for
   «کند»: the linguist is about to revise the rules, and the brief excluded
   rule changes. A reader's decision on the reading screen does it without one.
+
+## 2026-12-14 (later) — the seven small fixes to the sentence rules
+
+Backlog item 7, on the project lead's word; built and measured on a branch,
+merge and deploy are the project lead's (FINDINGS 2026-12-14 *later*).
+
+- **A pronoun with the copula is no verb**, so the test "a preposition's word
+  is a noun" does not apply to it. Where the bank holds another word under the
+  spelling (ماست, yoghurt) nothing changes, nor for «منی» and «مایی», nor after
+  «هر», «یک», «هیچ» and «چند», where «تویی» is a noun.
+- **«های» takes its *é* from the letters, not from the next word's class.** Any
+  word after it will do, in verse too; the exceptions are spellings (punctuation,
+  «که», «را», a verb) in `rules/behnevis_writing.yaml`.
+- **After «هیچ» the ی needs evidence that it was added** (FINDINGS). A bank word
+  with ی stays open even where the sense is plain (هیچ کاری), because the same
+  test would write «هیچ خویشاوندی», "no kinship", with *-í*, against rule 19.
+  Names of lands, cities, peoples and faiths are listed: their ی makes the word
+  (هیچ آلمانی).
+- **«از آن» is belonging only before a pronoun *and* a third-person copula.**
+  «از آن من سودی نمی‌برم» stays *azān*. Nouns that govern «از» are a list
+  (منظورم از آن اوست), checked up to three words back; it is not complete, and
+  a noun missing from it gets a wrong *é*.
+- **«گذشته از این» is joined only where a clause starts with it and punctuation
+  or the end follows**, and not before «که»: before a noun «این» belongs to the
+  noun, and before a relative clause it is a pronoun of its own.
+- **Where a word is left as it was, it counts as open, not as settled**: the
+  reading screen keeps its note for a person.

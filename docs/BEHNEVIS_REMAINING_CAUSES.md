@@ -1,6 +1,12 @@
 # The remaining causes: ezafe, capitals, the indefinite -í, joining
 
-Analysis of backlog item 7, 2026-12-14. **Nothing here is built.** It says, for
+**The seven fixes were built later the same day, on a branch, not live: 613 →
+632 of 766** (FINDINGS 2026-12-14 *later*; what they leave open:
+OPEN_QUESTIONS S68). The text below is the analysis as it stood before them.
+One correction: fix 1 reaches 7 gold words, not 6 (also *tost* in r18-102), so
+the seven give 19, not 18.
+
+Analysis of backlog item 7, 2026-12-14. It says, for
 each word the gold check still counts under these four causes, whether the
 linguist's rule book version 2 («نسخه ۲») already decides it, and then proposes
 a fix with the rule it rests on, or a question for the linguist.

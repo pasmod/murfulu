@@ -60,12 +60,13 @@ once.
 
 ## 7. The remaining error causes
 
-Analysed 2026-12-14, nothing built: docs/BEHNEVIS_REMAINING_CAUSES.md lists
-the 39 words. Ezafe *-é* not written (16 words with the recounted reading
-model, 15 before), capitals (10, of which only 6 are verse and 4 are lines
-the check should read as phrases or a slip), the indefinite *-í* (7), joining
-and separating (6). Version 2 decides them all, so no question is left for
-the linguist; seven small fixes would set right at most 18 words
-(10 of these and 8 the check files under other causes).
+Analysed 2026-12-14 (docs/BEHNEVIS_REMAINING_CAUSES.md), and its seven small
+fixes are built on a branch, not live: 613 → 632 of 766 (FINDINGS 2026-12-14
+*later*). Left: ezafe *-é* (15 words), capitals (10, of which only 6 are verse
+and 4 are lines the check should read as phrases or a slip) and the indefinite
+*-í* (4). What each needs is in the analysis and OPEN_QUESTIONS S68: the
+metre for the ezafe in verse, the check's own lines for the capitals, the
+meaning for the rest. Version 2 decides them all, so no question is left for
+the linguist.
 *Done when:* each cause is either fixed with numbers before and after, or
 recorded as a question for the linguist.

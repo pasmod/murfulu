@@ -12,14 +12,10 @@ Things we need answered before or during planning. Move each one to
 Built on `claude/reading-model-duplicates-c1c160`, not live (FINDINGS and
 DECISIONS 2026-12-14). Open:
 
-- **Merge and deploy: the project lead's decision.** The model file is not in
-  git, so the deploy is code and data: fetch the readers' picks and decisions
-  (`deploy/server.sh proposals`; the copy on the Mac is empty), build
-  `behnevis-v22` on the Mac with them (docs/ENGINEERING.md, *Automatic
-  Behnevis*), measure again, send the one file `data/behnevis-v22.json`.
-  **The rollback is the model file that is live now** (sha256 `c8320efd…`);
-  keep a copy before sending. The list of unsure spellings was measured with
-  the old model and is out of date for the words that change, دم first.
+- **Merge and deploy: the project lead's decision**, together with the seven
+  fixes of the same branch. The exact steps and the rollback are written down
+  in DEPLOY §47. The list of unsure spellings was measured with the old model
+  and is out of date for the words that change, دم first.
 - **Two decisions for a reader, best before that build**: مو *Mu* and برند
   *Barand*, each "everywhere" on the reading screen. Without them the new
   model writes *Mow* and *Borand*; both were right before. Tried on a copy:
@@ -34,6 +30,25 @@ DECISIONS 2026-12-14). Open:
 - **خم, شوی, گنگ, گرد and دم (the tail) are even or lose a sense**: the counts
   give one sound per spelling where the neighbours say nothing. Only the
   sentence or the meaning tells the jar from the curl.
+
+### S68. What the seven small fixes leave open
+
+Built 2026-12-14 on the same branch, not live (FINDINGS and DECISIONS
+2026-12-14 *later*). None of it needs the linguist:
+
+- **«هیچ» before a word the bank holds whole** (هیچ کاری، هیچ مردی، هیچ شاهی)
+  keeps *-i*. Telling them from هیچ خویشاوندی needs to know which ی made the
+  word: karbon's data on how a word is built, or the meaning.
+- **«هیچ چیزی» and «هیچ کسی»**: the book writes *hiččizí* and *hičkasí* in one
+  word; the program joins only the forms its list has.
+- **The lists grow with use**: nouns that govern «از» (منظور، نگهداری …) and
+  names whose ی makes a word (آلمان، شیراز …), both in
+  `rules/behnevis_writing.yaml`.
+- **The ideas of the analysis marked "after a measurement"** are not built: an
+  adjective with ی after a noun (گل زیبایی), a participle with «شده», units of
+  time (ساعتی بیست یورو), and the ezafe the metre finds in verse.
+- **The next rule book version**: rules 9, 12, 18, 19, 21 and 23 carry these
+  fixes; reread them there first.
 
 ## Opened 2026-12-13 (sentence rules for short, frequent words)
 

@@ -1391,3 +1391,87 @@ by restoring it.
 Every request but a GET was blocked in the browser, and none was made. The
 site password was not used, so the login itself was not seen; the pages were
 read from the same web and api containers the login leads to.
+
+## 47. The recounted reading model and the seven sentence rules — prepared 2026-12-14, NOT run
+
+**Nothing of this has been done.** It waits for the project lead's word. It
+brings the branch `claude/reading-model-duplicates-c1c160` live: the reading
+model that counts a reading listed twice by case (FINDINGS 2026-12-14) and the
+seven fixes to the sentence rules (FINDINGS 2026-12-14 *later*). Code and one
+data file; no migration, no `.env` change, no new question, no corpus or
+search-index change, web code unchanged.
+
+**The two parts do not depend on each other.** The new code was measured with
+the model file that is live now: gold check 630 of 766 (637 with metre),
+Daneshnameh 1,014. So the code goes first, and the model follows when the
+readers' decisions are in it.
+
+**Before: two decisions by a reader**, on the reading screen, each with
+"everywhere": مو *Mu* and برند *Barand*. Without them the new model writes *Mow*
+and *Borand*, which are right today. No session sets them.
+
+### Part 1: the code
+
+On the Mac, in the main checkout, on `main`:
+
+| step | command | what must come out |
+|---|---|---|
+| 1 | `git fetch public`, then `git rev-parse main public/main` | the same commit twice, `ac2fc51`. If `main` has moved: rebase the branch, run the whole suite and the measurements again |
+| 2 | `git merge --ff-only claude/reading-model-duplicates-c1c160`, then `python tools/public_check.py --all` | a fast-forward; the check prints nothing |
+| 3 | `git push public main` | the remote `public` is the repository; `origin` is the old private one and stays as it is |
+| 4 | `pg_dump` on the server, as in §46 step 1 | `data/backups/db-before-seven-fixes-DATE.dump`, its tables listed by `pg_restore -l` (a precaution: nothing here writes to the database) |
+| 5 | an `rsync -n --itemize-changes` with `deploy`'s options, then `deploy/server.sh deploy` | the dry run names only the branch's files and `docs/`. An untracked `uv.lock` in the checkout would be carried along; the build does not read it |
+| 6 | `deploy/server.sh questions` (dry run only) | nothing to add or withdraw |
+| 7 | `deploy/server.sh check` | all checks passed, corpus v22, `lexicon-20261111`; the site answers 401 logged out |
+| 8 | `/texts/compare`, through an SSH tunnel to the web container, at 375 px, GET requests only | «برنامه ۱٬۰۱۴ واژه از ۱٬۵۷۲» |
+
+### Part 2: the model, with the readers' picks
+
+| step | command | what must come out |
+|---|---|---|
+| 1 | `deploy/server.sh proposals` | `data/behnevis-proposals.jsonl` on the Mac, no longer empty; مو and برند are in it as decisions for every like place |
+| 2 | copy `behnevis-metre-v22.json` from the checkout that holds the v22 files into `data/` | the metre labels do not depend on the model; measuring with metre needs them beside it |
+| 3 | the build, below | under ten minutes; the log says "decisions for every like place: 2 learned" or more (it said 0 in the trial build without picks), 18,791 answered places plus the picks |
+| 4 | the measurements, below | gold check 632 (639 with metre), Daneshnameh 1,014, or a difference that a reader's pick explains word by word; مو *Mu*, برند *Barand*, دم *Dam* |
+| 5 | `shasum -a 256 data/behnevis-v22.json data/behnevis-counts-v22.json` | the counts are `70a0e7da…`, as on the server, so only the model is sent |
+| 6 | on the server, in `data/`: `sha256sum behnevis-v22.json`, then `cp -p behnevis-v22.json backups/behnevis-v22-c8320efd.json` | `c8320efd…`, the live model, kept as the rollback |
+| 7 | `rsync` of `data/behnevis-v22.json` alone, with the options `data` uses | the same sha256 on both sides. Not `deploy/server.sh data`: that sends every file the server's environment names |
+| 8 | nothing to restart | the api sees the file's new date and reads it at the next text |
+| 9 | `deploy/server.sh check`; in the api container «هر دم از راه رسید», «مو», «برند», «همه عالم از اوست» | all checks passed; *Har Dam az Rāh resid* (*Dom* until now); *Mu*; *Barand*; … *azust* |
+
+The build (docs/ENGINEERING.md, *Automatic Behnevis*; it reads the Mac's own
+stack and writes only under `data/`):
+
+```
+docker run --rm --network murfulu_default \
+  -e MURFULU_ELASTICSEARCH_URL=http://elasticsearch:9200 \
+  -e MURFULU_LEXICON_PATH=/w/data/lexicon-20261111.sqlite -e PYTHONPATH=/w/src \
+  -v "$PWD":/w:ro -v "$PWD/data":/w/data -w /w --entrypoint python \
+  murfulu-api:latest tools/build_behnevis.py v22
+```
+
+The measurements. `DOCUMENTS.json` holds the corpus documents of the gold
+check's three poems, as the index stores them: `ganjoor:hafez:2244`,
+`ganjoor:khayyam:1184`, `ganjoor:saadi:10463` (`tools/behnevis_sample.py` says
+how to export them). `MURFULU_BEHNEVIS_METRE=off` before the first command
+gives the number without metre labels.
+
+```
+export PYTHONPATH=src MURFULU_LEXICON_PATH=data/lexicon-20261111.sqlite \
+  MURFULU_BEHNEVIS_PATH=data/behnevis-v22.json
+.venv/bin/python tools/measure_behnevis_gold.py run DOCUMENTS.json --out RUN.json
+.venv/bin/python -c "from murfulu.behnevis import second_reading, serve
+t = second_reading.run(serve.loaded())['totals']; print(t['same'], 'of', t['words'])"
+.venv/bin/python tools/evaluate_behnevis.py v22 > data/behnevis-eval-v22.md
+```
+
+**The rollback.** The code: `deploy` from `ac2fc51`. The model: copy
+`backups/behnevis-v22-c8320efd.json` back over `data/behnevis-v22.json`, with
+`cp` without `-p`, so the date is new and the api reads it. Either part goes
+back alone.
+
+**Afterwards:** replace "prepared, NOT run" here with the date and what came
+out; take S67's first two points off OPEN_QUESTIONS; commit the new
+`data/behnevis-eval-v22.md`. The list of unsure spellings
+(`behnevis-unsure-v22.json`) was measured with the old model; measuring it
+again needs new offline suggestions too, so it is work of its own.
