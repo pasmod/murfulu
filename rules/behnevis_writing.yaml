@@ -139,6 +139,16 @@ indefinite_cues:
 # (tools/measure_behnevis_gold.py), the false positives counted there.
 ezafe_before: [man, to, u, mā, šomā, išān, vey]
 
+# Rule 17, the plural «های»: the ی after -hā is the ezafe, written (the rule's
+# own Dasturhāyé Vāžesāzi), so any word after it makes it -hāyé, in verse too.
+# Not before these spellings, where the ی is the indefinite or relative -í
+# (بیماریهای که; یک قطرهای و) or the copula's noun ends there; nor before «را»,
+# a verb or punctuation (writing._plural_ezafe; 2026-12-14). Nor after a word
+# no plural follows: «یک قطرهای به زمین» is قطره‌ای, "a drop", in old spelling.
+plural_ezafe_not_before: [که, کز, کش, کان, کاین, و, یا, هم, نیز, هست, نیست,
+  بود, نبود, شد, نشد, باشد, نباشد]
+plural_ezafe_not_after: [یک, هیچ, هر]
+
 # Rule 17 where the text writes no kasra and no pronoun follows: decided by
 # the smallest analysis of the phrase (src/murfulu/behnevis/ezafe.py) from the
 # bank's word classes, the verb test and punctuation. "off", "prose" or "all"
@@ -231,6 +241,7 @@ notes:
   indefinite_place: {fa: "ی نکره یا یگانگی، از جای واژه در جمله: í", de: "-í (unbestimmt), aus der Stellung im Satz"}
   indefinite: {fa: "ی نکره یا یگانگی (í)، یا ی برنام‌ساز (i)؟", de: "-í (unbestimmt, „ein“) oder -i (Adjektiv)?"}
   ezafe: {fa: "کسرهٔ اضافه در متن: é", de: "Ezafe im Text markiert: é"}
+  ezafe_plural: {fa: "ی پس از «ها» همان کسرهٔ اضافه است: é", de: "das ی nach «ها» ist die geschriebene Ezafe: é"}
   ezafe_pronoun: {fa: "نام پیش از جانام: é", de: "Nomen vor Pronomen: é"}
   guessed_noun: {fa: "واژه‌ای که در بانک نیست، پس از حرف اضافه یا «این/آن/هر» یا پیش از «را»: نام، با نویسهٔ بزرگ (پیشنهاد ما)", de: "Wort, das die Bank nicht hat, nach Präposition, «این/آن/هر» oder vor «را»: Nomen, groß (unser Vorschlag)"}
   verbal_noun: {fa: "مصدر کارواژهٔ پیوندی به جای نام: یک‌جا و با نویسهٔ بزرگ (پیشنهاد ما)", de: "Infinitiv eines zusammengesetzten Verbs als Nomen: zusammen und groß (unser Vorschlag)"}

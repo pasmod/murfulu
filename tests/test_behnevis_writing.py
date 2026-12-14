@@ -580,6 +580,51 @@ def test_after_a_preposition_a_noun_takes_the_ezafe_before_a_noun():
     ) == ("az Hāl Šahr va")
 
 
+def _plural(*words: str | tuple[str, str], **options: Any) -> str:
+    """A line with a few words of the bank and their classes, for «های»."""
+    bank = {"دستور", "دل", "تیر", "اژدها", "چیز", "خود", "چشم", "جان", "جانها"}
+    bank |= {"خرده", "خردهها", "قطره", "گل"}
+    options.setdefault("known", lambda spelling: spelling in bank)
+    options.setdefault("classes", lambda fa, latin: _CLASSES.get(latin, ()))
+    options.setdefault("verb", lambda s: s in ("دید", "نیست", "خود", "اوست", "چشم"))
+    return text(_line(*words, **options))
+
+
+def test_the_plural_hay_is_the_ezafe_written():
+    """Rule 18 of «نسخه ۲», its own example: «Dasturhāyé Vāžesāzi»."""
+    rule = _plural("دستورهای=Dasturhāy", "واژه‌سازی=Vāžesāzi")
+    assert rule == "Dasturhāyé Vāžesāzi"
+    for verse in (False, True):
+        for fa in ("دلهای", "دل‌های"):
+            assert _plural(f"{fa}=Delhāy", "ما=mā", verse=verse) == "Delhāyé mā"
+    # A reading that ends in -i is the same plural.
+    assert _plural("دلهای=Delhāi", "ما=mā") == "Delhāyé mā"
+    # A phrase, a number, a word that could also be a verb may follow.
+    assert _plural("تیرهای=Tirhāy", "به=be", "پر=Par") == "Tirhāyé be Par"
+    assert _plural("دلهای=Delhāy", "خود=xod") == "Delhāyé xod"
+    assert _plural("دلهای=Delhāy", "اوست=ust") == "Delhāyé ust"
+    assert _plural("دلهای=Delhāy", "چشم=Češm") == "Delhāyé Češm"
+    # A plural the bank itself lists (جانها, خرده‌ها) is one all the same.
+    assert _plural("جانهای=Jānhāy", "ما=mā") == "Jānhāyé mā"
+    assert _plural("خرده‌های=xordehāy", "شیشه=Šiše") == "xordehāyé Šiše"
+    # «تر» after an ezafe is "fresh", not the comparative's ending.
+    assert _plural("گلهای=Golhāy", "تر=tar") == "Golhāyé tar"
+
+
+def test_the_plural_hay_without_an_ezafe():
+    assert _plural(("دلهای=Delhāy", "،"), "ما=mā") == "Delhāy, mā"
+    assert _plural("دلهای=Delhāy", "که=ke", "ما=mā") == "Delhāy ke mā"
+    assert _plural("دلهای=Delhāy", "را=rā", "ما=mā") == "Delhāyrā mā"
+    assert _plural("چیزهای=Čizhāy", "دید=did") == "Čizhāy did"
+    assert _plural("چیزهای=Čizhāy", "نیست=nist") == "Čizhāy nist"
+    assert _plural("ما=mā", "دلهای=Delhāy") == "mā Delhāy"
+    assert _plural("کتابهای=Ketābhāy", "هم=ham") == "Ketābhāy ham"
+    # No plural: قطره‌ای in old spelling; the bank's own «اژدها»; «نعره‌ای».
+    assert _plural("یک=yek", "قطرهای=qatrehāy", "به=be") == "yek qatrehāy be"
+    assert _plural("اژدهای=aždahāy", "کار=Kār") == "aždahāy Kār"
+    assert _plural("نعره‌ای=Naˈrei", "مرد=Mard") == "Naˈrei Mard"
+
+
 def test_after_the_plural_with_its_ezafe_a_noun_may_follow():
     pieces = _classed("کتاب‌های=Ketābhāy", "واژه=Vāže")
     assert text(pieces) == "Ketābhāyé Vāže"

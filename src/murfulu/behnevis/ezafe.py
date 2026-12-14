@@ -10,15 +10,15 @@ four things the system already knows:
   (adverb), پیش‌واژه, پیوند‌واژه, جانام, صوت — for the reading the
   transcriber chose;
 - whether the stems build a **finite verb** of the spelling (:mod:`.verbs`);
-- **punctuation** between the words;
-- the **plural «های»**, whose ی after the plural is the ezafe written
-  (دستورهای واژه‌سازی).
+- **punctuation** between the words.
+
+The plural «های» needs none of this: its ی is the ezafe, written
+(دستورهای واژه‌سازی; :func:`.writing._plural_ezafe`).
 
 A word takes the ezafe when it heads a phrase: its reading is a noun or an
 adjective (not an adverb, preposition, conjunction, pronoun, numeral or verb),
-the next word follows with no punctuation between and is an adjective — or,
-after the plural «های», any noun or adjective — and nothing says the two
-belong to different parts of the clause. Three things
+the next word follows with no punctuation between and is an adjective, and
+nothing says the two belong to different parts of the clause. Three things
 say so: a numeral before the word (*se ruz kār*: a counted noun), a finite
 verb straight after the next word (*Masti Xomār ārad*, *āsemān ābi ast*: a
 subject or object, then its predicate or compound verb), and «را» after the
@@ -76,7 +76,6 @@ FUNCTION = frozenset({"چون‌واژه", "پیش‌واژه", "پیوند‌و
 #: (the word as written, its reading) → the bank's classes of that reading.
 Classes = Callable[[str, str], Collection[str]]
 
-_ZWNJ = "‌"
 #: The Arabic article: a word that starts with it stands in an Arabic phrase,
 #: whose من and ما are no Persian pronouns.
 _ARTICLE = "ال"
@@ -122,10 +121,6 @@ class Sentence:
     names: frozenset[str] = frozenset()
 
 
-#: The plural with the ezafe's ی: «های» written on (کتاب‌های من).
-_PLURAL_EZAFE = "های"
-
-
 def content(classes: Collection[str], allowed: frozenset[str] = CONTENT) -> bool:
     """Whether a reading's classes are among ``allowed`` and no function word's."""
     found = set(classes)
@@ -139,12 +134,6 @@ def adjective(classes: Classes, piece: Piece) -> bool:
     which :mod:`.writing` otherwise gives a noun alone (a capital).
     """
     return content(classes(piece.fa, piece.latin or ""), ADJECTIVE)
-
-
-def _plural_ezafe(piece: Piece) -> bool:
-    """The word ends in «های» after a half-space: a plural with its ezafe."""
-    head, joiner, tail = piece.fa.strip(_ZWNJ).rpartition(_ZWNJ)
-    return bool(joiner and head and tail == _PLURAL_EZAFE)
 
 
 def unmarked(
@@ -181,18 +170,14 @@ def _phrase(
     latin = piece.latin or ""
     if piece.written.endswith(("é", "í")) or latin.endswith("tarin"):
         return False
-    plural = _plural_ezafe(piece)
     if (piece.spelling or "") in numerals or verb(piece.spelling or ""):
         return False  # a numeral, or a verb the bank also holds as a noun
-    if not (plural or content(classes(piece.fa, latin))):
+    if not content(classes(piece.fa, latin)):
         return False
     spelling = following.spelling or ""
     if spelling == ra or spelling in numerals or verb(spelling):
         return False
-    # After the plural «های» the script itself writes the ezafe: any noun or
-    # adjective may follow. Otherwise an adjective only.
-    allowed = CONTENT if plural else ADJECTIVE
-    if not content(classes(following.fa, following.latin), allowed):
+    if not content(classes(following.fa, following.latin), ADJECTIVE):
         return False
     if i and (pieces[i - 1].spelling or "") in numerals:
         return False  # a counted noun: se ruz kār

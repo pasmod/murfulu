@@ -31,7 +31,7 @@ from murfulu.search.texts import lay_out
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from behnevis_sample import SAMPLE  # noqa: E402
 
-NOTE = "ezafe_unmarked"
+NOTES = frozenset({"ezafe_unmarked", "ezafe_plural"})
 
 
 def _written(line: dict[str, Any]) -> list[tuple[str, bool]]:
@@ -44,7 +44,7 @@ def _written(line: dict[str, Any]) -> list[tuple[str, bool]]:
             written = word["fa"] if not word.get("s") else ""
         if not written:
             continue
-        ours = any(n.get("what") == NOTE for n in auto.get("rules") or [])
+        ours = any(n.get("what") in NOTES for n in auto.get("rules") or [])
         out += [(token, ours) for token in written.split()]
     return out
 

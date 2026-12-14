@@ -188,6 +188,10 @@ class Rules:
     noun_after: frozenset[str] = frozenset()
     #: Rule 11 before a pronoun with the copula (*azust*): the markers joined.
     markers_before_copula: frozenset[str] = frozenset()
+    #: Rule 17's plural «های»: the spellings before which its ی is no ezafe.
+    plural_ezafe_not_before: frozenset[str] = frozenset()
+    #: And those no plural follows: «یک قطرهای» is قطره‌ای, "a drop".
+    plural_ezafe_not_after: frozenset[str] = frozenset()
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> Rules:
@@ -232,6 +236,8 @@ class Rules:
                 plain(word) for word in (raw.get("guessed_noun") or {}).get("after", ())
             ),
             markers_before_copula=frozenset(raw.get("markers_before_copula", ())),
+            plural_ezafe_not_before=frozenset(raw.get("plural_ezafe_not_before", ())),
+            plural_ezafe_not_after=frozenset(raw.get("plural_ezafe_not_after", ())),
         )
 
 
@@ -670,6 +676,10 @@ def _word_rules(
         vowel = piece.written[-1:] in _GLIDE_BEFORE_EZAFE
         piece.written += "yé" if vowel else "é"
         _note(piece, "17", "ezafe", True)
+    elif _plural_ezafe(pieces, i, rules, known, verb, classes):
+        # The ی of «های» is the ezafe: Delhāy, Delhāi → Delhāyé.
+        piece.written = piece.written[:-1] + "yé"
+        _note(piece, "17", "ezafe_plural", True)
     elif (
         (
             latin[:1].isupper()
@@ -701,6 +711,65 @@ def _word_rules(
         vowel = piece.written[-1:] in _GLIDE_BEFORE_EZAFE
         piece.written += "yé" if vowel else "é"
         _note(piece, "17", "ezafe_unmarked", True)
+
+
+#: The plural's ending as written, and the two other letters Persian text has
+#: for its ی (the Arabic ي and ى).
+_PLURAL = "های"
+_YEH = str.maketrans({"ي": "ی", "ى": "ی"})
+
+
+def _plural_ezafe(
+    pieces: list[Piece],
+    i: int,
+    rules: Rules,
+    known: Callable[[str], bool],
+    verb: Callable[[str], bool],
+    classes: ezafe.Classes,
+) -> bool:
+    """Rule 17 for the plural «های» before another word: its ی is the ezafe.
+
+    Written on or after a half-space (دلهای ما, دل‌های ما), before any word or
+    number: *Dasturhāyé Vāžesāzi*. Not before punctuation, «را», a verb, or a
+    spelling of ``plural_ezafe_not_before`` («که»: there the ی is rule 18's
+    -í), nor after a word no plural follows («یک قطرهای»: قطره‌ای). Not where
+    the bank holds the word whole, or without its ی and not without the ها:
+    that of اژدهای is the word's own, that of جانهای the plural's. A spelling
+    the stems also make a verb of counts as one only where it is read as one:
+    not a noun (a capital), an adjective, a pronoun (خود *xod*) or a pronoun
+    with the copula (اوست *ust*).
+    """
+    piece, following = pieces[i], pieces[i + 1] if i + 1 < len(pieces) else None
+    letters = "".join(ch for ch in piece.fa if ch.isalpha() or ch == _ZWNJ)
+    letters = letters.strip(_ZWNJ).translate(_YEH)
+    spelling = piece.spelling or ""
+    if not letters.endswith(_PLURAL) or letters.rstrip(_ZWNJ) == _PLURAL:
+        return False
+    if not piece.written.endswith(("āy", "āi")) or piece.after or following is None:
+        return False
+    if known(spelling):
+        return False
+    apart = letters.endswith(_ZWNJ + _PLURAL)  # دل‌های: the plural as written
+    if not apart and known(spelling[:-1]) and not known(spelling[: -len(_PLURAL)]):
+        return False
+    before = pieces[i - 1] if i else None
+    if before is not None and before.spelling in rules.plural_ezafe_not_after:
+        return False
+    if not any(ch.isalnum() for ch in following.fa):
+        return False
+    word, latin = following.spelling or "", following.latin or ""
+    if word == rules.ra or word in rules.plural_ezafe_not_before:
+        return False
+    if word in rules.ezafe_sentence.get("copulas", frozenset()) or (
+        rules.verb_prefixes.get(word) == latin and latin
+    ):
+        return False
+    return not verb(word) or bool(
+        latin[:1].isupper()
+        or plain(latin) in rules.pronouns_always
+        or latin in verbs.load().with_copula(word)
+        or ezafe.content(classes(following.fa, latin))
+    )
 
 
 #: Rule 3's open places (:class:`.glottal.Place`) → the note's label.
@@ -915,6 +984,8 @@ def _joins(
         if spelling == rules.ra:
             ending, rule, what, sure = "rā", "10", "ra", True
         else:
+            if spelling == "تر" and pieces[host].written.endswith("hāyé"):
+                return  # after an ezafe no -tar: «گلهای تر», fresh flowers
             entry = rules.endings[spelling]
             ending, rule, what = entry["latin"], str(entry["rule"]), "ending"
             sure = not entry.get("open")
