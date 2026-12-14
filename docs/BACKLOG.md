@@ -60,8 +60,12 @@ once.
 
 ## 7. The remaining error causes
 
-Not yet worked on, counted at the 2026-12-13 measurement (604 of 766):
-ezafe *-é* not written (15 words), capitals in verse (10), the indefinite
-*-i* (7), joining and separating (6).
+Analysed 2026-12-14, nothing built: docs/BEHNEVIS_REMAINING_CAUSES.md lists
+the 39 words. Ezafe *-é* not written (16 words with the recounted reading
+model, 15 before), capitals (10, of which only 6 are verse and 4 are lines
+the check should read as phrases or a slip), the indefinite *-í* (7), joining
+and separating (6). Version 2 decides them all, so no question is left for
+the linguist; seven small fixes would set right at most 18 words
+(10 of these and 8 the check files under other causes).
 *Done when:* each cause is either fixed with numbers before and after, or
 recorded as a question for the linguist.

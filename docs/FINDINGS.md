@@ -136,6 +136,29 @@ person's pick and the wider sample; the second to the corrected Arabic row.
 
 ---
 
+## 2026-12-14 (later) — the remaining causes: version 2 decides them all
+
+Analysis of backlog item 7 (ezafe, capitals, the indefinite *-í*, joining), no
+code changed. The 39 words, what version 2 says to each, and the proposals
+are in [BEHNEVIS_REMAINING_CAUSES.md](BEHNEVIS_REMAINING_CAUSES.md). What it
+taught:
+
+- **The rules are not the gap; seeing the case is.** Version 2 decides the
+  writing of all 39 words, so there is nothing new to ask the linguist. Seven
+  small fixes would set right at most 18 words of the gold check, an upper
+  bound and not a measurement.
+- **«اوست» is written *Avsat*, which is no word, in 84 of 154 places** of a
+  random sample's prose: the program knows *ust*, but allows it only at a
+  clause's end and never after a preposition. Rules 9 and 12 write *azust*.
+- **The plural «های» lacks its *é* in 268 of 337 places** of the same prose,
+  though the ی is the ezafe, written: the program knows that plural only
+  after a half-space and before a word of the bank. Of 60 read, 58 want it.
+- **"Capitals in verse" is a misleading name.** Six of the ten words follow
+  from sentence-ending marks the linguist puts into the poems and our text
+  lacks; four are prose lines, three of them phrases and no sentences.
+
+---
+
 ## 2026-12-13 (later) — short, frequent words read by their sentence, not the counts
 
 The reading model read modern prose the classical way: «دیروز با که و کی
