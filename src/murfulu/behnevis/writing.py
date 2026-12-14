@@ -196,6 +196,8 @@ class Rules:
     plural_ezafe_not_before: frozenset[str] = frozenset()
     #: And those no plural follows: «یک قطرهای» is قطره‌ای, "a drop".
     plural_ezafe_not_after: frozenset[str] = frozenset()
+    #: Rule 17's «از آنِ من است»: its lists (:func:`_possessive`).
+    possessive_an: dict[str, frozenset[str]] = field(default_factory=dict)
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> Rules:
@@ -246,6 +248,10 @@ class Rules:
             markers_before_copula=frozenset(raw.get("markers_before_copula", ())),
             plural_ezafe_not_before=frozenset(raw.get("plural_ezafe_not_before", ())),
             plural_ezafe_not_after=frozenset(raw.get("plural_ezafe_not_after", ())),
+            possessive_an={
+                name: frozenset(words)
+                for name, words in raw.get("possessive_an", {}).items()
+            },
         )
 
 
@@ -689,6 +695,10 @@ def _word_rules(
         vowel = piece.written[-1:] in _GLIDE_BEFORE_EZAFE
         piece.written += "yé" if vowel else "é"
         _note(piece, "17", "ezafe", True)
+    elif _possessive(pieces, i, rules):
+        # Belonging, not «از آن» "from that", which rule 11 joins: az āné man.
+        piece.written += "é"
+        _note(piece, "17", "ezafe_possessive", True)
     elif _plural_ezafe(pieces, i, rules, known, verb, classes):
         # The ی of «های» is the ezafe: Delhāy, Delhāi → Delhāyé.
         piece.written = piece.written[:-1] + "yé"
@@ -724,6 +734,44 @@ def _word_rules(
         vowel = piece.written[-1:] in _GLIDE_BEFORE_EZAFE
         piece.written += "yé" if vowel else "é"
         _note(piece, "17", "ezafe_unmarked", True)
+
+
+def _possessive(pieces: list[Piece], i: int, rules: Rules) -> bool:
+    """Whether «آن» is that of «از آنِ من است», "is mine" (rule 17, the ezafe).
+
+    After «از», before a personal pronoun with the copula, written on to it
+    (از آن اوست) or after it (از آن من هستند); the lists are
+    ``possessive_an``'s in the rules file.
+    """
+    lists = rules.possessive_an
+    if not lists or pieces[i].spelling != "آن" or not _joinable(pieces, i) or i < 1:
+        return False
+    marker = pieces[i - 1]
+    if marker.spelling not in lists["markers"] or not _joinable(pieces, i - 1):
+        return False
+    if i > 1 and not pieces[i - 2].after:
+        before = pieces[i - 2].spelling or ""
+        if before in lists["not_after"] or plain(pieces[i - 2].latin or "").endswith(
+            "tar"
+        ):
+            return False
+    for j in range(i - 2, max(i - 5, -1), -1):
+        if pieces[j].after:
+            break
+        before = pieces[j].spelling or ""
+        if any(
+            before.removesuffix(ending) in lists["governing"]
+            for ending in ("", "م", "ت", "ش", "مان", "تان", "شان")
+        ):
+            return False
+    pronoun = pieces[i + 1]
+    if plain(pronoun.latin or "") in rules.ezafe_before:
+        after = pieces[i + 2] if i + 2 < len(pieces) and not pronoun.after else None
+        return after is not None and after.spelling in lists["copulas"]
+    return bool(pronoun.latin) and (
+        pronoun.latin in verbs.load().with_copula(pronoun.spelling or "")
+        and pronoun.latin.endswith("st")
+    )
 
 
 #: The plural's ending as written, and the two other letters Persian text has

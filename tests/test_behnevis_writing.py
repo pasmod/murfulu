@@ -682,6 +682,34 @@ def _plural(*words: str | tuple[str, str], **options: Any) -> str:
     return text(_line(*words, **options))
 
 
+def test_az_an_before_a_pronoun_and_the_copula_is_belonging():
+    """Rule 18 of «نسخه ۲»; «az āné man hastand» in its punctuation chapter."""
+    an = ("از=az", "آن=ān")
+    assert text(_line(*an, "من=man", "هستند=hastand")) == "az āné man hastand"
+    assert text(_line(*an, "او=u", "نیست=nist")) == "az āné u nist"
+    assert text(_line(*an, "توست=tost")) == "az āné tost"
+    assert text(_line("که=ke", *an, "اوست=ust")) == "ke az āné ust"
+    # Without the copula, or before a person it is not: "from that", joined.
+    assert text(_line(*an, "من=man", "سودی=Sudi")) == "azān man Sudi"
+    assert text(_line(*an, ("من=man", "،"), "است=ast")) == "azān man, ast"
+    # «پس از آن»: the preposition takes «از آن» to itself; so a comparative.
+    after = text(_line("پس=pas", *an, "او=u", "بود=bud"))
+    assert after == "pas azān u bud"
+    assert text(_line("بهتر=behtar", *an, "تو=to", "نیست=nist")) == (
+        "behtar azān to nist"
+    )
+    # A noun that governs «از»: looking after it is his task.
+    assert text(_line("نگهداری=Negahdāri", *an, "اوست=ust")) == ("Negahdāri azān ust")
+    assert text(_line("منظورم=Manzuram", *an, "اوست=ust")) == "Manzuram azān ust"
+    assert text(_line("منظور=Manzuré", "من=man", *an, "اوست=ust")) == (
+        "Manzuré man azān ust"
+    )
+    # After another noun it is belonging: this book is mine.
+    assert text(_line("کتاب=Ketāb", *an, "من=man", "است=ast")) == (
+        "Ketāb az āné man ast"
+    )
+
+
 def test_the_plural_hay_is_the_ezafe_written():
     """Rule 18 of «نسخه ۲», its own example: «Dasturhāyé Vāžesāzi»."""
     rule = _plural("دستورهای=Dasturhāy", "واژه‌سازی=Vāžesāzi")

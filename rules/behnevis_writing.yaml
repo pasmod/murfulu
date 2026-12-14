@@ -152,6 +152,24 @@ indefinite_cues:
 # (tools/measure_behnevis_gold.py), the false positives counted there.
 ezafe_before: [man, to, u, mā, šomā, išān, vey]
 
+# Rule 17 again: «از آن» before a personal pronoun and the copula is "mine",
+# "his" («az āné man hastand», in the book's punctuation chapter), so آن
+# carries the ezafe (rule 18) and is no pronoun that «از» joins (azān "from
+# that"). Not after these, which take «از آن» to themselves (پس از آن او بود,
+# "after that it was"), nor after a comparative; not where a noun that governs
+# «از» stands up to three words before, also with a possessive ending («مسئول
+# نگهداری از آن اوست»: *looking after it* is his; «منظورم از آن اوست»); and only
+# with the copula, in the third person: without it the pronoun may be the
+# subject («از آن من سودی نمی‌برم»).
+possessive_an:
+  markers: [از, ز]
+  not_after: [پس, بعد, پیش, قبل, بیش, کم, غیر, گذشته, جدا, به, مه]
+  governing: [منظور, مقصود, مراد, غرض, هدف, نتیجه, سهم, ترس, بیم, نگهداری, نگاهداری, مراقبت,
+    محافظت, حفاظت, پاسداری, پشتیبانی, حمایت, دفاع, استفاده, بهرهبرداری,
+    بهرهگیری, جلوگیری, پیشگیری, انتقاد, پیروی, خودداری, دوری, پرهیز]
+  copulas: [است, هست, نیست, هستند, نیستند, اند, بود, نبود, بودند, نبودند,
+    باشد, نباشد, باشند, نباشند]
+
 # Rule 17, the plural «های»: the ی after -hā is the ezafe, written (the rule's
 # own Dasturhāyé Vāžesāzi), so any word after it makes it -hāyé, in verse too.
 # Not before these spellings, where the ی is the indefinite or relative -í
@@ -255,6 +273,7 @@ notes:
   indefinite_plural: {fa: "ی پس از «ها»ی جمع (هایی) ی نکره است: í", de: "-í nach dem Plural (هایی): unbestimmt"}
   indefinite: {fa: "ی نکره یا یگانگی (í)، یا ی برنام‌ساز (i)؟", de: "-í (unbestimmt, „ein“) oder -i (Adjektiv)?"}
   ezafe: {fa: "کسرهٔ اضافه در متن: é", de: "Ezafe im Text markiert: é"}
+  ezafe_possessive: {fa: "«از آنِ» به نمایانهٔ دارندگی: é", de: "«از آنِ» „gehört“: é"}
   ezafe_plural: {fa: "ی پس از «ها» همان کسرهٔ اضافه است: é", de: "das ی nach «ها» ist die geschriebene Ezafe: é"}
   ezafe_pronoun: {fa: "نام پیش از جانام: é", de: "Nomen vor Pronomen: é"}
   guessed_noun: {fa: "واژه‌ای که در بانک نیست، پس از حرف اضافه یا «این/آن/هر» یا پیش از «را»: نام، با نویسهٔ بزرگ (پیشنهاد ما)", de: "Wort, das die Bank nicht hat, nach Präposition, «این/آن/هر» oder vor «را»: Nomen, groß (unser Vorschlag)"}
