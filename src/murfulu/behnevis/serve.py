@@ -587,7 +587,17 @@ def knowing(transcriber: Transcriber) -> dict[str, Any]:
         and spelling not in transcriber.bank
         and spelling not in transcriber.functions
         and not (verbs is not None and verbs.finite(spelling)),
+        "oftener": _oftener,
     }
+
+
+def _oftener(word: str, than: str) -> bool:
+    """Whether the corpus writes one spelling oftener than another.
+
+    From the counts beside the model; without them, no.
+    """
+    held = counts()
+    return held is not None and held.get(word, 0) > held.get(than, 0)
 
 
 def _weighed(metre: Metre, reads: list[Word], allowed: frozenset[str]) -> list[Word]:

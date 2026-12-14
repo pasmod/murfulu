@@ -69,6 +69,8 @@ CONTENT = frozenset({"نام", "کارنام", "برنام", "کاربهر", "و
 #: them apart; an adjective after a noun is its attribute unless a verb
 #: follows (*Šahr bozorg ast*).
 ADJECTIVE = frozenset({"برنام", "کاربهر"})
+#: Those of a noun.
+NOUN = CONTENT - ADJECTIVE
 #: Classes that rule a reading out, even beside a content class: an adverb
 #: (diruz, injā), a preposition, a conjunction, a pronoun, an interjection.
 FUNCTION = frozenset({"چون‌واژه", "پیش‌واژه", "پیوند‌واژه", "جانام", "صوت", "پسوند"})

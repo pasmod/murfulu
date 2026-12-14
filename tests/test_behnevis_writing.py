@@ -388,6 +388,66 @@ def test_rule_18_the_place_shows_the_indefinite_i():
     assert text(own) == "Zendegi ke"
 
 
+def _after_hic(word: str) -> str:
+    """«هیچ» and a word, with a few words of the bank, their classes, two verbs."""
+    bank = {
+        "پول": {"Pul": ("نام",)},
+        "دسته": {"Daste": ("کارنام",)},
+        "رو": {"Ru": ("نام",)},
+        "جدا": {"jodā": ("برنام", "چون‌واژه")},
+        "باز": {"Bāz": ("نام",), "bāz": ("برنام",)},
+        "تنگچشم": {"Tangčešm": ("نام", "برنام")},
+        "زندگی": {"Zendegi": ("کارنام",)},
+        "افغان": {"Afqān": ("کارنام",)},
+        "خویشاوند": {"Xišāvand": ("نام",)},
+        "خویشاوندی": {"Xišāvandi": ("کارنام",)},
+    }
+    corpus = {"عیب": 3647, "عیبی": 338, "موسیقی": 86, "گوی": 9, "گویی": 5, "بی": 9}
+    corpus |= {"مگوی": 9, "مگویی": 1, "آلمان": 24, "آلمانی": 6, "آمریکا": 21}
+    fa, _, latin = word.partition("=")
+    return text(
+        write(
+            [("هیچ", "", "هیچ", "hič"), (fa, "", fa.replace("\u200c", ""), latin)],
+            start=False,
+            known=lambda spelling: spelling in bank,
+            classes=lambda fa, latin: bank.get(fa, {}).get(latin, ()),
+            verb=lambda spelling: spelling in ("گویی", "رفت"),
+            oftener=lambda one, than: corpus.get(one, 0) > corpus.get(than, 0),
+        )
+    )
+
+
+def test_rule_18_after_hic_a_noun_and_i_is_the_indefinite():
+    """Rule 23's own example in «نسخه ۲»: «hič Pulí nadāštam»."""
+    assert _after_hic("پولی=Puli") == "hič Pulí"
+    assert _after_hic("دسته‌ای=Dastei") == "hič Dasteí"
+    assert _after_hic("رویی=Ruyi") == "hič Ruyí"
+    # A word the bank lacks, whose corpus has it mostly without the ی.
+    assert _after_hic("عیبی=eybi") == "hič eybí"
+
+
+def test_rule_18_after_hic_a_word_that_may_have_its_own_i_keeps_it():
+    # ی after an adjective, or after a word that is also one, makes a noun.
+    assert _after_hic("جدایی=Jodāyi") == "hič Jodāyi"
+    assert _after_hic("جدائی=Jodāyi") == "hič Jodāyi"
+    assert _after_hic("بازی=Bāzi") == "hič Bāzi"
+    assert _after_hic("تنگچشمی=Tangčešmi") == "hič Tangčešmi"
+    # A word the bank holds whole, with or without a noun beside it: kinship.
+    assert _after_hic("زندگی=Zendegi") == "hič Zendegi"
+    assert _after_hic("خویشاوندی=Xišāvandi") == "hič Xišāvandi"
+    # The corpus has no موسیق beside موسیقی: the ی is the word's own.
+    assert _after_hic("موسیقی=musiqi") == "hič musiqi"
+    # A people or a land: ی makes the German, the Afghan, the American.
+    assert _after_hic("آلمانی=ālmāni") == "hič ālmāni"
+    assert _after_hic("افغانی=Afqāni") == "hič Afqāni"
+    assert _after_hic("آمریکایی=āmrikāyi") == "hič āmrikāyi"
+    # Verbs, also in the older spelling ئی and with the old prohibitive م.
+    assert _after_hic("گوئی=guyi") == "hič guyi"
+    assert _after_hic("رفتی=rafti") == "hič rafti"
+    assert _after_hic("مگویی=maguyi") == "hič maguyi"
+    assert _after_hic("بی=bi") == "hič bi"
+
+
 def test_rule_18_an_unknown_word_at_the_place_but_not_a_verb():
     unknown = write(
         [("آقایی", "", "آقایی", "āqāyi"), ("که", "", "که", "ke")], start=False

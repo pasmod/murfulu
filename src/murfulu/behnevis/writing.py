@@ -169,6 +169,10 @@ class Rules:
     relative: frozenset[str] = frozenset()
     ezafe_before: frozenset[str] = frozenset()
     indefinite_before: frozenset[str] = frozenset()
+    #: «هیچ», after which a noun's ی is the indefinite (:func:`_after_any`).
+    indefinite_any: frozenset[str] = frozenset()
+    #: Names whose ی makes a word of its own (آلمانی): not after «هیچ» either.
+    indefinite_any_not_from: frozenset[str] = frozenset()
     numerals: frozenset[str] = frozenset()
     #: Where the unmarked ezafe is written (:mod:`.ezafe`): "off", "prose"
     #: or "all".
@@ -215,6 +219,10 @@ class Rules:
             notes=dict(raw["notes"]),
             relative=frozenset(raw["indefinite_cues"]["relative"]),
             indefinite_before=frozenset(raw["indefinite_cues"]["before"]),
+            indefinite_any=frozenset(raw["indefinite_cues"].get("any", ())),
+            indefinite_any_not_from=frozenset(
+                raw["indefinite_cues"].get("any_not_from", ())
+            ),
             numerals=frozenset(raw["indefinite_cues"]["numerals"]),
             ezafe_before=frozenset(plain(p) for p in raw.get("ezafe_before", ())),
             unmarked_ezafe=str(raw.get("unmarked_ezafe", "off")),
@@ -299,6 +307,7 @@ def write(
     classes: ezafe.Classes = lambda fa, latin: (),
     participle: Callable[[str], bool] = lambda spelling: False,
     classless: Callable[[str], bool] = lambda spelling: False,
+    oftener: Callable[[str, str], bool] = lambda word, than: False,
 ) -> list[Piece]:
     """A line of readings as Behnevis writes it.
 
@@ -316,7 +325,9 @@ def write(
     word's reading (for the unmarked ezafe, :mod:`.ezafe`), ``participle``
     whether they build a past participle of it (rule 8's *rafteast*),
     ``classless`` whether a spelling has no class to tell from: no bank
-    reading, no function word, no verb form (rule 11's «این» before it).
+    reading, no function word, no verb form (rule 11's «این» before it),
+    ``oftener`` whether the corpus writes one spelling oftener than another
+    (rule 18 after «هیچ»).
     """
     rules = rules or load()
     pieces: list[Piece] = []
@@ -385,6 +396,7 @@ def write(
                 verse=verse,
                 classes=classes,
                 sentence=sentence,
+                oftener=oftener,
             )
     _conjunctions(pieces, rules)
     for i in range(len(pieces)):
@@ -638,6 +650,7 @@ def _word_rules(
     verse: bool = False,
     classes: ezafe.Classes = lambda fa, latin: (),
     sentence: ezafe.Sentence | None = None,
+    oftener: Callable[[str, str], bool] = lambda word, than: False,
 ) -> None:
     """Rules 3, 12, 13, 17 and 18: what one word's own form shows."""
     piece = pieces[i]
@@ -670,7 +683,7 @@ def _word_rules(
             piece.written = rules.stressed_i[base]
             _note(piece, "18", "stressed", True)
     elif latin.endswith("i") and (piece.spelling or "").endswith("ی"):
-        _indefinite(pieces, i, rules, known, verb)
+        _indefinite(pieces, i, rules, known, verb, classes, oftener)
     fa = piece.fa.rstrip(_ZWNJ)
     if fa.endswith(_EZAFE_MARKS) and not piece.written.endswith("é"):  # rule 17
         vowel = piece.written[-1:] in _GLIDE_BEFORE_EZAFE
@@ -811,6 +824,8 @@ def _indefinite(
     rules: Rules,
     known: Callable[[str], bool],
     verb: Callable[[str], bool],
+    classes: ezafe.Classes = lambda fa, latin: (),
+    oftener: Callable[[str, str], bool] = lambda word, than: False,
 ) -> None:
     """Rule 18 for a word ending in -i: the indefinite or unity -í, or not.
 
@@ -830,7 +845,9 @@ def _indefinite(
         fits = suffix or not known(spelling)
     else:
         fits = not known(spelling) and not verb(spelling)
-    if fits and _indefinite_place(pieces, i, rules):
+    if (fits and _indefinite_place(pieces, i, rules)) or _after_any(
+        pieces, i, rules, known, verb, classes, oftener
+    ):
         piece.written = piece.written[:-1] + "í"
         _note(piece, "18", "indefinite_place", True)
     elif suffix and latin[:1].isupper():
@@ -846,6 +863,58 @@ def _noun_and_i(piece: Piece, known: Callable[[str], bool]) -> bool:
     if spelling.endswith(("ای", "یی")):
         bases.append(spelling[:-2])
     return any(base and known(base) for base in bases)
+
+
+def _after_any(
+    pieces: list[Piece],
+    i: int,
+    rules: Rules,
+    known: Callable[[str], bool],
+    verb: Callable[[str], bool],
+    classes: ezafe.Classes,
+    oftener: Callable[[str, str], bool],
+) -> bool:
+    """Whether the ی of a word after «هیچ» is rule 18's -í: hič Pulí.
+
+    Only with evidence that the ی is added to a noun. A word the bank holds
+    whole may be one that ی makes (هیچ خویشاوندی, "no kinship"): left open; so
+    is one made of a land's or a people's name (هیچ آلمانی). Of the others,
+    either the bank has the word without the ی as a noun of the same sound,
+    and neither that nor the same sound in small letters as an adjective or
+    adverb (کمکی stays open); or the bank holds neither, and the corpus writes
+    the word without the ی oftener than with it (``oftener``: مشکل beside
+    مشکلی, where موسیقی has no موسیق beside it), and the stems build no verb
+    of it.
+    """
+    piece, before = pieces[i], pieces[i - 1] if i else None
+    spelling, latin = (piece.spelling or "").replace("ئ", "ی"), piece.latin or ""
+    if before is None or before.after or before.spelling not in rules.indefinite_any:
+        return False
+    if known(piece.spelling or "") or known(spelling) or len(spelling) < 3:
+        return False
+    name = spelling[: -2 if spelling.endswith("ایی") else -1]
+    if name in rules.indefinite_any_not_from:
+        return False
+    bases = [(spelling[:-1], latin[:-1])]
+    if spelling.endswith("ای"):
+        bases.append((spelling[:-2], latin[:-1]))
+    elif spelling.endswith("یی"):
+        bases.append((spelling[:-2], latin[:-2]))
+    held = [(base, sound) for base, sound in bases if known(base)]
+    if held:
+        return any(
+            sound[:1].isupper()
+            and ezafe.content(classes(base, sound), ezafe.NOUN)
+            and not ezafe.ADJECTIVE & set(classes(base, sound))
+            and not classes(base, sound[:1].lower() + sound[1:])
+            for base, sound in held
+        )
+    return (
+        any(oftener(base, spelling) for base, _ in bases)
+        and not verb(spelling)
+        and not verb(spelling[:-1])
+        and not (spelling.startswith("م") and verb(spelling[1:]))  # مداری
+    )
 
 
 _DIGITS = set("0123456789۰۱۲۳۴۵۶۷۸۹")
@@ -1148,6 +1217,7 @@ def annotate_line(
     classes: ezafe.Classes = lambda fa, latin: (),
     participle: Callable[[str], bool] = lambda spelling: False,
     classless: Callable[[str], bool] = lambda spelling: False,
+    oftener: Callable[[str, str], bool] = lambda word, than: False,
 ) -> None:
     """Write a reading screen's line (:func:`.serve.annotate`) by the rules.
 
@@ -1177,6 +1247,7 @@ def annotate_line(
         classes=classes,
         participle=participle,
         classless=classless,
+        oftener=oftener,
     )
     labels = load().notes
     line["written"] = text(pieces)

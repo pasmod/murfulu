@@ -124,9 +124,22 @@ stressed_i: [andakí, bahmāní, barxí, basí, besyārí, čandāní, čandí,
 # - a numeral follows with no punctuation between («Māhí hezār», per month).
 # Anywhere else the note stays open, as before. Unconfirmed: measured on the
 # development half of the book's examples only (docs/rule_changes/).
+# - after «هیچ» ("any") the ی of a noun is the rule's too («hič Pulí», rule
+#   23's own example). «هیچ» also stands before nouns made with ی (هیچ جدایی)
+#   and before verbs (هیچ دانی؟), so more is asked there than after «یک»
+#   (writing._after_any; 2026-12-14). `any_not_from`: lands, cities, peoples
+#   and faiths, whose ی makes a word of its own (هیچ آلمانی, "no German").
 indefinite_cues:
   relative: [که]
   before: [یک]
+  any: [هیچ]
+  any_not_from: [آلمان, افغان, ایران, توران, عرب, کرد, بلوچ, تاجیک, ترکمن, ارمن,
+    گرج, روس, روم, یونان, فرانسه, انگلیس, ایتالیا, اسپانیا, لهستان, امریکا,
+    آمریکا, اروپا, افریقا, آفریقا, آسیا, چین, هند, هندوستان, ژاپن, پاکستان,
+    مصر, شام, عراق, حجاز, لبنان, اسرائیل, تهران, اصفهان, شیراز, خراسان, تبریز,
+    مشهد, کرمان, کاشان, همدان, گیلان, مازندران, قزوین, نیشابور, سیستان,
+    خوزستان, کردستان, لرستان, گرگان, بلخ, بخارا, سمرقند, خوارزم, بغداد, بصره,
+    کوفه, دیلم, ساسان, سامان, مسیح, زرتشت, زردشت, یهود, اسلام]
   numerals: [یک, دو, سه, چهار, پنج, شش, هفت, هشت, نه, ده, یازده, دوازده,
     سیزده, چهارده, پانزده, شانزده, هفده, هجده, نوزده, بیست, سی, چهل, پنجاه,
     شصت, هفتاد, هشتاد, نود, صد, دویست, سیصد, پانصد, هزار, میلیون, میلیارد,
