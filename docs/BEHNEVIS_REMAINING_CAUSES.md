@@ -1,6 +1,6 @@
 # The remaining causes: ezafe, capitals, the indefinite -í, joining
 
-**The seven fixes were built later the same day, on a branch, not live: 613 →
+**The seven fixes were built later the same day and are live: 613 →
 632 of 766** (FINDINGS 2026-12-14 *later*; what they leave open:
 OPEN_QUESTIONS S68). The text below is the analysis as it stood before them.
 One correction: fix 1 reaches 7 gold words, not 6 (also *tost* in r18-102), so

@@ -61,8 +61,8 @@ once.
 ## 7. The remaining error causes
 
 Analysed 2026-12-14 (docs/BEHNEVIS_REMAINING_CAUSES.md), and its seven small
-fixes are built on a branch, not live: 613 → 632 of 766 (FINDINGS 2026-12-14
-*later*). Left: ezafe *-é* (15 words), capitals (10, of which only 6 are verse
+fixes are live since the same day: 613 → 632 of 766 with the rebuilt model,
+630 with the one that is live (FINDINGS 2026-12-14 *later*, DEPLOY §47). Left: ezafe *-é* (15 words), capitals (10, of which only 6 are verse
 and 4 are lines the check should read as phrases or a slip) and the indefinite
 *-í* (4). What each needs is in the analysis and OPEN_QUESTIONS S68: the
 metre for the ezafe in verse, the check's own lines for the capitals, the

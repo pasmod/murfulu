@@ -1392,10 +1392,32 @@ Every request but a GET was blocked in the browser, and none was made. The
 site password was not used, so the login itself was not seen; the pages were
 read from the same web and api containers the login leads to.
 
-## 47. The recounted reading model and the seven sentence rules — prepared 2026-12-14, NOT run
+## 47. The seven sentence rules — run 2026-12-14; the recounted reading model — prepared, NOT run
 
-**Nothing of this has been done.** It waits for the project lead's word. It
-brings the branch `claude/reading-model-duplicates-c1c160` live: the reading
+**Part 1, the code, is live. Part 2, the model, is not**: it waits for the two
+decisions of a reader below. On the project lead's word «ja, veröffentlichen»,
+given in HQ. `main` fast-forwarded to `dae0e74` and pushed to `public`; the
+server ran `eee6bc0`'s code (§46; `8fad15a` and `ac2fc51` changed only docs).
+
+What came out of part 1:
+
+| step | what it did |
+|---|---|
+| before | the whole pytest suite with the real lexicon (`MURFULU_LEXICON_PATH`): one failure, `tests/test_golden_examples.py` for N-075, which fails on `ac2fc51` as well and has nothing to do with these rules; without the lexicon that test is skipped |
+| 1–3 | a fast-forward from `ac2fc51`; `public_check.py --all` printed nothing; pushed |
+| 4 | `data/backups/db-before-seven-fixes-20261214.dump`, 869 KB, 15 tables |
+| 5 | the dry run named the branch's files and the docs, nothing deleted, no `uv.lock`; the deploy took 77 s, api recreated and healthy, no restart; web not recreated |
+| 6 | 11 unchanged, 13 kept as answered, nothing to add or withdraw |
+| 7 | all checks passed, corpus v22, `lexicon-20261111`, 52 questions; 401 logged out on `/`, `/texts/compare` and `/questions` |
+| 8 | at 375 px through the tunnel: «برنامه ۱٬۰۱۴ واژه از ۱٬۵۷۲» (64.5 %); `/questions` and `/` load; every page 375 px wide, no console error; nothing but GET requests |
+| and | one sentence per fix in the api container, all as the rule book wants it and all different with the old code: *Hame aālam azust*, *Dasturhāyé Zabānrā xāndim*, *Be če Kāri?*, *Hič Pulí nadāram*, *Če Gunhāyí didi?*, *In Ketābhā az āné man hastand*, *Gozašteazin, u āmad* |
+
+The gold check was not run again on the server. As in §46, the site password
+was not used, so the login itself was not seen.
+
+The plan as it was written before the run:
+
+It brings the branch `claude/reading-model-duplicates-c1c160` live: the reading
 model that counts a reading listed twice by case (FINDINGS 2026-12-14) and the
 seven fixes to the sentence rules (FINDINGS 2026-12-14 *later*). Code and one
 data file; no migration, no `.env` change, no new question, no corpus or
@@ -1470,8 +1492,8 @@ t = second_reading.run(serve.loaded())['totals']; print(t['same'], 'of', t['word
 `cp` without `-p`, so the date is new and the api reads it. Either part goes
 back alone.
 
-**Afterwards:** replace "prepared, NOT run" here with the date and what came
-out; take S67's first two points off OPEN_QUESTIONS; commit the new
+**After part 2:** replace "prepared, NOT run" here with the date and what came
+out; take S67's first point off OPEN_QUESTIONS; commit the new
 `data/behnevis-eval-v22.md`. The list of unsure spellings
 (`behnevis-unsure-v22.json`) was measured with the old model; measuring it
 again needs new offline suggestions too, so it is work of its own.

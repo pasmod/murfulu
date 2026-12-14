@@ -11,8 +11,7 @@ On the project lead's word the seven fixes of
 [BEHNEVIS_REMAINING_CAUSES.md](BEHNEVIS_REMAINING_CAUSES.md) (backlog item 7)
 were built one at a time. Each rests on a rule the linguist's rule book
 version 2 already states; none needed a ruling it does not contain, and none
-was rejected. **On the branch `claude/reading-model-duplicates-c1c160`, not
-merged and not live** (the steps: DEPLOY §47).
+was rejected. **Live since 2026-12-14** (DEPLOY §47 part 1).
 
 **Measured after each fix**, on the model of backlog item 1 (the entry below);
 metre labels off unless the column says so. The sample is the 4,000 random
@@ -97,8 +96,8 @@ any set) but not reviewed again.
 
 On the project lead's word the reading model was rebuilt so that a reading
 the bank lists twice, with and without a capital, is counted. «دم» now comes
-out as *Dam* in prose and in verse, not *Dom*. **On the branch
-`claude/reading-model-duplicates-c1c160`, not live**; item 1 is taken off
+out as *Dam* in prose and in verse, not *Dom*. **The code is on
+`main`, the rebuilt model is not live** (DEPLOY §47 part 2); item 1 is taken off
 BACKLOG.md with this entry. No rule, no bank entry and no override changed.
 
 **The cause.** The build counts a vowel-marked place only where the signs
