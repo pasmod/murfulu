@@ -448,6 +448,38 @@ def test_rule_18_after_hic_a_word_that_may_have_its_own_i_keeps_it():
     assert _after_hic("بی=bi") == "hič bi"
 
 
+def test_rule_18_the_plural_and_i_is_the_indefinite():
+    """Rule 23's own example in «نسخه ۲»: «če Gunhāyí dārad»."""
+    known = _known("گون", "چیز", "تن", "تنها", "رهایی")
+
+    def one(word: str) -> str:
+        return text(_line(word, "دارد=dārad", known=known))
+
+    assert one("گون‌هایی=Gunhāyi") == "Gunhāyí dārad"
+    assert one("چیزهایی=Čizhāyi") == "Čizhāyí dārad"
+    assert one("چیزهائی=Čizhāi") == "Čizhāyí dārad"
+    # After a half-space the plural is written, whatever the bank holds.
+    assert one("حرف‌هایی=harfhāyi") == "harfhāyí dārad"
+    assert one("تن‌هایی=Tanhāyi") == "Tanhāyí dārad"
+    # With «تو» at a clause's end the ی may be "you are" (rule 9): left alone.
+    to = ("تو=to", "با=bā")
+    assert text(_line(*to, ("بچه‌هایی=Baččehāyi", "?"), known=known)) == (
+        "to bā Baččehāyi?"
+    )
+    assert text(_line(*to, "بچه‌هایی=Baččehāyi", "آمدی=āmadi", known=known)) == (
+        "to bā Baččehāyí āmadi"
+    )
+    # Persian leaves «تو» out; a question is sign enough.
+    alone = ("با=bā", "بچه‌هایی=Baččehāyi", "یا=yā", ("تنها=tanhā", "?"))
+    assert text(_line(*alone, known=known)) == "bā Baččehāyi yā tanhā?"
+    # The ها is the word's own: loneliness, release, a dragon; in both spellings.
+    assert one("تنهایی=Tanhāyi") == "Tanhāyi dārad"
+    assert one("تنهائی=Tanhāyi") == "Tanhāyi dārad"
+    assert one("رهایی=Rahāyi") == "Rahāyi dārad"
+    assert one("رهائی=rahāyi") == "rahāyi dārad"
+    assert one("اژدهایی=aždahāyi") == "aždahāyi dārad"
+
+
 def test_rule_18_an_unknown_word_at_the_place_but_not_a_verb():
     unknown = write(
         [("آقایی", "", "آقایی", "āqāyi"), ("که", "", "که", "ke")], start=False

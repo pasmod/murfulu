@@ -252,6 +252,7 @@ notes:
   stressed: {fa: "ی ناروشنی: í", de: "unbestimmtes -í"}
   stressed_noun: {fa: "کارنام با -i یا ناروشن‌واژه با -í؟", de: "Nomen auf -i oder unbestimmtes -í?"}
   indefinite_place: {fa: "ی نکره یا یگانگی، از جای واژه در جمله: í", de: "-í (unbestimmt), aus der Stellung im Satz"}
+  indefinite_plural: {fa: "ی پس از «ها»ی جمع (هایی) ی نکره است: í", de: "-í nach dem Plural (هایی): unbestimmt"}
   indefinite: {fa: "ی نکره یا یگانگی (í)، یا ی برنام‌ساز (i)؟", de: "-í (unbestimmt, „ein“) oder -i (Adjektiv)?"}
   ezafe: {fa: "کسرهٔ اضافه در متن: é", de: "Ezafe im Text markiert: é"}
   ezafe_plural: {fa: "ی پس از «ها» همان کسرهٔ اضافه است: é", de: "das ی nach «ها» ist die geschriebene Ezafe: é"}

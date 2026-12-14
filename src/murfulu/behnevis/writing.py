@@ -845,7 +845,12 @@ def _indefinite(
         fits = suffix or not known(spelling)
     else:
         fits = not known(spelling) and not verb(spelling)
-    if (fits and _indefinite_place(pieces, i, rules)) or _after_any(
+    if _plural_and_i(piece, known) and not _you_are(pieces, i):
+        # Gunhāyí: rule 18 for «هایی», in any place.
+        stem = piece.written[:-1].removesuffix("y")
+        piece.written = stem + "yí"
+        _note(piece, "18", "indefinite_plural", True)
+    elif (fits and _indefinite_place(pieces, i, rules)) or _after_any(
         pieces, i, rules, known, verb, classes, oftener
     ):
         piece.written = piece.written[:-1] + "í"
@@ -863,6 +868,48 @@ def _noun_and_i(piece: Piece, known: Callable[[str], bool]) -> bool:
     if spelling.endswith(("ای", "یی")):
         bases.append(spelling[:-2])
     return any(base and known(base) for base in bases)
+
+
+def _you_are(pieces: list[Piece], i: int) -> bool:
+    """Whether a final ی may be the copula: «تو با بچه‌هایی یا تنهایی؟».
+
+    "Are you with the children or alone": the word closes its clause, with no
+    verb after it, and the sentence has «تو» or asks (Persian leaves «تو» out).
+    Rule 8 writes that ی *-i*.
+    """
+    last = bool(pieces[i].after) or i + 1 >= len(pieces)
+    if not last and pieces[i + 1].spelling != "یا":
+        return False
+    ends = (mark for piece in pieces[i:] for mark in piece.after if mark in ".!?:;؟")
+    if next(ends, "") in ("?", "؟"):
+        return True
+    for piece in reversed(pieces[:i]):
+        if any(mark in piece.after for mark in ".!?:;"):
+            return False
+        if piece.spelling == "تو":
+            return True
+    return False
+
+
+def _plural_and_i(piece: Piece, known: Callable[[str], bool]) -> bool:
+    """The word is a plural and ی, «هایی» (or «هائی»): rule 18's -í, Gunhāyí.
+
+    Written after a half-space, or on to a word the bank holds (چیزهایی). Not
+    where the bank holds the word, or that of its ها: the ها of رهایی and
+    تنهایی is the word's own, and their ی makes the noun (*Tanhāyi*).
+    """
+    if not plain(piece.written).endswith(("hāyi", "hāi")):
+        return False
+    letters = (piece.spelling or "").replace("ئ", "ی")
+    word = letters.removesuffix(_PLURAL[:-1] + "یی")
+    if word == letters or len(word) < 2:
+        return False
+    if known(piece.spelling or "") or known(letters):
+        return False
+    fa = "".join(ch for ch in piece.fa if ch.isalpha() or ch == _ZWNJ)
+    if _ZWNJ in fa.strip(_ZWNJ)[-5:-4]:  # a half-space straight before هایی
+        return True
+    return known(word) and not known(word + _PLURAL[:-1])
 
 
 def _after_any(
