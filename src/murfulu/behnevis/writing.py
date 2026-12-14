@@ -198,6 +198,10 @@ class Rules:
     plural_ezafe_not_after: frozenset[str] = frozenset()
     #: Rule 17's «از آنِ من است»: its lists (:func:`_possessive`).
     possessive_an: dict[str, frozenset[str]] = field(default_factory=dict)
+    #: Rule 23's conjunctions joined only with nothing after them, and the
+    #: words that start a clause before them.
+    conjunctions_closed: frozenset[str] = frozenset()
+    conjunctions_closed_after: frozenset[str] = frozenset()
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> Rules:
@@ -252,6 +256,10 @@ class Rules:
                 name: frozenset(words)
                 for name, words in raw.get("possessive_an", {}).items()
             },
+            conjunctions_closed=frozenset(raw.get("conjunctions_closed", ())),
+            conjunctions_closed_after=frozenset(
+                raw.get("conjunctions_closed_after", ())
+            ),
         )
 
 
@@ -1071,9 +1079,12 @@ def _conjunctions(pieces: list[Piece], rules: Rules) -> None:
             ):
                 continue
             joined = "".join(plain(pieces[j].written) for j in run)
-            if joined in rules.conjunctions and joined not in rules.apart_phrases:
+            closed = joined in rules.conjunctions_closed and _closed(pieces, run, rules)
+            if closed or (
+                joined in rules.conjunctions and joined not in rules.apart_phrases
+            ):
                 # As the list writes it: barāyeinke, not barāyé + inke.
-                listed = rules.conjunctions[joined]
+                listed = rules.conjunctions.get(joined, joined)
                 if pieces[i].written[:1].isupper():
                     listed = listed[:1].upper() + listed[1:]
                 pieces[i].written = listed
@@ -1091,6 +1102,24 @@ def _conjunctions(pieces: list[Piece], rules: Rules) -> None:
                 i = run[1]
                 break
         i += 1
+
+
+def _closed(pieces: list[Piece], run: list[int], rules: Rules) -> bool:
+    """Whether a run of words is a clause's opening with nothing that follows it.
+
+    «گذشته از این، بیمار هم بودم»: the clause starts there, and punctuation or
+    the end comes after, so «این» goes with no noun. Nor with a relative clause
+    («گذشته از این، که ناقص است»), where it is a pronoun of its own.
+    """
+    after = pieces[run[-1] + 1] if run[-1] + 1 < len(pieces) else None
+    if after is not None and after.spelling in rules.relative:
+        return False
+    before = pieces[run[0] - 1] if run[0] else None
+    return (
+        before is None
+        or bool(before.after)
+        or before.spelling in rules.conjunctions_closed_after
+    ) and (bool(pieces[run[-1]].after) or run[-1] + 1 >= len(pieces))
 
 
 def _host(pieces: list[Piece], i: int) -> int | None:

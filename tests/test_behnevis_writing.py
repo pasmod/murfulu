@@ -710,6 +710,23 @@ def test_az_an_before_a_pronoun_and_the_copula_is_belonging():
     )
 
 
+def test_rule_23_gozaste_az_in_with_nothing_after_it():
+    """Its own example in «نسخه ۲»: «… va gozašteazin, bimār ham budam»."""
+    run = ("گذشته=gozašte", "از=az")
+    closed = text(_line("و=va", *run, ("این=in", "،"), "بیمار=bimār"))
+    assert closed == "va gozašteazin, bimār"
+    assert text(_line(*run, "این=in", start=True)) == "Gozašteazin"
+    # With a noun after it, or inside a clause (the past week), apart.
+    assert text(_line(*run, "این=in", "کتاب=Ketāb")) == "gozašte az in Ketāb"
+    assert text(_line("سال=Sāl", *run, ("این=in", "،"), "ما=mā")) == (
+        "Sāl gozašte azin, mā"
+    )
+    # A relative clause says more of «این» itself: past this one, which …
+    assert text(_line(*run, ("این=in", "،"), "که=ke", "ناقص=nāqes")) == (
+        "gozašte azin, ke nāqes"
+    )
+
+
 def test_the_plural_hay_is_the_ezafe_written():
     """Rule 18 of «نسخه ۲», its own example: «Dasturhāyé Vāžesāzi»."""
     rule = _plural("دستورهای=Dasturhāy", "واژه‌سازی=Vāžesāzi")

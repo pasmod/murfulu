@@ -254,6 +254,12 @@ conjunctions: [agarče, aknunke, āngāhke, ānjāke, azānke, azānjāke, azbas
 # why L65 was withdrawn (DECISIONS 2026-12-06).
 apart_phrases: [azinruy, azinru]
 
+# Rule 23 joins «گذشته از این» too (its own «va gozašteazin, bimār ham budam»),
+# but only where no noun follows that «این» goes with (گذشته از این کتاب):
+# joined where the clause starts with it and punctuation or the end follows.
+conjunctions_closed: [gozašteazin]
+conjunctions_closed_after: [و, که, اما, ولی, لیکن, تا, چون, زیرا, پس]
+
 # What a note says, for the linguist (fa) and the project lead (de).
 notes:
   ra: {fa: "«را» به واژهٔ پیش از آن پیوست", de: "«rā» an das Wort davor gehängt"}
