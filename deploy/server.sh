@@ -20,6 +20,8 @@
 #   counts    ES document counts and Postgres rows, fallback vs server
 #   cutover   check, stop the fallback's connector, copy the DB once more, start the server's
 #   rollback  stop the server's connector and start the fallback's again
+#   backups   install the nightly database backup on the server (cron) and run it once
+#   pull-backups  copy the nightly backups to this Mac (~/Backups/murfulu or MURFULU_BACKUP_DIR)
 #   ps|logs   status / follow logs
 #
 # The fallback is the machine that served before: MURFULU_FALLBACK_SSH_HOST in
@@ -32,7 +34,7 @@ cd "$(dirname "$0")/.."
 
 SSH_CONFIG="$PWD/deploy/ssh_config"   # absolute: `data` runs rsync from inside data/
 HOST_ENV="$PWD/deploy/host.env"
-[ -n "${1:-}" ] || { sed -n '2,25p' "$0"; exit 1; }
+[ -n "${1:-}" ] || { sed -n '2,27p' "$0"; exit 1; }
 TUNNEL_CONFIG="$PWD/deploy/cloudflared/config.yml"
 for local_file in "$HOST_ENV" "$SSH_CONFIG"; do
   [ -f "$local_file" ] || {
@@ -349,7 +351,35 @@ EOF
     echo "server connector stopped, $FB_NAME connector started; https://$SITE/ → $(public_status) (401 expected)"
     echo "Writes made on the server since the cutover are only there: deploy/server.sh db-back copies them back."
     ;;
+  backups)
+    # The script goes beside the dumps, not into the checkout: `deploy` rsyncs
+    # that with --delete, and the backup must not depend on what was deployed.
+    remote 'mkdir -p -m 700 "$HOME/backups/murfulu" && cat > "$HOME/backups/murfulu/backup-db.sh" && chmod 700 "$HOME/backups/murfulu/backup-db.sh"' < deploy/backup-db.sh
+    remote 'bash -s' <<'EOF'
+set -e
+dir="$HOME/backups/murfulu"
+set -o pipefail
+"$dir/backup-db.sh" < /dev/null | tee -a "$dir/backup.log"   # stdin is this script
+echo "40 3 * * * $(id -un) $dir/backup-db.sh >> $dir/backup.log 2>&1" | sudo tee /etc/cron.d/murfulu-backup >/dev/null
+sudo chmod 644 /etc/cron.d/murfulu-backup
+echo "installed: $(cat /etc/cron.d/murfulu-backup)"
+EOF
+    ;;
+  pull-backups)
+    # Read-only on the server. Nothing is deleted here, so the Mac keeps older
+    # days than the server does. Exits 1 when the newest backup is over 2 days old.
+    dest=${MURFULU_BACKUP_DIR:-$HOME/Backups/murfulu}
+    mkdir -p "$dest" && chmod 700 "$dest"
+    rsync -a --include '20*.dump' --exclude '*' -e "ssh -F $SSH_CONFIG -o BatchMode=yes -o ConnectTimeout=20" \
+      "$SERVER:backups/murfulu/" "$dest/" || echo "$(date '+%F %T') pull failed" >&2
+    if [ -z "$(find "$dest" -name '20*.dump' -mtime -2)" ]; then
+      echo "$(date '+%F %T') no backup from the last 2 days in $dest" >&2
+      osascript -e 'display notification "Seit über 2 Tagen ist keine neue Datensicherung angekommen." with title "murfulu"' || true
+      exit 1
+    fi
+    echo "$(date '+%F %T') $(find "$dest" -name '20*.dump' | wc -l | tr -d ' ') backups in $dest, newest $(ls "$dest" | grep '^20' | tail -1)"
+    ;;
   ps)   remote "cd $REMOTE_DIR && $COMPOSE ps" ;;
   logs) remote "cd $REMOTE_DIR && $COMPOSE logs -f --tail=100 ${2:-}" ;;
-  *)    sed -n '2,25p' "$0"; exit 1 ;;
+  *)    sed -n '2,27p' "$0"; exit 1 ;;
 esac

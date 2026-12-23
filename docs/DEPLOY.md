@@ -58,7 +58,25 @@ from a network that reaches both hosts (the previous one only over a VPN):
 | `env`, `tunnel` | once: the server `.env` (Postgres password generated there; the site login copied unread from the fallback's `.env`, so the same password works) and the tunnel credentials |
 | `db`, `db-back` | copy the Postgres database fallback → server, or back, and compare |
 | `cutover` / `rollback` | switch which machine serves the site, below |
+| `backups` | install the nightly database backup on the server (cron, 03:40) and run it once — safe to re-run after a change to `deploy/backup-db.sh` |
+| `pull-backups` | copy those backups to the Mac; exits 1 when the newest is over 2 days old |
 | `migrate`, `ps`, `logs` | as named |
+
+**Database backups, since 2026-12-23.** `deploy/backup-db.sh` runs on the
+server every night at 03:40: one `pg_dump` of the whole store into
+`~/backups/murfulu/YYYY-MM-DD.dump`, read back in full before it counts, 14
+days kept, log in `backup.log` beside it. The Mac copies them once a day
+(`pull-backups`, into `~/Backups/murfulu/`) and keeps every day it has. The
+dumps hold the users table: both folders are readable by their owner only.
+Before that the store was dumped by hand before a deploy, on the server alone.
+The corpus, the lexicon and the reading model are built from the repository and
+the Mac's files and are not in the dump.
+
+To restore one, on the server from `~/murfulu` — it replaces the store:
+
+```bash
+docker exec -i murfulu-db-1 sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists --no-owner --no-privileges --single-transaction' < ~/backups/murfulu/YYYY-MM-DD.dump
+```
 
 **The move to the VPS, 2026-10-27, as run:** `env`, `tunnel`, `data`,
 `deploy` (3 min 21 s, images built there), `corpus v14` (below), `db`,
