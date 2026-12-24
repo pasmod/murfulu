@@ -4801,3 +4801,37 @@ merge and deploy are the project lead's (FINDINGS 2026-12-14 *later*).
   noun, and before a relative clause it is a pronoun of its own.
 - **Where a word is left as it was, it counts as open, not as settled**: the
   reading screen keeps its note for a person.
+
+## 2026-12-24 — a document to write in, inside the questions section
+
+The project lead: put the Word file itself into the questions section, full
+screen, written in like Word, saved by itself, with a link to share.
+
+- **Our own editor screen, not an office suite.** A hosted or self-hosted
+  office (Collabora, OnlyOffice) would bring exact Word pages, and a second
+  server, a second login and a licence that does not fit. Tiptap's core is MIT,
+  runs in the page and asks nothing of anybody else.
+- **The text is stored as the editor's tree in JSON, never as HTML.** Nothing
+  is parsed that could hold a script, and two versions can be compared node by
+  node. The server keeps only what its allowlist names, on every save, and
+  drops what it does not know while keeping the words.
+- **Every save is a version; nothing is edited in place.** All autosaves stay
+  for three days, then one in ten minutes until the seventh day, then one an
+  hour. Kept for good: the loaded file, every restored version and what it took
+  the place of, and every place where two people's sentences were kept twice.
+  Restoring makes a new version.
+- **Merging instead of locking.** With a lock the second person cannot write,
+  and a window forgotten on one machine locks the other out. What only one
+  changed is taken; what both changed is kept twice and marked; a change beats
+  a removal.
+- **When the version a text was written on is gone, both texts stay whole.**
+  What one of them had deleted comes back; that is the smaller fault.
+- **Two texts that are too long together are refused**, not stored: a document
+  over the limit of 4 MB could never be saved again. The window keeps its own.
+- **The importer refuses rather than omits.** What a document has no place for
+  is named, and the loader stops unless told that it may stay out.
+- **One account, so versions carry a time and no name.** Naming the writer needs
+  accounts, which were given up on 2026-08-17; the project lead has not asked
+  for them.
+- **No pages.** The sheet is one long page with a dashed line where the file
+  begins a new one. Word's page breaks depend on its fonts and printer.

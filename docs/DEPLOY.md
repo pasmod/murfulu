@@ -60,6 +60,8 @@ from a network that reaches both hosts (the previous one only over a VPN):
 | `cutover` / `rollback` | switch which machine serves the site, below |
 | `backups` | install the nightly database backup on the server (cron, 03:40) and run it once — safe to re-run after a change to `deploy/backup-db.sh` |
 | `pull-backups` | copy those backups to the Mac; exits 1 when the newest is over 2 days old |
+| `document FILE --slug …` | load a Word file as a document to write in, dry run without `--apply` (§49) |
+| `document-export` | which documents there are, or what was written in one: `NAME --as changes`, `md` or `docx` |
 | `migrate`, `ps`, `logs` | as named |
 
 **Database backups, since 2026-12-23.** `deploy/backup-db.sh` runs on the
@@ -1515,3 +1517,72 @@ out; take S67's first point off OPEN_QUESTIONS; commit the new
 `data/behnevis-eval-v22.md`. The list of unsure spellings
 (`behnevis-unsure-v22.json`) was measured with the old model; measuring it
 again needs new offline suggestions too, so it is work of its own.
+
+## 49. A document to write in, in the questions section — prepared, NOT run
+
+It brings the branch `claude/question-document-page-aeee51` live: the screen
+`/questions/document/<slug>`, its line on the questions screen, the API under
+`/documents`, and the two tools that load a Word file and take out what was
+written (FRONTEND, *The document screen*; FINDINGS and DECISIONS 2026-12-24).
+Python, web code and **migration 0014**, which only adds two tables
+(`documents`, `document_revisions`); nginx takes requests up to 5 MB now, since
+its own limit of 1 MB is below the API's 4 MB. No `.env` change, no data file,
+no question, no corpus, model or search-index change; no rule and no reading
+changes.
+
+**Nothing of it runs without the project lead's word.** The number 48 is the
+release of the branch `claude/behnevis-3-build-0852e7`. **That branch is not in
+this one** and neither needs the other: the two share only `deploy/server.sh`
+and the docs. Whichever goes second is rebased on `main` first.
+
+`main` on the Mac holds one commit that `public` does not have yet, `c3d357c`
+(the nightly backup, in use since 2026-12-23). Step 3 publishes it as well.
+
+On the Mac, in the main checkout, on `main`:
+
+| step | command | what must come out |
+|---|---|---|
+| 1 | `git fetch public`, then `git rev-parse main public/main` | `c3d357c` and `b6f7e68`. If `main` has moved: rebase the branch and run the whole suite again |
+| 2 | `git merge --ff-only claude/question-document-page-aeee51`, then `python tools/public_check.py --all`; `git diff --stat public/main` | a fast-forward; the check prints nothing; no file under `rules/` and none under `src/murfulu/behnevis/` |
+| 3 | `git push public main` | the remote `public` is the repository; `origin` is the old private one and stays as it is |
+| 4 | `pg_dump` on the server, as in §46 step 1 | `data/backups/db-before-documents-DATE.dump`, 15 tables listed by `pg_restore -l`; the store at migration 0013 |
+| 5 | an `rsync -n --itemize-changes` with `deploy`'s options | the branch's files, `deploy/backup-db.sh`, `deploy/server.sh`, `docs/` and `src/murfulu/behnevis/writing.py` (a type annotation, `b6f7e68`); nothing deleted but an untracked file such as `uv.lock` |
+| 6 | `deploy/server.sh deploy` | api and web rebuilt and recreated, healthy |
+| 7 | `deploy/server.sh migrate`, right after it | 0013 → 0014. Until then the questions screen works and shows no document |
+| 8 | `deploy/server.sh document FILE.docx --slug NAME --title "…" --line "…"` | the dry run: the counts of lines, tables, answer boxes and cells, "every paragraph, cell and answer box is there, in order", `new /questions/document/NAME`, "nothing written". **The slug is the address that is shared: it does not change afterwards** |
+| 9 | the same with `--apply`, then `deploy/server.sh document-export` | "written"; the list names the document, "as loaded", 1 version |
+| 10 | `deploy/server.sh check` | all checks passed, corpus v22, `lexicon-20261111`; the site answers 401 logged out |
+| 11 | through an SSH tunnel to the web container, headless Chromium at 1280 and 375 px, **every request but a GET blocked** | `/questions` has the document's line at the top and the questions under it; the document opens, no console error, no request to another host, 375 px wide. Only look: a letter typed there is a version in the linguist's document |
+| 12 | the public address, logged out | 401 on `/questions/document/NAME` and on `/api/documents/NAME` |
+
+**Writing is tried on the Mac's test stack, not on the server.** There is no
+command that removes a document, on purpose, and a second one would stand on the
+linguist's questions screen.
+
+**After the linguist has written:** `deploy/server.sh document-export NAME --as
+changes` lists every answer, cell and sentence that is not as it was, with its
+place; `--as docx` gives the whole document as a Word file.
+
+**A newer Word file** goes over the same way (steps 8 and 9). If somebody has
+written in the document, the load is refused and says how many places; with
+`--replace-edited` the written text stays as a version, but the new text does
+not contain it. Export first.
+
+**The rollback.** Before anybody has written: `deploy` from `c3d357c`; the two
+tables may stay, the old code does not read them. Once somebody has written,
+first `document-export NAME --as docx` and `--as changes` into files on the Mac,
+then the same `deploy`. Taking the tables away (`alembic downgrade 0013`) is not
+needed, and it refuses as long as something is written. Restoring the backup of
+step 4 would take away whatever else was answered since: only if the store
+itself is damaged.
+
+**What ran before this was written**, all on the Mac: ruff, mypy, the whole pytest
+suite, vitest (656), the browser tests (87 passed; 101 need the corpus or do not
+apply to the size, as before), the rules of saving on Postgres 16.6 as well, both
+production images built and run together behind a password wall like the site's:
+migrations from nothing to 0014, load, 401 without the password, three browsers
+writing at once with the api restarted in between. Three reviews by Codex, their
+findings fixed.
+
+**After it ran:** replace "prepared, NOT run" with the date and what came out, and
+take "not live" out of FINDINGS 2026-12-24 and OPEN_QUESTIONS S71.

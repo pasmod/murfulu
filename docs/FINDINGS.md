@@ -5,6 +5,47 @@ Each entry: what we looked at, what we found, what it means for Murfulu.
 
 ---
 
+## 2026-12-24 — a Word file in the questions section: what writing in it taught
+
+On the project lead's word a prepared Word file now opens inside the questions
+section, full screen, and is written in like in Word (FRONTEND, *The document
+screen*; the choices are in DECISIONS). Built and tested on a branch; **not
+live** (DEPLOY §49, prepared).
+
+**The file arrives whole.** The test file has 428 lines (382 with text), nine
+tables and six answer boxes, 318 cells in all; two readers that share no code
+find the same lines in the same order. 681 invisible direction marks are left
+out: the screen sets the direction of a Latin run itself.
+
+**Safari's engine puts a tapped caret into the wrong paragraph.** WebKit
+searches the end of the *next* word, and after a full stop that word is in the
+next paragraph. On the test file, taps in 35 of 83 lines ended there, so an
+answer tapped into its box would have been written below it. The same happens
+in plain editable text without any editor. With `schema/touch.ts`: 0 of 83 in
+WebKit, 0 of 119 in Chromium at the pace of a hand.
+
+**Two people and a bad line, as a test.** Three windows wrote for half a minute
+into the same few paragraphs, went offline at random, were reloaded, and the
+server was restarted in between: runs of 82, 55 and 62 words, none missing in any
+window, all three windows alike at the end, no copy left waiting in a browser.
+
+**What two independent reviews found, and the tests now hold**:
+
+- A save that says nothing new still has to be remembered. Written and undone,
+  the undoing reached the server first, was "unchanged", and the late save
+  before it put the undone text back.
+- An older answer must not replace a newer text in the window: on leaving the
+  page a second save goes out beside the first.
+- A base that has been thinned out must not be replaced by its neighbour. A
+  sentence put back to an older wording then looked untouched and was lost.
+- Displayed formulas, embedded files, text in custom wrappers and in headers
+  were passed over by the importer *and* by the check of it.
+- Word writes no list numbers down; they are counted while reading, bullets
+  included, or an inner list goes on where it should start anew.
+
+**Not tried on a real iPad or iPhone.** The checks ran in WebKit at their sizes,
+in Chromium on a laptop's size, and at 375 px (OPEN_QUESTIONS S71).
+
 ## 2026-12-14 (later) — seven small fixes to the sentence rules: gold check 613 → 632 of 766
 
 On the project lead's word the seven fixes of

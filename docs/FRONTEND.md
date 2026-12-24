@@ -460,6 +460,53 @@ questions stays a list.
 account may rule, so a reader is told plainly instead of composing a ruling and
 losing it to a 403.
 
+## The document screen (`/questions/document/<slug>`, 2026-12-24)
+
+**A Word file, opened in the questions section and written in like in Word.**
+The questions screen has one line for each document at its top (title, what is
+asked, when it was last saved); the address opens the document directly, behind
+the site password like everything else. The app's menu is gone: a slim bar with
+the way back, the state of saving, «رونوشت پیوند» and «نسخه‌ها», a row of
+tools, and a white sheet on a grey ground.
+
+`web/src/screens/document/`:
+
+| part | what it does |
+|---|---|
+| `Document.tsx`, `Writing.tsx` | opens it (writing left over from an earlier window goes to the server first), then holds editor, bar, notices and versions together |
+| `editor.ts`, `schema/` | Tiptap 3 (MIT) **without its React package and with its input rules off**: a star or a hyphen at the start of a line is the linguist's own sign, not a list. `schema/` is the browser's half of the server's allowlist |
+| `schema/latin.ts` | draws every Latin run as an island of its own direction; nothing is stored for it |
+| `schema/paste.ts` | what Word puts on the clipboard, without Word |
+| `schema/touch.ts` | puts the caret where the finger was, below |
+| `schema/remote.ts` | brings another window's writing in without moving the caret |
+| `saving/` | autosave, the copy in the browser, retrying |
+
+**What the bar says is true.** «ذخیره شد» appears only when the server has
+confirmed the text; until then it is «در حال ذخیره», and without a connection
+«ذخیره نشد: اتصال نیست» with whether this browser holds the text. A save goes
+out a second after the last key and at the latest after eight; the copy in the
+browser is written after a quarter of a second and removed only on the
+server's answer; retries come after 2, 4, 8, 15 and then every 30 seconds.
+Every 12 seconds an idle window asks whether somebody else has written.
+
+**Two people at once.** What they wrote in different places is brought
+together. Where both wrote in the same sentence both versions stay, one under
+the other, the second labelled «نسخهٔ دیگرِ همین بند», and a notice offers to go
+there. The program never picks between two sentences.
+
+**The tap in Safari's engine.** After a full stop WebKit puts the caret at the
+end of the *next* word, which is the first word of the next paragraph: an
+answer tapped into its box landed under it. It does so in any editable text,
+not only ours. `touch.ts` remembers the place that was touched and puts the
+caret back if it is in another paragraph (FINDINGS 2026-12-24).
+
+- Text fields and the style list are 16 px or more on touch, or iOS zooms in.
+- Tool buttons use `aria-disabled`, not `disabled`: a disabled first button
+  took the whole row out of the keyboard's reach.
+- `Esc` leaves the text for the bar, because `Tab` belongs to the tables.
+- A table wider than the sheet scrolls inside itself; the page never does.
+- The editor is a chunk of its own (450 kB, 141 kB zipped), fetched only here.
+
 ## The reading screen (`/texts`, 2026-11-13)
 
 **Any text of the corpus, word by word, in Persian script and in Behnevis.**

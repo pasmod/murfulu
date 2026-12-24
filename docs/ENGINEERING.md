@@ -457,6 +457,7 @@ murfulu/
   lexicon/      thin wrapper over karbon; the only place karbon is imported
   search/       Elasticsearch queries and index mappings
   corpus/       source adapters and ingest pipelines
+  documents/    a document's text: what it may hold, Word in and out, merging
   db/           the authored store: models, migrations, feedback, rule sync
   api/          FastAPI routes; thin, no logic
 ```
@@ -476,6 +477,10 @@ Rules:
   else, and a live test fails if a model is changed without a migration.
 - one source adapter per corpus, behind a shared interface. Adding a book
   collection must not touch anything outside `corpus/`.
+
+- **`documents/` knows no database and no route.** It takes JSON and gives
+  JSON. The check that a Word file arrived whole (`fidelity.py`) shares no code
+  with the importer it checks; keep it so.
 
 The frontend is its own tree, with its own toolchain:
 
@@ -568,6 +573,35 @@ its own. Check `_cat/aliases` afterwards all the same.
 - dependencies pinned; `karbon-nlp` pinned to an exact version, not `main`
 - structured logging with the corpus version and request id
 - no secrets in the repository, ever
+
+## Documents to write in: Word in, Word out
+
+`/questions/document/<slug>` shows a Word file the linguist writes in
+(FRONTEND, *The document screen*). Loading and taking out:
+
+```
+python tools/load_document.py FILE.docx --check                # read and prove, no store
+python tools/load_document.py FILE.docx --slug NAME --title "…" --line "…"   # dry run
+python tools/load_document.py FILE.docx --slug NAME --title "…" --apply
+python tools/export_document.py                                # which documents there are
+python tools/export_document.py NAME --as changes              # what was written, with its place
+python tools/export_document.py NAME --as docx --out F.docx    # or --as md
+```
+
+On the server: `deploy/server.sh document FILE --slug … [--apply]` and
+`deploy/server.sh document-export NAME --as changes`.
+
+- The load is refused unless every paragraph, cell and answer box arrived in
+  order and letter for letter. A picture, a formula, a footnote or text in a
+  header or footer stops it too; `--without` leaves such things out and says
+  which.
+- A document somebody has written in is replaced only with `--replace-edited`,
+  and what stood there stays as a version. An open window's next save is
+  merged into the new text.
+- An **answer box** is a table of one cell. Its look in the file is not taken
+  over; the screen draws it.
+- **Neither a document nor its text belongs in this repository**, which is
+  public. Tests build their own files out of invented text.
 
 ## Naming
 

@@ -5,6 +5,25 @@ Things we need answered before or during planning. Move each one to
 
 ---
 
+## Opened 2026-12-24 (the document to write in)
+
+### S71. What the document screen leaves open
+
+Built, not live (DEPLOY §49). Open:
+
+- **A real iPad and iPhone.** The tap repair and the keyboard were tested in
+  WebKit at their sizes, not on a device. What to look at first: a tap into an
+  empty answer box, typing in Persian with the system keyboard, the tools while
+  the keyboard is up.
+- **Who wrote what.** One shared account, so a version has a time and no name.
+- **Not in it**: pictures, links, comments, changing a column's width, pages.
+  Opening the page needs a connection; what is already open can be written in
+  without one.
+- **Two removals side by side.** If one person deletes a paragraph and rewords
+  the next one into exactly the deleted wording, while the other deletes the
+  next one, the program cannot tell the two apart and both may go. What each
+  window sent is in the store for three days at least.
+
 ## Opened 2026-12-14 (the recounted reading model)
 
 ### S67. What the recounted reading model leaves open
