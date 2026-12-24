@@ -16,6 +16,8 @@
 #   proposals  fetch the readings picked or typed on the reading screen into data/ (for build_behnevis)
 #   questions [--apply]  load rules/questions_fa.yaml into the server's store (dry run without --apply)
 #   meanings [--apply]   load rules/meaning_sentences_fa.yaml into the server's store (dry run without --apply)
+#   document FILE --slug NAME --title "…" [--line "…"] [--apply]  load a Word file as a document to write in (dry run without --apply)
+#   document-export [NAME --as changes|md|docx]  what was written in a document, or the document, to standard output (read only)
 #   check     health, served corpus version, a generation, L16 — on the server, not public
 #   counts    ES document counts and Postgres rows, fallback vs server
 #   cutover   check, stop the fallback's connector, copy the DB once more, start the server's
@@ -34,7 +36,7 @@ cd "$(dirname "$0")/.."
 
 SSH_CONFIG="$PWD/deploy/ssh_config"   # absolute: `data` runs rsync from inside data/
 HOST_ENV="$PWD/deploy/host.env"
-[ -n "${1:-}" ] || { sed -n '2,27p' "$0"; exit 1; }
+[ -n "${1:-}" ] || { sed -n '2,29p' "$0"; exit 1; }
 TUNNEL_CONFIG="$PWD/deploy/cloudflared/config.yml"
 for local_file in "$HOST_ENV" "$SSH_CONFIG"; do
   [ -f "$local_file" ] || {
@@ -306,6 +308,17 @@ EOF
     # (tools/load_meaning_sentences.py). Only accepted sentences are ever shown.
     remote "cd $REMOTE_DIR && $COMPOSE exec -T api python tools/load_meaning_sentences.py ${2:-}"
     ;;
+  document)
+    # A Word file from this Mac into the server's store (tools/load_document.py).
+    # The file goes through the pipe and is never written on the server.
+    file=${2:?usage: deploy/server.sh document FILE --slug NAME --title "…" [--line "…"] [--apply]}
+    remote "cd $REMOTE_DIR && $COMPOSE exec -T api python tools/load_document.py - $(printf '%q ' "${@:3}")" < "$file"
+    ;;
+  document-export)
+    # What the linguist wrote, or the whole document: redirect it into a file.
+    # Without a name, the list of documents. Read-only on the server.
+    remote "cd $REMOTE_DIR && $COMPOSE exec -T api python tools/export_document.py $([ $# -lt 2 ] || printf '%q ' "${@:2}")"
+    ;;
   check)
     remote "cd $REMOTE_DIR && $COMPOSE ps --format 'table {{.Service}}\t{{.Status}}'"
     remote "cd $REMOTE_DIR && $COMPOSE exec -T api python -" < deploy/check_api.py
@@ -381,5 +394,5 @@ EOF
     ;;
   ps)   remote "cd $REMOTE_DIR && $COMPOSE ps" ;;
   logs) remote "cd $REMOTE_DIR && $COMPOSE logs -f --tail=100 ${2:-}" ;;
-  *)    sed -n '2,27p' "$0"; exit 1 ;;
+  *)    sed -n '2,29p' "$0"; exit 1 ;;
 esac
