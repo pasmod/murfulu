@@ -8,7 +8,7 @@ from typing import Any
 
 import pytest
 
-from murfulu.documents.merge import merge
+from murfulu.documents.merge import merge, shared
 from murfulu.documents.schema import clean, paragraph
 from murfulu.documents.text import places, plain
 
@@ -239,3 +239,51 @@ def test_whatever_two_people_do_every_new_word_is_still_there(seed: int):
     assert not [one for one in (*from_me, *from_them) if one not in text]
     # And it is still a document the store takes as it is.
     assert clean(made) == made
+
+
+@pytest.mark.parametrize("seed", range(60))
+def test_without_a_base_every_line_of_both_is_still_there(seed: int):
+    rng = random.Random(seed)
+    names = itertools.count()
+
+    def some() -> str:
+        return f"واژه{next(names)} و واژه{next(names)}"
+
+    base = doc(
+        line(some()),
+        table([cell(some()), cell(some())], [cell(some()), cell("")]),
+        line(some()),
+        box(""),
+        line(some()),
+    )
+    mine, _ = _edited(base, rng, "الف")
+    theirs, _ = _edited(base, rng, "ب")
+    made = merge(shared(mine, theirs), mine, theirs)
+    words = set(" ".join(said(made.document)).split())
+    assert words >= set(" ".join(said(mine)).split())
+    assert words >= set(" ".join(said(theirs)).split())
+    assert made.document == clean(made.document)
+
+
+def test_two_removals_never_leave_an_empty_page():
+    base = doc(line("گزارش"), line("پیش‌نویس"))
+    made = merge(base, doc(line("گزارش")), doc(line("پیش‌نویس")))
+    assert said(made.document) == ["پیش‌نویس", "گزارش"]
+    assert made.both == 1
+
+
+def test_a_line_break_is_not_the_word_for_one():
+    def broken(*pieces: str) -> Node:
+        return paragraph(
+            [
+                {"type": "hardBreak"} if one == "\n" else {"type": "text", "text": one}
+                for one in pieces
+            ]
+        )
+
+    base = doc(broken("الف", "\n", "ب"))
+    mine = doc(broken("الف ", "hardBreak", " ب"))
+    theirs = doc(broken("الف", "\n", "ب پ"))
+    text = " ".join(said(merge(base, mine, theirs).document))
+    assert "hardBreak" in text
+    assert "پ" in text

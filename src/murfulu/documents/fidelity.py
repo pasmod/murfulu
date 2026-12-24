@@ -62,9 +62,11 @@ def _said(paragraph: ElementTree.Element) -> str:
     def walk(element: ElementTree.Element) -> None:
         for one in element:
             name = one.tag.removeprefix(_W)
-            if name in ("del", "pPr", "rPr", "instrText"):
+            if name in ("del", "moveFrom", "pPr", "rPr", "instrText"):
                 continue
-            if name == "t":
+            # The letters of a formula or a drawing are a `t` as well, in a
+            # namespace of their own, and count as text that must have arrived.
+            if name == "t" or name.endswith("}t"):
                 pieces.append(one.text or "")
             elif name == "tab":
                 pieces.append("\t")
@@ -107,11 +109,29 @@ def _file_lines(body: ElementTree.Element) -> Iterator[_Line]:
 
 
 _BLOCKS = {f"{_W}p", f"{_W}tbl"}
-_THROUGH = {f"{_W}{one}" for one in ("sdt", "sdtContent", "ins", "smartTag")}
+_THROUGH = {
+    f"{_W}{one}"
+    for one in ("sdt", "sdtContent", "ins", "moveTo", "smartTag", "customXml")
+}
+#: What a document of ours has no place for, whatever is written in it.
+_DRAWN = re.compile(
+    r"\{.*\}(drawing|pict|object|AlternateContent|oMath|oMathPara|altChunk)"
+)
 
 
-def compare(raw: bytes, document: Node) -> Report:
-    """Hold the file against the document made from it."""
+def _without_drawn(root: ElementTree.Element) -> None:
+    for parent in list(root.iter()):
+        for one in list(parent):
+            if _DRAWN.fullmatch(one.tag):
+                parent.remove(one)
+
+
+def compare(raw: bytes, document: Node, *, without: bool = False) -> Report:
+    """Hold the file against the document made from it.
+
+    *without*: somebody has said that formulas, text boxes and the like may
+    stay out. Their letters are then not looked for; everything else is.
+    """
     report = Report()
     with zipfile.ZipFile(io.BytesIO(raw)) as file:
         root = ElementTree.fromstring(file.read("word/document.xml"))
@@ -126,10 +146,19 @@ def compare(raw: bytes, document: Node) -> Report:
         report.differences.append("the file has no body")
         return report
 
+    if without:
+        _without_drawn(body)
+    if any(True for _ in body.iter(f"{_W}altChunk")):
+        report.differences.append("the file holds another file, which is not read")
     merged = any(True for _ in body.iter(f"{_W}vMerge"))
     there = list(_file_lines(body))
     report.controls = sum(len(CONTROLS.findall(said)) for _, said in there)
     there = [(where, CONTROLS.sub("", said)) for where, said in there]
+    # All the text there is, read in one go, must be the text of the lines:
+    # otherwise something stands where neither reader looked.
+    everything = _SPACES.sub("", CONTROLS.sub("", _said(body)))
+    if everything != _SPACES.sub("", "".join(said for _, said in there)):
+        report.differences.append("the file has text outside its paragraphs")
     here = [((one.table, one.row, one.column), one.text) for one in places(document)]
     if merged:
         # Cells merged downwards are one cell of ours, so rows further down

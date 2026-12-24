@@ -89,6 +89,19 @@ style='font-family:Symbol'><span style='mso-list:Ignore'>${sign}<span style='fon
     ]);
   });
 
+  it("loses nothing of a table inside a cell, whatever is in it", () => {
+    const made = pasted(`<table><tr><td>پیش<table>
+<tr><td><h2>سرخط</h2><p>متن</p><ul><li>نکته</li></ul></td><td>آزاد <b>درشت</b><p>پس</p></td></tr>
+<tr><td><p>بیرونی</p><table><tr><td>درونی‌ترین</td></tr></table></td></tr>
+</table></td></tr></table>`);
+    const said = JSON.stringify(made);
+    const order = ["پیش", "سرخط", "متن", "نکته", "آزاد", "درشت", "پس", "بیرونی", "درونی‌ترین"];
+    const places = order.map((one) => said.indexOf(one));
+    expect(places).not.toContain(-1);
+    expect([...places].sort((one, other) => one - other)).toEqual(places);
+    expect(said.match(/"table"/g)).toHaveLength(1);
+  });
+
   it("writes a highlight the way the server takes it", () => {
     const made = pasted(`${WORD}<p><span style='background:yellow;mso-highlight:yellow'>نشان</span>
 <span style='background:rgb(213,240,220)'>سبز</span> <mark>ساده</mark></p></body>`);

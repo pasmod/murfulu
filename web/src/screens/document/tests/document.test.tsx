@@ -7,7 +7,7 @@
  * an earlier version comes back without losing the present one. Invented text.
  */
 
-import { screen, waitFor, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -170,6 +170,24 @@ describe("the document", () => {
     expect(kept("a")).toHaveLength(1);
   });
 
+  it("goes on sending what the server had no time for, and says when it is there", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      keep({ slug: "a", window: "w", base: 1, step: 3, document: text("مانده"), at: FIRST });
+      broken["/documents/a/revisions"] = 503;
+      renderApp("/questions/document/a");
+      expect(await screen.findByText(/هنوز به سرور نرسیده/)).toBeInTheDocument();
+      expect(kept("a")).toHaveLength(1);
+      broken = {};
+      await act(() => vi.advanceTimersByTimeAsync(11_000));
+      expect(await screen.findByText(/اکنون ذخیره شد/)).toBeInTheDocument();
+      expect(screen.queryByText(/هنوز به سرور نرسیده/)).toBeNull();
+      expect(kept("a")).toEqual([]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("copies its own address", async () => {
     const user = userEvent.setup();
     renderApp("/questions/document/a");
@@ -194,5 +212,37 @@ describe("the document", () => {
       expect(screen.getByRole("textbox", { name: "متن سند" })).toHaveTextContent("نخستین متن"),
     );
     expect(revisions.map((one) => one.kind)).toEqual(["import", "save", "restore"]);
+  });
+
+  it("shows the version chosen last, whichever answer comes first", async () => {
+    revisions.push(
+      { ...revisions[0]!, revision: 2, kind: "restore", document: text("متن دوم") },
+      { ...revisions[0]!, revision: 3, kind: "save", document: text("متن سوم") },
+    );
+    let late = () => {};
+    const usual = fetch;
+    vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
+      if (String(url).endsWith("/revisions/1")) {
+        await new Promise<void>((done) => {
+          late = done;
+        });
+      }
+      return usual(url, init);
+    });
+    renderApp("/questions/document/a");
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: "نسخه‌ها" }));
+    const list = await screen.findByRole("complementary", { name: "نسخه‌های سند" });
+    const rows = await within(list).findAllByRole("listitem");
+    const buttons = rows.map((one) => within(one).getByRole("button"));
+    await user.click(buttons[2]!);
+    await user.click(buttons[1]!);
+    const earlier = await screen.findByRole("region", { name: "نسخهٔ پیشین" });
+    expect(earlier).toHaveTextContent("متن دوم");
+    await act(async () => {
+      late();
+      await new Promise((done) => setTimeout(done, 20));
+    });
+    expect(screen.getByRole("region", { name: "نسخهٔ پیشین" })).toHaveTextContent("متن دوم");
   });
 });

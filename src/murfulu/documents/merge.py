@@ -25,7 +25,7 @@ from dataclasses import dataclass
 from difflib import SequenceMatcher
 from typing import Any
 
-from murfulu.documents.align import align
+from murfulu.documents.align import align, key
 from murfulu.documents.schema import CELLS, LISTS, TEXTBLOCKS, Node, join_text
 
 #: A paragraph with more pieces than this is not merged word by word.
@@ -55,6 +55,35 @@ def merge(base: Node, mine: Node, theirs: Node) -> Merged:
     if not blocks:
         blocks = [{"type": "paragraph"}]
     return Merged({"type": "doc", "content": blocks}, tally.both)
+
+
+def shared(mine: Node, theirs: Node) -> Node:
+    """What two versions have in common, to merge them on when nothing else is known.
+
+    For a save whose base is gone. Merged on this, all that either side has is
+    something it *added*, so every word of both stays: what one of them had
+    deleted comes back, and that is the smaller fault.
+    """
+    return {"type": "doc", "content": _common(mine["content"], theirs["content"])}
+
+
+def _common(mine: Sequence[Node], theirs: Sequence[Node]) -> list[Node]:
+    parts: list[Node] = []
+    for here, there in sorted(align(mine, theirs).items()):
+        one, other = mine[here], theirs[there]
+        if one == other:
+            parts.append(one)
+        elif one["type"] in TEXTBLOCKS:
+            said, then = (
+                _pieces(one.get("content", [])),
+                _pieces(other.get("content", [])),
+            )
+            words = join_text([said[at] for at in sorted(_same(said, then))])
+            parts.append({"type": "paragraph"} | ({"content": words} if words else {}))
+        elif "content" in one and "content" in other:
+            inner = _common(one["content"], other["content"])
+            parts.append(one | {"content": inner})
+    return parts
 
 
 class _Tally:
@@ -114,6 +143,11 @@ def _sequence(
         elif node != base[at]:
             merged.append(node)
     merged += waiting
+    if not merged and mine and theirs:
+        # Each side took out just what the other had left. Nobody wanted
+        # nothing, so what either of them had stays.
+        tally.both += 1
+        return [*theirs, *(_twin(node) for node in mine)]
     return merged
 
 
@@ -267,10 +301,8 @@ def _words(base: list[Node], mine: list[Node], theirs: list[Node]) -> list[Node]
 
 
 def _same(base: list[Node], other: list[Node]) -> dict[int, int]:
-    def keys(pieces: list[Node]) -> list[str]:
-        return [f"{one.get('marks')}|{one.get('text', one['type'])}" for one in pieces]
-
-    matcher = SequenceMatcher(None, keys(base), keys(other), autojunk=False)
+    said, then = [key(one) for one in base], [key(one) for one in other]
+    matcher = SequenceMatcher(None, said, then, autojunk=False)
     return {
         block.a + step: block.b + step
         for block in matcher.get_matching_blocks()

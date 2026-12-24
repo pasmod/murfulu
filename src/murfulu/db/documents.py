@@ -14,6 +14,12 @@ would double the writer's sentences. So a save is measured against the last
 thing *the same window* sent, if that is newer than the base it names; and a
 save that arrives twice, or after a later one, changes nothing.
 
+**A base that is gone is not guessed.** Old autosaves are thinned out, and a
+window may come back after days with a text written on one of them. Measured
+against a neighbouring version, a sentence somebody had put back would look
+like one the writer had deleted. So such a save is merged on what the two texts
+have in common, and all that either of them says stays.
+
 **One save at a time.** The document's row is locked for the length of the
 transaction, so two saves cannot both find themselves to be the newest.
 """
@@ -29,13 +35,16 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session, defer
 
 from murfulu.db.models import Document, DocumentRevision, User
-from murfulu.documents.merge import merge
+from murfulu.documents.merge import merge, shared
+from murfulu.documents.schema import MAX_BYTES, DocumentRefusedError, size
 
 _SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 #: How long every autosave is kept, how long one in ten minutes is, and after
-#: that one in an hour, for good.
-ALL_FOR = timedelta(hours=1)
+#: that one in an hour, for good. All of them for a long weekend: a laptop shut
+#: on Friday with something unsaved finds on Monday the very version it was
+#: written on.
+ALL_FOR = timedelta(days=3)
 FINE_FOR = timedelta(days=7)
 
 
@@ -109,7 +118,10 @@ def versions(session: Session, document: Document) -> list[DocumentRevision]:
     """Every version worth showing, newest first, without its text.
 
     What a window sent is shown only where the merge had to keep both: there
-    it is the one record of the text exactly as that person wrote it.
+    it is the one record of the text exactly as that person wrote it. Of
+    autosaves that follow each other within a minute only the last is shown,
+    and beyond the last hour within ten minutes. One that a restored or a
+    loaded version took the place of is always shown.
     """
     query = (
         select(DocumentRevision)
@@ -120,7 +132,24 @@ def versions(session: Session, document: Document) -> list[DocumentRevision]:
         .order_by(DocumentRevision.id.desc())
         .options(defer(DocumentRevision.content))
     )
-    return list(session.scalars(query))
+    moment = datetime.now(UTC)
+    shown: list[DocumentRevision] = []
+    #: The span the next newer version stands for, if that is an autosave too.
+    after: tuple[int, int] | None = None
+    for one in session.scalars(query):
+        made = _aware(one.created_at)
+        wide = 60 if moment - made < timedelta(hours=1) else 600
+        plain = one.kind in ("save", "merge") and not one.kept_twice
+        span = (wide, int(made.timestamp()) // wide) if plain else None
+        if span is None or span != after:
+            shown.append(one)
+        after = span
+    return shown
+
+
+def _aware(moment: datetime) -> datetime:
+    """SQLite gives times back without their zone; they are all UTC."""
+    return moment if moment.tzinfo else moment.replace(tzinfo=UTC)
 
 
 def is_edited(session: Session, document: Document) -> bool:
@@ -168,8 +197,8 @@ def replace(
         raise DocumentLoadError(
             f"{document.slug} has been written in since it was loaded"
         )
-    base = head(session, document)
-    return _add(session, document, author, "import", content, base=base, note=note)
+    base = head(session, document).id
+    return _add(session, document, author, "import", content, base_id=base, note=note)
 
 
 def _lock(session: Session, document: Document) -> None:
@@ -184,15 +213,12 @@ def _add(
     author: User,
     kind: str,
     content: dict[str, Any],
-    *,
-    base: DocumentRevision | None = None,
     **more: Any,
 ) -> DocumentRevision:
     made = DocumentRevision(
         document_id=document.id,
         kind=kind,
         content=content,
-        base_id=base.id if base else None,
         author_id=author.id,
         **more,
     )
@@ -225,28 +251,32 @@ def save(
     ).first()
     if own is not None and (own.window_step or 0) >= step:
         return Saved("unchanged", newest)
-    if newest.content == content:
-        return Saved("unchanged", newest)
 
+    sent = {"window": window, "window_step": step}
     base = own if own is not None and own.id > base_id else None
     base = base or _written_on(session, document, base_id)
-    sent = {"window": window, "window_step": step}
-    if base.id == newest.id:
-        made = _add(session, document, author, "save", content, base=base, **sent)
+    sent["base_id"] = base.id if base else base_id
+    if newest.content == content:
+        # Nothing new, but this window has now said it: an earlier save of its
+        # own, still on its way, must not come after this one.
+        _add(session, document, author, "aside", content, **sent)
+        thin(session, document)
+        return Saved("unchanged", newest)
+
+    before = base.content if base else shared(content, newest.content)
+    if before == newest.content:
+        made = _add(session, document, author, "save", content, **sent)
         thin(session, document)
         return Saved("saved", made)
 
-    both = merge(base.content, content, newest.content)
-    _add(
-        session,
-        document,
-        author,
-        "aside",
-        content,
-        base=base,
-        kept_twice=both.both,
-        **sent,
-    )
+    both = merge(before, content, newest.content)
+    if size(both.document) > MAX_BYTES:
+        # Stored, it could never be saved again. The window keeps its text.
+        raise DocumentRefusedError(
+            "too long together with what another window has written"
+        )
+    twice = {"kept_twice": both.both}
+    _add(session, document, author, "aside", content, **sent, **twice)
     if both.document != newest.content:
         newest = _add(
             session,
@@ -254,26 +284,22 @@ def save(
             author,
             "merge",
             both.document,
-            base=newest,
-            kept_twice=both.both,
+            base_id=newest.id,
+            **twice,
         )
     thin(session, document)
     return Saved("merged", newest, both.both)
 
 
-def _written_on(session: Session, document: Document, base_id: int) -> DocumentRevision:
-    """The version a save was written on, or the nearest kept one before it.
-
-    An older version serves as well: everything the thinned one said that it
-    did not is in the save *and* in the newest version, and a change both sides
-    made is made once.
-    """
-    try:
-        return _first(
-            session, _standing(document).where(DocumentRevision.id <= base_id)
+def _written_on(
+    session: Session, document: Document, base_id: int
+) -> DocumentRevision | None:
+    """The version a save was written on, if it is still there."""
+    return session.scalars(
+        select(DocumentRevision).where(
+            DocumentRevision.document_id == document.id, DocumentRevision.id == base_id
         )
-    except UnknownDocumentError:
-        raise UnknownDocumentError(f"no version {base_id}") from None
+    ).first()
 
 
 def restore(
@@ -291,7 +317,7 @@ def restore(
         author,
         "restore",
         wanted.content,
-        base=newest,
+        base_id=newest.id,
         note=str(wanted.id),
     )
 
@@ -299,9 +325,10 @@ def restore(
 def thin(session: Session, document: Document, *, now: datetime | None = None) -> int:
     """Take out the autosaves between the ones worth going back to.
 
-    Kept whatever their age: what was loaded or restored, the newest, each
-    window's last (a late save is measured against it), and every version
-    where two people's sentences were kept side by side.
+    Kept whatever their age: what was loaded or restored and what that took
+    the place of, the newest, each window's last (a late save is measured
+    against it), and every version where two people's sentences were kept side
+    by side.
     """
     moment = now or datetime.now(UTC)
     rows = session.execute(
@@ -319,22 +346,25 @@ def thin(session: Session, document: Document, *, now: datetime | None = None) -
     windows: set[str] = set()
     spans: set[tuple[int, int]] = set()
     newest = next((row.id for row in rows if row.kind != "aside"), None)
+    #: The next newer version of the document itself.
+    after = ""
     for row in rows:
         last_of_window = row.window is not None and row.window not in windows
         if row.window is not None:
             windows.add(row.window)
-        made = row.created_at
-        if made.tzinfo is None:
-            made = made.replace(tzinfo=UTC)
+        made = _aware(row.created_at)
         age = moment - made
         wide = 600 if age < FINE_FOR else 3600
         span = (wide, int(made.timestamp()) // wide)
         first_of_span = row.kind != "aside" and span not in spans
+        displaced = row.kind != "aside" and after in ("import", "restore")
         if row.kind != "aside":
             spans.add(span)
+            after = row.kind
         if not (
             row.id == newest
             or row.kind in ("import", "restore")
+            or displaced
             or row.kept_twice
             or last_of_window
             or first_of_span

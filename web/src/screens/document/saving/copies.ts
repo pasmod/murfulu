@@ -25,23 +25,42 @@ export interface Copy {
 
 const PREFIX = "murfulu.document.";
 
-const name = (slug: string, window: string) => `${PREFIX}${slug}.${window}`;
+/**
+ * One key for every step, never written twice: another window may be bringing
+ * this one's text to the server, and must not take away a newer copy with the
+ * one it has read.
+ */
+const keysOf = (slug: string, window: string) => `${PREFIX}${slug}.${window}.`;
+
+function keys(start: string): string[] {
+  const found: string[] = [];
+  for (let at = 0; at < localStorage.length; at += 1) {
+    const key = localStorage.key(at);
+    if (key?.startsWith(start)) found.push(key);
+  }
+  return found;
+}
+
+const stepOf = (key: string) => Number(key.slice(key.lastIndexOf(".") + 1));
 
 /** Keep it. False when the browser will not: private mode, or no room left. */
 export function keep(copy: Copy): boolean {
+  const { slug, window, step } = copy;
   try {
-    localStorage.setItem(name(copy.slug, copy.window), JSON.stringify(copy));
+    localStorage.setItem(`${keysOf(slug, window)}${step}`, JSON.stringify(copy));
+    letGo(slug, window, step - 1);
     return true;
   } catch {
     return false;
   }
 }
 
-/** Let go of a window's copy, unless it holds more than *step*. */
+/** Let go of a window's copies up to *step*. */
 export function letGo(slug: string, window: string, step: number): void {
   try {
-    const kept = read(name(slug, window));
-    if (!kept || kept.step <= step) localStorage.removeItem(name(slug, window));
+    for (const key of keys(keysOf(slug, window))) {
+      if (stepOf(key) <= step) localStorage.removeItem(key);
+    }
   } catch {
     // Nothing can be kept here, so there is nothing to let go of.
   }
@@ -62,20 +81,18 @@ function read(key: string): Copy | null {
   }
 }
 
-/** Every copy of a document this browser still holds, the oldest first. */
+/** What this browser still holds of a document: each window's last, oldest first. */
 export function kept(slug: string): Copy[] {
-  const found: Copy[] = [];
+  const last = new Map<string, Copy>();
   try {
-    for (let at = 0; at < localStorage.length; at += 1) {
-      const key = localStorage.key(at);
-      if (!key?.startsWith(`${PREFIX}${slug}.`)) continue;
+    for (const key of keys(`${PREFIX}${slug}.`)) {
       const copy = read(key);
-      if (copy) found.push(copy);
+      if (copy && copy.step >= (last.get(copy.window)?.step ?? 0)) last.set(copy.window, copy);
     }
   } catch {
     return [];
   }
-  return found.sort((one, other) => one.at.localeCompare(other.at));
+  return [...last.values()].sort((one, other) => one.at.localeCompare(other.at));
 }
 
 /** A window's own random name. */

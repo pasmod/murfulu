@@ -23,6 +23,7 @@ import docx
 from docx.oxml.ns import qn
 
 from murfulu.documents.look import DARK, HIGHLIGHTS
+from murfulu.documents.numbering import Numbering, Point
 from murfulu.documents.schema import Node, clean, text_node
 from murfulu.documents.text import CONTROLS, LATIN, has_latin, has_persian
 
@@ -31,8 +32,20 @@ from murfulu.documents.text import CONTROLS, LATIN, has_latin, has_persian
 #: as they are for a reader.
 _OPEN = {
     qn(f"w:{name}")
-    for name in ("hyperlink", "ins", "smartTag", "sdt", "sdtContent", "fldSimple")
+    for name in (
+        "hyperlink",
+        "ins",
+        "moveTo",
+        "smartTag",
+        "customXml",
+        "sdt",
+        "sdtContent",
+        "fldSimple",
+    )
 }
+#: What a tracked change took away, or moved to where it is read as well.
+_GONE = {qn("w:del"), qn("w:moveFrom")}
+_MATH = "{http://schemas.openxmlformats.org/officeDocument/2006/math}"
 _LOST = {
     qn("w:drawing"): "a picture or a drawing",
     qn("w:pict"): "a picture or a drawing",
@@ -40,7 +53,8 @@ _LOST = {
     qn("w:footnoteReference"): "a footnote",
     qn("w:endnoteReference"): "an endnote",
     qn("w:sym"): "a symbol from a symbol font",
-    "{http://schemas.openxmlformats.org/officeDocument/2006/math}oMath": "a formula",
+    f"{_MATH}oMath": "a formula",
+    f"{_MATH}oMathPara": "a formula",
 }
 _CHARACTERS = {
     qn("w:tab"): "\t",
@@ -48,8 +62,30 @@ _CHARACTERS = {
     qn("w:softHyphen"): "\u00ad",
 }
 _HEADING = re.compile(r"heading (\d)", re.IGNORECASE)
-#: Word's own list styles; «List Bullet 2» is a list inside a list.
-_LISTED = re.compile(r"list (bullet|number)(?: (\d))?", re.IGNORECASE)
+#: What stands between paragraphs and between runs and says nothing.
+_QUIET = {
+    qn(f"w:{name}")
+    for name in (
+        "pPr",
+        "tcPr",
+        "sdtPr",
+        "sdtEndPr",
+        "customXmlPr",
+        "smartTagPr",
+        "sectPr",
+        "bookmarkStart",
+        "bookmarkEnd",
+        "commentRangeStart",
+        "commentRangeEnd",
+        "moveFromRangeStart",
+        "moveFromRangeEnd",
+        "moveToRangeStart",
+        "moveToRangeEnd",
+        "permStart",
+        "permEnd",
+        "proofErr",
+    )
+}
 
 
 @dataclass
@@ -95,6 +131,7 @@ class _Reader:
     def __init__(self, file: Any) -> None:
         self.file = file
         self.lost: list[str] = []
+        self.numbering = Numbering(file)
         self.styles = {one.style_id: one.name for one in file.styles}
 
     # -- blocks --------------------------------------------------------------
@@ -102,7 +139,7 @@ class _Reader:
     def blocks(self, parent: Any, *, inside: bool = False) -> list[Node]:
         """The blocks of the body or of a cell, points gathered into lists."""
         made: list[Node] = []
-        points: list[tuple[int, str, Node]] = []
+        points: list[tuple[Point, Node]] = []
 
         def settle() -> None:
             if points:
@@ -113,7 +150,7 @@ class _Reader:
             if one.tag == qn("w:p"):
                 line, listed = self._line(one)
                 if listed is not None:
-                    points.append((*listed, line))
+                    points.append((listed, line))
                     continue
                 settle()
                 made.append(line)
@@ -125,19 +162,26 @@ class _Reader:
                         made += self.blocks(cell, inside=True)
                 else:
                     made.append(self._table(one))
+            elif one.tag not in _QUIET:
+                self._unread(one)
         settle()
         return made
+
+    def _unread(self, one: Any) -> None:
+        """Name a part of the file that has no place in a document of ours."""
+        name = one.tag.rpartition("}")[2]
+        self.lost.append(_LOST.get(one.tag, f"a part we cannot read ({name})"))
 
     def _opened(self, parent: Any) -> Iterator[Any]:
         for one in parent:
             if one.tag in _OPEN:
                 yield from self._opened(one)
-            elif one.tag == qn("w:del"):
+            elif one.tag in _GONE:
                 continue
             else:
                 yield one
 
-    def _line(self, line: Any) -> tuple[Node, tuple[int, str] | None]:
+    def _line(self, line: Any) -> tuple[Node, Point | None]:
         properties = line.find(qn("w:pPr"))
         style = self.styles.get(_value(properties, "pStyle"), "") or ""
         heading = _HEADING.match(style)
@@ -173,49 +217,17 @@ class _Reader:
             "attrs": attributes,
             "content": words,
         }
-        return made, None if level else self._point(properties, style)
-
-    def _point(self, properties: Any, style: str) -> tuple[int, str] | None:
-        """How deep in which kind of list, for a paragraph that is a point."""
-        numbering = properties.find(qn("w:numPr")) if properties is not None else None
-        named = _LISTED.match(style)
-        depth = int(named.group(2) or 1) - 1 if named else 0
-        if numbering is None:
-            if not named:
-                return None
-            bullet = named.group(1).lower() == "bullet"
-            return (depth, "bulletList" if bullet else "orderedList")
-        number = _value(numbering, "numId")
-        level = int(_value(numbering, "ilvl") or 0)
-        if not number or number == "0":
-            return None
-        return (max(level, depth), self._list_kind(number, level))
-
-    def _list_kind(self, number: str, depth: int) -> str:
-        root = self.file.part.numbering_part.element
-        for one in root.findall(qn("w:num")):
-            if one.get(qn("w:numId")) != number:
-                continue
-            wanted = _value(one, "abstractNumId")
-            for scheme in root.findall(qn("w:abstractNum")):
-                if scheme.get(qn("w:abstractNumId")) != wanted:
-                    continue
-                for level in scheme.findall(qn("w:lvl")):
-                    if level.get(qn("w:ilvl")) == str(depth):
-                        bullet = _value(level, "numFmt") in ("bullet", "none")
-                        return "bulletList" if bullet else "orderedList"
-        return "bulletList"
+        return made, None if level else self.numbering.point(properties)
 
     # -- the words of a line -------------------------------------------------
 
     def _words(self, line: Any, *, plain_look: bool) -> list[Node]:
         made: list[Node] = []
         for run in self._opened(line):
-            if run.tag in _LOST:
-                self.lost.append(_LOST[run.tag])
-            if run.tag != qn("w:r"):
-                continue
-            made += self._run(run, plain_look=plain_look)
+            if run.tag == qn("w:r"):
+                made += self._run(run, plain_look=plain_look)
+            elif run.tag not in _QUIET:
+                self._unread(run)
         return made
 
     def _run(self, run: Any, *, plain_look: bool) -> list[Node]:
@@ -235,7 +247,7 @@ class _Reader:
                 if piece.get(qn("w:type")) not in ("page", "column"):
                     made.append({"type": "hardBreak"})
             elif piece.tag in _LOST:
-                self.lost.append(_LOST[piece.tag])
+                self._unread(piece)
             elif piece.tag.endswith("}AlternateContent"):
                 self.lost.append("a text box or a drawing")
         return made
@@ -356,27 +368,29 @@ def _latin(said: str, marks: list[Node]) -> list[Node]:
     return [text_node(piece, with_marks) for piece, with_marks in pieces if piece]
 
 
-def _lists(points: list[tuple[int, str, Node]]) -> list[Node]:
-    """Points with their depths, as lists inside lists."""
+def _lists(points: list[tuple[Point, Node]]) -> list[Node]:
+    """Points with their depths and numbers, as lists inside lists."""
     made: list[Node] = []
-    #: The open lists, outermost first, each with the depth it stands at.
-    open_lists: list[tuple[int, Node]] = []
-    for depth, kind, line in points:
-        while open_lists and open_lists[-1][0] > depth:
+    #: The open lists, outermost first, each with its last point.
+    open_lists: list[tuple[Point, Node]] = []
+    for point, line in points:
+        while open_lists and open_lists[-1][0].depth > point.depth:
             open_lists.pop()
-        if (
-            open_lists
-            and open_lists[-1][0] == depth
-            and open_lists[-1][1]["type"] != kind
-        ):
-            open_lists.pop()
-        if not open_lists or open_lists[-1][0] < depth:
-            fresh: Node = {"type": kind, "content": []}
-            if open_lists:
-                open_lists[-1][1]["content"][-1]["content"].append(fresh)
-            else:
-                made.append(fresh)
-            open_lists.append((depth, fresh))
-        item = {"type": "listItem", "content": [line]}
-        open_lists[-1][1]["content"].append(item)
+        if open_lists and open_lists[-1][0].depth == point.depth:
+            last, there = open_lists.pop()
+            goes_on = point.kind == "bulletList" or point.number == last.number + 1
+            if point.kind == last.kind and goes_on:
+                there["content"].append({"type": "listItem", "content": [line]})
+                open_lists.append((point, there))
+                continue
+        fresh: Node = {
+            "type": point.kind,
+            "attrs": {"start": point.number} if point.kind == "orderedList" else {},
+            "content": [{"type": "listItem", "content": [line]}],
+        }
+        if open_lists:
+            open_lists[-1][1]["content"][-1]["content"].append(fresh)
+        else:
+            made.append(fresh)
+        open_lists.append((point, fresh))
     return made

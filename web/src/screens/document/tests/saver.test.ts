@@ -12,7 +12,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ApiError } from "../../../api/client";
 import type { Content, SaveAnswer } from "../../../api/documents";
-import { kept, newWindow } from "../saving/copies";
+import { keep, kept, letGo, newWindow } from "../saving/copies";
 import { LOOK_EVERY, PAUSE, Saver, type SaveState } from "../saving/saver";
 
 const doc = (said: string): Content => ({
@@ -38,6 +38,9 @@ class Bench {
   answer: Partial<SaveAnswer> = {};
   /** Holds every save until it is called. */
   gate: Promise<void> = Promise.resolve();
+  /** Answers to single saves, by step, held back until they are let go. */
+  held = new Map<number, { let: (answer?: Partial<SaveAnswer>) => void }>();
+  holding = false;
   mayShow = true;
   remote: Content | null = null;
   readonly window = newWindow();
@@ -53,6 +56,19 @@ class Bench {
           this.sent.push({ base, step, text: unpacked(packed), leaving });
           await this.gate;
           if (this.fail) throw this.fail;
+          if (this.holding) {
+            const own = await new Promise<Partial<SaveAnswer>>((done) => {
+              this.held.set(step, { let: (answer = {}) => done(answer) });
+            });
+            return {
+              outcome: "saved",
+              revision: 0,
+              saved_at: "2026-01-01T10:05:00Z",
+              kept_twice: 0,
+              document: null,
+              ...own,
+            };
+          }
           this.revision += 1;
           return {
             outcome: "saved",
@@ -226,6 +242,20 @@ describe("on leaving", () => {
     expect(kept("a")).toHaveLength(0);
   });
 
+  it("keeps the last letters before the page may close", () => {
+    // Typed a moment ago, and the browser's store is full: nothing holds them.
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("full", "QuotaExceededError");
+    });
+    bench.write("یک");
+    const leaving = new Event("beforeunload", { cancelable: true });
+    dispatchEvent(leaving);
+    expect(leaving.defaultPrevented).toBe(true);
+    vi.restoreAllMocks();
+    dispatchEvent(new Event("beforeunload", { cancelable: true }));
+    expect(kept("a")[0]!.document).toEqual(doc("یک"));
+  });
+
   it("does not ask about a text that is saved", () => {
     const leaving = new Event("beforeunload", { cancelable: true });
     dispatchEvent(leaving);
@@ -283,5 +313,86 @@ describe("with somebody else writing", () => {
     bench.mayShow = true;
     await pass(LOOK_EVERY);
     expect(bench.shown).toEqual([doc("دیگر")]);
+  });
+});
+
+describe("answers in another order than the saves", () => {
+  it("does not let an older one put its text over a newer", async () => {
+    bench.holding = true;
+    bench.write("یک");
+    await pass(PAUSE);
+    bench.write("یک دو");
+    dispatchEvent(new Event("pagehide"));
+    await pass(0);
+    expect(bench.sent.map((one) => one.step)).toEqual([1, 2]);
+    bench.held.get(2)!.let({ revision: 9 });
+    await pass(0);
+    expect(bench.said).toBe("saved");
+    bench.held.get(1)!.let({ outcome: "merged", revision: 4, document: doc("کهنه") });
+    await pass(0);
+    expect(bench.text).toEqual(doc("یک دو"));
+    expect(bench.others).toEqual([]);
+    bench.holding = false;
+    bench.write("یک دو سه");
+    await pass(PAUSE);
+    expect(bench.sent[2]!.base).toBe(9);
+  });
+
+  it("does not report a trouble that is over", async () => {
+    bench.holding = true;
+    bench.write("یک");
+    await pass(PAUSE);
+    bench.write("یک دو");
+    dispatchEvent(new Event("pagehide"));
+    await pass(0);
+    bench.held.get(2)!.let({ revision: 9 });
+    await pass(0);
+    bench.held.get(1)!.let(Promise.reject(offline()) as Partial<SaveAnswer>);
+    await pass(0);
+    expect(bench.said).toBe("saved");
+  });
+});
+
+describe("a restored version", () => {
+  const back = { revision: 5, saved_at: "2026-01-01T11:00:00Z" };
+
+  it("is what the next save rests on", async () => {
+    expect(bench.saver.replaced(back, () => true)).toBe(true);
+    bench.write("پس از آن");
+    await pass(PAUSE);
+    expect(bench.sent[0]!.base).toBe(5);
+  });
+
+  it("does not come over what was written while it was on its way", async () => {
+    const show = vi.fn(() => true);
+    bench.write("تازه");
+    expect(bench.saver.replaced(back, show)).toBe(false);
+    expect(show).not.toHaveBeenCalled();
+    await pass(PAUSE);
+    expect(bench.sent[0]).toMatchObject({ base: 1, text: doc("تازه") });
+  });
+});
+
+describe("the copies in this browser", () => {
+  const copy = (step: number, said: string) => ({
+    slug: "a", window: "w", base: 1, step, at: "2026-01-01T10:00:00Z", document: doc(said),
+  });
+
+  it("are one for each window, its last", () => {
+    keep(copy(1, "یک"));
+    keep(copy(2, "دو"));
+    keep({ ...copy(1, "دیگری"), window: "v" });
+    expect(localStorage).toHaveLength(2);
+    expect(kept("a").map((one) => one.document)).toEqual([doc("دو"), doc("دیگری")]);
+  });
+
+  it("are not taken away with an older one another window has sent", () => {
+    keep(copy(1, "یک"));
+    const setItem = localStorage.setItem.bind(localStorage);
+    // The other window has seen step 1 here; step 2 comes while it lets go.
+    const seen = Object.keys(localStorage);
+    setItem(seen[0]!.replace(/1$/, "2"), JSON.stringify(copy(2, "دو")));
+    letGo("a", "w", 1);
+    expect(kept("a").map((one) => one.step)).toEqual([2]);
   });
 });

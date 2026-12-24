@@ -25,7 +25,7 @@ import { createEditor, HELP, show } from "./editor";
 import { Notices, useNotices } from "./Notices";
 import { Preview } from "./Preview";
 import { newWindow } from "./saving/copies";
-import type { Left } from "./saving/left";
+import { type Left, sendLeft } from "./saving/left";
 import { Saver, type SaveState } from "./saving/saver";
 import sheet from "./Sheet.module.css";
 import { Tools } from "./Tools";
@@ -37,6 +37,15 @@ const REFUSED = "در این سند فقط نوشته و جدول جا می‌گ
 const OTHER = "متن از پنجره‌ای دیگر هم نوشته شد و آن نوشته‌ها به اینجا آمد.";
 const TWICE =
   "در پنجره‌ای دیگر هم همین بند نوشته شده بود. هیچ‌کدام پاک نشد: نوشتهٔ دیگر با نشانِ «نسخهٔ دیگرِ همین بند» زیر آن آمده است.";
+
+const SENT = "نوشته‌ای که پیش‌تر ذخیره نشده بود و در این مرورگر مانده بود، اکنون ذخیره شد.";
+const WAITING =
+  "نوشته‌ای از پیش در این مرورگر مانده که هنوز به سرور نرسیده است. خودمان دوباره می‌فرستیم؛ تا آن زمان همین‌جا می‌ماند.";
+const KEPT =
+  "نوشته‌ای ذخیره‌نشده در این مرورگر مانده که سرور آن را نپذیرفت. آن را پاک نکرده‌ایم؛ لطفاً به ما خبر دهید.";
+
+/** How often writing left behind by an earlier window is sent again. */
+const SEND_AGAIN = 10_000;
 
 /** Bring the first paragraph that is there twice onto the screen. */
 function goToSecond(): void {
@@ -108,16 +117,28 @@ export function Writing({
   }, [opened, onUnreadable, tell]);
 
   useEffect(() => {
-    if (left.sent) {
-      tell("left", "نوشته‌ای که پیش‌تر ذخیره نشده بود و در این مرورگر مانده بود، اکنون ذخیره شد.");
-    }
-    if (left.refused.length) {
-      tell(
-        "kept",
-        "نوشته‌ای ذخیره‌نشده در این مرورگر مانده که سرور آن را نپذیرفت. آن را پاک نکرده‌ایم؛ لطفاً به ما خبر دهید.",
-      );
-    }
-  }, [left, tell]);
+    let again: ReturnType<typeof setTimeout> | undefined;
+    let gone = false;
+    const told = (now: Left) => {
+      if (gone) return;
+      if (now.refused.length) tell("kept", KEPT);
+      if (now.waiting) {
+        tell("left", WAITING);
+        again = setTimeout(() => {
+          void sendLeft(opened.slug, saver.current?.name).then((next) => {
+            told(next);
+            // It is on the server now, and not yet in this window.
+            if (next.sent) saver.current?.retry();
+          });
+        }, SEND_AGAIN);
+      } else if (now.sent) tell("left", SENT);
+    };
+    told(left);
+    return () => {
+      gone = true;
+      clearTimeout(again);
+    };
+  }, [left, opened.slug, tell]);
 
   const bringBack = useCallback(
     async (version: Viewed): Promise<void> => {
@@ -129,8 +150,8 @@ export function Writing({
       }
       try {
         const now = await restore(opened.slug, version.revision);
-        show(editor, now.document);
-        keeper.replaced(now);
+        // Written meanwhile? Then the save that follows brings both together.
+        if (!keeper.replaced(now, () => show(editor, now.document))) keeper.retry();
         setViewed(null);
         setListed(false);
         tell("restore", "نسخهٔ پیشین برگشت. متنی که پیش از آن بود هم در فهرست نسخه‌ها مانده است.");

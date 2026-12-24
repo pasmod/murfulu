@@ -67,8 +67,7 @@ def _when(row: DocumentRevision) -> str:
     return row.created_at.isoformat()
 
 
-def _summary(session: Any, row: Document) -> dict[str, Any]:
-    now = store.head(session, row)
+def _summary(row: Document, now: DocumentRevision) -> dict[str, Any]:
     return {
         "slug": row.slug,
         "title_fa": row.title_fa,
@@ -97,14 +96,20 @@ def _unpacked(packed: str) -> bytes:
 def documents(session: Store, who: Caller) -> dict[str, Any]:
     """Every document, newest first, without its text."""
     found = store.documents(session)
-    return {"count": len(found), "documents": [_summary(session, one) for one in found]}
+    return {
+        "count": len(found),
+        "documents": [_summary(one, store.head(session, one)) for one in found],
+    }
 
 
 @router.get("/documents/{slug}")
 def document(slug: str, session: Store, who: Caller) -> dict[str, Any]:
     """One document as it stands, with its text."""
     row = _document(session, slug)
-    return _summary(session, row) | {"document": store.head(session, row).content}
+    # Asked once: a save may come in between two questions, and the text must be
+    # the text of the version it is given out as.
+    now = store.head(session, row)
+    return _summary(row, now) | {"document": now.content}
 
 
 @router.get("/documents/{slug}/head")
@@ -134,8 +139,6 @@ def save(slug: str, given: SaveIn, session: Store, who: Expert) -> dict[str, Any
         )
     except DocumentRefusedError as refused:
         raise HTTPException(422, str(refused)) from None
-    except store.UnknownDocumentError as absent:
-        raise HTTPException(409, str(absent)) from None
 
     session.commit()
     now = made.head

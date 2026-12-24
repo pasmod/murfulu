@@ -181,6 +181,15 @@ describe("another window's writing", () => {
     expect(written).not.toHaveBeenCalled();
   });
 
+  it("arrives exactly and soon when every line of a very long text is another", () => {
+    const long = (sign: string) =>
+      doc(...Array.from({ length: 1500 }, (_, at) => line(text(`${sign} ${at}`))));
+    const next = long("ب");
+    const shown = opened(long("الف"));
+    show(shown, next);
+    expect(shown.state.doc.eq(shown.schema.nodeFromJSON(next))).toBe(true);
+  });
+
   it("is not undone by our undo", () => {
     const shown = opened(before);
     shown.chain().setTextSelection(3).insertContent({ type: "text", text: "!" }).run();

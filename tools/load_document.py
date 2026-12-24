@@ -10,9 +10,9 @@ The document then stands at ``/questions/document/NAME``.
 **Nothing is loaded that did not arrive whole.** The file is read twice, by
 two ways that share no code, and every paragraph, table cell and answer box
 must be in the document, in order and letter for letter
-(:mod:`murfulu.documents.fidelity`). A picture, a footnote or anything else a
-document of ours has no place for stops the load too, unless ``--without``
-says that it may be left out.
+(:mod:`murfulu.documents.fidelity`). A picture, a footnote, a header with text
+in it or anything else a document of ours has no place for stops the load too,
+unless ``--without`` says that it may be left out.
 
 **A document somebody has written in is not replaced** unless
 ``--replace-edited`` says so. Either way nothing is lost: what stood there
@@ -25,6 +25,7 @@ production.
 from __future__ import annotations
 
 import argparse
+import io
 import sys
 import zipfile
 from pathlib import Path
@@ -35,7 +36,10 @@ from murfulu.db import documents as store
 from murfulu.db.session import session_scope
 from murfulu.db.site import account
 from murfulu.documents import changes, fidelity, from_docx
-from murfulu.documents.schema import Node
+from murfulu.documents.schema import MAX_BYTES, Node, size
+
+#: A Word file larger than this when unpacked is not one of ours.
+MAX_UNPACKED = 100_000_000
 
 
 class LoadError(ValueError):
@@ -45,22 +49,34 @@ class LoadError(ValueError):
 def convert(raw: bytes, *, without: bool = False) -> tuple[from_docx.Read, list[str]]:
     """Read the file and prove that it arrived whole. Returns the proof."""
     try:
+        with zipfile.ZipFile(io.BytesIO(raw)) as parts:
+            if sum(one.file_size for one in parts.infolist()) > MAX_UNPACKED:
+                raise LoadError("the file is far too large when unpacked")
         made = from_docx.read(raw)
+    except LoadError:
+        raise
     except (zipfile.BadZipFile, KeyError, ValueError) as unreadable:
         raise LoadError(f"not a Word file (.docx): {unreadable}") from None
-    held = fidelity.compare(raw, made.document)
+    held = fidelity.compare(raw, made.document, without=without)
     lines = [
         "  ".join(f"{name}: {count}" for name, count in held.counts.items()),
         f"invisible direction marks left out: {held.controls}",
     ]
-    lines += [f"beside the text, not carried over: {one}" for one in held.beside]
     if not held.whole:
         raise LoadError("\n".join(["the document is not the file:", *held.differences]))
     lines.append("every paragraph, cell and answer box is there, in order")
-    if made.lost:
-        lost = ", ".join(f"{made.lost.count(one)} × {one}" for one in set(made.lost))
+    if size(made.document) > MAX_BYTES:
+        # Loaded, it could be read and never saved.
+        raise LoadError("the text is larger than a document may be")
+    left = [f"{made.lost.count(one)} × {one}" for one in sorted(set(made.lost))]
+    left += [f"text beside the body, in {one}" for one in held.beside]
+    if left:
+        lost = "; ".join(left)
         if not without:
-            raise LoadError(f"the file holds what a document cannot: {lost}")
+            raise LoadError(
+                f"the file holds what a document cannot: {lost}\n"
+                "--without loads it and leaves that out"
+            )
         lines.append(f"left out as asked: {lost}")
     return made, lines
 
@@ -139,7 +155,7 @@ def _arguments() -> argparse.ArgumentParser:
     parser.add_argument(
         "--without",
         action="store_true",
-        help="load it although pictures, footnotes and the like stay out",
+        help="load it although pictures, footnotes, headers and the like stay out",
     )
     parser.add_argument(
         "--check", action="store_true", help="only read and prove; no store needed"

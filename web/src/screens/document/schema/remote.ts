@@ -19,6 +19,9 @@ interface Piece {
   end: number;
 }
 
+/** Beyond this many comparisons the whole stretch is replaced instead. */
+const MANY = 1_000_000;
+
 /** The children both have, in order: pairs of places, by the longest run. */
 function shared(was: Node, now: Node): [number, number][] {
   const [rows, columns] = [was.childCount, now.childCount];
@@ -32,8 +35,10 @@ function shared(was: Node, now: Node): [number, number][] {
     tail += 1;
   }
   const [height, width] = [rows - head - tail, columns - head - tail];
-  const longest = Array.from({ length: height + 1 }, () => new Uint16Array(width + 1));
-  for (let a = height - 1; a >= 0; a -= 1) {
+  // Every line of a very long text changed at once: only its ends are compared.
+  const few = height * width <= MANY;
+  const longest = Array.from({ length: few ? height + 1 : 0 }, () => new Uint16Array(width + 1));
+  for (let a = few ? height - 1 : -1; a >= 0; a -= 1) {
     for (let b = width - 1; b >= 0; b -= 1) {
       longest[a]![b] = was.child(head + a).eq(now.child(head + b))
         ? longest[a + 1]![b + 1]! + 1
@@ -42,7 +47,7 @@ function shared(was: Node, now: Node): [number, number][] {
   }
   const pairs: [number, number][] = [];
   for (let at = 0; at < head; at += 1) pairs.push([at, at]);
-  for (let a = 0, b = 0; a < height && b < width; ) {
+  for (let a = 0, b = 0; few && a < height && b < width; ) {
     if (was.child(head + a).eq(now.child(head + b))) {
       pairs.push([head + a, head + b]);
       a += 1;

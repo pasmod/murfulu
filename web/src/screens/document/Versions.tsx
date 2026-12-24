@@ -48,8 +48,15 @@ export function Versions({
   const [all, setAll] = useState<Version[] | null>(null);
   const [failed, setFailed] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
+  /** The last choice; an answer to an earlier one comes too late. */
+  const chosen = useRef(0);
 
-  useEffect(() => heading.current?.focus(), []);
+  useEffect(() => {
+    heading.current?.focus();
+    return () => {
+      chosen.current = -1;
+    };
+  }, []);
 
   useEffect(() => {
     let gone = false;
@@ -68,8 +75,11 @@ export function Versions({
   }, [slug, newest]);
 
   const see = (one: Version) => {
-    version(slug, one.revision)
+    const { revision } = one;
+    chosen.current = revision;
+    version(slug, revision)
       .then((found) => {
+        if (chosen.current !== revision) return;
         onView({ ...one, document: found.document });
         window.scrollTo({ top: 0 });
       })
@@ -105,7 +115,11 @@ export function Versions({
                 <button
                   type="button"
                   aria-current={one.revision === viewed ? "true" : undefined}
-                  onClick={() => (one.revision === current ? onView(null) : see(one))}
+                  onClick={() => {
+                    if (one.revision !== current) return see(one);
+                    chosen.current = 0;
+                    onView(null);
+                  }}
                 >
                   <span className={styles.versionTime}>{time(one.saved_at)}</span>
                   <span>{one.revision === current ? "متن کنونی" : KINDS[one.kind]}</span>

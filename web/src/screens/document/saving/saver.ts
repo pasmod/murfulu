@@ -13,6 +13,10 @@
  * something was, the next save goes out on the old base, and the server —
  * which remembers what this window last sent — merges that too. Text in the
  * window is never replaced under the writer's hands.
+ *
+ * **Answers may come out of order.** On leaving the page a save goes out beside
+ * one already on its way. What an older save is told is of no more interest
+ * once a newer one has been confirmed.
  */
 
 import { ApiError } from "../../../api/client";
@@ -96,6 +100,11 @@ export class Saver {
     this.lookLater();
   }
 
+  /** This window's name on the server and in the browser's store. */
+  get name(): string {
+    return this.options.window;
+  }
+
   get unsaved(): boolean {
     return this.step > this.confirmed;
   }
@@ -117,11 +126,16 @@ export class Saver {
     return !this.unsaved;
   }
 
-  /** The text was set from outside: a version was restored. */
-  replaced(now: Head): void {
+  /**
+   * The server has put another text in place: a version was restored. *show*
+   * puts it in the window, and is not asked when something was written since:
+   * then the next save, on the old base, brings the two together.
+   */
+  replaced(now: Head, show: () => boolean): boolean {
+    if (this.unsaved || this.sending || now.revision < this.base || !show()) return false;
     this.base = now.revision;
-    this.confirmed = this.step;
     this.say({ kind: "saved", at: now.saved_at });
+    return true;
   }
 
   /** Try again at once: the button, or the connection coming back. */
@@ -202,14 +216,15 @@ export class Saver {
       this.arrived(step, answer);
     } catch (reason) {
       this.sending = false;
-      this.failed(reason);
+      this.failed(step, reason);
     }
     this.finish();
   };
 
   private arrived(step: number, answer: SaveAnswer): void {
-    this.confirmed = Math.max(this.confirmed, step);
     letGo(this.options.slug, this.options.window, step);
+    if (step <= this.confirmed) return;
+    this.confirmed = step;
     if (answer.outcome === "merged") this.options.onOther(answer.kept_twice);
     if (this.unsaved) {
       // More was typed meanwhile. Only a text that *is* what was sent moves the
@@ -228,7 +243,9 @@ export class Saver {
     this.say({ kind: "saved", at: answer.saved_at });
   }
 
-  private failed(reason: unknown): void {
+  private failed(step: number, reason: unknown): void {
+    // A newer save has brought this one's text along.
+    if (step <= this.confirmed) return;
     const kept = this.stored;
     const status = reason instanceof ApiError ? reason.status : 0;
     if (status === 401) this.say({ kind: "locked", kept });
@@ -259,11 +276,14 @@ export class Saver {
         this.arrived(step, answer);
         this.finish();
       })
-      .catch((reason: unknown) => this.failed(reason));
+      .catch((reason: unknown) => this.failed(step, reason));
   };
 
   private warn = (event: BeforeUnloadEvent): void => {
-    if (this.unsaved && (this.failures > 0 || !this.stored)) event.preventDefault();
+    if (!this.unsaved) return;
+    // Now, not after the usual moment: the answer decides whether it may close.
+    this.keepNow();
+    if (this.failures > 0 || !this.stored) event.preventDefault();
   };
 
   private seen = (): void => {

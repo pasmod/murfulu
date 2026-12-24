@@ -85,6 +85,14 @@ def _blocks(
     yield from gone(len(base))
 
 
+def _numbered(points: Node) -> str:
+    count = f"{len(points['content'])} points"
+    if points["type"] == "bulletList":
+        return f"a list of {count}"
+    start = points.get("attrs", {}).get("start", 1)
+    return f"a numbered list of {count} from {start}"
+
+
 def _twin(node: Node) -> bool:
     return bool(node.get("attrs", {}).get("twin"))
 
@@ -98,7 +106,12 @@ def _pair(base: Node, now: Node, where: str, kind: str) -> Iterator[Change]:
     if now["type"] in LISTS and base["type"] in LISTS:
         before = [one for item in base["content"] for one in item["content"]]
         after = [one for item in now["content"] for one in item["content"]]
-        yield from _blocks(before, after, where, kind)
+        inside = list(_blocks(before, after, where, kind))
+        if not inside or _numbered(base) != _numbered(now):
+            # The lines alone would not tell: another kind of list, another
+            # first number, or two points made of one.
+            yield Change("look", where, plain(now), f"now {_numbered(now)}")
+        yield from inside
         return
     said, then = plain(base), plain(now)
     if said == then:
@@ -144,7 +157,8 @@ def _dressed(line: Node) -> dict[str, list[str]]:
 
 
 def _table(base: Node, now: Node, where: str) -> Iterator[Change]:
-    if is_box(now) and is_box(base):
+    kind = "answer" if is_box(base) else "cell"
+    if kind == "answer" and _is_single(now) and _is_single(base):
         cells = [table["content"][0]["content"][0]["content"] for table in (base, now)]
         yield from _blocks(cells[0], cells[1], where, "answer")
         return
@@ -179,13 +193,18 @@ def _table(base: Node, now: Node, where: str) -> Iterator[Change]:
             was = old[back[column]]
             if key(was) == key(cell):
                 continue
-            inside = list(_blocks(was["content"], cell["content"], stands, "cell"))
+            inside = list(_blocks(was["content"], cell["content"], stands, kind))
             yield from inside or [
                 Change("look", stands, _said(cell), "the cell's own setting changed")
             ]
         for column, cell in enumerate(old):
             if column not in columns:
                 yield Change("removed", _at(where, at, first, column), _said(cell), "")
+
+
+def _is_single(table: Node) -> bool:
+    """Whether it still is one cell: a table pasted into an answer box is not."""
+    return len(table["content"]) == 1 and len(table["content"][0]["content"]) == 1
 
 
 def _at(where: str, row: int, name: str, column: int | None = None) -> str:

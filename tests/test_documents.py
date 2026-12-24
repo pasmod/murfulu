@@ -19,7 +19,7 @@ from sqlalchemy.orm import Session
 from murfulu.db import documents as store
 from murfulu.db.models import Base, Document, DocumentRevision, User
 from murfulu.db.site import account
-from murfulu.documents.schema import clean, paragraph
+from murfulu.documents.schema import DocumentRefusedError, clean, paragraph
 from murfulu.documents.text import places
 
 SLUG = "azmayesh"
@@ -123,11 +123,37 @@ def test_a_save_is_a_new_version_and_the_original_stays(
     assert said(store.original(session, document).content) == ["یک", "دو", "سه"]
 
 
-def test_saving_what_is_stored_already_adds_nothing(
+def test_saving_what_is_stored_already_makes_no_new_version(
     session: Session, document: Document, one: Window
 ):
-    assert one.send("یک", "دو", "سه").outcome == "unchanged"
-    assert store.count_versions(session, document) == 1
+    first = store.head(session, document).id
+    made = one.send("یک", "دو", "سه")
+    assert (made.outcome, made.head.id) == ("unchanged", first)
+    assert [row.id for row in store.versions(session, document)] == [first]
+
+
+def test_a_change_taken_back_is_not_put_back_by_a_late_save(
+    session: Session, document: Document, one: Window
+):
+    """Written and undone: the undoing arrives first, and has the last word."""
+    assert one.send("یک", "دو", "سه", step=2).outcome == "unchanged"
+    assert one.send("یک", "دو عوض شد", "سه", step=1).outcome == "unchanged"
+    assert now_says(session, document) == ["یک", "دو", "سه"]
+
+
+def test_a_text_too_long_when_brought_together_is_refused(
+    session: Session,
+    document: Document,
+    one: Window,
+    two: Window,
+    monkeypatch: pytest.MonkeyPatch,
+):
+    """Stored, it could never be saved again; the window keeps its own."""
+    one.send("یک", "الف " * 40, "سه")
+    monkeypatch.setattr(store, "MAX_BYTES", 500)
+    with pytest.raises(DocumentRefusedError):
+        two.send("یک", "ب " * 60, "سه")
+    assert now_says(session, document)[1].startswith("الف")
 
 
 def test_two_windows_do_not_overwrite_each_other(
@@ -286,9 +312,9 @@ def test_thinning_keeps_what_is_worth_going_back_to(
         _aged(session, row, now - timedelta(days=20))
     two.base = fight.id
 
-    # An hour of typing two days ago, a save every minute; then today's.
+    # An hour of typing five days ago, a save every minute; then today's.
     last = fight
-    start = now - timedelta(days=2)
+    start = now - timedelta(days=5)
     for minute in range(60):
         last = two.send("یک", "نه", "آری", "سه", f"دقیقهٔ {minute}").head
         two.base = last.id
@@ -319,7 +345,23 @@ def test_thinning_keeps_what_is_worth_going_back_to(
     assert store.thin(session, document, now=now) == 0
 
 
-def test_a_save_on_a_thinned_version_still_merges(
+def test_the_text_a_restore_took_the_place_of_is_never_thinned(
+    session: Session, document: Document, who: User, one: Window
+):
+    first = store.original(session, document)
+    rows = [one.send("یک", "دو", "سه", f"{at}").head for at in range(3)]
+    rows.append(store.restore(session, document, author=who, number=first.id))
+    rows.append(one.send("پس از آن").head)
+    start = datetime(2026, 1, 1, 10, 0, tzinfo=UTC)
+    for at, row in enumerate(rows):
+        _aged(session, row, start + timedelta(seconds=at))
+    session.expire_all()
+    store.thin(session, document)
+    left = {row.id for row in store.versions(session, document)}
+    assert left == {first.id, rows[2].id, rows[3].id, rows[4].id}
+
+
+def test_a_save_whose_base_is_gone_loses_nothing_of_either(
     session: Session, document: Document, one: Window, two: Window
 ):
     one.send("یک", "دو", "سه", "الف")
@@ -331,4 +373,38 @@ def test_a_save_on_a_thinned_version_still_merges(
     session.flush()
     made = two.send("یکم", "دو", "سه", "الف")
     assert made.outcome == "merged"
-    assert now_says(session, document) == ["یکم", "دو", "سه", "الف", "ب"]
+    # Nobody can say who changed the first line, so both stay.
+    assert now_says(session, document) == ["یک", "یکم", "دو", "سه", "الف", "ب"]
+
+
+def test_a_line_put_back_is_not_taken_for_an_old_one(
+    session: Session, document: Document, one: Window, two: Window
+):
+    """The text a window rests on is gone, and an older one says the same."""
+    one.send("یک", "ب", "سه")
+    gone = store.head(session, document)
+    two.base = gone.id
+    one.send("یک", "پ", "سه")
+    session.delete(gone)
+    session.flush()
+    two.send("یک", "دو", "سه")
+    assert now_says(session, document) == ["یک", "پ", "دو", "سه"]
+
+
+def test_the_list_shows_one_autosave_a_minute_and_every_turning_point(
+    session: Session, document: Document, who: User, one: Window
+):
+    start = datetime.now(UTC).replace(second=0, microsecond=0) - timedelta(minutes=9)
+    _aged(session, store.original(session, document), start)
+    rows = [one.send("یک", "دو", "سه", f"{at}").head for at in range(4)]
+    for row, seconds in zip(rows, (60, 70, 80, 130), strict=True):
+        _aged(session, row, start + timedelta(seconds=seconds))
+    back = store.restore(session, document, author=who, number=rows[0].id)
+    _aged(session, back, start + timedelta(seconds=140))
+    after = one.send("یک", "دو", "سه", "0", "باز هم").head
+    _aged(session, after, start + timedelta(seconds=150))
+    session.expire_all()
+    shown = [row.id for row in store.versions(session, document)]
+    first = store.original(session, document).id
+    # 130 stays although 150 is in the same minute: the restore came between.
+    assert shown == [after.id, back.id, rows[3].id, rows[2].id, first]

@@ -16,22 +16,26 @@ export interface Left {
   sent: number;
   /** What the server would not take. It stays in this browser. */
   refused: Copy[];
+  /** What did not get there for now: the server was busy, or not reached. */
+  waiting: number;
 }
 
 /** What is being sent just now, so that asking twice sends once. */
 const going = new Map<string, Promise<Left>>();
 
-export function sendLeft(slug: string): Promise<Left> {
+/** *own* is the asking window's name: it sees to its own writing itself. */
+export function sendLeft(slug: string, own?: string): Promise<Left> {
   const already = going.get(slug);
   if (already) return already;
-  const sending = sendAll(slug).finally(() => going.delete(slug));
+  const sending = sendAll(slug, own).finally(() => going.delete(slug));
   going.set(slug, sending);
   return sending;
 }
 
-async function sendAll(slug: string): Promise<Left> {
-  const left: Left = { sent: 0, refused: [] };
+async function sendAll(slug: string, own?: string): Promise<Left> {
+  const left: Left = { sent: 0, refused: [], waiting: 0 };
   for (const copy of kept(slug)) {
+    if (copy.window === own) continue;
     try {
       const { outcome } = await save(slug, {
         base: copy.base,
@@ -42,9 +46,9 @@ async function sendAll(slug: string): Promise<Left> {
       letGo(slug, copy.window, copy.step);
       if (outcome !== "unchanged") left.sent += 1;
     } catch (reason) {
-      // Not reached: opening the document fails next, and says so.
       const status = reason instanceof ApiError ? reason.status : 0;
       if (status >= 400 && status < 500 && status !== 401) left.refused.push(copy);
+      else left.waiting += 1;
     }
   }
   return left;

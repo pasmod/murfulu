@@ -192,3 +192,29 @@ def test_one_account_writes_everything(client: TestClient, url: str):
     with Session(engine) as session:
         assert session.scalar(select(func.count()).select_from(User)) == 1
     engine.dispose()
+
+
+def test_a_document_is_read_from_one_version(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+):
+    """Two questions could get two answers, with a save in between."""
+    asked: list[int] = []
+    real = store.head
+
+    def counted(session: Session, document: Any) -> Any:
+        asked.append(1)
+        return real(session, document)
+
+    monkeypatch.setattr(store, "head", counted)
+    assert client.get(f"/documents/{SLUG}").status_code == 200
+    assert len(asked) == 1
+
+
+def test_a_base_the_server_does_not_have_loses_nothing(client: TestClient):
+    answer = client.post(
+        f"/documents/{SLUG}/revisions",
+        json=sending(999_999, doc("یک", "دو", "سه", "چهار")),
+    )
+    assert answer.status_code == 201
+    now = client.get(f"/documents/{SLUG}").json()
+    assert said(now["document"]) == ["یک", "دو", "سه", "چهار"]

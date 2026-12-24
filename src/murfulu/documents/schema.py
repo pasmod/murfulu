@@ -304,6 +304,12 @@ def clean(document: object) -> Node:
     return {"type": "doc", "content": blocks or [paragraph()]}
 
 
+def size(document: Node) -> int:
+    """How large a document is as the browser would send it, in bytes."""
+    said = json.dumps(document, ensure_ascii=False, separators=(",", ":"))
+    return len(said.encode())
+
+
 def read(raw: bytes) -> object:
     """Parse a document's JSON, refusing one that is too large or too deep."""
     if len(raw) > MAX_BYTES:

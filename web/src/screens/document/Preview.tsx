@@ -78,7 +78,7 @@ export function Preview({
         >
           برگرداندن این نسخه
         </button>
-        <button type="button" className={styles.leave} onClick={onLeave}>
+        <button type="button" className={styles.leave} disabled={busy} onClick={onLeave}>
           بازگشت به متن کنونی
         </button>
       </div>

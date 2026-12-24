@@ -140,15 +140,33 @@ function named(value: string): string | null {
   return names[value.trim().toLowerCase()] ?? null;
 }
 
+const BLOCKS = "p, h1, h2, h3, h4, ul, ol, table, div, blockquote, pre";
+
+/** What is in a cell, whole and in order, with loose words set as a line. */
+function linesOf(cell: Element): Element[] {
+  const lines: Element[] = [];
+  let loose: HTMLElement | null = null;
+  for (const one of [...cell.childNodes]) {
+    if (one instanceof Element && one.matches(BLOCKS)) {
+      lines.push(one);
+      loose = null;
+      continue;
+    }
+    if (!loose) {
+      if (!one.textContent?.trim()) continue;
+      loose = cell.ownerDocument.createElement("p");
+      lines.push(loose);
+    }
+    loose.append(one);
+  }
+  return lines;
+}
+
+/** A table inside a cell becomes its lines: a document has no such thing. */
 function openInnerTables(body: HTMLElement): void {
-  for (const inner of body.querySelectorAll("td table, th table")) {
-    const lines = [...inner.querySelectorAll("td, th")].flatMap((cell) => {
-      if (cell.querySelector("p, table")) return [...cell.querySelectorAll("p")];
-      const line = body.ownerDocument.createElement("p");
-      line.append(...cell.childNodes);
-      return [line];
-    });
-    inner.replaceWith(...lines);
+  // The innermost first, so that each one only has cells of its own.
+  for (const inner of [...body.querySelectorAll("td table, th table")].reverse()) {
+    inner.replaceWith(...[...inner.querySelectorAll("caption, td, th")].flatMap(linesOf));
   }
 }
 
