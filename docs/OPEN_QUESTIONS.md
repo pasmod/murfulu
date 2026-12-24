@@ -9,8 +9,12 @@ Things we need answered before or during planning. Move each one to
 
 ### S71. What the document screen leaves open
 
-Built, not live (DEPLOY §49). Open:
+Live since 2026-12-24 (DEPLOY §49). Open:
 
+- **The branch is not in `main`.** Until it is, every `deploy` without it takes the
+  page away; what was written stays in the store.
+- **Wide tables on a phone.** At 375 px a table with four columns scrolls inside
+  itself, and its last column, where the answers go, starts out of sight.
 - **A real iPad and iPhone.** The tap repair and the keyboard were tested in
   WebKit at their sizes, not on a device. What to look at first: a tap into an
   empty answer box, typing in Persian with the system keyboard, the tools while

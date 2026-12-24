@@ -1518,7 +1518,36 @@ out; take S67's first point off OPEN_QUESTIONS; commit the new
 (`behnevis-unsure-v22.json`) was measured with the old model; measuring it
 again needs new offline suggestions too, so it is work of its own.
 
-## 49. A document to write in, in the questions section — prepared, NOT run
+## 49. A document to write in, in the questions section — run 2026-12-24
+
+**Live since 2026-12-24, from the branch's worktree at `ebf7ec2`. The branch is
+neither in `main` nor on `public`** (the warning below: the next `deploy` without
+it takes the page away).
+
+What came out:
+
+| step | what it did |
+|---|---|
+| before | the final Word file loaded into the production images on the Mac, behind a password wall like the site's, and read from top to bottom at 1280 and 375 px. The loader's counts are those of the file counted without it: 963 lines, 864 with text, 24 tables of which 7 are answer boxes, 805 cells. An answer typed into all seven boxes and the answer column of all five lists, by mouse and by touch, in Chromium and in WebKit, is in the export; the export has 24 tables and 805 cells |
+| 1–3 | `c3d357c` and `b6f7e68`; the public check printed nothing; the dry run: 81 files, nothing deleted, the same list right before step 5 |
+| 4 | `data/backups/db-before-documents-20261224.dump`, 870 KB, 15 tables; the store at 0013 |
+| 5 | 75 s; api and web recreated and healthy, no restart; db, elasticsearch, caddy and the tunnel not recreated |
+| 6 | 0013 → 0014 |
+| 7, 8 | the dry run with the counts above, "in order", new; then "written"; the list says "as loaded", 1 version, and `--as changes` "Nothing was changed" |
+| 9 | all checks passed, corpus v22, `lexicon-20261111`, 52 questions; 401 logged out |
+| 10 | through the tunnel at 1280 and 375 px: the document's line at the top, «۱۱ بی‌پاسخ» under it as before; the document with 24 tables, 805 cells and 864 lines with text; never wider than the screen; no console error, no other host, no request but GET, and none was tried |
+| 11 | 401 on `/`, `/questions`, the document's address, `/api/documents` and the document in the API |
+| 12 | the four copied files are gone from the worktree. Questions, answers, feedback and meaning sentences are as many as before (52, 14, 18, 227) |
+
+The site password was not used, so the login itself was not seen, and nobody has
+written on the live page yet.
+
+Two things for the next check of this kind: Playwright's WebKit does not answer
+a password prompt, on no page of the site, so it needs the login as a header; and
+two taps on the same spot of the screen within half a second are a double tap,
+which a script does and a hand between two tables does not.
+
+The plan as it was written before the run:
 
 It brings the branch `claude/question-document-page-aeee51` live: the screen
 `/questions/document/<slug>`, its line on the questions screen, the API under
@@ -1611,6 +1640,3 @@ writing at once with the api restarted in between. Codex reviewed the whole chan
 then the server, the web code and the file tools each on their own, then the
 fixes; every real finding is fixed. **Not tried:** a real iPad or iPhone; the
 engine of Safari was, at both sizes.
-
-**After it ran:** replace "prepared, NOT run" with the date and what came out, and
-take "not live" out of FINDINGS 2026-12-24 and OPEN_QUESTIONS S71.

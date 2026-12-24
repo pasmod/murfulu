@@ -9,8 +9,8 @@ Each entry: what we looked at, what we found, what it means for Murfulu.
 
 On the project lead's word a prepared Word file now opens inside the questions
 section, full screen, and is written in like in Word (FRONTEND, *The document
-screen*; the choices are in DECISIONS). Built and tested on a branch; **not
-live** (DEPLOY §49, prepared).
+screen*; the choices are in DECISIONS). **Live since 2026-12-24**, from its branch,
+which is not in `main` yet (DEPLOY §49).
 
 **The file arrives whole.** The test file has 428 lines (382 with text), nine
 tables and six answer boxes, 318 cells in all; two readers that share no code
