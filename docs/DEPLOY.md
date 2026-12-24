@@ -1530,30 +1530,55 @@ its own limit of 1 MB is below the API's 4 MB. No `.env` change, no data file,
 no question, no corpus, model or search-index change; no rule and no reading
 changes.
 
-**Nothing of it runs without the project lead's word.** The number 48 is the
-release of the branch `claude/behnevis-3-build-0852e7`. **That branch is not in
-this one** and neither needs the other: the two share only `deploy/server.sh`
-and the docs. Whichever goes second is rebased on `main` first.
+**The project lead's word (2026-12-24, relayed from HQ) covers this page and one
+document, live in the app. It does not cover merging into `main`, pushing to
+`public`, the branch of §48, or any word, reading or rule.** So the release runs
+from the branch's own worktree, as in §22, and `main` and `public` stay where they
+are. The number 48 is the release of the branch `claude/behnevis-3-build-0852e7`;
+that branch is not in this one and neither needs the other: the two share only
+`deploy/server.sh` and the docs.
 
-`main` on the Mac holds one commit that `public` does not have yet, `c3d357c`
-(the nightly backup, in use since 2026-12-23). Step 3 publishes it as well.
+**Until the branch is merged, a `deploy` from `main`, or from any branch without
+this one, takes the page away.** `deploy` makes the server's files those of the
+tree it runs in. The two tables and everything written would stay, the old code
+does not read them; the page is back with the next `deploy` that has it. Whoever
+releases next merges this branch first or builds on it. §48 as well.
 
-On the Mac, in the main checkout, on `main`:
+What was found on 2026-12-24, reading only:
+
+- `main` is `c3d357c`, `public/main` is `b6f7e68`; the branch is `main` and its own
+  commits, nothing of `main` is missing in it.
+- The server's files are those of `dae0e74` (§47) byte for byte, and so are the 254
+  Python, YAML and JSON files in the running api container; the web container
+  serves the same assets as a build of `main`. `dae0e74` is in `main`, so nothing
+  live is lost. The store is at 0013, and last night's backup is there.
+- A deploy from a worktree needs **four** files copied from the main checkout, not
+  only the two host files: without `deploy/cloudflared/config.yml` the first dry run
+  wanted to delete it on the server, and the tunnel would not have come up again
+  after its next start; `uv.lock` would have gone too. With all four: 81 files sent,
+  nothing deleted, namely the 77 this branch changes, and `deploy/backup-db.sh`,
+  `docs/BACKLOG.md`, `docs/BEHNEVIS_REMAINING_CAUSES.md` and
+  `src/murfulu/behnevis/writing.py` (a condition for the type checker that leaves
+  no word out, `b6f7e68`), which `main` has and the server not yet.
+- A Persian title and line reach the container as they are typed, and so does the
+  Word file through the pipe.
+
+On the Mac, in the worktree `.claude/worktrees/question-document-page-aeee51`:
 
 | step | command | what must come out |
 |---|---|---|
-| 1 | `git fetch public`, then `git rev-parse main public/main` | `c3d357c` and `b6f7e68`. If `main` has moved: rebase the branch and run the whole suite again |
-| 2 | `git merge --ff-only claude/question-document-page-aeee51`, then `python tools/public_check.py --all`; `git diff --stat public/main` | a fast-forward; the check prints nothing; no file under `rules/` and none under `src/murfulu/behnevis/` |
-| 3 | `git push public main` | the remote `public` is the repository; `origin` is the old private one and stays as it is |
+| 1 | `git fetch public`, then `git rev-parse main` and `git rev-parse public/main`; `git status --short`; `python tools/public_check.py --all` | `c3d357c` and `b6f7e68`; nothing but `?? uv.lock`; nothing. If `main` has moved: rebase the branch, run the whole suite again, and begin again |
+| 2 | copy `deploy/host.env`, `deploy/ssh_config`, `deploy/cloudflared/config.yml` and `uv.lock` from the main checkout, where they are not there yet | the first three are ignored by git (`git check-ignore`); `uv.lock` is not, so never `git add -A` here |
+| 3 | `rsync -azcn --itemize-changes` with `deploy`'s own options, again, right before step 5 | as above: the same files, **no line with `*deleting`**. Anything else means that somebody released in between: stop |
 | 4 | `pg_dump` on the server, as in §46 step 1 | `data/backups/db-before-documents-DATE.dump`, 15 tables listed by `pg_restore -l`; the store at migration 0013 |
-| 5 | an `rsync -n --itemize-changes` with `deploy`'s options | the branch's files, `deploy/backup-db.sh`, `deploy/server.sh`, `docs/` and `src/murfulu/behnevis/writing.py` (a type annotation, `b6f7e68`); nothing deleted but an untracked file such as `uv.lock` |
-| 6 | `deploy/server.sh deploy` | api and web rebuilt and recreated, healthy |
-| 7 | `deploy/server.sh migrate`, right after it | 0013 → 0014. Until then the questions screen works and shows no document |
-| 8 | `deploy/server.sh document FILE.docx --slug NAME --title "…" --line "…"` | the dry run: the counts of lines, tables, answer boxes and cells, "every paragraph, cell and answer box is there, in order", `new /questions/document/NAME`, "nothing written". **The slug is the address that is shared: it does not change afterwards** |
-| 9 | the same with `--apply`, then `deploy/server.sh document-export` | "written"; the list names the document, "as loaded", 1 version |
-| 10 | `deploy/server.sh check` | all checks passed, corpus v22, `lexicon-20261111`; the site answers 401 logged out |
-| 11 | through an SSH tunnel to the web container, headless Chromium at 1280 and 375 px, **every request but a GET blocked** | `/questions` has the document's line at the top and the questions under it; the document opens, no console error, no request to another host, 375 px wide. Only look: a letter typed there is a version in the linguist's document |
-| 12 | the public address, logged out | 401 on `/questions/document/NAME` and on `/api/documents/NAME` |
+| 5 | `deploy/server.sh deploy` | api and web rebuilt and recreated, healthy; db, elasticsearch, caddy and the tunnel not recreated |
+| 6 | `deploy/server.sh migrate`, right after it | 0013 → 0014. Until then the questions screen works and shows no document |
+| 7 | `deploy/server.sh document FILE.docx --slug NAME --title "…" --line "…"` | the dry run: the counts of lines, tables, answer boxes and cells, "every paragraph, cell and answer box is there, in order", `new /questions/document/NAME`, "nothing written". **The slug is the address that is shared: it does not change afterwards** |
+| 8 | the same with `--apply`, then `deploy/server.sh document-export` | "written"; the list names the document, "as loaded", 1 version |
+| 9 | `deploy/server.sh check` | all checks passed, corpus v22, `lexicon-20261111`; the site answers 401 logged out |
+| 10 | through an SSH tunnel to the web container, headless Chromium at 1280 and 375 px, **every request but a GET blocked** | `/questions` has the document's line at the top and the questions under it; the document opens, no console error, no request to another host, 375 px wide. Only look: a letter typed there is a version in the linguist's document |
+| 11 | the public address, logged out | 401 on `/questions/document/NAME` and on `/api/documents/NAME` |
+| 12 | delete the four copied files from the worktree | `git status --short --ignored` names none of them; the originals in the main checkout are untouched |
 
 **Writing is tried on the Mac's test stack, not on the server.** There is no
 command that removes a document, on purpose, and a second one would stand on the
@@ -1563,15 +1588,15 @@ linguist's questions screen.
 changes` lists every answer, cell and sentence that is not as it was, with its
 place; `--as docx` gives the whole document as a Word file.
 
-**A newer Word file** goes over the same way (steps 8 and 9). If somebody has
-written in the document, the load is refused and says how many places; with
-`--replace-edited` the written text stays as a version, but the new text does
-not contain it. Export first.
+**A newer Word file** goes over the same way (steps 7 and 8, with the copied files
+of step 2). If somebody has written in the document, the load is refused and says
+how many places; with `--replace-edited` the written text stays as a version, but
+the new text does not contain it. Export first.
 
-**The rollback.** Before anybody has written: `deploy` from `c3d357c`; the two
-tables may stay, the old code does not read them. Once somebody has written,
-first `document-export NAME --as docx` and `--as changes` into files on the Mac,
-then the same `deploy`. Taking the tables away (`alembic downgrade 0013`) is not
+**The rollback.** Before anybody has written: `deploy` from the main checkout, on
+`c3d357c`; the two tables may stay, the old code does not read them. Once somebody
+has written, first `document-export NAME --as docx` and `--as changes` from this
+worktree into files on the Mac, then the same `deploy`. Taking the tables away (`alembic downgrade 0013`) is not
 needed, and it refuses as long as something is written. Restoring the backup of
 step 4 would take away whatever else was answered since: only if the store
 itself is damaged.
