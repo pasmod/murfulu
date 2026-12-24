@@ -1,0 +1,20 @@
+{
+  "note": "Lines both the server and the editor must read the same way: which stretches are Latin, and which way the line runs. Invented text.",
+  "lines": [
+    {"text": "این Ketāb است.", "latin": ["Ketāb"], "direction": "rtl"},
+    {"text": "پسوند -ār را ببینید.", "latin": ["-ār"], "direction": "rtl"},
+    {"text": "پیشوند nā- در nādān", "latin": ["nā-", "nādān"], "direction": "rtl"},
+    {"text": "Šab o ruz", "latin": ["Šab o ruz"], "direction": "ltr"},
+    {"text": "Sāˈaté dahé Šab.", "latin": ["Sāˈaté dahé Šab"], "direction": "ltr"},
+    {"text": "نمونه: Golé sorx, ke zibāst، و دیگر هیچ", "latin": ["Golé sorx, ke zibāst"], "direction": "rtl"},
+    {"text": "‌", "latin": [], "direction": "rtl"},
+    {"text": "", "latin": [], "direction": "rtl"},
+    {"text": "۱۲۳ (۴)", "latin": [], "direction": "rtl"},
+    {"text": "نه: Mādaré Kudakrā be Xāne bordam va be Šahr raftam", "latin": ["Mādaré Kudakrā be Xāne bordam va be Šahr raftam"], "direction": "rtl"},
+    {"text": "Emruz havā xub ast va mā be Bāq raftim (باغ).", "latin": ["Emruz havā xub ast va mā be Bāq raftim"], "direction": "ltr"},
+    {"text": "Ketāb واژه‌ای کهن است", "latin": ["Ketāb"], "direction": "rtl"},
+    {"text": "í یا i", "latin": ["í", "i"], "direction": "rtl"},
+    {"text": "bār/bar", "latin": ["bār/bar"], "direction": "ltr"},
+    {"text": "ˈelm و elm", "latin": ["ˈelm", "elm"], "direction": "rtl"}
+  ]
+}

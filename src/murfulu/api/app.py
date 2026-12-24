@@ -13,6 +13,7 @@ from murfulu.api import (
     accounts,
     bank,
     compound,
+    documents,
     feedback,
     generate,
     meanings,
@@ -37,6 +38,7 @@ app.include_router(bank.router)
 app.include_router(generate.router)
 app.include_router(compound.router)
 app.include_router(rulings.router)
+app.include_router(documents.router)
 app.include_router(meanings.router)
 app.include_router(search.router)
 app.include_router(feedback.router)
