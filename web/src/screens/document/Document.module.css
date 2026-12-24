@@ -160,6 +160,14 @@
   padding-inline: var(--space-3);
 }
 
+/* Over an old version the buttons that bring it back have this place, so
+   that a message never lies on them. */
+.notices:has(+ .desk[data-viewing="true"]) {
+  position: fixed;
+  inset-block: auto var(--space-5);
+  inset-inline: 0;
+}
+
 .notice {
   display: flex;
   align-items: center;
@@ -213,6 +221,9 @@
 }
 
 .viewing {
+  position: sticky;
+  inset-block-start: 4rem;
+  z-index: 5;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -225,6 +236,7 @@
   background: var(--paper);
   border: 1px solid var(--accent);
   border-radius: var(--radius-md);
+  box-shadow: var(--shadow-raised);
 }
 
 .viewing p {
@@ -344,7 +356,10 @@
   }
 
   .viewing {
+    inset-block-start: 5rem;
     margin: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    gap: var(--space-2);
   }
 }
 

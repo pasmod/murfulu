@@ -102,7 +102,14 @@ export function Writing({
       onState: setState,
       onOther: (twice) =>
         twice
-          ? tell("twice", TWICE, { name: "نشانم بده", act: goToSecond })
+          ? tell("twice", TWICE, {
+              name: "نشانم بده",
+              act: () => {
+                // Over an old version, the text it points to is out of sight.
+                setViewed(null);
+                requestAnimationFrame(goToSecond);
+              },
+            })
           : tell("other", OTHER),
     });
     saver.current = keeper;

@@ -49,11 +49,17 @@ const TEXT = {
 };
 
 /** A server with one document and a memory. */
-async function serve(page: Page) {
+async function serve(page: Page, elsewhere: { text?: string } = {}) {
   let held = { revision: 1, document: TEXT as unknown };
   const saved_at = "2026-01-01T10:00:00Z";
   await page.route("**/api/**", async (route) => {
     const [path, method] = [new URL(route.request().url()).pathname, route.request().method()];
+    if (elsewhere.text) {
+      const second = { ...line(elsewhere.text), attrs: { twin: true } };
+      const document = { ...TEXT, content: [...TEXT.content.slice(0, -1), second] };
+      held = { revision: held.revision + 1, document };
+      delete elsewhere.text;
+    }
     const about = { slug: "a", title_fa: "سند آزمایشی", line_fa: "یک سطر", written_in: true, saved_at };
     if (path === "/api/documents") {
       return route.fulfill({ json: { documents: [{ ...about, revision: held.revision }] } });
@@ -177,6 +183,34 @@ test("has no accessibility violations, open, with a menu and with an old version
   await page.getByRole("button", { name: /متن بارگذاری‌شده/ }).click();
   await expect(page.getByRole("button", { name: "برگرداندن این نسخه" })).toBeVisible();
   expect(await violations(page)).toEqual([]);
+});
+
+test("a message never lies on the buttons that bring a version back", async ({ page }) => {
+  const elsewhere: { text?: string } = {};
+  await serve(page, elsewhere);
+  await page.goto("/questions/document/a");
+  await expect(page.getByRole("textbox", { name: "متن سند" })).toBeVisible();
+  elsewhere.text = "بندی از پنجره‌ای دیگر";
+  const message = page.getByText("در پنجره‌ای دیگر هم همین بند نوشته شده بود", { exact: false });
+  await expect(message).toBeVisible({ timeout: 25_000 });
+  await page.getByRole("button", { name: "نسخه‌ها" }).click();
+  await page.getByRole("button", { name: /متن بارگذاری‌شده/ }).click();
+  await expect(message).toBeVisible();
+  const seen = (name: string) =>
+    page.getByRole("button", { name }).evaluate((one) => {
+      const { x, y, width, height } = one.getBoundingClientRect();
+      return one.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+    });
+  for (const down of [0, 300]) {
+    await page.evaluate((to) => window.scrollTo(0, to), down);
+    // Wherever the reader is: nothing on the buttons, and both in sight.
+    expect(await seen("برگرداندن این نسخه")).toBe(true);
+    expect(await seen("بازگشت به متن کنونی")).toBe(true);
+  }
+  // And what it offers to show is shown, out of the old version.
+  await page.getByRole("button", { name: "نشانم بده" }).click();
+  await expect(page.getByRole("region", { name: "نسخهٔ پیشین" })).toBeHidden();
+  await expect(page.getByText("بندی از پنجره‌ای دیگر")).toBeInViewport();
 });
 
 test("the way in passes too, and leads to the document", async ({ page }) => {
