@@ -67,6 +67,9 @@ export const LOOK_EVERY = 12_000;
 /** What a browser still sends for a page that is closing, all told. */
 const LEAVING_BYTES = 60_000;
 
+/** How many sentences of a text stand beside another version of themselves. */
+const twins = (text: Content) => JSON.stringify(text).split('"twin":true').length - 1;
+
 type Timer = ReturnType<typeof setTimeout>;
 
 export class Saver {
@@ -306,10 +309,12 @@ export class Saver {
       const now = await this.options.server.open();
       // Typed while asking: the save that follows brings both together.
       if (this.step !== step || this.closed || now.revision <= this.base) return;
+      const had = twins(this.options.text());
       if (!this.options.show(now.document)) return;
       this.base = now.revision;
       this.say({ kind: "saved", at: now.saved_at });
-      this.options.onOther(0);
+      // The other window's save may be the one that had to keep both.
+      this.options.onOther(Math.max(0, twins(now.document) - had));
     } catch {
       // No connection, or the server is being restarted: the next look.
     } finally {

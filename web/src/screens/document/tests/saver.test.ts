@@ -304,6 +304,18 @@ describe("with somebody else writing", () => {
     expect(bench.sent[0]!.base).toBe(7);
   });
 
+  it("says when the other window's save had to keep a sentence twice", async () => {
+    const second = { ...doc("دیگری").content![0]!, attrs: { twin: true } };
+    bench.revision = 7;
+    bench.remote = { type: "doc", content: [...doc("یکی").content!, second] };
+    await pass(LOOK_EVERY);
+    expect(bench.others).toEqual([1]);
+    bench.revision = 8;
+    bench.remote = { type: "doc", content: [...bench.remote.content!, ...doc("تازه").content!] };
+    await pass(LOOK_EVERY);
+    expect(bench.others).toEqual([1, 0]);
+  });
+
   it("waits while a word is being composed, and brings it in later", async () => {
     bench.revision = 7;
     bench.remote = doc("دیگر");
