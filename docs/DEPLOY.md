@@ -1520,9 +1520,11 @@ again needs new offline suggestions too, so it is work of its own.
 
 ## 49. A document to write in, in the questions section — run 2026-12-24
 
-**Live since 2026-12-24, from the branch's worktree at `ebf7ec2`. The branch is
-neither in `main` nor on `public`** (the warning below: the next `deploy` without
-it takes the page away).
+**Live since 2026-12-24, from the branch's worktree at `ebf7ec2`. In `main` and on
+`public` since the same day**, on the project lead's word given after the release:
+a fast-forward from `c3d357c`, no new deploy. The warnings below were written
+before that and now hold only for a branch that does not have this one, such as
+the branch of §48: it takes in `main` before it is released.
 
 What came out:
 
