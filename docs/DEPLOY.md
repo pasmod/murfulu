@@ -1577,12 +1577,15 @@ step 4 would take away whatever else was answered since: only if the store
 itself is damaged.
 
 **What ran before this was written**, all on the Mac: ruff, mypy, the whole pytest
-suite, vitest (656), the browser tests (87 passed; 101 need the corpus or do not
-apply to the size, as before), the rules of saving on Postgres 16.6 as well, both
+suite, vitest (657), the browser tests (87 passed; 101 need the corpus or do not
+apply to the size, as before; the document's own once more after the last change
+to its screen), the rules of saving on Postgres 16.6 as well, both
 production images built and run together behind a password wall like the site's:
 migrations from nothing to 0014, load, 401 without the password, three browsers
-writing at once with the api restarted in between. Three reviews by Codex, their
-findings fixed.
+writing at once with the api restarted in between. Codex reviewed the whole change,
+then the server, the web code and the file tools each on their own, then the
+fixes; every real finding is fixed. **Not tried:** a real iPad or iPhone; the
+engine of Safari was, at both sizes.
 
 **After it ran:** replace "prepared, NOT run" with the date and what came out, and
 take "not live" out of FINDINGS 2026-12-24 and OPEN_QUESTIONS S71.
