@@ -1,0 +1,152 @@
+/* The toolbar. One row; where it does not fit it scrolls inside itself. */
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border-block-start: 1px solid var(--line);
+}
+
+.bar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 60rem) {
+  .bar {
+    justify-content: center;
+  }
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 2px;
+}
+
+.group + .group {
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: var(--space-1);
+}
+
+.tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  inline-size: var(--touch-target);
+  block-size: var(--touch-target);
+  padding: 0;
+  color: var(--ink);
+  font-size: var(--text-lg);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.tool > [lang="en"] {
+  font-family: var(--font-latin);
+}
+
+@media (hover: hover) {
+  .tool:hover:not([aria-disabled="true"]) {
+    background: var(--paper-sunk);
+  }
+}
+
+.tool[aria-pressed="true"],
+.tool[aria-expanded="true"] {
+  color: var(--accent-strong);
+  background: var(--accent-wash);
+  border-color: var(--accent);
+}
+
+.tool[aria-disabled="true"] {
+  color: var(--ink-faint);
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* Sixteen pixels at the least: under that an iPhone zooms the page in when the
+   list is opened, and does not zoom it out again. */
+.style {
+  min-block-size: var(--touch-target);
+  padding-inline: var(--space-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: max(16px, var(--text-sm));
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+}
+
+@media (min-width: 60rem) and (pointer: fine) {
+  .tool {
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+  }
+
+  .style {
+    min-block-size: 2.25rem;
+    font-size: var(--text-sm);
+  }
+}
+
+/* What a button opens: placed by `Menu.tsx` against the window. */
+.panel {
+  position: fixed;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 11rem;
+  max-block-size: 70dvh;
+  padding: var(--space-1);
+  overflow-y: auto;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-raised);
+}
+
+.panel button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--touch-target);
+  padding-inline: var(--space-3);
+  font-size: var(--text-sm);
+  text-align: start;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .panel button:hover:not(:disabled) {
+    background: var(--accent-wash);
+  }
+}
+
+.panel button:disabled {
+  color: var(--ink-faint);
+  cursor: default;
+}
+
+.swatch {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+}
+
+.swatch[data-none] {
+  background: var(--paper);
+}

@@ -91,7 +91,6 @@ class _Writer:
         properties = line._p.get_or_add_pPr()
         if level:
             line.style = self.file.styles["Title" if level == 1 else f"Heading {level}"]
-            _unruled(line)
             size = _SIZES[level]
         text = plain(node)
         towards = attributes.get("dir") or direction(text)
@@ -244,12 +243,6 @@ class _Writer:
         # Word wants a paragraph at the end of every cell.
         if node["content"][-1]["type"] in LISTS and not into.paragraphs:
             into.add_paragraph()
-
-
-def _unruled(line: Any) -> None:
-    """Take the template's blue rule under a title off: ours has none."""
-    for one in line.style.element.findall(f"{qn('w:pPr')}/{qn('w:pBdr')}"):
-        one.getparent().remove(one)
 
 
 def _first(parent: Any, tag: str, *, after: tuple[str, ...]) -> None:

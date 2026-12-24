@@ -152,10 +152,13 @@ export async function post<T>(
   body: unknown,
   headers: Record<string, string> = {},
   signal?: AbortSignal,
+  /** Lets the browser finish the request after the page is gone; 64 KB at most. */
+  keepalive = false,
 ): Promise<T> {
   return send<T>(`${BASE}${path}`, {
     method: "POST",
     signal,
+    keepalive,
     headers: {
       accept: "application/json",
       "content-type": "application/json",

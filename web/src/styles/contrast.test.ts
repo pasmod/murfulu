@@ -73,6 +73,18 @@ describe("text on the page", () => {
   });
 });
 
+describe("the document to write in", () => {
+  // Its colours are the Word file's own, so they are checked on its grounds
+  // and not on the app's: the head row, an answer box, a paragraph kept twice.
+  it.each(
+    ["--ink", "--doc-dark", "--evidence-spelling"].flatMap((front) =>
+      ["--paper", "--doc-head", "--doc-box", "--doc-second"].map((back) => [front, back]),
+    ),
+  )("%s on %s reaches 4.5:1", (front, back) => {
+    expect(measured(front!, back!)).toBeGreaterThanOrEqual(BODY);
+  });
+});
+
 describe("the evidence colours", () => {
   /**
    * These carry meaning — the corpus confirms this reading, the corpus has the

@@ -1,0 +1,391 @@
+/* The document screen: the bar, the desk and what stands beside the sheet.
+   The sheet itself, and everything written on it, is Sheet.module.css. */
+
+.screen {
+  min-block-size: 100dvh;
+  background: var(--doc-desk);
+}
+
+.top {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
+  background: var(--paper);
+  box-shadow: var(--shadow-raised);
+}
+
+/* ---- the bar ------------------------------------------------------------- */
+
+.bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: var(--space-3);
+  padding-inline: var(--space-3);
+  min-block-size: 3.25rem;
+}
+
+.back,
+.action {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: var(--space-2);
+  min-block-size: var(--touch-target);
+  padding-inline: var(--space-2);
+  color: var(--accent);
+  font: inherit;
+  font-size: var(--text-sm);
+  text-decoration: none;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .back:hover,
+  .action:hover {
+    background: var(--accent-wash);
+  }
+}
+
+.action[aria-expanded="true"] {
+  background: var(--accent-wash);
+}
+
+.title {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  font-weight: var(--weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.state {
+  display: flex;
+  align-items: center;
+  flex: 1 1 14rem;
+  gap: var(--space-2);
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+}
+
+.state[data-state="failed"] {
+  color: var(--level-unsure);
+  font-weight: var(--weight-medium);
+}
+
+.state button {
+  flex: none;
+  min-block-size: 2rem;
+  padding-inline: var(--space-3);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.done:empty {
+  display: none;
+}
+
+.done {
+  color: var(--evidence-reading);
+}
+
+.address {
+  inline-size: min(22rem, 70vw);
+  min-block-size: 2.25rem;
+  padding-inline: var(--space-2);
+  font-family: var(--font-latin);
+  font-size: var(--text-xs);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+}
+
+/* On a phone the title has the first row to itself and the state the second,
+   beside the two buttons, which then are drawings with a name. */
+@media (max-width: 47.99rem) {
+  .bar {
+    padding-block-start: var(--space-1);
+  }
+
+  .title {
+    flex: 1 1 0;
+  }
+
+  .state {
+    order: 3;
+    flex: 1 1 100%;
+    padding-block-end: var(--space-1);
+    padding-inline: var(--space-2);
+    line-height: var(--leading-tight);
+  }
+
+  .actions .action > span:not(.done) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .action {
+    justify-content: center;
+    min-inline-size: var(--touch-target);
+  }
+}
+
+/* ---- what happened ------------------------------------------------------- */
+
+.notices {
+  position: sticky;
+  inset-block-start: 7rem;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-3);
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  max-inline-size: 44rem;
+  margin-block-start: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--evidence-spelling);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-raised);
+}
+
+.notice p {
+  flex: 1 1 14rem;
+}
+
+.noticeAction {
+  composes: secondary from "../../styles/controls.module.css";
+}
+
+.dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  inline-size: var(--touch-target);
+  block-size: var(--touch-target);
+  color: var(--ink-soft);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+/* ---- the desk ------------------------------------------------------------ */
+
+.desk {
+  display: flex;
+  align-items: flex-start;
+}
+
+.sheets {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  padding-block: var(--space-5) var(--space-8);
+  padding-inline: var(--space-4);
+}
+
+.viewing {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  max-inline-size: var(--doc-sheet);
+  margin-inline: auto;
+  margin-block-end: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  background: var(--paper);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-md);
+}
+
+.viewing p {
+  flex: 1 1 18rem;
+}
+
+.restore {
+  composes: primary from "../../styles/controls.module.css";
+}
+
+.leave {
+  composes: secondary from "../../styles/controls.module.css";
+}
+
+.versions {
+  position: sticky;
+  inset-block-start: 6.5rem;
+  flex: none;
+  inline-size: 18rem;
+  max-block-size: calc(100dvh - 6.5rem);
+  padding: var(--space-3) var(--space-4) var(--space-5);
+  overflow-y: auto;
+  background: var(--paper);
+  border-inline-start: 1px solid var(--line);
+}
+
+/* An earlier version is only read: the tools are gone, and the bar is lower. */
+.desk[data-viewing="true"] .versions {
+  inset-block-start: 3.25rem;
+  max-block-size: calc(100dvh - 3.25rem);
+}
+
+.versionsHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.versionsHead h2 {
+  font-size: var(--text-lg);
+}
+
+.versionsSaid {
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+}
+
+.versions h3 {
+  margin-block: var(--space-4) var(--space-1);
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+}
+
+.versions ul {
+  padding: 0;
+  list-style: none;
+}
+
+.versions li button {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  inline-size: 100%;
+  min-block-size: var(--touch-target);
+  padding: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-tight);
+  text-align: start;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .versions li button:hover {
+    background: var(--paper-sunk);
+  }
+}
+
+.versions li button[aria-current="true"] {
+  background: var(--accent-wash);
+  border-color: var(--accent);
+}
+
+.versionTime {
+  flex: none;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* No room beside the sheet: the list lies over it, and choosing a version
+   is what the reader came for. */
+@media (max-width: 63.99rem) {
+  .desk {
+    flex-direction: column-reverse;
+  }
+
+  .sheets {
+    inline-size: 100%;
+    flex: none;
+  }
+
+  .desk .versions,
+  .desk[data-viewing="true"] .versions {
+    position: static;
+    inline-size: 100%;
+    max-block-size: 45dvh;
+    border-block-end: 1px solid var(--line-strong);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .sheets {
+    padding: 0 0 var(--space-7);
+  }
+
+  .viewing {
+    margin: var(--space-3);
+  }
+}
+
+/* ---- before it is open --------------------------------------------------- */
+
+.before {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-inline-size: 40rem;
+  margin-inline: auto;
+  padding: var(--space-7) var(--space-4);
+}
+
+.trouble {
+  composes: trouble from "../../styles/page.module.css";
+}
+
+.ways {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.again {
+  composes: primary from "../../styles/controls.module.css";
+}
+
+@media print {
+  .top,
+  .notices,
+  .versions,
+  .viewing {
+    display: none;
+  }
+
+  .screen {
+    background: none;
+  }
+
+  .sheets {
+    padding: 0;
+  }
+}

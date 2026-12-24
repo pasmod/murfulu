@@ -163,6 +163,36 @@
     minmax(6rem, 1fr) minmax(7rem, 1fr) 15rem;
   --measure: var(--page-max);
 
+  /* ---- the document screen ----------------------------------------------- */
+
+  /* A Word file open to be written in (`screens/document`). These are the
+     file's own colours — `src/murfulu/documents/look.py` has the same values —
+     so that the page on the screen and the page out of the printer are one:
+     dark blue headings, a washed head row, and an answer box that is seen
+     from across the page as the place to write. */
+  --doc-dark: #123b5d;
+  --doc-head: #e6eff5;
+  --doc-line: #b8c6d1;
+  --doc-box: #f1f6fa;
+  --doc-box-line: #7fa0b8;
+
+  /* The ground the sheet lies on: darker than the app's own, so that the
+     sheet is a sheet. */
+  --doc-desk: #e4e7ec;
+
+  /* The second of two versions of a paragraph, and what differs in an
+     earlier version: the amber the app already uses for *look here*. */
+  --doc-second: #fdf5dc;
+
+  /* A4, and the margins of the file. */
+  --doc-sheet: 49.6rem;
+  --doc-margin: 5.2rem;
+
+  /* How many columns a table has — set on each table — and the least each of
+     them is given before the table scrolls inside itself. */
+  --doc-columns: 1;
+  --doc-column: 6rem;
+
   /* ---- motion ---------------------------------------------------------- */
 
   --motion-fast: 120ms;

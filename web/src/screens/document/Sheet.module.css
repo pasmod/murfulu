@@ -1,0 +1,309 @@
+/*
+ * The sheet and what is written on it, drawn to look like the Word file.
+ *
+ * Everything inside `.text` is the editor's own DOM: no component writes its
+ * class names, so its parts are named here as elements and as the few global
+ * classes the editor and `schema/looks.ts` put on them.
+ */
+
+.sheet {
+  max-inline-size: var(--doc-sheet);
+  min-block-size: 70rem;
+  margin-inline: auto;
+  padding: var(--doc-margin);
+  background: var(--paper);
+  box-shadow: var(--shadow-raised);
+}
+
+.sheet[hidden] {
+  display: none;
+}
+
+.text :global(.ProseMirror) {
+  position: relative;
+  min-block-size: 60rem;
+  color: var(--ink);
+  font-size: var(--text-base);
+  line-height: 1.8;
+  outline: none;
+  white-space: pre-wrap;
+  white-space: break-spaces;
+  overflow-wrap: break-word;
+  font-variant-ligatures: none;
+  -webkit-font-variant-ligatures: none;
+}
+
+/* The focus is on a whole sheet of paper; a line around all of it would be
+   read as a fault. The caret says where the writing goes. Where the reader has
+   the system draw its own colours, the line is there. */
+.sheet:has(:global(.ProseMirror):focus-visible) {
+  outline: 2px solid transparent;
+}
+
+/* ---- lines --------------------------------------------------------------- */
+
+.text p {
+  max-inline-size: none;
+  margin-block-end: var(--space-3);
+}
+
+.text h1,
+.text h2,
+.text h3,
+.text h4 {
+  color: var(--doc-dark);
+  font-weight: var(--weight-bold);
+}
+
+.text h1 {
+  margin-block-end: var(--space-5);
+  padding-block-end: var(--space-3);
+  font-size: 1.65rem;
+  border-block-end: 1px solid var(--doc-box-line);
+}
+
+.text h2 {
+  margin-block: var(--space-6) var(--space-3);
+  font-size: 1.3rem;
+}
+
+.text h3 {
+  margin-block: var(--space-5) var(--space-2);
+  font-size: 1.1rem;
+}
+
+.text h4 {
+  margin-block: var(--space-4) var(--space-1);
+  font-size: var(--text-base);
+}
+
+.text [dir="ltr"] {
+  text-align: start;
+}
+
+.text [data-align="center"] {
+  text-align: center;
+}
+
+.text [data-align="end"] {
+  text-align: end;
+}
+
+.text [data-align="justify"] {
+  text-align: justify;
+}
+
+.text ul,
+.text ol {
+  margin-block-end: var(--space-3);
+  padding-inline-start: var(--space-6);
+}
+
+.text li > p {
+  margin-block-end: var(--space-1);
+}
+
+.text ol {
+  list-style-type: persian;
+}
+
+/* Where the file starts a new page. The sheet does not end here, so a dashed
+   line across it says what Word will do. */
+.text [data-new-page="true"] {
+  margin-block-start: var(--space-8);
+  padding-block-start: var(--space-6);
+  border-block-start: 1px dashed var(--doc-line);
+}
+
+/* An empty line the file has only to make room around a table. */
+.text :global(.doc-gap) {
+  margin: 0;
+  font-size: var(--text-2xs);
+  line-height: 1.1;
+}
+
+/* ---- Latin --------------------------------------------------------------- */
+
+/* **Embedded, not isolated.** One Latin stretch can be several elements — half
+   of a word in bold is two — and two isolates beside each other in a Persian
+   line change places. Two embeddings stay in their order. */
+.text :global(.doc-latin),
+.text [data-latin] {
+  direction: ltr;
+  unicode-bidi: embed;
+  font-family: var(--font-latin);
+  font-size: 0.95em;
+}
+
+.text [data-latin] :global(.doc-latin) {
+  font-size: 1em;
+}
+
+.text mark {
+  color: inherit;
+}
+
+/* ---- tables -------------------------------------------------------------- */
+
+.text [data-table] {
+  margin-block: var(--space-2);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.text table {
+  inline-size: 100%;
+  min-inline-size: calc(var(--doc-columns) * var(--doc-column));
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.text td,
+.text th {
+  position: relative;
+  padding: var(--space-1) var(--space-2);
+  vertical-align: top;
+  text-align: start;
+  font-size: var(--text-sm);
+  font-weight: inherit;
+  line-height: 1.65;
+  border: 1px solid var(--doc-line);
+}
+
+.text th {
+  color: var(--doc-dark);
+  font-weight: var(--weight-bold);
+  background: var(--doc-head);
+}
+
+.text td > :last-child,
+.text th > :last-child {
+  margin-block-end: 0;
+}
+
+.text [data-table="box"] table {
+  min-inline-size: 0;
+}
+
+.text [data-table="box"] td {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-base);
+  background: var(--doc-box);
+  border: 1.5px solid var(--doc-box-line);
+}
+
+.text :global(.selectedCell)::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: var(--accent);
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+/* ---- two versions of one paragraph --------------------------------------- */
+
+.text :global(.doc-second) {
+  padding-inline-start: var(--space-3);
+  background: var(--doc-second);
+  border-inline-start: 3px solid var(--evidence-spelling);
+}
+
+.text :global(.doc-twin) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  color: var(--evidence-spelling);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  user-select: none;
+}
+
+.text :global(.doc-twin) button {
+  min-block-size: 2rem;
+  padding-inline: var(--space-2);
+  color: var(--ink);
+  font-size: var(--text-xs);
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+/* In an earlier version: a line the text of today does not have. */
+.text :global(.doc-other) {
+  background: var(--doc-second);
+  box-shadow: 0 0 0 3px var(--doc-second);
+}
+
+/* ---- what the editor draws ----------------------------------------------- */
+
+.text :global(.ProseMirror-gapcursor) {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+}
+
+.text :global(.ProseMirror-focused .ProseMirror-gapcursor) {
+  display: block;
+}
+
+.text :global(.ProseMirror-gapcursor)::after {
+  position: absolute;
+  inset-block-start: -2px;
+  display: block;
+  inline-size: 20px;
+  content: "";
+  border-block-start: 2px solid var(--ink);
+}
+
+.text :global(.ProseMirror-hideselection *)::selection {
+  background: transparent;
+}
+
+.text :global(.ProseMirror-hideselection) {
+  caret-color: transparent;
+}
+
+.text :global(.doc-drop) {
+  background: var(--accent);
+}
+
+.text :global(img.ProseMirror-separator) {
+  display: inline;
+  inline-size: 0;
+  block-size: 0;
+  margin: 0;
+  border: 0;
+}
+
+/* ---- a phone ------------------------------------------------------------- */
+
+@media (max-width: 47.99rem) {
+  .sheet {
+    padding: var(--space-5) var(--space-4) var(--space-8);
+    box-shadow: none;
+  }
+
+  .text h1 {
+    font-size: var(--text-xl);
+  }
+
+  /* Room enough in every column to be read; past the edge the table scrolls. */
+  .text table {
+    --doc-column: 8.5rem;
+  }
+
+  .text [data-table="box"] td {
+    padding: var(--space-3);
+  }
+}
+
+@media print {
+  .sheet {
+    max-inline-size: none;
+    padding: 0;
+    box-shadow: none;
+  }
+}

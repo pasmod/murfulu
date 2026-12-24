@@ -6,7 +6,7 @@
  * placeholder, which says what it is for and which task builds it.
  */
 
-import type React from "react";
+import { lazy, type ReactElement, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 
 import { Placeholder } from "./screens/Placeholder";
@@ -26,8 +26,17 @@ import { Word } from "./screens/word/Word";
 import { SCREENS } from "./shell/screens";
 import { Shell } from "./shell/Shell";
 
+/**
+ * The document screen, fetched when it is opened: it brings an editor with it
+ * that no other screen needs. It has no place in the menu and none in the
+ * frame — the entry on the questions screen leads to it.
+ */
+const DocumentScreen = lazy(async () => ({
+  default: (await import("./screens/document/Document")).DocumentScreen,
+}));
+
 /** Screens that are built. Everything else is still a placeholder. */
-const BUILT: Record<string, () => React.ReactElement> = {
+const BUILT: Record<string, () => ReactElement> = {
   "/": Search,
   "/word/:wordId": Word,
   "/build": Build,
@@ -46,6 +55,14 @@ const BUILT: Record<string, () => React.ReactElement> = {
 export function App() {
   return (
     <Routes>
+      <Route
+        path="/questions/document/:slug"
+        element={
+          <Suspense fallback={null}>
+            <DocumentScreen />
+          </Suspense>
+        }
+      />
       <Route element={<Shell />}>
         {SCREENS.map((screen) => {
           const Built = BUILT[screen.path];

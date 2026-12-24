@@ -1,0 +1,59 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+/* The whole card is the link: on a phone a thumb finds it anywhere. */
+.document {
+  composes: card from "../../styles/page.module.css";
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.document:hover {
+  color: var(--ink);
+}
+
+.name {
+  display: flex;
+  flex: 1 1 16rem;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.title {
+  color: var(--doc-dark);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+}
+
+.line {
+  color: var(--ink-soft);
+}
+
+.saved {
+  color: var(--ink-faint);
+  font-size: var(--text-sm);
+}
+
+.unsaved {
+  color: var(--evidence-spelling);
+  font-size: var(--text-sm);
+}
+
+.open {
+  composes: primary from "../../styles/controls.module.css";
+}
+
+@media (hover: hover) {
+  .document:hover .open {
+    background-color: var(--accent-strong);
+  }
+}

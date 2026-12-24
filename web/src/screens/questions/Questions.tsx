@@ -45,6 +45,7 @@ import { Num } from "../../text/Num";
 import { Waiting } from "../../text/Waiting";
 import { SCREENS } from "../../shell/screens";
 import { Answer } from "./Answer";
+import { Documents } from "./Documents";
 import styles from "./Questions.module.css";
 
 const SCREEN = SCREENS.find((one) => one.path === "/questions")!;
@@ -531,6 +532,8 @@ export function Questions(): React.ReactElement {
     <section className={styles.screen}>
       <h1>{SCREEN.title}</h1>
       <p className={styles.purpose}>{SCREEN.purpose}</p>
+
+      <Documents />
 
       {error ? <Trouble error={error} /> : null}
 
